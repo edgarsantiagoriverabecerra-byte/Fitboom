@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/AccountController.php"; // Ajusta la ruta si usas otro router/endpoint
+const API_BASE = new URL("../Models/Usuario.php", import.meta.url).href;
 const FOTO_POR_DEFECTO = "/images/imagen predeterminada.jpg";
 
 export class AccountController {
@@ -27,19 +27,98 @@ export class AccountController {
 
   // Determina la ruta de destino según el rol del usuario
   resolverRutaPorRol(rol = "") {
-    const rolNormalizado = rol.toLowerCase().trim();
+    const rolNormalizado = String(rol ?? "").toLowerCase().trim();
 
-    if (rolNormalizado.includes("admin")) return "/Views/Admin/Index.html";
-    if (rolNormalizado.includes("entrenador")) return "/Views/Entrenador/Index.html";
-    if (rolNormalizado.includes("nutricion")) return "/Views/Nutricionista/Index.html";
-    if (rolNormalizado.includes("cliente")) return "/Views/Cliente/Index.html";
+    if (rolNormalizado.includes("admin") || rolNormalizado === "1") {
+      return new URL("../Views/Admin/Index.html", import.meta.url).href;
+    }
+    if (rolNormalizado.includes("entrenador")) {
+      return new URL("../Views/Entrenador/Index.html", import.meta.url).href;
+    }
+    if (rolNormalizado.includes("nutricion")) {
+      return new URL("../Views/Nutricionista/Index.html", import.meta.url).href;
+    }
+    if (rolNormalizado.includes("cliente") || rolNormalizado.includes("usuario") || rolNormalizado === "2" || rolNormalizado === "") {
+      return new URL("../Views/Cliente/Index.html", import.meta.url).href;
+    }
 
-    return null;
+    return new URL("../Views/Cliente/Index.html", import.meta.url).href;
   }
 
-  // ==========================================
+  // REGISTRO
+  async registrar(payload = {}) {
+    const nombre = (payload.nombre ?? "").trim();
+    const correo = (payload.correo ?? payload.email ?? "").trim();
+    const password = payload.password ?? payload.contrasena ?? "";
+    const password_confirmation =
+      payload.password_confirmation ?? payload.confirmarContrasena ?? password;
+    const telefono = (payload.telefono ?? "").trim();
+    const objetivo = (payload.objetivo ?? "").trim();
+    const plan = (payload.plan ?? "").trim();
+
+    if (!nombre || !correo || !password) {
+      return {
+        ok: false,
+        message: "Por favor completa nombre, correo y contraseña.",
+      };
+    }
+
+    if (password !== password_confirmation) {
+      return {
+        ok: false,
+        message: "Las contraseñas no coinciden.",
+      };
+    }
+
+    try {
+      const response = await fetch(`${this.apiUrl}?action=registro`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          nombre,
+          correo,
+          password,
+          password_confirmation,
+          telefono,
+          objetivo,
+          plan,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.ok) {
+        return {
+          ok: false,
+          message: data.message || "No se pudo completar el registro.",
+        };
+      }
+
+      if (data.usuario) {
+        sessionStorage.setItem("UsuarioId", String(data.usuario.id ?? ""));
+        sessionStorage.setItem("UsuarioNombre", data.usuario.nombre || nombre);
+        sessionStorage.setItem("UsuarioRol", data.usuario.rol || "Cliente");
+      }
+      if (plan) {
+        sessionStorage.setItem("UsuarioPlan", plan);
+      }
+
+      return {
+        ok: true,
+        usuario: data.usuario ?? null,
+        redirectUrl: data.redirectUrl || "/Views/Cliente/Index.html",
+        message: data.message || "Registro exitoso.",
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        message: "Error de conexión al intentar registrar el usuario.",
+      };
+    }
+  }
+
   // LOGIN
-  // ==========================================
   async login(payload = {}) {
     const { correoFinal, contrasenaFinal } = this.extraerCredenciales(payload);
 
@@ -110,9 +189,7 @@ export class AccountController {
     }
   }
 
-  // ==========================================
   // VER PERFIL (GET)
-  // ==========================================
   async obtenerPerfil() {
     try {
       const response = await fetch(`${this.apiUrl}?action=perfil`, {
@@ -149,9 +226,7 @@ export class AccountController {
     }
   }
 
-  // ==========================================
   // EDITAR PERFIL + SUBIR FOTO (POST)
-  // ==========================================
   async actualizarPerfil({ nombre, restriccionesAlimenticias, fotoArchivo }) {
     const formData = new FormData();
     formData.append("nombre", (nombre ?? "").trim());
@@ -197,9 +272,7 @@ export class AccountController {
     }
   }
 
-  // ==========================================
   // CAMBIAR CONTRASEÑA (POST)
-  // ==========================================
   async cambiarContrasena({
     contrasenaActual,
     nuevaContrasena,
@@ -245,9 +318,7 @@ export class AccountController {
     }
   }
 
-  // ==========================================
   // CERRAR SESIÓN
-  // ==========================================
   async logout() {
     try {
       await fetch(`${this.apiUrl}?action=logout`, {

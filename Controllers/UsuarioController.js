@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/UsuarioController.php"; // Ajusta según tu endpoint o router PHP
+const API_BASE = new URL("../Models/Usuario.php", import.meta.url).href;
 
 export class UsurioController {
   constructor(apiUrl = API_BASE) {

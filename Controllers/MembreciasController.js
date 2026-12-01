@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/MembresiasController.php"; // Ajusta según tu endpoint o router PHP
+const API_BASE = new URL("./MembresiasController.php", import.meta.url).href;
 const PLAN_POR_DEFECTO = "PRO";
 
 export class MembreciasController {

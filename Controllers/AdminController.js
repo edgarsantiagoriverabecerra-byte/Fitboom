@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/AdminController.php"; // Ajusta según tu endpoint o router PHP
+const API_BASE = new URL("./AdminController.php", import.meta.url).href;
 
 export class AdminController {
   constructor(apiUrl = API_BASE) {

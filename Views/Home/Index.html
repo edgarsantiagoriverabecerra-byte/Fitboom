@@ -966,9 +966,9 @@ Layout = null;
         });
     </script>
 
-    <!-- Conexión con AccountControllers.js -->
+    <!-- Conexión con AccountController.js -->
     <script type="module">
-        import { accountController } from "../../Controllers/AccountControllers.js";
+        import { accountController } from "../../Controllers/AccountController.js";
 
         const formLogin = document.getElementById("formLoginModal");
         const errorBox = document.getElementById("loginErrorMsg");
@@ -1012,17 +1012,39 @@ Layout = null;
         const onboardingFeedback = document.getElementById("onboardingFeedback");
 
         if (formOnboarding && onboardingFeedback) {
-            formOnboarding.addEventListener("submit", (e) => {
+            formOnboarding.addEventListener("submit", async (e) => {
                 e.preventDefault();
+                onboardingFeedback.classList.add("d-none");
+
                 const nombre = document.getElementById("onboardingNombre").value.trim();
+                const correo = document.getElementById("onboardingCorreo").value.trim();
+                const objetivo = document.getElementById("onboardingObjetivo").value;
+                const telefono = document.getElementById("onboardingTelefono").value.trim();
+                const password = document.getElementById("onboardingPassword").value;
+                const password_confirmation = document.getElementById("onboardingPasswordConfirm").value;
                 const plan = document.getElementById("onboardingPlan").value;
 
-                sessionStorage.setItem("UsuarioNombre", nombre);
-                sessionStorage.setItem("UsuarioPlan", plan);
+                const resultado = await accountController.registrar({
+                    nombre,
+                    correo,
+                    objetivo,
+                    telefono,
+                    password,
+                    password_confirmation,
+                    plan,
+                });
+
+                if (!resultado.ok) {
+                    onboardingFeedback.className = "alert alert-danger py-2 small";
+                    onboardingFeedback.textContent = resultado.message;
+                    onboardingFeedback.classList.remove("d-none");
+                    return;
+                }
 
                 onboardingFeedback.className = "alert alert-success py-2 small";
-                onboardingFeedback.textContent = `¡Listo, ${nombre}! Seleccionaste el plan ${plan}.`;
+                onboardingFeedback.textContent = resultado.message;
                 onboardingFeedback.classList.remove("d-none");
+                formOnboarding.reset();
             });
         }
     </script>

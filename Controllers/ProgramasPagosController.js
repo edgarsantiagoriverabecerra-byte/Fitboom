@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/ProgramasPagosController.php"; // Ajusta según tu endpoint o router PHP
+const API_BASE = new URL("./ProgramasPagosController.php", import.meta.url).href;
 
 export class ProgramasPagosController {
   constructor(apiUrl = API_BASE) {

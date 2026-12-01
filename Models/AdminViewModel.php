@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../Config/Conexion.php';
+
 class Profesional
 {
     public int $id = 0;
@@ -25,11 +27,34 @@ class Profesional
 
 class AdminDashboardViewModel
 {
-   
+    private $conexion;
     public array $staffProfesional;
 
     public function __construct(array $staffProfesional = [])
     {
+        $conexionDB = new conexion();
+        $this->conexion = $conexionDB->conectar();
         $this->staffProfesional = $staffProfesional;
+    }
+
+    public function obtenerEntrenadores(): array
+    {
+        $sql = "SELECT * FROM entrenadores";
+        $consulta = $this->conexion->prepare($sql);
+        $consulta->execute();
+        return $consulta->fetchAll();
+    }
+
+    public function obtenerNutricionistas(): array
+    {
+        $sql = "SELECT * FROM nutricionistas";
+        $consulta = $this->conexion->prepare($sql);
+        $consulta->execute();
+        return $consulta->fetchAll();
+    }
+
+    public function obtenerStaffProfesional(): array
+    {
+        return array_merge($this->obtenerEntrenadores(), $this->obtenerNutricionistas());
     }
 }

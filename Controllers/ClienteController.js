@@ -1,4 +1,4 @@
-const API_BASE = "../Controllers/ClienteController.php"; // Ajusta según tu endpoint o router PHP
+const API_BASE = new URL("./ClienteController.php", import.meta.url).href;
 const FOTO_POR_DEFECTO = "/images/imagen predeterminada.jpg";
 const PLAN_POR_DEFECTO = "PRO";
 
