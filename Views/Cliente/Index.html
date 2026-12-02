@@ -492,7 +492,7 @@
 
     <!-- Barra Superior -->
     <nav class="navbar-fitboom">
-        <a href="index.html" class="btn-salir">
+        <a href="../Home/Index.html" id="btnSalirCliente" class="btn-salir">
             <i class="fa-solid fa-right-from-bracket"></i> Salir
         </a>
     </nav>
@@ -500,22 +500,24 @@
     <!-- Cabecera de Usuario y Menú Central -->
     <div class="user-header-container">
         <div class="user-profile-info">
-            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="user-avatar" />
+            <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
+                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                alt="Avatar" class="user-avatar" />
             <div class="user-text">
-                <h4>Hola, Santiago</h4>
-                <p>Tu progreso de hoy está al <span>79%</span></p>
+                <h4 id="clienteSaludo">Hola, Cliente</h4>
+                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">79%</span></p>
             </div>
         </div>
 
         <div class="nav-pills-custom">
-            <a href="nutricion.html" class="nav-pill-item active">Nutrición</a>
-            <a href="rutinas.html" class="nav-pill-item">Rutinas</a>
-            <a href="#" class="nav-pill-item">Comunidad</a>
+            <a href="NutricionU.html" class="nav-pill-item active">Nutrición</a>
+            <a href="Rutinas.html" class="nav-pill-item">Rutinas</a>
+            <a href="../Home/Index.html#testimonios" class="nav-pill-item">Comunidad</a>
         </div>
 
-        <div class="settings-btn">
+        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
             <i class="fa-solid fa-gear"></i>
-        </div>
+        </a>
     </div>
 
     <!-- Contenido Principal -->
@@ -530,8 +532,8 @@
                         <div class="col-sm-5 text-center mb-3 mb-sm-0">
                             <div class="cal-circle-container">
                                 <div class="cal-circle-inner">
-                                    <span class="cal-number">1,842</span>
-                                    <span class="cal-sub">de 2,300 kcal</span>
+                                    <span class="cal-number" id="calActuales">1,842</span>
+                                    <span class="cal-sub" id="calMeta">de 2,300 kcal</span>
                                 </div>
                             </div>
                         </div>
@@ -539,18 +541,18 @@
                             <div class="macros-title">Macros del día</div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Proteínas</span><span>118 / 140 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" style="width: 84%;"></div></div>
+                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">118 / 140 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 84%;"></div></div>
                             </div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Carbohidratos</span><span>186 / 260 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" style="width: 71%;"></div></div>
+                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">186 / 260 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 71%;"></div></div>
                             </div>
 
                             <div class="macro-row mb-0">
-                                <div class="macro-info"><span>Grasas</span><span>54 / 72 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" style="width: 75%;"></div></div>
+                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">54 / 72 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 75%;"></div></div>
                             </div>
                         </div>
                     </div>
@@ -559,29 +561,30 @@
                 <!-- Formulario Añadir Comida -->
                 <div class="dashboard-box">
                     <div class="form-title">Añadir comida</div>
-                    <form>
+                    <form id="formAnadirComida">
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="text" class="form-control input-fitboom" placeholder="Nombre del alimento">
+                                <input type="text" id="alimentoNombre" class="form-control input-fitboom" placeholder="Nombre del alimento" required>
                             </div>
                             <div class="col-md-6">
-                                <input type="text" class="form-control input-fitboom" placeholder="Cantidad (g)">
+                                <input type="number" id="alimentoCantidad" class="form-control input-fitboom" placeholder="Cantidad (g)" min="1" required>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="text" class="form-control input-fitboom" placeholder="Calorías (ej. 250)">
+                                <input type="number" id="alimentoCalorias" class="form-control input-fitboom" placeholder="Calorías (ej. 250)" min="1" required>
                             </div>
                             <div class="col-md-6">
-                                <select class="form-control input-fitboom">
-                                    <option>Desayuno</option>
-                                    <option>Almuerzo</option>
-                                    <option>Cena</option>
-                                    <option>Snack</option>
+                                <select id="alimentoTipo" class="form-control input-fitboom">
+                                    <option value="Desayuno">Desayuno</option>
+                                    <option value="Almuerzo">Almuerzo</option>
+                                    <option value="Cena">Cena</option>
+                                    <option value="Snack">Snack</option>
                                 </select>
                             </div>
                         </div>
-                        <button type="button" class="btn-registrar">+ REGISTRAR</button>
+                        <div id="comidaFeedback" class="small mb-2 d-none" style="color: var(--accent-green);"></div>
+                        <button type="submit" id="btnRegistrarAlimento" class="btn-registrar">+ REGISTRAR</button>
                     </form>
                 </div>
             </div>
@@ -595,25 +598,25 @@
                     </div>
                     <div class="row g-3">
                         <div class="col-6">
-                            <div class="rec-card">
+                            <div class="rec-card" role="button" data-nombre="Huevos revueltos" data-calorias="180" data-prot="12" data-tipo="Desayuno">
                                 <div class="rec-food-title"><i class="fa-solid fa-egg me-1" style="color:#d1b3ff;"></i> Huevos revueltos</div>
                                 <div class="rec-food-sub">180 kcal • +12g prot</div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="rec-card">
+                            <div class="rec-card" role="button" data-nombre="Manzana con almendras" data-calorias="165" data-prot="4" data-tipo="Snack">
                                 <div class="rec-food-title"><i class="fa-solid fa-apple-whole me-1" style="color:var(--accent-green);"></i> Manzana con almendras</div>
                                 <div class="rec-food-sub">165 kcal • snack</div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="rec-card">
+                            <div class="rec-card" role="button" data-nombre="Batido de proteína" data-calorias="190" data-prot="24" data-tipo="Snack">
                                 <div class="rec-food-title"><i class="fa-solid fa-seedling me-1" style="color:var(--accent-green);"></i> Batido de proteína</div>
                                 <div class="rec-food-sub">190 kcal • post-entreno</div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="rec-card">
+                            <div class="rec-card" role="button" data-nombre="Arroz integral con atún" data-calorias="340" data-prot="28" data-tipo="Almuerzo">
                                 <div class="rec-food-title"><i class="fa-solid fa-bowl-rice me-1" style="color:#d1b3ff;"></i> Arroz integral con atún</div>
                                 <div class="rec-food-sub">340 kcal • almuerzo</div>
                             </div>
@@ -625,19 +628,19 @@
                 <div class="dashboard-box">
                     <div class="hydration-header">
                         <h4 class="hydration-title">Hidratación</h4>
-                        <span class="hydration-counter">4 / 8 vasos</span>
+                        <span class="hydration-counter" id="hydrationCounter">4 / 8 vasos</span>
                     </div>
-                    <div class="water-drops">
-                        <div class="drop-item"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="water-drops" id="waterDrops">
+                        <div class="drop-item" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="5"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="6"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="7"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="8"><i class="fa-solid fa-droplet"></i></div>
                     </div>
-                    <p class="hydration-footer-text">Te faltan <span>4 vasos</span> para la meta diaria.</p>
+                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>4 vasos</span> para la meta diaria.</p>
                 </div>
             </div>
         </div>
@@ -648,7 +651,7 @@
 
         <div class="row">
             <div class="col-md-4">
-                <div class="nutrition-card">
+                <div class="nutrition-card" role="button" data-plan="Deficit Calórico Limpio" data-cal="1850" data-prot="140">
                     <div class="nutrition-img-container">
                         <span class="badge-tag">DIETA</span>
                         <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600" alt="Deficit Calorico">
@@ -665,7 +668,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="nutrition-card">
+                <div class="nutrition-card" role="button" data-plan="Volumen Muscular Limpio" data-cal="2800" data-prot="185">
                     <div class="nutrition-img-container">
                         <span class="badge-tag">DIETA</span>
                         <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" alt="Volumen Muscular">
@@ -682,12 +685,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="nutrition-card">
-                    <div class="nutrition-img-container">
-                        <span class="badge-tag">DIETA</span>
-                        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=600" alt="Rendimiento KETO">
-                    </div>
-                    <div class="nutrition-body">
+                <div class="nutrition-card" role="button" data-plan="Enfoque Cetogénico KETO" data-cal="2100" data-prot="130">
                         <h3 class="nutrition-title">Enfoque Cetogénico KETO</h3>
                         <p class="nutrition-desc">Alto contenido de grasas saludables y bajo en carbohidratos para potenciar la flexibilidad metabólica.</p>
                         <div class="nutrition-footer">
@@ -710,5 +708,176 @@
 
     <!-- Bootstrap 5 JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Sincronización con el cliente que inició sesión -->
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=4";
+
+        const saludoEl = document.getElementById("clienteSaludo");
+        const avatarEl = document.getElementById("clienteAvatar");
+        const btnSalir = document.getElementById("btnSalirCliente");
+
+        const nombreCache = sessionStorage.getItem("UsuarioNombre");
+        if (nombreCache && saludoEl) {
+            saludoEl.textContent = `Hola, ${nombreCache}`;
+        }
+
+        async function sincronizarCliente() {
+            const res = await accountController.obtenerPerfil();
+            if (res.ok && res.perfil) {
+                const nombre = (res.perfil.nombre || "Cliente").trim();
+                if (saludoEl) {
+                    saludoEl.textContent = `Hola, ${nombre}`;
+                }
+                sessionStorage.setItem("UsuarioId", String(res.perfil.id ?? ""));
+                sessionStorage.setItem("UsuarioNombre", nombre);
+                sessionStorage.setItem("UsuarioRol", res.perfil.rol || "Cliente");
+
+                if (avatarEl && res.perfil.fotoRuta) {
+                    avatarEl.src = res.perfil.fotoRuta;
+                }
+            } else if (!sessionStorage.getItem("UsuarioId")) {
+                window.location.href = "../Home/Index.html";
+            }
+        }
+
+        sincronizarCliente().then(() => cargarEstadoDashboard());
+
+        btnSalir?.addEventListener("click", async (e) => {
+            e.preventDefault();
+            await accountController.logout();
+            window.location.href = "../Home/Index.html";
+        });
+
+        // Estado interactivo por usuario (calorías, macros, hidratación y plan)
+        const estadoDefault = {
+            calActuales: 1842,
+            calMeta: 2300,
+            protActual: 118,
+            protMeta: 140,
+            carbActual: 186,
+            carbMeta: 260,
+            grasaActual: 54,
+            grasaMeta: 72,
+            vasos: 4,
+        };
+        let estado = { ...estadoDefault };
+
+        function claveEstadoUsuario() {
+            const uid = sessionStorage.getItem("UsuarioId") || "default";
+            return `fitboom_cliente_panel_${uid}`;
+        }
+
+        function guardarEstadoDashboard() {
+            localStorage.setItem(claveEstadoUsuario(), JSON.stringify(estado));
+        }
+
+        function renderizarDashboard() {
+            const pct = Math.min(100, Math.round((estado.calActuales / Math.max(1, estado.calMeta)) * 100));
+            document.getElementById("progresoPorcentaje").textContent = `${pct}%`;
+            document.getElementById("calActuales").textContent = estado.calActuales.toLocaleString("es-CO");
+            document.getElementById("calMeta").textContent = `de ${estado.calMeta.toLocaleString("es-CO")} kcal`;
+
+            const pctProt = Math.min(100, Math.round((estado.protActual / Math.max(1, estado.protMeta)) * 100));
+            const pctCarb = Math.min(100, Math.round((estado.carbActual / Math.max(1, estado.carbMeta)) * 100));
+            const pctGrasa = Math.min(100, Math.round((estado.grasaActual / Math.max(1, estado.grasaMeta)) * 100));
+
+            document.getElementById("macroProtText").textContent = `${estado.protActual} / ${estado.protMeta} g`;
+            document.getElementById("macroProtBar").style.width = `${pctProt}%`;
+            document.getElementById("macroCarbText").textContent = `${estado.carbActual} / ${estado.carbMeta} g`;
+            document.getElementById("macroCarbBar").style.width = `${pctCarb}%`;
+            document.getElementById("macroGrasaText").textContent = `${estado.grasaActual} / ${estado.grasaMeta} g`;
+            document.getElementById("macroGrasaBar").style.width = `${pctGrasa}%`;
+
+            document.getElementById("hydrationCounter").textContent = `${estado.vasos} / 8 vasos`;
+            document.querySelectorAll("#waterDrops .drop-item").forEach((drop) => {
+                const n = Number(drop.getAttribute("data-vaso"));
+                drop.classList.toggle("inactive", n > estado.vasos);
+            });
+            const faltan = Math.max(0, 8 - estado.vasos);
+            document.getElementById("hydrationFooter").innerHTML = faltan === 0
+                ? "<span>¡Meta diaria de hidratación completada!</span>"
+                : `Te faltan <span>${faltan} vasos</span> para la meta diaria.`;
+        }
+
+        function cargarEstadoDashboard() {
+            try {
+                const guardado = localStorage.getItem(claveEstadoUsuario());
+                if (guardado) {
+                    estado = { ...estadoDefault, ...JSON.parse(guardado) };
+                }
+            } catch {
+                estado = { ...estadoDefault };
+            }
+            renderizarDashboard();
+        }
+
+        function mostrarFeedbackComida(texto) {
+            const fb = document.getElementById("comidaFeedback");
+            if (!fb) return;
+            fb.textContent = texto;
+            fb.classList.remove("d-none");
+            setTimeout(() => fb.classList.add("d-none"), 3500);
+        }
+
+        // Botón + REGISTRAR comida
+        document.getElementById("formAnadirComida")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById("alimentoNombre").value.trim();
+            const cantidad = Number(document.getElementById("alimentoCantidad").value) || 0;
+            const calorias = Number(document.getElementById("alimentoCalorias").value) || 0;
+            const tipo = document.getElementById("alimentoTipo").value;
+
+            if (!nombre || calorias <= 0) return;
+
+            estado.calActuales += calorias;
+            estado.protActual += Math.round((calorias * 0.25) / 4);
+            estado.carbActual += Math.round((calorias * 0.45) / 4);
+            estado.grasaActual += Math.round((calorias * 0.30) / 9);
+
+            guardarEstadoDashboard();
+            renderizarDashboard();
+            e.target.reset();
+            mostrarFeedbackComida(`+ ${nombre} (${cantidad}g, ${calorias} kcal) agregado a ${tipo}.`);
+        });
+
+        // Tarjetas de Recomendaciones Inteligentes
+        document.querySelectorAll(".rec-card[data-nombre]").forEach((card) => {
+            card.addEventListener("click", () => {
+                const nombre = card.getAttribute("data-nombre");
+                const calorias = Number(card.getAttribute("data-calorias")) || 0;
+                const prot = Number(card.getAttribute("data-prot")) || 0;
+                const tipo = card.getAttribute("data-tipo") || "Snack";
+
+                estado.calActuales += calorias;
+                estado.protActual += prot;
+                guardarEstadoDashboard();
+                renderizarDashboard();
+                mostrarFeedbackComida(`+ ${nombre} (${calorias} kcal) registrado en ${tipo}.`);
+            });
+        });
+
+        // Gotas de Hidratación
+        document.querySelectorAll("#waterDrops .drop-item").forEach((drop) => {
+            drop.addEventListener("click", () => {
+                const n = Number(drop.getAttribute("data-vaso"));
+                estado.vasos = (estado.vasos === n) ? n - 1 : n;
+                guardarEstadoDashboard();
+                renderizarDashboard();
+            });
+        });
+
+        // Tarjetas de Planes de Nutrición
+        document.querySelectorAll(".nutrition-card[data-plan]").forEach((card) => {
+            card.addEventListener("click", () => {
+                const plan = card.getAttribute("data-plan");
+                estado.calMeta = Number(card.getAttribute("data-cal")) || 2300;
+                estado.protMeta = Number(card.getAttribute("data-prot")) || 140;
+                guardarEstadoDashboard();
+                renderizarDashboard();
+                mostrarFeedbackComida(`Plan activo cambiado a: ${plan} (${estado.calMeta} kcal).`);
+            });
+        });
+    </script>
 </body>
 </html>

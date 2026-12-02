@@ -10,61 +10,65 @@
 <body class="bg-black">
 
     <div class="container py-4" style="color: #ffffff; max-width: 900px;">
-        <h2 class="mb-4" style="color: #ADFF2F; font-weight: bold;">Mi Perfil</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0" style="color: #ADFF2F; font-weight: bold;">Mi Perfil</h2>
+            <a href="../Cliente/Index.html" id="btnVolverPanel" class="btn btn-outline-light btn-sm">Volver al Panel</a>
+        </div>
 
-        <!-- Alerta de Éxito (Opcional / Dinámica mediante JS) -->
+        <!-- Alerta de Éxito -->
         <div class="alert alert-success alert-dismissible fade show" role="alert" style="background-color: #1e3a1e; border-color: #2e5a2e; color: #ADFF2F; display: none;" id="alertaExito">
             <span id="textoMensajeExito"></span>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
 
-        <!-- Alerta de Error (Opcional / Dinámica mediante JS) -->
+        <!-- Alerta de Error -->
         <div class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;" id="alertaError">
             <span id="textoMensajeError"></span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
 
-        <form action="/Account/Perfil" method="POST" enctype="multipart/form-data">
+        <form id="formPerfil" enctype="multipart/form-data">
             <div class="row g-4">
                 <!-- Columna Izquierda: Foto de Perfil -->
                 <div class="col-md-4">
-                    <div class="card p-3 text-center" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
+                    <div class="card p-3 text-center text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
                         <div class="mb-3 d-flex justify-content-center">
-                            <img id="previewFoto" src="/images/imagen predeterminada.jpg"
+                            <img id="previewFoto" src="../../Models/Usuario.php?action=fotoDefault"
+                                 onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
                                  alt="Foto de Perfil"
                                  class="rounded-circle border"
                                  style="width: 160px; height: 160px; object-fit: cover; border-color: #ADFF2F !important;" />
                         </div>
-                        <label class="form-label text-muted mb-2">Cambiar Foto de Perfil</label>
-                        <input type="file" class="form-control form-control-sm bg-secondary text-white border-0" name="FotoArchivo" accept="image/*" onchange="mostrarVistaPrevia(this)" />
+                        <label class="form-label text-light mb-2">Cambiar Foto de Perfil</label>
+                        <input type="file" id="inputFoto" class="form-control form-control-sm bg-secondary text-white border-0" name="FotoArchivo" accept="image/*" onchange="mostrarVistaPrevia(this)" />
                     </div>
                 </div>
 
                 <!-- Columna Derecha: Información de Perfil -->
                 <div class="col-md-8">
-                    <div class="card p-4" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
+                    <div class="card p-4 text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Nombre Completo</label>
-                            <input type="text" class="form-control bg-secondary text-white border-0 py-2" name="Nombre" required />
+                            <label class="form-label fw-bold text-white">Nombre Completo</label>
+                            <input type="text" id="inputNombre" class="form-control bg-secondary text-white border-0 py-2" name="Nombre" required />
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-muted">Correo Electrónico</label>
-                            <input type="email" class="form-control bg-secondary text-white border-0 py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" />
+                            <label class="form-label fw-bold text-light">Correo Electrónico</label>
+                            <input type="email" id="inputCorreo" class="form-control bg-secondary text-white border-0 py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" />
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-muted">Rol Asignado</label>
-                            <input type="text" class="form-control bg-secondary text-white border-0 py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" />
+                            <label class="form-label fw-bold text-light">Rol Asignado</label>
+                            <input type="text" id="inputRol" class="form-control bg-secondary text-white border-0 py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" />
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label fw-bold">Restricciones Alimenticias</label>
-                            <textarea class="form-control bg-secondary text-white border-0" name="RestriccionesAlimenticias" rows="3" placeholder="Ej. Intolerante a la lactosa, vegetariano, alergia a frutos secos..."></textarea>
+                            <label class="form-label fw-bold text-white">Restricciones Alimenticias</label>
+                            <textarea id="inputRestricciones" class="form-control bg-secondary text-white border-0" name="RestriccionesAlimenticias" rows="3" placeholder="Ej. Intolerante a la lactosa, vegetariano, alergia a frutos secos..."></textarea>
                         </div>
 
                         <div class="mt-2">
-                            <button type="submit" class="btn font-weight-bold px-4 py-2" style="background-color: #ADFF2F; color: #000; font-weight: bold;">
+                            <button type="submit" id="btnGuardarPerfil" class="btn font-weight-bold px-4 py-2" style="background-color: #ADFF2F; color: #000; font-weight: bold;">
                                 Guardar Cambios
                             </button>
                         </div>
@@ -88,6 +92,69 @@
                 reader.readAsDataURL(input.files[0]);
             }
         }
+    </script>
+
+    <!-- Conexión del perfil con la base de datos -->
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=4";
+
+        const inputNombre = document.getElementById("inputNombre");
+        const inputCorreo = document.getElementById("inputCorreo");
+        const inputRol = document.getElementById("inputRol");
+        const inputRestricciones = document.getElementById("inputRestricciones");
+        const inputFoto = document.getElementById("inputFoto");
+        const previewFoto = document.getElementById("previewFoto");
+        const btnVolver = document.getElementById("btnVolverPanel");
+        const alertaExito = document.getElementById("alertaExito");
+        const textoExito = document.getElementById("textoMensajeExito");
+        const alertaError = document.getElementById("alertaError");
+        const textoError = document.getElementById("textoMensajeError");
+
+        async function cargarPerfil() {
+            const res = await accountController.obtenerPerfil();
+            if (!res.ok || !res.perfil) {
+                window.location.href = "../Home/Index.html";
+                return;
+            }
+
+            inputNombre.value = res.perfil.nombre || "";
+            inputCorreo.value = res.perfil.correo || "";
+            inputRol.value = res.perfil.rol || "Cliente";
+            inputRestricciones.value = res.perfil.restriccionesAlimenticias || "";
+
+            if (res.perfil.fotoRuta) {
+                previewFoto.src = res.perfil.fotoRuta;
+            }
+            if (btnVolver && String(res.perfil.rol).toLowerCase().includes("admin")) {
+                btnVolver.href = "../Admin/Index.html";
+            }
+        }
+
+        cargarPerfil();
+
+        document.getElementById("formPerfil")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            alertaExito.style.display = "none";
+            alertaError.style.display = "none";
+
+            const res = await accountController.actualizarPerfil({
+                nombre: inputNombre.value,
+                restriccionesAlimenticias: inputRestricciones.value,
+                fotoArchivo: inputFoto.files?.[0] || null,
+            });
+
+            if (!res.ok) {
+                textoError.textContent = res.message || "No se pudo actualizar el perfil.";
+                alertaError.style.display = "block";
+                return;
+            }
+
+            if (res.fotoRuta) {
+                previewFoto.src = res.fotoRuta;
+            }
+            textoExito.textContent = res.message || "Perfil actualizado correctamente.";
+            alertaExito.style.display = "block";
+        });
     </script>
 </body>
 </html>

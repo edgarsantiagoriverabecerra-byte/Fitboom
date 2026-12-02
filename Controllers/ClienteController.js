@@ -1,5 +1,5 @@
 const API_BASE = new URL("./ClienteController.php", import.meta.url).href;
-const FOTO_POR_DEFECTO = "/images/imagen predeterminada.jpg";
+const FOTO_POR_DEFECTO = new URL("../Models/Usuario.php?action=fotoDefault", import.meta.url).href;
 const PLAN_POR_DEFECTO = "PRO";
 
 export class ClienteController {

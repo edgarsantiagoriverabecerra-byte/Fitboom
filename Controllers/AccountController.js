@@ -1,5 +1,5 @@
 const API_BASE = new URL("../Models/Usuario.php", import.meta.url).href;
-const FOTO_POR_DEFECTO = "/images/imagen predeterminada.jpg";
+const FOTO_POR_DEFECTO = new URL("../Models/Usuario.php?action=fotoDefault", import.meta.url).href;
 
 export class AccountController {
   constructor(apiUrl = API_BASE) {
@@ -48,11 +48,16 @@ export class AccountController {
   // REGISTRO
   async registrar(payload = {}) {
     const nombre = (payload.nombre ?? "").trim();
+    const apellido = (payload.apellido ?? "").trim();
     const correo = (payload.correo ?? payload.email ?? "").trim();
     const password = payload.password ?? payload.contrasena ?? "";
     const password_confirmation =
       payload.password_confirmation ?? payload.confirmarContrasena ?? password;
     const telefono = (payload.telefono ?? "").trim();
+    const documento = (payload.documento ?? "").trim();
+    const fechaNacimiento = (payload.fechaNacimiento ?? "").trim();
+    const genero = (payload.genero ?? "").trim();
+    const direccion = (payload.direccion ?? "").trim();
     const objetivo = (payload.objetivo ?? "").trim();
     const plan = (payload.plan ?? "").trim();
 
@@ -77,10 +82,15 @@ export class AccountController {
         credentials: "include",
         body: JSON.stringify({
           nombre,
+          apellido,
           correo,
           password,
           password_confirmation,
           telefono,
+          documento,
+          fechaNacimiento,
+          genero,
+          direccion,
           objetivo,
           plan,
         }),

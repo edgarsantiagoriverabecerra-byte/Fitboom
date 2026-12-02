@@ -843,11 +843,17 @@ Layout = null;
                 </div>
                 <div class="modal-body">
                     <form id="formOnboardingModal">
-                        <div class="mb-3">
-                            <label for="onboardingNombre" class="form-label small text-uppercase">Nombre
-                                completo</label>
-                            <input type="text" class="form-control bg-black text-white border-secondary"
-                                id="onboardingNombre" name="nombre" required>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="onboardingNombre" class="form-label small text-uppercase">Nombre</label>
+                                <input type="text" class="form-control bg-black text-white border-secondary"
+                                    id="onboardingNombre" name="nombre" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="onboardingApellido" class="form-label small text-uppercase">Apellido</label>
+                                <input type="text" class="form-control bg-black text-white border-secondary"
+                                    id="onboardingApellido" name="apellido" required>
+                            </div>
                         </div>
                         
                         <div class="mb-3">
@@ -873,6 +879,37 @@ Layout = null;
                             <label for="onboardingTelefono" class="form-label small text-uppercase">Teléfono</label>
                             <input type="tel" class="form-control bg-black text-white border-secondary"
                                 id="onboardingTelefono" name="telefono" placeholder="+57 300 000 0000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="onboardingDocumento" class="form-label small text-uppercase">Documento</label>
+                            <input type="text" class="form-control bg-black text-white border-secondary"
+                                id="onboardingDocumento" name="documento" placeholder="Número de documento" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="onboardingFechaNacimiento" class="form-label small text-uppercase">Fecha de
+                                    nacimiento</label>
+                                <input type="date" class="form-control bg-black text-white border-secondary"
+                                    id="onboardingFechaNacimiento" name="fechaNacimiento" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="onboardingGenero" class="form-label small text-uppercase">Género</label>
+                                <select class="form-select bg-black text-white border-secondary" id="onboardingGenero"
+                                    name="genero" required>
+                                    <option value="">Selecciona...</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="onboardingDireccion" class="form-label small text-uppercase">Dirección</label>
+                            <input type="text" class="form-control bg-black text-white border-secondary"
+                                id="onboardingDireccion" name="direccion" placeholder="Tu dirección de residencia" required>
                         </div>
 
                         <div class="mb-3">
@@ -968,7 +1005,7 @@ Layout = null;
 
     <!-- Conexión con AccountController.js -->
     <script type="module">
-        import { accountController } from "../../Controllers/AccountController.js";
+        import { accountController } from "../../Controllers/AccountController.js?v=3";
 
         const formLogin = document.getElementById("formLoginModal");
         const errorBox = document.getElementById("loginErrorMsg");
@@ -1017,18 +1054,28 @@ Layout = null;
                 onboardingFeedback.classList.add("d-none");
 
                 const nombre = document.getElementById("onboardingNombre").value.trim();
+                const apellido = document.getElementById("onboardingApellido").value.trim();
                 const correo = document.getElementById("onboardingCorreo").value.trim();
                 const objetivo = document.getElementById("onboardingObjetivo").value;
                 const telefono = document.getElementById("onboardingTelefono").value.trim();
+                const documento = document.getElementById("onboardingDocumento").value.trim();
+                const fechaNacimiento = document.getElementById("onboardingFechaNacimiento").value;
+                const genero = document.getElementById("onboardingGenero").value;
+                const direccion = document.getElementById("onboardingDireccion").value.trim();
                 const password = document.getElementById("onboardingPassword").value;
                 const password_confirmation = document.getElementById("onboardingPasswordConfirm").value;
                 const plan = document.getElementById("onboardingPlan").value;
 
                 const resultado = await accountController.registrar({
                     nombre,
+                    apellido,
                     correo,
                     objetivo,
                     telefono,
+                    documento,
+                    fechaNacimiento,
+                    genero,
+                    direccion,
                     password,
                     password_confirmation,
                     plan,

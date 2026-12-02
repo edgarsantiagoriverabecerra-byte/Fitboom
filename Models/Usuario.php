@@ -107,6 +107,18 @@ class Usuario
 
 // Endpoint HTTP cuando se llama directamente desde AccountController.js / UsuarioController.js
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET['action'])) {
+    if ($_GET['action'] === 'fotoDefault') {
+        $rutaFoto = __DIR__ . '/../images/perfiles/foto predeterminada.jpg';
+        if (is_file($rutaFoto)) {
+            header('Content-Type: image/jpeg');
+            header('Cache-Control: public, max-age=86400');
+            readfile($rutaFoto);
+            exit;
+        }
+        http_response_code(404);
+        exit;
+    }
+
     ini_set('display_errors', '0');
     error_reporting(E_ALL);
     session_start();
@@ -143,11 +155,17 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
         if ($action === 'registro' && $method === 'POST') {
-            $nombreCompleto = trim((string)($body['nombre'] ?? ''));
+            $nombreInput = trim((string)($body['nombre'] ?? ''));
+            $apellidoInput = trim((string)($body['apellido'] ?? ''));
+            $nombreCompleto = trim($nombreInput . ' ' . $apellidoInput);
             $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
             $password = (string)($body['password'] ?? $body['contrasena'] ?? '');
             $passwordConfirm = (string)($body['password_confirmation'] ?? $body['confirmarContrasena'] ?? $password);
             $telefono = trim((string)($body['telefono'] ?? ''));
+            $documento = trim((string)($body['documento'] ?? ''));
+            $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? ''));
+            $genero = trim((string)($body['genero'] ?? ''));
+            $direccion = trim((string)($body['direccion'] ?? ''));
             $objetivo = trim((string)($body['objetivo'] ?? ''));
             $plan = trim((string)($body['plan'] ?? ''));
 
@@ -174,9 +192,14 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $responder(409, ['ok' => false, 'message' => 'Ya existe una cuenta registrada con ese correo.']);
             }
 
-            $partes = preg_split('/\s+/', $nombreCompleto, 2);
-            $nombre = $partes[0] ?? $nombreCompleto;
-            $apellido = $partes[1] ?? '';
+            if ($apellidoInput !== '') {
+                $nombre = $nombreInput;
+                $apellido = $apellidoInput;
+            } else {
+                $partes = preg_split('/\s+/', $nombreCompleto, 2);
+                $nombre = $partes[0] ?? $nombreCompleto;
+                $apellido = $partes[1] ?? '';
+            }
 
             // Asegurar que la columna de contraseña soporte el hash de 60+ caracteres
             $colPassInfo = $db->query("SHOW COLUMNS FROM usuarios LIKE " . $db->quote($colPassword))->fetch();
@@ -238,6 +261,10 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $cColNombre = $modelo->resolverColumna($colsClientes, ['nombre', 'nombreCompleto']);
                 $cColCorreo = $modelo->resolverColumna($colsClientes, ['correo', 'email']);
                 $cColTelefono = $modelo->resolverColumna($colsClientes, ['telefono', 'celular']);
+                $cColDocumento = $modelo->resolverColumna($colsClientes, ['documento', 'cedula', 'numeroDocumento']);
+                $cColFechaNac = $modelo->resolverColumna($colsClientes, ['fechaNacimiento', 'fecha_nacimiento']);
+                $cColGenero = $modelo->resolverColumna($colsClientes, ['genero', 'sexo']);
+                $cColDireccion = $modelo->resolverColumna($colsClientes, ['direccion', 'domicilio']);
                 $cColObjetivo = $modelo->resolverColumna($colsClientes, ['objetivo', 'objetivoPrincipal']);
 
                 if ($cColUsuario) {
@@ -255,6 +282,22 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 if ($cColTelefono && $telefono !== '') {
                     $cCampos[] = "`{$cColTelefono}`";
                     $cValores[':telefono'] = $telefono;
+                }
+                if ($cColDocumento && $documento !== '') {
+                    $cCampos[] = "`{$cColDocumento}`";
+                    $cValores[':documento'] = $documento;
+                }
+                if ($cColFechaNac && $fechaNacimiento !== '') {
+                    $cCampos[] = "`{$cColFechaNac}`";
+                    $cValores[':fechaNacimiento'] = $fechaNacimiento;
+                }
+                if ($cColGenero && $genero !== '') {
+                    $cCampos[] = "`{$cColGenero}`";
+                    $cValores[':genero'] = $genero;
+                }
+                if ($cColDireccion && $direccion !== '') {
+                    $cCampos[] = "`{$cColDireccion}`";
+                    $cValores[':direccion'] = $direccion;
                 }
                 if ($cColObjetivo && $objetivo !== '') {
                     $cCampos[] = "`{$cColObjetivo}`";
@@ -329,11 +372,15 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 if (!$usuario) {
                     $responder(404, ['ok' => false, 'message' => 'Usuario no encontrado.']);
                 }
+                $nombreCompletoPerfil = trim(
+                    ($colNombre ? ($usuario[$colNombre] ?? '') : '') . ' ' .
+                    ($colApellido ? ($usuario[$colApellido] ?? '') : '')
+                );
                 $responder(200, [
                     'ok' => true,
                     'perfil' => [
                         'id' => (int)$usuario[$colId],
-                        'nombre' => $colNombre ? ($usuario[$colNombre] ?? '') : '',
+                        'nombre' => $nombreCompletoPerfil ?: 'Cliente',
                         'correo' => $colCorreo ? ($usuario[$colCorreo] ?? '') : '',
                         'rol' => $colRol ? ($usuario[$colRol] ?? 'Cliente') : 'Cliente',
                         'fotoRuta' => $colFoto ? ($usuario[$colFoto] ?? null) : null,
@@ -342,22 +389,53 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 ]);
             }
             if ($method === 'POST') {
-                $nombre = trim((string)($_POST['nombre'] ?? ''));
+                $nombreCompleto = trim((string)($_POST['nombre'] ?? ''));
                 $restricciones = trim((string)($_POST['restriccionesAlimenticias'] ?? ''));
                 $sets = [];
                 $params = [':id' => $idUsuario];
-                if ($colNombre && $nombre !== '') {
-                    $sets[] = "`{$colNombre}` = :nombre";
-                    $params[':nombre'] = $nombre;
+                if ($colNombre && $nombreCompleto !== '') {
+                    if ($colApellido) {
+                        $partes = preg_split('/\s+/', $nombreCompleto, 2);
+                        $sets[] = "`{$colNombre}` = :nombre";
+                        $params[':nombre'] = $partes[0] ?? $nombreCompleto;
+                        $sets[] = "`{$colApellido}` = :apellido";
+                        $params[':apellido'] = $partes[1] ?? '';
+                    } else {
+                        $sets[] = "`{$colNombre}` = :nombre";
+                        $params[':nombre'] = $nombreCompleto;
+                    }
+                    $_SESSION['usuario_nombre'] = $nombreCompleto;
                 }
                 if ($colRestricciones) {
                     $sets[] = "`{$colRestricciones}` = :restricciones";
                     $params[':restricciones'] = $restricciones;
                 }
+
+                $fotoRuta = null;
+                if (!empty($_FILES['fotoArchivo']['tmp_name'])) {
+                    $dirDestino = __DIR__ . '/../images/perfiles/';
+                    if (!is_dir($dirDestino)) {
+                        mkdir($dirDestino, 0775, true);
+                    }
+                    $ext = pathinfo($_FILES['fotoArchivo']['name'], PATHINFO_EXTENSION) ?: 'jpg';
+                    $nombreArchivo = 'perfil_' . $idUsuario . '_' . time() . '.' . $ext;
+                    if (move_uploaded_file($_FILES['fotoArchivo']['tmp_name'], $dirDestino . $nombreArchivo)) {
+                        $fotoRuta = '../../images/perfiles/' . $nombreArchivo;
+                        if ($colFoto) {
+                            $sets[] = "`{$colFoto}` = :foto";
+                            $params[':foto'] = $fotoRuta;
+                        }
+                    }
+                }
+
                 if (!empty($sets)) {
                     $db->prepare("UPDATE usuarios SET " . implode(', ', $sets) . " WHERE `{$colId}` = :id")->execute($params);
                 }
-                $responder(200, ['ok' => true, 'message' => 'Perfil actualizado correctamente.']);
+                $responder(200, [
+                    'ok' => true,
+                    'fotoRuta' => $fotoRuta,
+                    'message' => 'Perfil actualizado correctamente.',
+                ]);
             }
         }
 
