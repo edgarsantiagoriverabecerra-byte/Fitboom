@@ -1,8 +1,3 @@
-@{
-ViewData["Title"] = "FITBOOM | Forja tu mejor versión";
-Layout = null;
-}
-
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
 
@@ -25,7 +20,7 @@ Layout = null;
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Estilos del sitio -->
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="../../css/site.css" />
 
     <style>
         html {
@@ -244,12 +239,14 @@ Layout = null;
                     <li class="nav-item"><a class="nav-link text-light" href="#membresias">Membresías</a></li>
                     <li class="nav-item"><a class="nav-link text-light" href="#contacto">Contacto</a></li>
                 </ul>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2" id="homeGuestActions">
                     <button type="button" class="btn btn-outline-light btn-sm text-uppercase fw-bold px-3"
                         data-bs-toggle="modal" data-bs-target="#modalLogin">Ingresar</button>
                     <button type="button" class="btn btn-brand btn-sm text-uppercase fw-bold px-3"
                         data-bs-toggle="modal" data-bs-target="#modalOnboarding">Únete Ahora</button>
                 </div>
+                <a id="homeSessionLink" href="../Cliente/Index.html"
+                    class="btn btn-brand btn-sm text-uppercase fw-bold px-3 d-none">Volver a mi panel</a>
             </div>
         </div>
     </nav>
@@ -1214,6 +1211,13 @@ Layout = null;
             if (modalEl && window.bootstrap) {
                 new window.bootstrap.Modal(modalEl).show();
             }
+        }
+
+        const homeGuestActions = document.getElementById("homeGuestActions");
+        const homeSessionLink = document.getElementById("homeSessionLink");
+        if (sessionStorage.getItem("UsuarioId")) {
+            homeGuestActions?.classList.add("d-none");
+            homeSessionLink?.classList.remove("d-none");
         }
 
         const formLogin = document.getElementById("formLoginModal");

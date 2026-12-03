@@ -164,7 +164,7 @@
             width: 130px;
             height: 130px;
             border-radius: 50%;
-            background: conic-gradient(var(--accent-green) 0% 79%, #262626 79% 100%);
+            background: conic-gradient(var(--accent-green) 0% var(--progress, 0%), #262626 var(--progress, 0%) 100%);
             margin: 0 auto 15px auto;
         }
 
@@ -505,14 +505,14 @@
                 alt="Avatar" class="user-avatar" />
             <div class="user-text">
                 <h4 id="clienteSaludo">Hola, Cliente</h4>
-                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">79%</span></p>
+                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">0%</span></p>
             </div>
         </div>
 
         <div class="nav-pills-custom">
-            <a href="NutricionU.html" class="nav-pill-item active">Nutrición</a>
+            <a href="Index.html" class="nav-pill-item active">Nutrición</a>
             <a href="Rutinas.html" class="nav-pill-item">Rutinas</a>
-            <a href="../Home/Index.html#testimonios" class="nav-pill-item">Comunidad</a>
+            <a href="Comunidad.html" class="nav-pill-item">Comunidad</a>
         </div>
 
         <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
@@ -621,7 +621,7 @@
                         <div class="col-sm-5 text-center mb-3 mb-sm-0">
                             <div class="cal-circle-container">
                                 <div class="cal-circle-inner">
-                                    <span class="cal-number" id="calActuales">1,842</span>
+                                    <span class="cal-number" id="calActuales">0</span>
                                     <span class="cal-sub" id="calMeta">de 2,300 kcal</span>
                                 </div>
                             </div>
@@ -630,18 +630,18 @@
                             <div class="macros-title">Macros del día</div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">118 / 140 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 84%;"></div></div>
+                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">0 / 140 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">186 / 260 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 71%;"></div></div>
+                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">0 / 260 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="macro-row mb-0">
-                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">54 / 72 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 75%;"></div></div>
+                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">0 / 72 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
@@ -717,19 +717,19 @@
                 <div class="dashboard-box">
                     <div class="hydration-header">
                         <h4 class="hydration-title">Hidratación</h4>
-                        <span class="hydration-counter" id="hydrationCounter">4 / 8 vasos</span>
+                        <span class="hydration-counter" id="hydrationCounter">0 / 8 vasos</span>
                     </div>
                     <div class="water-drops" id="waterDrops">
-                        <div class="drop-item" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="5"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="6"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="7"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="8"><i class="fa-solid fa-droplet"></i></div>
                     </div>
-                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>4 vasos</span> para la meta diaria.</p>
+                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>8 vasos</span> para la meta diaria.</p>
                 </div>
             </div>
         </div>
@@ -775,6 +775,11 @@
 
             <div class="col-md-4">
                 <div class="nutrition-card" role="button" data-plan="Enfoque Cetogénico KETO" data-cal="2100" data-prot="130">
+                    <div class="nutrition-img-container">
+                        <span class="badge-tag">DIETA</span>
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600" alt="Enfoque Cetogénico KETO">
+                    </div>
+                    <div class="nutrition-body">
                         <h3 class="nutrition-title">Enfoque Cetogénico KETO</h3>
                         <p class="nutrition-desc">Alto contenido de grasas saludables y bajo en carbohidratos para potenciar la flexibilidad metabólica.</p>
                         <div class="nutrition-footer">
@@ -946,21 +951,21 @@
 
         // Estado interactivo por usuario (calorías, macros, hidratación y plan)
         const estadoDefault = {
-            calActuales: 1842,
+            calActuales: 0,
             calMeta: 2300,
-            protActual: 118,
+            protActual: 0,
             protMeta: 140,
-            carbActual: 186,
+            carbActual: 0,
             carbMeta: 260,
-            grasaActual: 54,
+            grasaActual: 0,
             grasaMeta: 72,
-            vasos: 4,
+            vasos: 0,
         };
         let estado = { ...estadoDefault };
 
         function claveEstadoUsuario() {
             const uid = sessionStorage.getItem("UsuarioId") || "default";
-            return `fitboom_cliente_panel_${uid}`;
+            return `fitboom_cliente_panel_v2_${uid}`;
         }
 
         function guardarEstadoDashboard() {
@@ -972,6 +977,7 @@
             document.getElementById("progresoPorcentaje").textContent = `${pct}%`;
             document.getElementById("calActuales").textContent = estado.calActuales.toLocaleString("es-CO");
             document.getElementById("calMeta").textContent = `de ${estado.calMeta.toLocaleString("es-CO")} kcal`;
+            document.querySelector(".cal-circle-container").style.setProperty("--progress", `${pct}%`);
 
             const pctProt = Math.min(100, Math.round((estado.protActual / Math.max(1, estado.protMeta)) * 100));
             const pctCarb = Math.min(100, Math.round((estado.carbActual / Math.max(1, estado.carbMeta)) * 100));
@@ -997,6 +1003,8 @@
 
         function cargarEstadoDashboard() {
             try {
+                const uid = sessionStorage.getItem("UsuarioId") || "default";
+                localStorage.removeItem(`fitboom_cliente_panel_${uid}`);
                 const guardado = localStorage.getItem(claveEstadoUsuario());
                 if (guardado) {
                     estado = { ...estadoDefault, ...JSON.parse(guardado) };
