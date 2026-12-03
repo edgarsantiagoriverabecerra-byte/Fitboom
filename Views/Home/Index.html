@@ -699,12 +699,19 @@ Layout = null;
                 <div class="col-lg-6">
                     <div class="card bg-black border-secondary p-4 p-md-5 rounded-3 shadow-lg">
                         <form id="formContactoFitboom">
-                            <div class="mb-3">
-                                <label for="contactoNombre"
-                                    class="form-label small text-uppercase text-secondary fw-semibold">Nombre
-                                    completo</label>
-                                <input type="text" class="form-control bg-dark text-white border-secondary py-2"
-                                    id="contactoNombre" name="nombre" placeholder="Tu nombre" required>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoNombre"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Nombre</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoNombre" name="nombre" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoApellido"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Apellido</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoApellido" name="apellido" placeholder="Tu apellido" required>
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -715,14 +722,76 @@ Layout = null;
                                     id="contactoCorreo" name="correo" placeholder="tu@email.com" required>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="contactoTelefono"
-                                    class="form-label small text-uppercase text-secondary fw-semibold">Teléfono</label>
-                                <input type="tel" class="form-control bg-dark text-white border-secondary py-2"
-                                    id="contactoTelefono" name="telefono" placeholder="+57 300 000 0000" required>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoTelefono"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Teléfono</label>
+                                    <input type="tel" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoTelefono" name="telefono" placeholder="+57 300 000 0000" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoDocumento"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Documento</label>
+                                    <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoDocumento" name="documento" placeholder="Número de documento" required>
+                                </div>
                             </div>
 
-                            <div class="mb-4">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoFechaNacimiento"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Fecha de
+                                        nacimiento</label>
+                                    <input type="date" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoFechaNacimiento" name="fechaNacimiento" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoGenero"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Género</label>
+                                    <select class="form-select bg-dark text-white border-secondary py-2"
+                                        id="contactoGenero" name="genero" required>
+                                        <option value="">Selecciona...</option>
+                                        <option value="Masculino">Masculino</option>
+                                        <option value="Femenino">Femenino</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="contactoDireccion"
+                                    class="form-label small text-uppercase text-secondary fw-semibold">Dirección</label>
+                                <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                    id="contactoDireccion" name="direccion" placeholder="Tu dirección de residencia" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoObjetivo"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Objetivo
+                                        principal</label>
+                                    <select class="form-select bg-dark text-white border-secondary py-2"
+                                        id="contactoObjetivo" name="objetivo">
+                                        <option value="Ganar masa muscular">Ganar masa muscular</option>
+                                        <option value="Perder grasa">Perder grasa</option>
+                                        <option value="Rendimiento y cardio">Rendimiento y cardio</option>
+                                        <option value="Salud y bienestar">Salud y bienestar</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoPlan"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Plan de
+                                        membresía</label>
+                                    <select class="form-select bg-dark text-white border-secondary py-2"
+                                        id="contactoPlan" name="plan">
+                                        <option value="Básico">Básico — $80,000 / mes</option>
+                                        <option value="Pro" selected>Pro — $230,000 / 3 meses</option>
+                                        <option value="Élite">Élite — $900,000 / anual</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
                                 <label for="contactoPrograma"
                                     class="form-label small text-uppercase text-secondary fw-semibold">Programa de
                                     interés</label>
@@ -730,16 +799,46 @@ Layout = null;
                                     id="contactoPrograma" name="programa">
                                     <option value="Entrenamiento Personal 1 a 1" selected>Entrenamiento Personal 1 a 1
                                     </option>
-                                    <option value="Fuerza & Acondicionamiento">Fuerza & Acondicionamiento</option>
-                                    <option value="Nutrición & Estilo de Vida">Nutrición & Estilo de Vida</option>
-                                    <option value="HIIT & Cardio Funcional">HIIT & Cardio Funcional</option>
+                                    <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                    <option value="Nutrición & Estilo de Vida">Nutrición &amp; Estilo de Vida</option>
+                                    <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
                                 </select>
+                                <small id="contactoDestinoInfo" class="text-secondary d-block mt-1">
+                                    <i class="bi bi-bell-fill text-brand me-1"></i>
+                                    Tu solicitud notificará al <strong>Administrador</strong> y a los <strong>Entrenadores</strong>.
+                                </small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoPassword"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Contraseña</label>
+                                    <input type="password" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoPassword" name="password" placeholder="Mínimo 6 caracteres" minlength="6"
+                                        required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactoPasswordConfirm"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Confirmar
+                                        contraseña</label>
+                                    <input type="password" class="form-control bg-dark text-white border-secondary py-2"
+                                        id="contactoPasswordConfirm" name="password_confirmation"
+                                        placeholder="Repite tu contraseña" minlength="6" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="contactoMensaje"
+                                    class="form-label small text-uppercase text-secondary fw-semibold">Necesidades u objetivos <span class="text-secondary fw-normal">(opcional)</span></label>
+                                <textarea class="form-control bg-dark text-white border-secondary py-2"
+                                    id="contactoMensaje" name="mensaje" rows="2"
+                                    placeholder="Cuéntanos tu objetivo, nivel actual, disponibilidad o alguna lesión/restricción..."></textarea>
                             </div>
 
                             <div id="contactoFeedback" class="alert d-none py-2 small"></div>
 
-                            <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100 py-2">Enviar
-                                Mensaje</button>
+                            <button type="submit" id="btnEnviarContacto" class="btn btn-brand fw-bold text-uppercase w-100 py-2">Enviar
+                                Mensaje y Registrarme</button>
                         </form>
                     </div>
                 </div>
@@ -876,6 +975,23 @@ Layout = null;
                         </div>
 
                         <div class="mb-3">
+                            <label for="onboardingPrograma" class="form-label small text-uppercase">Programa de
+                                interés</label>
+                            <select class="form-select bg-black text-white border-secondary" id="onboardingPrograma"
+                                name="programa">
+                                <option value="Entrenamiento Personal 1 a 1" selected>Entrenamiento Personal 1 a 1
+                                </option>
+                                <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                <option value="Nutrición & Estilo de Vida">Nutrición &amp; Estilo de Vida</option>
+                                <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
+                            </select>
+                            <small id="onboardingDestinoInfo" class="text-secondary d-block mt-1">
+                                <i class="bi bi-bell-fill text-brand me-1"></i>
+                                Al registrarte se notificará al <strong>Administrador</strong> y a los <strong>Entrenadores</strong>.
+                            </small>
+                        </div>
+
+                        <div class="mb-3">
                             <label for="onboardingTelefono" class="form-label small text-uppercase">Teléfono</label>
                             <input type="tel" class="form-control bg-black text-white border-secondary"
                                 id="onboardingTelefono" name="telefono" placeholder="+57 300 000 0000" required>
@@ -937,6 +1053,14 @@ Layout = null;
                                 <option value="Élite">Élite — $900,000 / anual</option>
                             </select>
                         </div>
+
+                        <div class="mb-3">
+                            <label for="onboardingMensaje" class="form-label small text-uppercase">Necesidades u
+                                objetivos <span class="text-secondary fw-normal">(opcional)</span></label>
+                            <textarea class="form-control bg-black text-white border-secondary" id="onboardingMensaje"
+                                name="mensaje" rows="2"
+                                placeholder="Cuéntanos tu nivel, alergias, intolerancias o lesiones si aplica..."></textarea>
+                        </div>
                         <div id="onboardingFeedback" class="alert d-none py-2 small"></div>
                         <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100">Confirmar
                             Registro</button>
@@ -987,25 +1111,110 @@ Layout = null;
 
             fitbotBody.scrollTop = fitbotBody.scrollHeight;
         });
-
-        const formContacto = document.getElementById("formContactoFitboom");
-        const contactoFeedback = document.getElementById("contactoFeedback");
-
-        formContacto?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const nombre = document.getElementById("contactoNombre").value.trim();
-            const programa = document.getElementById("contactoPrograma").value;
-
-            contactoFeedback.className = "alert alert-success py-2 small";
-            contactoFeedback.textContent = `¡Gracias, ${nombre}! Recibimos tu solicitud para "${programa}". Te contactaremos pronto.`;
-            contactoFeedback.classList.remove("d-none");
-            formContacto.reset();
-        });
     </script>
 
-    <!-- Conexión con AccountController.js -->
+    <!-- Conexión con AccountController.js y SolicitudesController.js -->
     <script type="module">
-        import { accountController } from "../../Controllers/AccountController.js?v=3";
+        import { accountController } from "../../Controllers/AccountController.js?v=7";
+
+        function actualizarMensajeDestino(selectEl, infoEl, mensajeEl) {
+            if (!selectEl || !infoEl) return;
+            const prog = selectEl.value;
+            if (prog === "Nutrición & Estilo de Vida") {
+                infoEl.innerHTML = `<i class="bi bi-bell-fill text-brand me-1"></i>Se notificará directamente al <strong>Nutricionista</strong> para aceptar tu caso y recetar tu plan nutricional.`;
+                if (mensajeEl) {
+                    mensajeEl.placeholder = "Cuéntanos tus objetivos, alergias, intolerancias alimenticias o hábitos actuales...";
+                }
+            } else {
+                infoEl.innerHTML = `<i class="bi bi-bell-fill text-brand me-1"></i>Se notificará al <strong>Administrador</strong> y a los <strong>Entrenadores</strong> para gestionar tu entrenamiento.`;
+                if (mensajeEl) {
+                    mensajeEl.placeholder = "Cuéntanos tu objetivo, nivel actual, disponibilidad o alguna lesión/restricción...";
+                }
+            }
+        }
+
+        // Formulario de Contacto: registra en la BD (usuarios + clientes) y envía notificaciones según programa
+        const formContacto = document.getElementById("formContactoFitboom");
+        const contactoPrograma = document.getElementById("contactoPrograma");
+        const contactoMensaje = document.getElementById("contactoMensaje");
+        const contactoDestinoInfo = document.getElementById("contactoDestinoInfo");
+        const contactoFeedback = document.getElementById("contactoFeedback");
+        const btnEnviarContacto = document.getElementById("btnEnviarContacto");
+
+        contactoPrograma?.addEventListener("change", () =>
+            actualizarMensajeDestino(contactoPrograma, contactoDestinoInfo, contactoMensaje)
+        );
+        actualizarMensajeDestino(contactoPrograma, contactoDestinoInfo, contactoMensaje);
+
+        formContacto?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            contactoFeedback.classList.add("d-none");
+
+            const nombre = document.getElementById("contactoNombre").value.trim();
+            const apellido = document.getElementById("contactoApellido").value.trim();
+            const correo = document.getElementById("contactoCorreo").value.trim();
+            const telefono = document.getElementById("contactoTelefono").value.trim();
+            const documento = document.getElementById("contactoDocumento").value.trim();
+            const fechaNacimiento = document.getElementById("contactoFechaNacimiento").value;
+            const genero = document.getElementById("contactoGenero").value;
+            const direccion = document.getElementById("contactoDireccion").value.trim();
+            const objetivo = document.getElementById("contactoObjetivo").value;
+            const plan = document.getElementById("contactoPlan").value;
+            const programa = contactoPrograma.value;
+            const password = document.getElementById("contactoPassword").value;
+            const password_confirmation = document.getElementById("contactoPasswordConfirm").value;
+            const mensaje = contactoMensaje ? contactoMensaje.value.trim() : "";
+
+            if (btnEnviarContacto) {
+                btnEnviarContacto.disabled = true;
+                btnEnviarContacto.textContent = "REGISTRANDO Y ENVIANDO...";
+            }
+
+            const resultado = await accountController.registrar({
+                nombre,
+                apellido,
+                correo,
+                telefono,
+                documento,
+                fechaNacimiento,
+                genero,
+                direccion,
+                objetivo,
+                plan,
+                programa,
+                password,
+                password_confirmation,
+                mensaje,
+                origen: "contacto",
+            });
+
+            if (btnEnviarContacto) {
+                btnEnviarContacto.disabled = false;
+                btnEnviarContacto.textContent = "ENVIAR MENSAJE Y REGISTRARME";
+            }
+
+            if (!resultado.ok) {
+                contactoFeedback.className = "alert alert-danger py-2 small";
+                contactoFeedback.textContent = resultado.message || "No se pudo completar el registro.";
+                contactoFeedback.classList.remove("d-none");
+                return;
+            }
+
+            contactoFeedback.className = "alert alert-success py-2 small";
+            contactoFeedback.textContent = resultado.message;
+            contactoFeedback.classList.remove("d-none");
+            formContacto.reset();
+            actualizarMensajeDestino(contactoPrograma, contactoDestinoInfo, contactoMensaje);
+        });
+
+        // Abrir modal de login automáticamente si viene redirigido (?login=1)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("login") === "1") {
+            const modalEl = document.getElementById("modalLogin");
+            if (modalEl && window.bootstrap) {
+                new window.bootstrap.Modal(modalEl).show();
+            }
+        }
 
         const formLogin = document.getElementById("formLoginModal");
         const errorBox = document.getElementById("loginErrorMsg");
@@ -1047,6 +1256,14 @@ Layout = null;
 
         const formOnboarding = document.getElementById("formOnboardingModal");
         const onboardingFeedback = document.getElementById("onboardingFeedback");
+        const onboardingPrograma = document.getElementById("onboardingPrograma");
+        const onboardingDestinoInfo = document.getElementById("onboardingDestinoInfo");
+        const onboardingMensaje = document.getElementById("onboardingMensaje");
+
+        onboardingPrograma?.addEventListener("change", () =>
+            actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje)
+        );
+        actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);
 
         if (formOnboarding && onboardingFeedback) {
             formOnboarding.addEventListener("submit", async (e) => {
@@ -1057,6 +1274,7 @@ Layout = null;
                 const apellido = document.getElementById("onboardingApellido").value.trim();
                 const correo = document.getElementById("onboardingCorreo").value.trim();
                 const objetivo = document.getElementById("onboardingObjetivo").value;
+                const programa = onboardingPrograma ? onboardingPrograma.value : "";
                 const telefono = document.getElementById("onboardingTelefono").value.trim();
                 const documento = document.getElementById("onboardingDocumento").value.trim();
                 const fechaNacimiento = document.getElementById("onboardingFechaNacimiento").value;
@@ -1065,12 +1283,14 @@ Layout = null;
                 const password = document.getElementById("onboardingPassword").value;
                 const password_confirmation = document.getElementById("onboardingPasswordConfirm").value;
                 const plan = document.getElementById("onboardingPlan").value;
+                const mensaje = onboardingMensaje ? onboardingMensaje.value.trim() : "";
 
                 const resultado = await accountController.registrar({
                     nombre,
                     apellido,
                     correo,
                     objetivo,
+                    programa,
                     telefono,
                     documento,
                     fechaNacimiento,
@@ -1079,6 +1299,8 @@ Layout = null;
                     password,
                     password_confirmation,
                     plan,
+                    mensaje,
+                    origen: "registro",
                 });
 
                 if (!resultado.ok) {
@@ -1092,6 +1314,7 @@ Layout = null;
                 onboardingFeedback.textContent = resultado.message;
                 onboardingFeedback.classList.remove("d-none");
                 formOnboarding.reset();
+                actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);
             });
         }
     </script>

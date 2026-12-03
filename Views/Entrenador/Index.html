@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Entrenador - FITBOOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #09090b;
+            --bg-sidebar: #111114;
+            --bg-card: #18181b;
+            --border-subtle: #27272a;
+            --border-card: #3f3f46;
+            --neon: #ADFF2F;
+            --neon-soft: rgba(173, 255, 47, 0.12);
+            --text-muted: #a1a1aa;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-main);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .text-neon { color: var(--neon) !important; }
+        .bg-neon { background-color: var(--neon) !important; color: #000000 !important; }
+        .btn-neon { background-color: var(--neon); color: #000000; border: none; font-weight: 700; }
+        .btn-neon:hover { background-color: #9be626; color: #000000; }
+
+        .app-shell { display: flex; min-height: 100vh; }
+        .sidebar-panel {
+            width: 264px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1040;
+            transition: transform 0.25s ease;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.25rem 0.75rem 1.5rem 0.75rem;
+            text-decoration: none;
+        }
+        .sidebar-brand-icon { color: var(--neon); font-size: 1.5rem; line-height: 1; }
+        .sidebar-brand-text { font-weight: 800; font-size: 1.3rem; letter-spacing: 0.8px; color: #ffffff; line-height: 1.1; }
+        .sidebar-role-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; color: var(--neon); text-transform: uppercase; }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        .sidebar-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.78rem 1rem;
+            border-radius: 12px;
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .sidebar-link i { font-size: 1.15rem; width: 22px; text-align: center; color: var(--text-muted); }
+        .sidebar-link:hover { background-color: #1c1c21; color: #ffffff; }
+        .sidebar-link:hover i { color: var(--neon); }
+        .sidebar-link.active { background-color: var(--neon-soft); color: var(--neon); font-weight: 700; }
+        .sidebar-link.active i { color: var(--neon); }
+        .sidebar-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 4px;
+            border-radius: 0 6px 6px 0;
+            background-color: var(--neon);
+        }
+        .sidebar-badge-count {
+            margin-left: auto;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+        .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 1rem; margin-top: 1rem; }
+        .btn-logout-sidebar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: #f87171;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+        .btn-logout-sidebar:hover { background-color: rgba(239, 68, 68, 0.12); color: #fca5a5; }
+
+        .main-content { margin-left: 264px; flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+        .topbar-main {
+            background-color: rgba(17, 17, 20, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+        .content-body { padding: 1.75rem; max-width: 1400px; width: 100%; }
+        .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1035; }
+        @media (max-width: 991.98px) {
+            .sidebar-panel { transform: translateX(-100%); }
+            .sidebar-panel.open { transform: translateX(0); }
+            .sidebar-backdrop.show { display: block; }
+            .main-content { margin-left: 0; }
+            .content-body { padding: 1.25rem; }
+            .topbar-main { padding: 0.85rem 1rem; }
+        }
+
+        .card-metric { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.2rem; height: 100%; }
+        .card-panel { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; padding: 1.5rem; }
+        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; }
+        .table-dark-custom th { color: #a1a1aa !important; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #3f3f46 !important; background-color: transparent !important; padding-bottom: 0.75rem; }
+        .table-dark-custom td { color: #f4f4f5 !important; border-bottom: 1px solid #27272a !important; background-color: transparent !important; padding: 0.85rem 0.5rem; vertical-align: middle; font-size: 0.88rem; }
+        .table-dark-custom tr { background-color: transparent !important; }
+
+        .badge-aceptada { background-color: #14532d; color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-pendiente { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-rechazada { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-completada { background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+
+        .filter-pill { background-color: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; font-size: 0.8rem; font-weight: 600; border-radius: 20px; padding: 0.35rem 0.9rem; }
+        .filter-pill.active, .filter-pill:hover { background-color: var(--neon); color: #000000; border-color: var(--neon); }
+
+        .notif-dropdown { width: 370px; max-width: 92vw; max-height: 420px; overflow-y: auto; background-color: #18181b; border: 1px solid #3f3f46; }
+        .notif-item { border-bottom: 1px solid #27272a; padding: 0.75rem 1rem; cursor: pointer; }
+        .notif-item:hover { background-color: #27272a; }
+        .notif-item.unread { background-color: rgba(173, 255, 47, 0.08); border-left: 3px solid var(--neon); }
+
+        .plan-option-card {
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+        .plan-option-card:hover { border-color: var(--neon); }
+        .plan-option-card.selected {
+            border-color: var(--neon);
+            background-color: rgba(173, 255, 47, 0.09);
+            box-shadow: 0 0 0 1px var(--neon);
+        }
+
+        .chip-condicion {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .chip-condicion input { accent-color: #facc15; cursor: pointer; }
+        .chip-condicion:has(input:checked) {
+            background-color: rgba(250, 204, 21, 0.16);
+            border-color: #facc15;
+            color: #facc15;
+            font-weight: 600;
+        }
+
+        .receta-card {
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 14px;
+            padding: 1.2rem;
+            height: 100%;
+        }
+        .receta-card:hover { border-color: var(--neon); }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app-shell">
+        <!-- PANEL LATERAL IZQUIERDO (ENTRENADOR) -->
+        <aside class="sidebar-panel" id="sidebarCoach">
+            <a href="#dashboard" class="sidebar-brand">
+                <span class="sidebar-brand-icon"><i class="bi bi-layers-fill"></i></span>
+                <div>
+                    <div class="sidebar-brand-text">FITBOOM</div>
+                    <div class="sidebar-role-tag">Entrenador</div>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="sidebar-link active" data-view="dashboard">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Panel Principal</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="actividades">
+                    <i class="bi bi-calendar2-check-fill"></i>
+                    <span>Actividades</span>
+                    <span id="sidebarBadgeCoach" class="sidebar-badge-count d-none">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="planes">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <span>Planes de Entrenamiento</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="datos">
+                    <i class="bi bi-person-vcard"></i>
+                    <span>Mis Datos Personales</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btnSalirCoach" class="btn-logout-sidebar">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content">
+            <header class="topbar-main">
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnToggleSidebar" class="btn btn-dark border-secondary d-lg-none">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h5 id="topbarTitle" class="fw-bold mb-0 text-white">Panel Principal</h5>
+                        <small class="text-secondary d-none d-sm-inline" id="topbarSubtitle">Resumen de entrenamientos y solicitudes</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnRefrescarCoach" class="btn btn-outline-light btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="bi bi-arrow-clockwise"></i> Actualizar
+                    </button>
+
+                    <!-- Campana de Notificaciones -->
+                    <div class="dropdown">
+                        <button class="btn btn-dark border border-secondary position-relative rounded-circle p-2"
+                            id="btnNotifCoach" data-bs-toggle="dropdown" aria-expanded="false"
+                            title="Notificaciones de entrenamiento" style="width: 40px; height: 40px;">
+                            <i class="bi bi-bell-fill text-neon"></i>
+                            <span id="badgeNotifCoach" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg p-0" aria-labelledby="btnNotifCoach">
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom border-secondary">
+                                <span class="fw-bold small text-white">Notificaciones de Entrenamiento</span>
+                                <button type="button" id="btnMarcarTodasCoach" class="btn btn-link btn-sm text-neon text-decoration-none p-0 small">
+                                    Marcar leídas
+                                </button>
+                            </div>
+                            <div id="listaNotifCoach">
+                                <div class="p-3 text-center text-secondary small">Cargando...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div id="feedbackCoachGlobal" class="alert d-none py-2 small mb-4"></div>
+
+                <!-- ==================== 1. PANEL PRINCIPAL (DASHBOARD) ==================== -->
+                <section id="view-dashboard" class="view-section active">
+                    <div id="alertaNotifCoach" class="alert alert-warning bg-dark text-white border-warning d-none align-items-center justify-content-between mb-4">
+                        <div>
+                            <i class="bi bi-bell-fill text-neon me-2"></i>
+                            <span id="textoAlertaCoach">Tienes nuevas solicitudes de entrenamiento sin revisar.</span>
+                        </div>
+                        <button type="button" class="btn btn-neon btn-sm ms-3" data-jump-view="actividades">Ver Actividades</button>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Pendientes</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="coachMetricPendientes" class="fw-bold text-warning mb-0">0</h3>
+                                    <i class="bi bi-hourglass-split text-warning fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Aceptadas</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="coachMetricAceptadas" class="fw-bold text-neon mb-0">0</h3>
+                                    <i class="bi bi-check-circle-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Planes Recetados</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="coachMetricPlanes" class="fw-bold text-info mb-0">0</h3>
+                                    <i class="bi bi-lightning-charge-fill text-info fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Notif. Sin Leer</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="coachMetricNoLeidas" class="fw-bold text-white mb-0">0</h3>
+                                    <i class="bi bi-bell-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card-panel h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-calendar2-check text-neon me-2"></i>Solicitudes Recientes</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-light" data-jump-view="actividades">Ver todas</button>
+                                </div>
+                                <div id="dashCoachSolicitudes" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Cargando...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card-panel h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-lightning-charge text-neon me-2"></i>Últimos Planes Recetados</h6>
+                                    <button type="button" class="btn btn-sm btn-neon" data-jump-view="planes">+ Recetar Plan</button>
+                                </div>
+                                <div id="dashCoachPlanes" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Aún no has recetado planes de entrenamiento.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. ACTIVIDADES (SOLICITUDES + DETALLES) ==================== -->
+                <section id="view-actividades" class="view-section">
+                    <div class="card-panel">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1"><i class="bi bi-calendar2-check-fill text-neon me-2"></i>Actividades y Solicitudes de Entrenamiento</h5>
+                                <p class="text-secondary small mb-0">Revisa cada solicitud realizada por los usuarios, consulta sus detalles completos y acepta o receta su plan.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div class="d-flex flex-wrap gap-2" id="filtrosEstadoCoach">
+                                <button type="button" class="btn filter-pill active" data-estado="Todas">Todas</button>
+                                <button type="button" class="btn filter-pill" data-estado="Pendiente">Pendientes</button>
+                                <button type="button" class="btn filter-pill" data-estado="Aceptada">Aceptadas</button>
+                                <button type="button" class="btn filter-pill" data-estado="Completada">Completadas</button>
+                                <button type="button" class="btn filter-pill" data-estado="Rechazada">Rechazadas</button>
+                            </div>
+                            <select id="filtroProgramaCoach" class="form-select form-select-sm bg-black text-white border-secondary" style="max-width: 280px;">
+                                <option value="Todos">Todos los programas</option>
+                                <option value="Entrenamiento Personal 1 a 1">Entrenamiento Personal 1 a 1</option>
+                                <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
+                            </select>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Programa</th>
+                                        <th>Necesidades / Condición Física</th>
+                                        <th>Plan Recetado</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodySolicitudesCoach">
+                                    <tr><td colspan="7" class="text-center text-secondary py-4">Cargando solicitudes...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. PLANES DE ENTRENAMIENTO (RECETAR + ADAPTACIÓN MÉDICA) ==================== -->
+                <section id="view-planes" class="view-section">
+                    <div class="card-panel mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-lightning-charge-fill text-neon me-2"></i>Recetar Plan de Entrenamiento
+                                </h5>
+                                <p class="text-secondary small mb-0">
+                                    Elige el usuario, selecciona el plan de entrenamiento y, si el usuario tiene alguna restricción física o condición médica, el plan se adaptará automáticamente.
+                                </p>
+                            </div>
+                            <span id="badgePlanEntrenoModificado" class="badge bg-warning text-dark d-none px-3 py-2">
+                                <i class="bi bi-shield-exclamation me-1"></i>Plan adaptado por restricción física / condición médica
+                            </span>
+                        </div>
+
+                        <form id="formRecetarEntreno">
+                            <input type="hidden" id="entrenoIdPlan">
+                            <input type="hidden" id="entrenoIdSolicitud">
+                            <input type="hidden" id="entrenoIdUsuario">
+
+                            <!-- Paso 1: Elegir Usuario -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="selectUsuarioEntreno" class="form-label small text-uppercase text-secondary fw-bold">
+                                        1. Seleccionar Usuario *
+                                    </label>
+                                    <select id="selectUsuarioEntreno" class="form-select bg-black text-white border-secondary" required>
+                                        <option value="">Selecciona un usuario...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase text-secondary fw-bold">Resumen del Usuario</label>
+                                    <div id="infoUsuarioEntreno" class="p-2 px-3 rounded bg-black border border-secondary small text-secondary" style="min-height: 38px;">
+                                        Elige un usuario para ver sus datos, programa solicitado y condiciones físicas.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Paso 2: Elegir Plan de Entrenamiento Establecido -->
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase text-secondary fw-bold d-block mb-2">
+                                    2. Seleccionar Plan de Entrenamiento Base *
+                                </label>
+                                <div class="row g-2" id="gridOpcionesPlanEntreno"></div>
+                            </div>
+
+                            <!-- Paso 3: Restricciones Físicas / Condiciones Médicas -->
+                            <div class="mb-4 p-3 rounded bg-black border border-secondary">
+                                <label class="form-label small text-uppercase text-warning fw-bold d-block mb-1">
+                                    <i class="bi bi-bandaid-fill me-1"></i>3. Restricciones Físicas o Condiciones Médicas (modifica el plan automáticamente)
+                                </label>
+                                <p class="small text-secondary mb-2">Marca si el usuario presenta alguna lesión o condición médica para adaptar ejercicios, cargas e impacto:</p>
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsRestriccionesFisicas">
+                                    <label class="chip-condicion"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Hipertensión"> Hipertensión</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label>
+                                    <label class="chip-condicion"><input type="checkbox" value="Embarazo / postparto"> Embarazo / postparto</label>
+                                </div>
+                                <input type="text" id="entrenoOtraCondicion" class="form-control form-control-sm bg-dark text-white border-secondary mt-2"
+                                    placeholder="Otra condición médica o lesión específica (opcional)...">
+                            </div>
+
+                            <!-- Paso 4: Configuración y Detalle de la Rutina -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label for="entrenoPlanNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre del Plan *</label>
+                                    <input type="text" id="entrenoPlanNombre" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="entrenoPrograma" class="form-label small text-uppercase text-secondary fw-semibold">Programa *</label>
+                                    <select id="entrenoPrograma" class="form-select bg-black text-white border-secondary" required>
+                                        <option value="Entrenamiento Personal 1 a 1">Entrenamiento Personal 1 a 1</option>
+                                        <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                        <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="entrenoNivel" class="form-label small text-uppercase text-secondary fw-semibold">Nivel</label>
+                                    <select id="entrenoNivel" class="form-select bg-black text-white border-secondary">
+                                        <option value="Principiante">Principiante</option>
+                                        <option value="Intermedio" selected>Intermedio</option>
+                                        <option value="Avanzado">Avanzado</option>
+                                        <option value="Adaptado / Terapéutico">Adaptado / Terapéutico</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="entrenoObjetivo" class="form-label small text-uppercase text-secondary fw-semibold">Objetivo *</label>
+                                    <input type="text" id="entrenoObjetivo" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <label for="entrenoSemanas" class="form-label small text-secondary fw-semibold">Semanas</label>
+                                    <input type="number" id="entrenoSemanas" class="form-control bg-black text-white border-secondary" min="1" max="52" value="6">
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <label for="entrenoDias" class="form-label small text-secondary fw-semibold">Días / sem</label>
+                                    <input type="number" id="entrenoDias" class="form-control bg-black text-white border-secondary" min="1" max="7" value="4">
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <label for="entrenoMinutos" class="form-label small text-secondary fw-semibold">Min / sesión</label>
+                                    <input type="number" id="entrenoMinutos" class="form-control bg-black text-white border-secondary" min="15" max="180" value="60">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="entrenoRutinaDetalle" class="form-label small text-uppercase text-secondary fw-semibold">Detalle de la Rutina y Ejercicios *</label>
+                                <textarea id="entrenoRutinaDetalle" class="form-control bg-black text-white border-secondary" rows="5" required
+                                    placeholder="Selecciona un plan base arriba o escribe los bloques de entrenamiento..."></textarea>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="entrenoAdaptaciones" class="form-label small text-uppercase text-warning fw-semibold">Adaptaciones por Condición Médica / Restricción</label>
+                                    <textarea id="entrenoAdaptaciones" class="form-control bg-black text-white border-secondary" rows="3"
+                                        placeholder="Se completará automáticamente si marcas alguna restricción física..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="entrenoRecomendaciones" class="form-label small text-uppercase text-secondary fw-semibold">Recomendaciones Generales</label>
+                                    <textarea id="entrenoRecomendaciones" class="form-control bg-black text-white border-secondary" rows="3"
+                                        placeholder="Calentamiento, respiración, descanso entre series, hidratación..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" id="btnLimpiarEntreno" class="btn btn-outline-light btn-sm px-3">Limpiar</button>
+                                <button type="submit" id="btnGuardarEntreno" class="btn btn-neon px-4">
+                                    <i class="bi bi-send-check me-1"></i>Recetar Plan de Entrenamiento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Planes Recetados -->
+                    <div class="card-panel">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-collection-play-fill text-neon me-2"></i>Planes de Entrenamiento Recetados</h5>
+                        <div id="gridPlanesEntrenoRecetados" class="row g-3">
+                            <div class="col-12 text-secondary small">Aún no se han recetado planes de entrenamiento.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. MIS DATOS PERSONALES ==================== -->
+                <section id="view-datos" class="view-section">
+                    <div id="contenedorDatosPersonales"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Detalles de Solicitud (Entrenador) -->
+    <div class="modal fade" id="modalDetalleCoach" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-info-circle-fill me-2"></i>Detalles de la Solicitud</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body small" id="bodyDetalleCoach"></div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" id="btnModalRecetarDesdeDetalle" class="btn btn-neon btn-sm">
+                        <i class="bi bi-lightning-charge-fill me-1"></i>Recetar Plan de Entrenamiento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=6";
+        import { entrenadorController } from "../../Controllers/EntrenadorController.js?v=2";
+        import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1";
+
+        let estadoFiltro = "Todas";
+        let programaFiltro = "Todos";
+        let solicitudesCache = [];
+        let usuariosRecetarCache = [];
+        let planesRecetadosCache = [];
+        let planBaseSeleccionado = null;
+        let detalleSolicitudActual = null;
+
+        const modalDetalle = new bootstrap.Modal(document.getElementById("modalDetalleCoach"));
+
+        const TITULOS_VISTA = {
+            dashboard: ["Panel Principal", "Resumen de entrenamientos y solicitudes"],
+            actividades: ["Actividades", "Solicitudes de entrenamiento realizadas por cada usuario y sus detalles"],
+            planes: ["Planes de Entrenamiento", "Elige el usuario, receta su plan y adapta por condiciones médicas"],
+            datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"],
+        };
+
+        // Catálogo de planes establecidos de entrenamiento
+        const PLANES_ENTRENAMIENTO = [
+            {
+                id: "personal_1a1",
+                nombre: "Entrenamiento Personal 1 a 1",
+                programa: "Entrenamiento Personal 1 a 1",
+                nivel: "Principiante",
+                objetivo: "Acondicionamiento integral personalizado con supervisión técnica 1 a 1",
+                semanas: 6,
+                dias: 3,
+                minutos: 55,
+                rutina: "Día 1 (Tren Inferior + Core): Sentadilla guiada 4x10, Puente de glúteo 4x12, Zancada asistida 3x10, Plancha 3x40s.\nDía 2 (Tren Superior): Press con mancuernas 4x10, Remo en polea 4x12, Elevaciones laterales 3x12, Bíceps/Tríceps 3x12.\nDía 3 (Full Body Funcional): Peso muerto rumano ligero 4x10, Empuje en máquina 3x12, Core anti-rotación 3x12, Movilidad 10 min.",
+                recomendaciones: "Calentamiento articular de 10 min antes de cada sesión. Priorizar técnica sobre peso y controlar la respiración.",
+            },
+            {
+                id: "hipertrofia_fuerza",
+                nombre: "Fuerza & Hipertrofia Funcional",
+                programa: "Fuerza & Acondicionamiento",
+                nivel: "Intermedio",
+                objetivo: "Ganancia de masa muscular, fuerza estructural y progresión técnica segura",
+                semanas: 8,
+                dias: 4,
+                minutos: 70,
+                rutina: "Día 1 (Empuje): Press banca 4x8, Press inclinado 3x10, Press militar 3x10, Fondos/Tríceps 3x12.\nDía 2 (Pierna Fuerza): Sentadilla trasera 4x6, Prensa 4x10, Curl femoral 3x12, Gemelos 4x15.\nDía 3 (Tirón): Dominadas asistidas/Jalón 4x8, Remo con barra 4x8, Facepull 3x15, Curl bíceps 3x12.\nDía 4 (Pierna + Core): Hip thrust 4x10, Peso muerto rumano 4x8, Búlgaras 3x10, Plancha con carga 3x45s.",
+                recomendaciones: "Descanso de 90-120 seg en compuestos. Registrar cargas semana a semana para sobrecarga progresiva.",
+            },
+            {
+                id: "power_building",
+                nombre: "Power-Building Progresivo",
+                programa: "Fuerza & Acondicionamiento",
+                nivel: "Avanzado",
+                objetivo: "Fuerza máxima en levantamientos base combinada con hipertrofia estética",
+                semanas: 8,
+                dias: 5,
+                minutos: 80,
+                rutina: "Día 1 (Fuerza Tren Inferior): Sentadilla 5x5 (80% 1RM), Peso muerto rumano 4x8, Core pesado.\nDía 2 (Fuerza Empuje): Press banca 5x5, Press hombro 4x8, Accesorios tríceps.\nDía 3 (Tirón + Espalda): Peso muerto convencional 4x5, Remo Pendlay 4x8, Dominadas 4x8.\nDía 4 (Hipertrofia Superior): Press inclinado 4x10, Remo mancuerna 4x10, Hombro lateral/posterior.\nDía 5 (Hipertrofia Pierna): Sentadilla frontal 4x8, Zancadas 3x12, Extensión/Curl 3x15.",
+                recomendaciones: "Asegurar mínimo 7.5 h de sueño y descarga en semana 5. Calentamiento específico con series de aproximación.",
+            },
+            {
+                id: "hiit_cardio",
+                nombre: "HIIT & Quema Metabólica",
+                programa: "HIIT & Cardio Funcional",
+                nivel: "Intermedio",
+                objetivo: "Maximizar gasto calórico, capacidad cardiovascular y resistencia metabólica",
+                semanas: 6,
+                dias: 4,
+                minutos: 45,
+                rutina: "Bloque 1 (Activación 8 min): Movilidad dinámica y cardio progresivo.\nBloque 2 (Circuito HIIT 24 min - 40s trabajo / 20s descanso x 4 rondas): Burpees / Jumping jacks, Kettlebell swings, Mountain climbers, Sentadilla con salto, Batalla de cuerdas / Remo ergómetro.\nBloque 3 (Core + Enfriamiento 10 min): Plancha, Dead bug y estiramiento guiado.",
+                recomendaciones: "Mantener hidratación activa durante la sesión. Regular intensidad al 80-85% FC máx en intervalos.",
+            },
+            {
+                id: "cardio_base",
+                nombre: "Cardio Base & Movilidad Activa",
+                programa: "HIIT & Cardio Funcional",
+                nivel: "Principiante",
+                objetivo: "Mejorar resistencia aeróbica y salud articular con progresión amigable",
+                semanas: 4,
+                dias: 3,
+                minutos: 40,
+                rutina: "Sesiones 3 veces/semana:\n- 15 min cardio continuo Zona 2 (caminata inclinada, bici estática o elíptica).\n- 15 min circuito funcional moderado: Sentadilla a cajón 3x12, Remo TRX 3x12, Step-up bajo 3x10, Plancha inclinada 3x30s.\n- 10 min movilidad articular y respiración diafragmática.",
+                recomendaciones: "Ideal para retomar actividad física o combinar con pérdida de peso sostenible.",
+            },
+        ];
+
+        // Reglas de modificación automática por condición médica / restricción física
+        const ADAPTACIONES_MEDICAS = {
+            "Lesión de rodilla": {
+                aviso: "• Rodilla: Se eliminan saltos, burpees, sentadilla profunda y zancadas con impacto. Se sustituyen por sentadilla isométrica en pared (45°), puente de glúteo, prensa controlada en rango sin dolor y bicicleta estática sin resistencia alta.",
+                reemplazos: [
+                    [/Sentadilla con salto/gi, "Sentadilla isométrica a cajón (sin impacto)"],
+                    [/Sentadilla trasera|Sentadilla frontal|Sentadilla guiada/gi, "Prensa en rango seguro / Sentadilla a cajón controlada"],
+                    [/Zancada asistida|Zancadas|Búlgaras/gi, "Puente de glúteo y extensión isométrica de cuádriceps"],
+                    [/Burpees \/ Jumping jacks/gi, "Remo ergómetro o bicicleta a intervalos sin impacto"],
+                ],
+                nivelForzado: "Adaptado / Terapéutico",
+            },
+            "Lesión de hombro": {
+                aviso: "• Hombro: Se evitan press por encima de la cabeza (press militar) y fondos profundos. Se reemplazan por press con agarre neutro inclinado, rotaciones externas con banda elástica y trabajo escapular controlado.",
+                reemplazos: [
+                    [/Press militar|Press hombro/gi, "Press agarre neutro con mancuernas ligeras + rotación externa con banda"],
+                    [/Fondos\/Tríceps/gi, "Extensión de tríceps en polea con cuerda"],
+                    [/Dominadas asistidas\/Jalón|Dominadas/gi, "Jalón al pecho agarre neutro controlado"],
+                ],
+                nivelForzado: "Adaptado / Terapéutico",
+            },
+            "Dolor lumbar / espalda": {
+                aviso: "• Lumbar: Se eliminan peso muerto convencional pesado, remo con barra inclinado y flexiones lumbares con carga. Se sustituyen por remo con pecho apoyado, hip thrust controlado, bird-dog y dead bug para estabilidad del core.",
+                reemplazos: [
+                    [/Peso muerto convencional|Peso muerto rumano ligero|Peso muerto rumano/gi, "Hip thrust controlado + Bird-dog (estabilidad lumbar)"],
+                    [/Remo con barra|Remo Pendlay/gi, "Remo en máquina con pecho apoyado"],
+                    [/Sentadilla trasera/gi, "Prensa con respaldo lumbar neutro"],
+                ],
+                nivelForzado: "Adaptado / Terapéutico",
+            },
+            "Hipertensión": {
+                aviso: "• Hipertensión: Se reduce intensidad máxima (evitar cargas >75% 1RM y maniobra de Valsalva). Exhalar en cada esfuerzo, descansos extendidos de 90-120s y cardio en Zona 2 monitoreado.",
+                reemplazos: [
+                    [/80% 1RM/gi, "65-70% 1RM controlado (sin apnea)"],
+                    [/40s trabajo \/ 20s descanso/gi, "30s trabajo moderado / 30s recuperación activa"],
+                ],
+                reducirMin: 5,
+            },
+            "Asma / respiratoria": {
+                aviso: "• Asma/Respiratoria: Calentamiento progresivo de 12-15 min obligatorio, intervalos moderados con mayor recuperación y evitar cambios bruscos de temperatura/intensidad.",
+                reemplazos: [
+                    [/40s trabajo \/ 20s descanso/gi, "30s trabajo controlado / 30s descanso respiratorio"],
+                ],
+            },
+            "Bajo impacto articular": {
+                aviso: "• Bajo impacto: Se eliminan ejercicios pliométricos y saltos. Todo el trabajo cardiovascular se realiza en bicicleta, elíptica, remo o caminata inclinada.",
+                reemplazos: [
+                    [/Burpees \/ Jumping jacks/gi, "Marcha enérgica / Elíptica sin impacto"],
+                    [/Sentadilla con salto/gi, "Sentadilla controlada sin salto"],
+                    [/Mountain climbers/gi, "Plancha inclinada con elevación alterna controlada"],
+                ],
+            },
+            "Embarazo / postparto": {
+                aviso: "• Embarazo/Postparto: Se evitan ejercicios supinos prolongados, alto impacto y presión intraabdominal excesiva. Se prioriza suelo pélvico, postura, movilidad y fuerza ligera controlada.",
+                reemplazos: [
+                    [/Plancha con carga|Plancha 3x40s/gi, "Respiración diafragmática + Bird-dog + activación de suelo pélvico"],
+                    [/Burpees \/ Jumping jacks/gi, "Caminata moderada + movilidad articular"],
+                ],
+                nivelForzado: "Adaptado / Terapéutico",
+            },
+        };
+
+        function esc(str = "") {
+            return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function fmtFecha(fechaStr) {
+            if (!fechaStr) return "-";
+            const d = new Date(String(fechaStr).replace(" ", "T"));
+            return isNaN(d.getTime()) ? fechaStr : d.toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" });
+        }
+
+        function badgeEstado(estado) {
+            if (estado === "Aceptada") return `<span class="badge-aceptada">ACEPTADA</span>`;
+            if (estado === "Rechazada") return `<span class="badge-rechazada">RECHAZADA</span>`;
+            if (estado === "Completada") return `<span class="badge-completada">COMPLETADA</span>`;
+            return `<span class="badge-pendiente">PENDIENTE</span>`;
+        }
+
+        function mostrarFeedback(ok, msg) {
+            const box = document.getElementById("feedbackCoachGlobal");
+            box.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-4`;
+            box.textContent = msg;
+            box.classList.remove("d-none");
+            setTimeout(() => box.classList.add("d-none"), 5000);
+        }
+
+        function cambiarVista(vista) {
+            document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+            document.getElementById(`view-${vista}`)?.classList.add("active");
+            document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-view") === vista);
+            });
+            const [titulo, sub] = TITULOS_VISTA[vista] || ["Panel Principal", ""];
+            document.getElementById("topbarTitle").textContent = titulo;
+            document.getElementById("topbarSubtitle").textContent = sub;
+            document.getElementById("sidebarCoach").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        }
+
+        document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-view")));
+        });
+        document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-jump-view")));
+        });
+        document.getElementById("btnToggleSidebar")?.addEventListener("click", () => {
+            document.getElementById("sidebarCoach").classList.toggle("open");
+            document.getElementById("sidebarBackdrop").classList.toggle("show");
+        });
+        document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+            document.getElementById("sidebarCoach").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        });
+
+        // Renderizar tarjetas de planes base
+        function renderOpcionesPlanes() {
+            const grid = document.getElementById("gridOpcionesPlanEntreno");
+            grid.innerHTML = PLANES_ENTRENAMIENTO.map((p) => `
+                <div class="col-md-4 col-lg">
+                    <div class="plan-option-card ${planBaseSeleccionado?.id === p.id ? "selected" : ""}" data-plan-id="${p.id}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-dark border border-secondary text-neon" style="font-size:0.68rem;">${esc(p.nivel)}</span>
+                            <small class="text-secondary">${p.dias}d · ${p.minutos}m</small>
+                        </div>
+                        <div class="fw-bold text-white small">${esc(p.nombre)}</div>
+                        <div class="text-secondary" style="font-size:0.74rem;">${esc(p.programa)}</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function obtenerRestriccionesSeleccionadas() {
+            const checks = Array.from(document.querySelectorAll("#chipsRestriccionesFisicas input:checked")).map((c) => c.value);
+            const otra = document.getElementById("entrenoOtraCondicion")?.value.trim();
+            if (otra) checks.push(otra);
+            return checks;
+        }
+
+        function aplicarPlanYAdaptaciones() {
+            const base = planBaseSeleccionado || PLANES_ENTRENAMIENTO[0];
+            if (!planBaseSeleccionado) {
+                planBaseSeleccionado = base;
+                renderOpcionesPlanes();
+            }
+
+            const restricciones = obtenerRestriccionesSeleccionadas();
+            let rutina = base.rutina;
+            let nivel = base.nivel;
+            let minutos = base.minutos;
+            const avisos = [];
+            let nombreFinal = base.nombre;
+
+            restricciones.forEach((r) => {
+                const regla = ADAPTACIONES_MEDICAS[r];
+                if (regla) {
+                    avisos.push(regla.aviso);
+                    (regla.reemplazos || []).forEach(([regex, reemplazo]) => {
+                        rutina = rutina.replace(regex, reemplazo);
+                    });
+                    if (regla.nivelForzado) nivel = regla.nivelForzado;
+                    if (regla.reducirMin) minutos = Math.max(30, minutos - regla.reducirMin);
+                } else {
+                    avisos.push(`• Condición personalizada (${r}): Supervisión directa, reducir cargas de alto impacto y ajustar rango articular sin dolor.`);
+                }
+            });
+
+            if (restricciones.length > 0) {
+                nombreFinal = `${base.nombre} (Adaptado)`;
+                document.getElementById("badgePlanEntrenoModificado").classList.remove("d-none");
+            } else {
+                document.getElementById("badgePlanEntrenoModificado").classList.add("d-none");
+            }
+
+            document.getElementById("entrenoPlanNombre").value = nombreFinal;
+            document.getElementById("entrenoPrograma").value = base.programa;
+            document.getElementById("entrenoNivel").value = nivel;
+            document.getElementById("entrenoObjetivo").value = base.objetivo;
+            document.getElementById("entrenoSemanas").value = base.semanas;
+            document.getElementById("entrenoDias").value = base.dias;
+            document.getElementById("entrenoMinutos").value = minutos;
+            document.getElementById("entrenoRutinaDetalle").value = rutina;
+            document.getElementById("entrenoAdaptaciones").value = avisos.join("\n");
+            document.getElementById("entrenoRecomendaciones").value = base.recomendaciones;
+        }
+
+        document.getElementById("gridOpcionesPlanEntreno")?.addEventListener("click", (e) => {
+            const card = e.target.closest(".plan-option-card");
+            if (!card) return;
+            const id = card.getAttribute("data-plan-id");
+            planBaseSeleccionado = PLANES_ENTRENAMIENTO.find((p) => p.id === id) || null;
+            renderOpcionesPlanes();
+            aplicarPlanYAdaptaciones();
+        });
+
+        document.getElementById("chipsRestriccionesFisicas")?.addEventListener("change", aplicarPlanYAdaptaciones);
+        document.getElementById("entrenoOtraCondicion")?.addEventListener("change", aplicarPlanYAdaptaciones);
+
+        function preseleccionarRestriccionesEnChips(texto) {
+            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const cbs = Array.from(document.querySelectorAll("#chipsRestriccionesFisicas input[type='checkbox']"));
+            cbs.forEach((cb) => { cb.checked = false; });
+            const extras = [];
+            partes.forEach((p) => {
+                const m = cbs.find((cb) => cb.value.toLowerCase() === p.toLowerCase());
+                if (m) m.checked = true;
+                else extras.push(p);
+            });
+            document.getElementById("entrenoOtraCondicion").value = extras.join(", ");
+        }
+
+        function actualizarUsuarioSeleccionado() {
+            const clave = document.getElementById("selectUsuarioEntreno").value;
+            const u = usuariosRecetarCache.find((x) => x.clave === clave);
+            const infoBox = document.getElementById("infoUsuarioEntreno");
+            if (!u) {
+                document.getElementById("entrenoIdSolicitud").value = "";
+                document.getElementById("entrenoIdUsuario").value = "";
+                infoBox.innerHTML = "Elige un usuario para ver sus datos, programa solicitado y condiciones físicas.";
+                return;
+            }
+            document.getElementById("entrenoIdSolicitud").value = u.idSolicitud || "";
+            document.getElementById("entrenoIdUsuario").value = u.idUsuario || "";
+            infoBox.innerHTML = `
+                <div class="text-white fw-semibold">${esc(u.nombre)} <span class="text-secondary fw-normal">(${esc(u.correo)})</span></div>
+                <div>Programa: <span class="text-neon">${esc(u.programa)}</span> · Estado: ${esc(u.estadoSolicitud)}</div>
+                ${u.mensaje ? `<div class="text-light mt-1">Notas: ${esc(u.mensaje)}</div>` : ""}
+                ${u.restriccionesFisicas ? `<div class="text-warning mt-1"><i class="bi bi-bandaid me-1"></i>Condiciones físicas registradas: <strong>${esc(u.restriccionesFisicas)}</strong></div>` : ""}
+            `;
+            // Auto-seleccionar plan acorde al programa del usuario
+            const matchPlan = PLANES_ENTRENAMIENTO.find((p) => p.programa === u.programa) || PLANES_ENTRENAMIENTO[0];
+            planBaseSeleccionado = matchPlan;
+            renderOpcionesPlanes();
+            preseleccionarRestriccionesEnChips(u.restriccionesFisicas || "");
+            aplicarPlanYAdaptaciones();
+        }
+
+        document.getElementById("selectUsuarioEntreno")?.addEventListener("change", actualizarUsuarioSeleccionado);
+
+        async function verificarSesion() {
+            const res = await accountController.obtenerPerfil();
+            if (!res.ok || !res.perfil) {
+                window.location.href = "../Home/Index.html?login=1";
+                return false;
+            }
+            const rol = String(res.perfil.rol || "").toLowerCase();
+            if (!rol.includes("entrenador")) {
+                window.location.href = accountController.resolverRutaPorRol(res.perfil.rol);
+                return false;
+            }
+            montarDatosPersonales("contenedorDatosPersonales", res.perfil);
+            return true;
+        }
+
+        async function cargarNotificaciones() {
+            const res = await entrenadorController.obtenerNotificaciones();
+            if (!res.ok) return;
+            const noLeidas = res.noLeidas || 0;
+            const badge = document.getElementById("badgeNotifCoach");
+            const alerta = document.getElementById("alertaNotifCoach");
+            document.getElementById("coachMetricNoLeidas").textContent = noLeidas;
+
+            if (noLeidas > 0) {
+                badge.textContent = noLeidas;
+                badge.classList.remove("d-none");
+                alerta.classList.remove("d-none");
+                alerta.classList.add("d-flex");
+                document.getElementById("textoAlertaCoach").textContent =
+                    `Tienes ${noLeidas} notificación(es) nueva(s) de solicitudes de entrenamiento.`;
+            } else {
+                badge.classList.add("d-none");
+                alerta.classList.add("d-none");
+                alerta.classList.remove("d-flex");
+            }
+
+            const lista = document.getElementById("listaNotifCoach");
+            const items = res.notificaciones || [];
+            if (items.length === 0) {
+                lista.innerHTML = `<div class="p-3 text-center text-secondary small">Sin notificaciones todavía.</div>`;
+                return;
+            }
+            lista.innerHTML = items.map((n) => `
+                <div class="notif-item ${Number(n.leida) === 0 ? "unread" : ""}" data-id-notif="${n.idNotificacion}">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="text-white small">${esc(n.titulo)}</strong>
+                        ${Number(n.leida) === 0 ? `<span class="badge bg-neon text-dark" style="font-size:0.65rem;">NUEVA</span>` : ""}
+                    </div>
+                    <p class="text-secondary small mb-1 mt-1">${esc(n.mensaje)}</p>
+                    <small class="text-secondary" style="font-size:0.72rem;"><i class="bi bi-clock me-1"></i>${fmtFecha(n.fechaCreacion)}</small>
+                </div>
+            `).join("");
+        }
+
+        async function cargarUsuariosParaRecetar() {
+            const res = await entrenadorController.listarUsuariosParaRecetar();
+            if (!res.ok) return;
+            usuariosRecetarCache = res.usuarios || [];
+            const sel = document.getElementById("selectUsuarioEntreno");
+            const prev = sel.value;
+            sel.innerHTML = `<option value="">Selecciona un usuario...</option>` + usuariosRecetarCache.map((u) => {
+                const tag = u.origen === "solicitud" ? `[Solicitud: ${u.programa}]` : "[Cliente registrado]";
+                return `<option value="${esc(u.clave)}">${esc(u.nombre)} (${esc(u.correo)}) ${esc(tag)}</option>`;
+            }).join("");
+            if (prev && usuariosRecetarCache.some((u) => u.clave === prev)) {
+                sel.value = prev;
+            }
+        }
+
+        async function cargarPlanesRecetados() {
+            const res = await entrenadorController.listarPlanesEntrenamiento();
+            if (!res.ok) return;
+            planesRecetadosCache = res.planes || [];
+            document.getElementById("coachMetricPlanes").textContent = planesRecetadosCache.length;
+
+            const dashBox = document.getElementById("dashCoachPlanes");
+            const grid = document.getElementById("gridPlanesEntrenoRecetados");
+
+            if (planesRecetadosCache.length === 0) {
+                dashBox.innerHTML = `<div class="text-secondary small">Aún no has recetado planes de entrenamiento.</div>`;
+                grid.innerHTML = `<div class="col-12 text-secondary small">Aún no se han recetado planes de entrenamiento.</div>`;
+                return;
+            }
+
+            dashBox.innerHTML = planesRecetadosCache.slice(0, 4).map((p) => `
+                <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold text-white small">${esc(p.planBase)}</div>
+                        <div class="small text-secondary">${esc(p.nombreCliente)} · ${p.diasSemana} días/sem · ${p.duracionSesionMin} min</div>
+                    </div>
+                    ${Number(p.planModificado) === 1
+                        ? `<span class="badge bg-warning text-dark" style="font-size:0.7rem;">Adaptado</span>`
+                        : `<span class="badge bg-neon text-dark" style="font-size:0.7rem;">Estándar</span>`}
+                </div>
+            `).join("");
+
+            grid.innerHTML = planesRecetadosCache.map((p) => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="receta-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge bg-neon text-dark">${esc(p.planBase)}</span>
+                                ${Number(p.planModificado) === 1 ? `<span class="badge bg-warning text-dark">Adaptado</span>` : ""}
+                            </div>
+                            <h6 class="fw-bold text-white mb-0">${esc(p.nombreCliente)}</h6>
+                            <div class="small text-secondary mb-2">${esc(p.correoCliente)}</div>
+                            <div class="small text-light mb-2"><strong>Objetivo:</strong> ${esc(p.objetivo)}</div>
+                            <div class="small text-secondary mb-2">
+                                <i class="bi bi-calendar3 text-neon me-1"></i>${p.diasSemana} días/sem · ${p.duracionSesionMin} min · ${p.duracionSemanas} semanas (${esc(p.nivel)})
+                            </div>
+                            ${p.restriccionesFisicas ? `<div class="small text-warning mb-2"><i class="bi bi-bandaid me-1"></i><strong>Restricciones:</strong> ${esc(p.restriccionesFisicas)}</div>` : ""}
+                            <div class="small text-secondary p-2 rounded bg-black border border-secondary border-opacity-50" style="white-space:pre-line; max-height:110px; overflow-y:auto;">${esc(p.rutinaDetalle)}</div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                            <small class="text-secondary">${fmtFecha(p.fechaActualizacion || p.fechaCreacion)}</small>
+                            <button type="button" class="btn btn-sm btn-outline-light btn-editar-plan-entreno" data-id="${p.idPlanEntrenoRecetado}">
+                                <i class="bi bi-pencil-square me-1"></i>Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function cargarSolicitudes() {
+            const resTodas = await entrenadorController.obtenerSolicitudes();
+            const todas = resTodas.ok ? (resTodas.solicitudes || []) : [];
+            const pendientes = todas.filter((s) => s.estado === "Pendiente").length;
+            document.getElementById("coachMetricPendientes").textContent = pendientes;
+            document.getElementById("coachMetricAceptadas").textContent = todas.filter((s) => s.estado === "Aceptada").length;
+
+            const badgeSide = document.getElementById("sidebarBadgeCoach");
+            if (pendientes > 0) {
+                badgeSide.textContent = pendientes;
+                badgeSide.classList.remove("d-none");
+            } else {
+                badgeSide.classList.add("d-none");
+            }
+
+            // Dashboard preview
+            const dashSol = document.getElementById("dashCoachSolicitudes");
+            if (todas.length === 0) {
+                dashSol.innerHTML = `<div class="text-secondary small">Aún no hay solicitudes de entrenamiento.</div>`;
+            } else {
+                dashSol.innerHTML = todas.slice(0, 5).map((s) => `
+                    <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold text-white small">${esc(s.nombre)} <span class="text-neon">· ${esc(s.programa)}</span></div>
+                            <div class="small text-secondary">${esc(s.correo)} · ${fmtFecha(s.fechaCreacion)}</div>
+                        </div>
+                        ${badgeEstado(s.estado)}
+                    </div>
+                `).join("");
+            }
+
+            const res = await entrenadorController.obtenerSolicitudes({
+                estado: estadoFiltro,
+                programa: programaFiltro,
+            });
+            const tbody = document.getElementById("tbodySolicitudesCoach");
+            if (!res.ok) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">${esc(res.message)}</td></tr>`;
+                return;
+            }
+
+            solicitudesCache = res.solicitudes || [];
+            if (solicitudesCache.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-secondary py-4">No hay solicitudes con los filtros actuales.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = solicitudesCache.map((s) => `
+                <tr>
+                    <td>
+                        <div class="fw-bold text-white">${esc(s.nombre)}</div>
+                        <div class="small text-secondary">${esc(s.correo)}</div>
+                        <div class="small text-secondary"><i class="bi bi-telephone me-1"></i>${esc(s.telefono)}</div>
+                    </td>
+                    <td><span class="badge bg-dark border border-secondary text-neon">${esc(s.programa)}</span></td>
+                    <td style="max-width: 240px;">
+                        <div class="small text-light">${s.mensaje ? esc(s.mensaje) : '<span class="text-secondary fst-italic">Sin notas</span>'}</div>
+                        ${s.usuarioRestriccionesFisicas ? `<div class="small text-warning mt-1"><i class="bi bi-bandaid me-1"></i>${esc(s.usuarioRestriccionesFisicas)}</div>` : ""}
+                    </td>
+                    <td>
+                        ${s.idPlanEntrenoRecetado
+                            ? `<span class="badge bg-neon text-dark">${esc(s.planEntrenoBase)}</span>`
+                            : `<span class="small text-secondary">Sin recetar</span>`}
+                    </td>
+                    <td>${badgeEstado(s.estado)}</td>
+                    <td class="small text-secondary text-nowrap">${fmtFecha(s.fechaCreacion)}</td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-info me-1 btn-ver-detalle" data-id="${s.idSolicitud}" title="Ver detalles">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        ${s.estado === "Pendiente" ? `
+                            <button type="button" class="btn btn-sm btn-neon me-1 btn-coach-aceptar" data-id="${s.idSolicitud}" title="Aceptar">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger me-1 btn-coach-rechazar" data-id="${s.idSolicitud}" title="Rechazar">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        ` : ""}
+                        ${s.estado !== "Rechazada" ? `
+                            <button type="button" class="btn btn-sm btn-outline-light btn-ir-recetar" data-id="${s.idSolicitud}">
+                                <i class="bi bi-lightning-charge me-1"></i>Recetar
+                            </button>
+                        ` : ""}
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function irARecetarSolicitud(idSolicitud) {
+            cambiarVista("planes");
+            const sel = document.getElementById("selectUsuarioEntreno");
+            const clave = `sol_${idSolicitud}`;
+            if (Array.from(sel.options).some((o) => o.value === clave)) {
+                sel.value = clave;
+                actualizarUsuarioSeleccionado();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function refrescarTodo() {
+            await Promise.all([
+                cargarNotificaciones(),
+                cargarSolicitudes(),
+                cargarUsuariosParaRecetar(),
+                cargarPlanesRecetados(),
+            ]);
+        }
+
+        // Eventos filtros Actividades
+        document.getElementById("filtrosEstadoCoach")?.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-estado]");
+            if (!btn) return;
+            document.querySelectorAll("#filtrosEstadoCoach .filter-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            estadoFiltro = btn.getAttribute("data-estado");
+            cargarSolicitudes();
+        });
+        document.getElementById("filtroProgramaCoach")?.addEventListener("change", (e) => {
+            programaFiltro = e.target.value;
+            cargarSolicitudes();
+        });
+
+        // Notificaciones
+        document.getElementById("btnMarcarTodasCoach")?.addEventListener("click", async () => {
+            await entrenadorController.marcarNotificacionLeida({ todas: true });
+            await cargarNotificaciones();
+        });
+        document.getElementById("listaNotifCoach")?.addEventListener("click", async (e) => {
+            const item = e.target.closest(".notif-item");
+            if (!item) return;
+            const idNotif = Number(item.getAttribute("data-id-notif"));
+            if (idNotif) {
+                await entrenadorController.marcarNotificacionLeida({ idNotificacion: idNotif });
+                await cargarNotificaciones();
+            }
+            cambiarVista("actividades");
+        });
+
+        // Acciones tabla Actividades
+        document.getElementById("tbodySolicitudesCoach")?.addEventListener("click", async (e) => {
+            const btnDet = e.target.closest(".btn-ver-detalle");
+            if (btnDet) {
+                const id = Number(btnDet.getAttribute("data-id"));
+                const s = solicitudesCache.find((x) => Number(x.idSolicitud) === id);
+                if (!s) return;
+                detalleSolicitudActual = s;
+                document.getElementById("bodyDetalleCoach").innerHTML = `
+                    <div class="mb-2"><strong class="text-white fs-6">${esc(s.nombre)}</strong></div>
+                    <div class="text-secondary mb-3">${esc(s.correo)} · ${esc(s.telefono)}</div>
+                    <div class="p-3 rounded bg-black border border-secondary mb-3">
+                        <div class="mb-1"><span class="text-secondary">Programa solicitado:</span> <strong class="text-neon">${esc(s.programa)}</strong></div>
+                        <div class="mb-1"><span class="text-secondary">Estado:</span> ${badgeEstado(s.estado)}</div>
+                        <div class="mb-1"><span class="text-secondary">Fecha:</span> ${fmtFecha(s.fechaCreacion)}</div>
+                        <div class="mt-2"><span class="text-secondary d-block">Objetivos / Mensaje del usuario:</span> ${s.mensaje ? esc(s.mensaje) : "Sin notas adicionales."}</div>
+                        ${s.usuarioRestriccionesFisicas ? `<div class="mt-2 text-warning"><i class="bi bi-bandaid me-1"></i><strong>Restricciones físicas registradas:</strong> ${esc(s.usuarioRestriccionesFisicas)}</div>` : ""}
+                        ${s.notasGestion ? `<div class="mt-2 text-info"><strong>Notas de gestión:</strong> ${esc(s.notasGestion)}</div>` : ""}
+                    </div>
+                `;
+                modalDetalle.show();
+                return;
+            }
+            const btnAc = e.target.closest(".btn-coach-aceptar");
+            if (btnAc) {
+                const res = await entrenadorController.aceptarSolicitud(Number(btnAc.getAttribute("data-id")), "Solicitud aceptada por el entrenador.");
+                mostrarFeedback(res.ok, res.ok ? "Solicitud aceptada. Ahora puedes recetar el plan de entrenamiento." : res.message);
+                await refrescarTodo();
+                return;
+            }
+            const btnRe = e.target.closest(".btn-coach-rechazar");
+            if (btnRe) {
+                const res = await entrenadorController.rechazarSolicitud(Number(btnRe.getAttribute("data-id")), "Solicitud rechazada por el entrenador.");
+                mostrarFeedback(res.ok, res.message || "Solicitud actualizada.");
+                await refrescarTodo();
+                return;
+            }
+            const btnRec = e.target.closest(".btn-ir-recetar");
+            if (btnRec) {
+                irARecetarSolicitud(Number(btnRec.getAttribute("data-id")));
+            }
+        });
+
+        document.getElementById("btnModalRecetarDesdeDetalle")?.addEventListener("click", () => {
+            modalDetalle.hide();
+            if (detalleSolicitudActual) {
+                irARecetarSolicitud(detalleSolicitudActual.idSolicitud);
+            }
+        });
+
+        // Editar plan ya recetado
+        document.getElementById("gridPlanesEntrenoRecetados")?.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-editar-plan-entreno");
+            if (!btn) return;
+            const id = Number(btn.getAttribute("data-id"));
+            const p = planesRecetadosCache.find((x) => Number(x.idPlanEntrenoRecetado) === id);
+            if (!p) return;
+
+            document.getElementById("entrenoIdPlan").value = p.idPlanEntrenoRecetado;
+            document.getElementById("entrenoIdSolicitud").value = p.idSolicitud || "";
+            document.getElementById("entrenoIdUsuario").value = p.idUsuarioCliente || "";
+
+            const sel = document.getElementById("selectUsuarioEntreno");
+            const optMatch = Array.from(sel.options).find((o) => o.textContent.includes(p.correoCliente));
+            if (optMatch) sel.value = optMatch.value;
+
+            document.getElementById("entrenoPlanNombre").value = p.planBase;
+            document.getElementById("entrenoPrograma").value = p.programa;
+            document.getElementById("entrenoNivel").value = p.nivel;
+            document.getElementById("entrenoObjetivo").value = p.objetivo;
+            document.getElementById("entrenoSemanas").value = p.duracionSemanas;
+            document.getElementById("entrenoDias").value = p.diasSemana;
+            document.getElementById("entrenoMinutos").value = p.duracionSesionMin;
+            document.getElementById("entrenoRutinaDetalle").value = p.rutinaDetalle;
+            document.getElementById("entrenoAdaptaciones").value = p.adaptacionesMedicas || "";
+            document.getElementById("entrenoRecomendaciones").value = p.recomendaciones || "";
+            preseleccionarRestriccionesEnChips(p.restriccionesFisicas || "");
+            document.getElementById("badgePlanEntrenoModificado").classList.toggle("d-none", Number(p.planModificado) !== 1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Guardar / Recetar Plan de Entrenamiento
+        document.getElementById("formRecetarEntreno")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const clave = document.getElementById("selectUsuarioEntreno").value;
+            const u = usuariosRecetarCache.find((x) => x.clave === clave);
+            if (!u) {
+                mostrarFeedback(false, "Debes seleccionar un usuario para recetar el plan.");
+                return;
+            }
+
+            const restricciones = obtenerRestriccionesSeleccionadas();
+            const payload = {
+                idPlanEntrenoRecetado: document.getElementById("entrenoIdPlan").value || undefined,
+                idSolicitud: u.idSolicitud || undefined,
+                idUsuarioCliente: u.idUsuario || undefined,
+                correoCliente: u.correo,
+                nombreCliente: u.nombre,
+                planBase: document.getElementById("entrenoPlanNombre").value.trim(),
+                programa: document.getElementById("entrenoPrograma").value,
+                nivel: document.getElementById("entrenoNivel").value,
+                objetivo: document.getElementById("entrenoObjetivo").value.trim(),
+                restriccionesFisicas: restricciones,
+                planModificado: restricciones.length > 0 ? 1 : 0,
+                duracionSemanas: Number(document.getElementById("entrenoSemanas").value) || 4,
+                diasSemana: Number(document.getElementById("entrenoDias").value) || 4,
+                duracionSesionMin: Number(document.getElementById("entrenoMinutos").value) || 60,
+                rutinaDetalle: document.getElementById("entrenoRutinaDetalle").value.trim(),
+                adaptacionesMedicas: document.getElementById("entrenoAdaptaciones").value.trim(),
+                recomendaciones: document.getElementById("entrenoRecomendaciones").value.trim(),
+            };
+
+            const btn = document.getElementById("btnGuardarEntreno");
+            btn.disabled = true;
+            const res = await entrenadorController.recetarPlanEntrenamiento(payload);
+            btn.disabled = false;
+
+            if (!res.ok) {
+                mostrarFeedback(false, res.message || "Error al recetar el plan.");
+                return;
+            }
+
+            document.getElementById("entrenoIdPlan").value = "";
+            mostrarFeedback(true, res.message || "Plan de entrenamiento recetado correctamente.");
+            await refrescarTodo();
+        });
+
+        document.getElementById("btnLimpiarEntreno")?.addEventListener("click", () => {
+            document.getElementById("formRecetarEntreno").reset();
+            document.getElementById("entrenoIdPlan").value = "";
+            document.getElementById("badgePlanEntrenoModificado").classList.add("d-none");
+            planBaseSeleccionado = null;
+            renderOpcionesPlanes();
+            actualizarUsuarioSeleccionado();
+        });
+
+        document.getElementById("btnRefrescarCoach")?.addEventListener("click", refrescarTodo);
+        document.getElementById("btnSalirCoach")?.addEventListener("click", async () => {
+            await accountController.logout();
+            window.location.href = "../Home/Index.html";
+        });
+
+        renderOpcionesPlanes();
+        verificarSesion().then(async (ok) => {
+            if (!ok) return;
+            await refrescarTodo();
+            setInterval(refrescarTodo, 15000);
+        });
+    </script>
+</body>
+</html>
