@@ -893,6 +893,26 @@
                 <span>Precios y membresías</span>
                 <i class="bi bi-chevron-right"></i>
             </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="entrenadores">
+                <span>Conocer a los entrenadores</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="testimonios">
+                <span>Opiniones de miembros</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="horario">
+                <span>Horario y ubicación</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="registro">
+                <span>Quiero registrarme</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="login">
+                <span>Ya tengo cuenta</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
         </div>
     </div>
 
@@ -1070,7 +1090,7 @@
     <!-- Bootstrap 5 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Lógica FitBot y Formulario Contacto -->
+        <!-- Lógica FitBot y Formulario Contacto -->
     <script>
         const fitbotToggle = document.getElementById("fitbotToggle");
         const fitbotWindow = document.getElementById("fitbotWindow");
@@ -1088,7 +1108,23 @@
         const respuestasFitBot = {
             programas: "Tenemos Entrenamiento Personal, Fuerza & Acondicionamiento, Nutrición y HIIT. Revisa la sección #programas.",
             nutricion: "Adaptamos planes según tu nivel (Principiante, Intermedio o Avanzado) y restricciones. Mira #nutricion.",
-            membresias: "Planes desde Básico ($80,000/mes), Pro ($230,000/3 meses) hasta Élite ($900,000/año) en #membresias."
+            membresias: "Planes desde Básico ($80,000/mes), Pro ($230,000/3 meses) hasta Élite ($900,000/año) en #membresias.",
+            entrenadores: "Nuestro equipo está certificado: Carlos Mejía (fuerza), Andrea Torres (nutrición) y Diego Vargas (HIIT). Te llevo a #entrenadores.",
+            testimonios: "Mira lo que dicen quienes ya forjaron su mejor versión con nosotros. Te llevo a #testimonios.",
+            horario: "Carrera 18 # 42-27, Barrio El Prado. Lun-Vie 5:00 am - 11:00 pm, Sáb-Dom 7:00 am - 9:00 pm. Te llevo a #contacto.",
+            registro: "¡Genial! Te abro el formulario de registro.",
+            login: "Te abro el inicio de sesión."
+        };
+
+        const destinosFitBot = {
+            programas: "#programas",
+            nutricion: "#nutricion",
+            membresias: "#membresias",
+            entrenadores: "#entrenadores",
+            testimonios: "#testimonios",
+            horario: "#contacto",
+            registro: "modalOnboarding",
+            login: "modalLogin"
         };
 
         fitbotBody?.addEventListener("click", (e) => {
@@ -1107,6 +1143,18 @@
             fitbotBody.appendChild(botMsg);
 
             fitbotBody.scrollTop = fitbotBody.scrollHeight;
+
+            const destino = destinosFitBot[opt];
+            if (destino) {
+                setTimeout(() => {
+                    if (destino.startsWith("#")) {
+                        document.querySelector(destino)?.scrollIntoView({ behavior: "smooth" });
+                    } else {
+                        fitbotWindow.classList.remove("open");
+                        new bootstrap.Modal(document.getElementById(destino)).show();
+                    }
+                }, 1200);
+            }
         });
     </script>
 
@@ -1324,4 +1372,4 @@
     </script>
 </body>
 
-</html>
+</html> 
