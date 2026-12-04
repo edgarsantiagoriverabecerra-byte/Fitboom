@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Entrenador - FITBOOM</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #181818;
+            --accent-green: #ADFF2F;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Barra de Navegación Superior */
+        .navbar-fitboom {
+            background-color: var(--bg-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .btn-salir {
+            background: transparent;
+            border: 1px solid #2e2e2e;
+            color: var(--text-main);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-salir:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Cabecera del Usuario y Menú Central */
+        .user-header-container {
+            max-width: 1200px;
+            margin: 10px auto 40px auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .user-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-green);
+            object-fit: cover;
+        }
+
+        .user-text h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .user-text p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .user-text p span {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .nav-pills-custom {
+            display: flex;
+            background-color: var(--card-bg);
+            padding: 6px;
+            border-radius: 30px;
+            border: 1px solid #2e2e2e;
+            gap: 5px;
+        }
+
+        .nav-pill-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 22px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pill-item:hover {
+            color: var(--text-main);
+        }
+
+        .nav-pill-item.active {
+            background-color: var(--accent-green);
+            color: #121212;
+        }
+
+        .settings-btn {
+            background-color: var(--card-bg);
+            border: 1px solid #2e2e2e;
+            color: #d1b3ff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            text-decoration: none;
+        }
+
+        .settings-btn:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Contenedor Principal */
+        .container-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Paneles */
+        .dashboard-box {
+            background-color: var(--card-bg);
+            border: 1px solid #262626;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .box-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 576px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background-color: #121212;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .kpi-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-top: 4px;
+        }
+
+        /* Formulario Asignar Rutina */
+        .input-fitboom {
+            background-color: #121212 !important;
+            border: 1px solid #2a2a2a !important;
+            color: var(--text-main) !important;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .input-fitboom:focus {
+            border-color: var(--accent-green) !important;
+            box-shadow: none !important;
+        }
+
+        .input-fitboom::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-registrar {
+            background-color: var(--accent-green);
+            color: #121212;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            width: 100%;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        .btn-registrar:hover {
+            opacity: 0.9;
+        }
+
+        /* Plantillas Rápidas */
+        .rec-card {
+            background-color: #121212;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            padding: 15px;
+            height: 100%;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .rec-card:hover {
+            border-color: var(--accent-green);
+        }
+
+        .rec-food-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .rec-food-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Tabla de Clientes */
+        .table-fitboom {
+            color: var(--text-main);
+            margin-bottom: 0;
+        }
+
+        .table-fitboom thead th {
+            background-color: #121212;
+            color: var(--text-muted);
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px;
+        }
+
+        .table-fitboom tbody td {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border-bottom: 1px solid #222222;
+            padding: 14px;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        .table-fitboom tbody tr:hover td {
+            background-color: #1e1e1e;
+        }
+
+        .badge-fitboom {
+            background-color: rgba(173, 255, 47, 0.14);
+            color: var(--accent-green);
+            border: 1px solid rgba(173, 255, 47, 0.35);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .btn-accion-sm {
+            background-color: #121212;
+            border: 1px solid #2e2e2e;
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-accion-sm:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Sección Inferior de Rutinas Base */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 40px;
+            margin-bottom: 5px;
+        }
+
+        .section-title span {
+            color: var(--accent-green);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .plan-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+        }
+
+        .plan-img-container {
+            position: relative;
+            height: 170px;
+            overflow: hidden;
+        }
+
+        .plan-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.82);
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-green);
+            color: #121212;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .plan-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .plan-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .plan-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .plan-footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 12px;
+            margin-top: auto;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2px;
+            display: block;
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid #2a2a2a;
+            padding: 25px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer span {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <nav class="navbar-fitboom">
+        <a href="../Home/Index.html" id="btnSalirEntrenador" class="btn-salir">
+            <i class="fa-solid fa-right-from-bracket"></i> Salir
+        </a>
+    </nav>
+
+    <!-- Cabecera del Entrenador y Menú Central -->
+    <div class="user-header-container">
+        <div class="user-profile-info">
+            <img id="entrenadorAvatar"
+                 src="../../images/perfiles/foto predeterminada.jpg"
+                 onerror="this.onerror=null;this.src='../../images/perfiles/foto predeterminada.jpg';"
+                 alt="Avatar Entrenador"
+                 class="user-avatar" />
+            <div class="user-text">
+                <h4 id="entrenadorSaludo">Hola, Entrenador</h4>
+                <p>Adherencia de tus alumnos hoy: <span id="adherenciaPorcentaje">86%</span></p>
+            </div>
+        </div>
+
+        <div class="nav-pills-custom">
+            <a href="Entrenador.html" class="nav-pill-item active">Clientes</a>
+            <a href="#rutinas-base" class="nav-pill-item">Rutinas</a>
+            <a href="../Home/Index.html#entrenadores" class="nav-pill-item">Equipo</a>
+        </div>
+
+        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container-content">
+
+        <!-- Fila Superior: Asignar Rutina, Resumen y Plantillas Rápidas -->
+        <div class="row">
+            <!-- Columna Izquierda: Formulario Asignar Rutina -->
+            <div class="col-lg-6">
+                <div class="dashboard-box">
+                    <div class="box-title">
+                        <span>Asignar rutina</span>
+                    </div>
+                    <form id="formAsignarRutina">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <select id="selectClienteRutina" class="form-control input-fitboom" required>
+                                    <option value="">Selecciona un cliente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" id="tituloRutina" class="form-control input-fitboom"
+                                       placeholder="Nombre de la rutina" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="number" id="diasSemana" class="form-control input-fitboom"
+                                       placeholder="Días por semana (ej. 4)" min="1" max="7" required>
+                            </div>
+                            <div class="col-md-6">
+                                <select id="enfoqueRutina" class="form-control input-fitboom">
+                                    <option value="Hipertrofia">Hipertrofia</option>
+                                    <option value="Definición">Definición</option>
+                                    <option value="Fuerza">Fuerza</option>
+                                    <option value="Resistencia">Resistencia</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea id="notasRutina" rows="2" class="form-control input-fitboom"
+                                  placeholder="Notas o indicaciones para el cliente"></textarea>
+                        <div id="rutinaFeedback" class="small mb-2 d-none" style="color: var(--accent-green);"></div>
+                        <button type="submit" id="btnAsignarRutina" class="btn-registrar">+ ASIGNAR RUTINA</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Resumen y Plantillas Rápidas -->
+            <div class="col-lg-6">
+                <div class="dashboard-box">
+                    <div class="box-title">
+                        <span>Resumen del día</span>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Clientes</div>
+                            <div class="kpi-value" id="kpiTotalClientes">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Rutinas activas</div>
+                            <div class="kpi-value" id="kpiRutinasActivas">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Sesiones hoy</div>
+                            <div class="kpi-value" id="kpiSesionesHoy">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-title">
+                        <span><i class="fa-solid fa-bolt" style="color: var(--accent-green);"></i> Plantillas Rápidas</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="rec-card" data-titulo="Torso / Pierna Hipertrofia" data-dias="4" data-enfoque="Hipertrofia">
+                                <div class="rec-food-title"><i class="fa-solid fa-dumbbell me-1" style="color:#d1b3ff;"></i> Torso / Pierna</div>
+                                <div class="rec-food-sub">4 días • Hipertrofia</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rec-card" data-titulo="Full Body Quema Grasa" data-dias="3" data-enfoque="Definición">
+                                <div class="rec-food-title"><i class="fa-solid fa-fire me-1" style="color:var(--accent-green);"></i> Full Body Metabólico</div>
+                                <div class="rec-food-sub">3 días • Definición</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rec-card" data-titulo="Push / Pull / Legs" data-dias="6" data-enfoque="Hipertrofia">
+                                <div class="rec-food-title"><i class="fa-solid fa-layer-group me-1" style="color:var(--accent-green);"></i> Push / Pull / Legs</div>
+                                <div class="rec-food-sub">6 días • Volumen</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rec-card" data-titulo="Fuerza Base Compuestos" data-dias="4" data-enfoque="Fuerza">
+                                <div class="rec-food-title"><i class="fa-solid fa-medal me-1" style="color:#d1b3ff;"></i> Fuerza Base</div>
+                                <div class="rec-food-sub">4 días • Fuerza</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Clientes Asignados -->
+        <div class="dashboard-box">
+            <div class="box-title">
+                <span>Clientes asignados</span>
+                <input type="search" id="buscarCliente" class="form-control input-fitboom mb-0"
+                       style="max-width: 260px; padding: 8px 14px;" placeholder="Buscar cliente...">
+            </div>
+            <div class="table-responsive">
+                <table class="table table-fitboom">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Objetivo</th>
+                            <th>Rutina actual</th>
+                            <th>Progreso</th>
+                            <th class="text-end">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientesEntrenador">
+                        <tr>
+                            <td colspan="5" class="text-center" style="color: var(--text-muted);">
+                                Esperando datos desde EntrenadorController.js...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sección Inferior: Rutinas Base -->
+        <div id="rutinas-base">
+            <h2 class="section-title">Rutinas <span>base</span></h2>
+            <p class="section-subtitle">Programas listos para asignar rápidamente a tus clientes</p>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="plan-card">
+                        <div class="plan-img-container">
+                            <span class="badge-tag">Fuerza</span>
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Fuerza e Hipertrofia">
+                        </div>
+                        <div class="plan-body">
+                            <h5 class="plan-title">Fuerza e Hipertrofia</h5>
+                            <p class="plan-desc">Enfoque en ejercicios básicos compuestos y sobrecarga progresiva controlada.</p>
+                            <div class="plan-footer">
+                                <div>
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <span class="stat-value">4 días/sem</span>
+                                </div>
+                                <div class="text-end">
+                                    <span class="stat-label">NIVEL</span>
+                                    <span class="stat-value">Intermedio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="plan-card">
+                        <div class="plan-img-container">
+                            <span class="badge-tag">Cardio</span>
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Acondicionamiento HIIT">
+                        </div>
+                        <div class="plan-body">
+                            <h5 class="plan-title">Acondicionamiento HIIT</h5>
+                            <p class="plan-desc">Circuitos de alta intensidad para mejorar resistencia cardiovascular y gasto calórico.</p>
+                            <div class="plan-footer">
+                                <div>
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <span class="stat-value">3 días/sem</span>
+                                </div>
+                                <div class="text-end">
+                                    <span class="stat-label">NIVEL</span>
+                                    <span class="stat-value">Todos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="plan-card">
+                        <div class="plan-img-container">
+                            <span class="badge-tag">Adaptación</span>
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Inicio Seguro">
+                        </div>
+                        <div class="plan-body">
+                            <h5 class="plan-title">Inicio Seguro</h5>
+                            <p class="plan-desc">Técnica postural, movilidad articular y adaptación neuromuscular para nuevos socios.</p>
+                            <div class="plan-footer">
+                                <div>
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <span class="stat-value">3 días/sem</span>
+                                </div>
+                                <div class="text-end">
+                                    <span class="stat-label">NIVEL</span>
+                                    <span class="stat-value">Principiante</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 - <span>FITBOOM</span> - Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../Controllers/EntrenadorController.js"></script>
+</body>
+</html>
