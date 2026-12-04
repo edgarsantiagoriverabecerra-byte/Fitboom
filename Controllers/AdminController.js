@@ -1,3 +1,5 @@
+import { solicitudesController } from "./SolicitudesController.js";
+
 const API_BASE = new URL("./AdminController.php", import.meta.url).href;
 
 export class AdminController {
@@ -230,6 +232,39 @@ export class AdminController {
         message: "Error de conexión al guardar el perfil.",
       };
     }
+  }
+
+  // GESTIÓN DE SOLICITUDES Y NOTIFICACIONES
+  async obtenerSolicitudes(filtros = {}) {
+    return solicitudesController.listarSolicitudes(filtros);
+  }
+
+  async obtenerNotificaciones() {
+    return solicitudesController.obtenerNotificaciones();
+  }
+
+  async marcarNotificacionLeida(opciones = {}) {
+    return solicitudesController.marcarNotificacionLeida(opciones);
+  }
+
+  async gestionarSolicitud(datos = {}) {
+    return solicitudesController.gestionarSolicitud(datos);
+  }
+
+  async listarEntrenadores() {
+    return solicitudesController.listarEntrenadores();
+  }
+
+  async obtenerResumen() {
+    return solicitudesController.obtenerResumenAdmin();
+  }
+
+  async listarUsuariosAdmin() {
+    return solicitudesController.listarUsuariosAdmin();
+  }
+
+  async obtenerControlProfesionales() {
+    return solicitudesController.obtenerControlProfesionales();
   }
 }
 

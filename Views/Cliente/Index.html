@@ -164,7 +164,7 @@
             width: 130px;
             height: 130px;
             border-radius: 50%;
-            background: conic-gradient(var(--accent-green) 0% 79%, #262626 79% 100%);
+            background: conic-gradient(var(--accent-green) 0% var(--progress, 0%), #262626 var(--progress, 0%) 100%);
             margin: 0 auto 15px auto;
         }
 
@@ -505,14 +505,14 @@
                 alt="Avatar" class="user-avatar" />
             <div class="user-text">
                 <h4 id="clienteSaludo">Hola, Cliente</h4>
-                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">79%</span></p>
+                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">0%</span></p>
             </div>
         </div>
 
         <div class="nav-pills-custom">
-            <a href="NutricionU.html" class="nav-pill-item active">Nutrición</a>
+            <a href="Index.html" class="nav-pill-item active">Nutrición</a>
             <a href="Rutinas.html" class="nav-pill-item">Rutinas</a>
-            <a href="../Home/Index.html#testimonios" class="nav-pill-item">Comunidad</a>
+            <a href="Comunidad.html" class="nav-pill-item">Comunidad</a>
         </div>
 
         <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
@@ -523,6 +523,95 @@
     <!-- Contenido Principal -->
     <div class="container-content">
 
+        <!-- Notificaciones recibidas para el Cliente -->
+        <div id="clienteNotifContainer" class="d-none mb-4">
+            <div class="dashboard-box mb-0" style="border-color: var(--accent-green);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="fw-bold" style="color: var(--accent-green);">
+                        <i class="fa-solid fa-bell me-2"></i>Notificaciones de tu Equipo FITBOOM
+                    </div>
+                    <button type="button" id="btnMarcarNotifsCliente" class="btn btn-sm btn-outline-light" style="font-size: 0.78rem;">
+                        Marcar leídas
+                    </button>
+                </div>
+                <div id="clienteNotifLista" class="d-flex flex-column gap-2"></div>
+            </div>
+        </div>
+
+        <!-- Plan Nutricional Recetado por el Nutricionista -->
+        <div id="planRecetadoSection" class="d-none mb-4">
+            <div class="dashboard-box mb-0" style="border: 1px solid var(--accent-green); background: linear-gradient(135deg, #181818 0%, #1c2414 100%);">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <span class="badge" style="background-color: var(--accent-green); color: #121212; font-weight: 800;">
+                            <i class="fa-solid fa-notes-medical me-1"></i>PLAN RECETADO POR NUTRICIONISTA
+                        </span>
+                        <h3 id="recetadoNombrePlan" class="fw-bold mt-2 mb-1"></h3>
+                        <p class="mb-0 small" style="color: var(--text-muted);">
+                            Recetado por <strong id="recetadoNutricionista" class="text-white"></strong>
+                            · Objetivo: <span id="recetadoObjetivo" class="text-white"></span>
+                        </p>
+                    </div>
+                    <button type="button" id="btnAplicarPlanRecetado" class="btn btn-sm fw-bold px-3 py-2"
+                        style="background-color: var(--accent-green); color: #121212; border-radius: 10px;">
+                        <i class="fa-solid fa-check me-1"></i>Aplicar Metas a mi Panel
+                    </button>
+                </div>
+
+                <div class="row g-2 mb-3 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="p-2 rounded" style="background:#121212; border:1px solid #2a2a2a;">
+                            <div class="small" style="color:var(--text-muted);">Calorías</div>
+                            <div id="recetadoCalorias" class="fw-bold" style="color:var(--accent-green);"></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2 rounded" style="background:#121212; border:1px solid #2a2a2a;">
+                            <div class="small" style="color:var(--text-muted);">Proteínas</div>
+                            <div id="recetadoProteinas" class="fw-bold text-white"></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2 rounded" style="background:#121212; border:1px solid #2a2a2a;">
+                            <div class="small" style="color:var(--text-muted);">Carbohidratos</div>
+                            <div id="recetadoCarbos" class="fw-bold text-white"></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2 rounded" style="background:#121212; border:1px solid #2a2a2a;">
+                            <div class="small" style="color:var(--text-muted);">Grasas</div>
+                            <div id="recetadoGrasas" class="fw-bold text-white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recetadoComidasGrid" class="row g-2 mb-2"></div>
+                <div id="recetadoRecomendaciones" class="small mt-2 p-2 rounded d-none" style="background:#121212; border-left:3px solid var(--accent-green); color:#e4e4e7;"></div>
+            </div>
+        </div>
+
+        <!-- Plan de Entrenamiento Recetado por el Entrenador -->
+        <div id="planEntrenoRecetadoSection" class="d-none mb-4">
+            <div class="dashboard-box mb-0" style="border: 1px solid #38bdf8; background: linear-gradient(135deg, #181818 0%, #101e26 100%);">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                        <span class="badge" style="background-color: #38bdf8; color: #09090b; font-weight: 800;">
+                            <i class="fa-solid fa-dumbbell me-1"></i>PLAN DE ENTRENAMIENTO RECETADO
+                        </span>
+                        <span id="entrenoAdaptadoBadge" class="badge bg-warning text-dark ms-2 d-none">Adaptado por condición física</span>
+                        <h3 id="recetadoEntrenoNombre" class="fw-bold mt-2 mb-1"></h3>
+                        <p class="mb-0 small" style="color: var(--text-muted);">
+                            Recetado por <strong id="recetadoEntrenoCoach" class="text-white"></strong>
+                            · <span id="recetadoEntrenoMeta" class="text-white"></span>
+                        </p>
+                    </div>
+                </div>
+                <p id="recetadoEntrenoObjetivo" class="small text-light mb-2"></p>
+                <div id="recetadoEntrenoRutina" class="small p-3 rounded mb-2" style="background:#121212; border:1px solid #2a2a2a; white-space:pre-line; color:#f4f4f5;"></div>
+                <div id="recetadoEntrenoAdaptaciones" class="small p-2 rounded d-none" style="background:#121212; border-left:3px solid #facc15; color:#fde047; white-space:pre-line;"></div>
+            </div>
+        </div>
+
         <!-- Fila Superior: Panel de Macros y Recomendaciones Inteligentes -->
         <div class="row">
             <!-- Columna Izquierda: Calorías y Macros del día -->
@@ -532,7 +621,7 @@
                         <div class="col-sm-5 text-center mb-3 mb-sm-0">
                             <div class="cal-circle-container">
                                 <div class="cal-circle-inner">
-                                    <span class="cal-number" id="calActuales">1,842</span>
+                                    <span class="cal-number" id="calActuales">0</span>
                                     <span class="cal-sub" id="calMeta">de 2,300 kcal</span>
                                 </div>
                             </div>
@@ -541,18 +630,18 @@
                             <div class="macros-title">Macros del día</div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">118 / 140 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 84%;"></div></div>
+                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">0 / 140 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="macro-row">
-                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">186 / 260 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 71%;"></div></div>
+                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">0 / 260 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 0%;"></div></div>
                             </div>
 
                             <div class="macro-row mb-0">
-                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">54 / 72 g</span></div>
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 75%;"></div></div>
+                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">0 / 72 g</span></div>
+                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
@@ -628,19 +717,19 @@
                 <div class="dashboard-box">
                     <div class="hydration-header">
                         <h4 class="hydration-title">Hidratación</h4>
-                        <span class="hydration-counter" id="hydrationCounter">4 / 8 vasos</span>
+                        <span class="hydration-counter" id="hydrationCounter">0 / 8 vasos</span>
                     </div>
                     <div class="water-drops" id="waterDrops">
-                        <div class="drop-item" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="drop-item inactive" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="5"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="6"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="7"><i class="fa-solid fa-droplet"></i></div>
                         <div class="drop-item inactive" role="button" data-vaso="8"><i class="fa-solid fa-droplet"></i></div>
                     </div>
-                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>4 vasos</span> para la meta diaria.</p>
+                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>8 vasos</span> para la meta diaria.</p>
                 </div>
             </div>
         </div>
@@ -686,6 +775,11 @@
 
             <div class="col-md-4">
                 <div class="nutrition-card" role="button" data-plan="Enfoque Cetogénico KETO" data-cal="2100" data-prot="130">
+                    <div class="nutrition-img-container">
+                        <span class="badge-tag">DIETA</span>
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600" alt="Enfoque Cetogénico KETO">
+                    </div>
+                    <div class="nutrition-body">
                         <h3 class="nutrition-title">Enfoque Cetogénico KETO</h3>
                         <p class="nutrition-desc">Alto contenido de grasas saludables y bajo en carbohidratos para potenciar la flexibilidad metabólica.</p>
                         <div class="nutrition-footer">
@@ -712,6 +806,7 @@
     <!-- Sincronización con el cliente que inició sesión -->
     <script type="module">
         import { accountController } from "../../Controllers/AccountController.js?v=4";
+        import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1";
 
         const saludoEl = document.getElementById("clienteSaludo");
         const avatarEl = document.getElementById("clienteAvatar");
@@ -741,7 +836,112 @@
             }
         }
 
-        sincronizarCliente().then(() => cargarEstadoDashboard());
+        sincronizarCliente().then(() => {
+            cargarEstadoDashboard();
+            cargarPlanYNotificacionesCliente();
+        });
+
+        let planRecetadoActual = null;
+
+        function escaparHtmlCliente(str = "") {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        async function cargarPlanYNotificacionesCliente() {
+            const res = await solicitudesController.obtenerMiPlanNutricional();
+            if (!res.ok) return;
+
+            // Mostrar notificaciones no leídas o recientes del cliente
+            const notifs = (res.notificaciones || []).filter((n) => Number(n.leida) === 0);
+            const notifContainer = document.getElementById("clienteNotifContainer");
+            const notifLista = document.getElementById("clienteNotifLista");
+            if (notifs.length > 0 && notifContainer && notifLista) {
+                notifContainer.classList.remove("d-none");
+                notifLista.innerHTML = notifs.map((n) => `
+                    <div class="p-2 rounded" style="background:#121212; border-left:3px solid var(--accent-green);">
+                        <div class="fw-semibold small text-white">${escaparHtmlCliente(n.titulo)}</div>
+                        <div class="small" style="color:var(--text-muted);">${escaparHtmlCliente(n.mensaje)}</div>
+                    </div>
+                `).join("");
+            } else if (notifContainer) {
+                notifContainer.classList.add("d-none");
+            }
+
+            // Mostrar Plan Nutricional Recetado si existe
+            const plan = res.plan;
+            const planSection = document.getElementById("planRecetadoSection");
+            if (plan && planSection) {
+                planRecetadoActual = plan;
+                planSection.classList.remove("d-none");
+                document.getElementById("recetadoNombrePlan").textContent = plan.nombrePlan || "Plan Personalizado";
+                document.getElementById("recetadoNutricionista").textContent = plan.nombreNutricionista || "Nutricionista FITBOOM";
+                document.getElementById("recetadoObjetivo").textContent = plan.objetivo || "";
+                document.getElementById("recetadoCalorias").textContent = `${Number(plan.caloriasDiarias || 2000).toLocaleString("es-CO")} kcal`;
+                document.getElementById("recetadoProteinas").textContent = `${plan.proteinasG || 140} g`;
+                document.getElementById("recetadoCarbos").textContent = `${plan.carbohidratosG || 220} g`;
+                document.getElementById("recetadoGrasas").textContent = `${plan.grasasG || 65} g`;
+
+                const comidas = [
+                    { titulo: "Desayuno", valor: plan.desayuno },
+                    { titulo: "Almuerzo", valor: plan.almuerzo },
+                    { titulo: "Merienda", valor: plan.merienda },
+                    { titulo: "Cena", valor: plan.cena },
+                ].filter((c) => c.valor);
+
+                document.getElementById("recetadoComidasGrid").innerHTML = comidas.map((c) => `
+                    <div class="col-md-6">
+                        <div class="p-2 rounded h-100" style="background:#121212; border:1px solid #2a2a2a;">
+                            <div class="small fw-bold" style="color:var(--accent-green);">${c.titulo}</div>
+                            <div class="small text-white">${escaparHtmlCliente(c.valor)}</div>
+                        </div>
+                    </div>
+                `).join("");
+
+                const recBox = document.getElementById("recetadoRecomendaciones");
+                if (plan.recomendaciones) {
+                    recBox.innerHTML = `<strong>Recomendaciones:</strong> ${escaparHtmlCliente(plan.recomendaciones)}`;
+                    recBox.classList.remove("d-none");
+                }
+            }
+
+            // Mostrar Plan de Entrenamiento Recetado si existe
+            const planEnt = res.planEntrenamiento;
+            const entSection = document.getElementById("planEntrenoRecetadoSection");
+            if (planEnt && entSection) {
+                entSection.classList.remove("d-none");
+                document.getElementById("recetadoEntrenoNombre").textContent = planEnt.planBase || "Plan de Entrenamiento";
+                document.getElementById("recetadoEntrenoCoach").textContent = planEnt.nombreEntrenador || "Entrenador FITBOOM";
+                document.getElementById("recetadoEntrenoMeta").textContent =
+                    `${planEnt.diasSemana} días/sem · ${planEnt.duracionSesionMin} min · ${planEnt.duracionSemanas} semanas (${planEnt.nivel})`;
+                document.getElementById("recetadoEntrenoObjetivo").textContent = `Objetivo: ${planEnt.objetivo || ""}`;
+                document.getElementById("recetadoEntrenoRutina").textContent = planEnt.rutinaDetalle || "";
+                document.getElementById("entrenoAdaptadoBadge")?.classList.toggle("d-none", Number(planEnt.planModificado) !== 1);
+                const adaptBox = document.getElementById("recetadoEntrenoAdaptaciones");
+                if (planEnt.adaptacionesMedicas && adaptBox) {
+                    adaptBox.textContent = `Adaptaciones médicas/físicas:\n${planEnt.adaptacionesMedicas}`;
+                    adaptBox.classList.remove("d-none");
+                }
+            }
+        }
+
+        document.getElementById("btnMarcarNotifsCliente")?.addEventListener("click", async () => {
+            await solicitudesController.marcarNotificacionLeida({ todas: true });
+            document.getElementById("clienteNotifContainer")?.classList.add("d-none");
+        });
+
+        document.getElementById("btnAplicarPlanRecetado")?.addEventListener("click", () => {
+            if (!planRecetadoActual) return;
+            estado.calMeta = Number(planRecetadoActual.caloriasDiarias) || estado.calMeta;
+            estado.protMeta = Number(planRecetadoActual.proteinasG) || estado.protMeta;
+            estado.carbMeta = Number(planRecetadoActual.carbohidratosG) || estado.carbMeta;
+            estado.grasaMeta = Number(planRecetadoActual.grasasG) || estado.grasaMeta;
+            guardarEstadoDashboard();
+            renderizarDashboard();
+            mostrarFeedbackComida(`Metas actualizadas con tu plan recetado: ${planRecetadoActual.nombrePlan} (${estado.calMeta} kcal).`);
+        });
 
         btnSalir?.addEventListener("click", async (e) => {
             e.preventDefault();
@@ -751,21 +951,21 @@
 
         // Estado interactivo por usuario (calorías, macros, hidratación y plan)
         const estadoDefault = {
-            calActuales: 1842,
+            calActuales: 0,
             calMeta: 2300,
-            protActual: 118,
+            protActual: 0,
             protMeta: 140,
-            carbActual: 186,
+            carbActual: 0,
             carbMeta: 260,
-            grasaActual: 54,
+            grasaActual: 0,
             grasaMeta: 72,
-            vasos: 4,
+            vasos: 0,
         };
         let estado = { ...estadoDefault };
 
         function claveEstadoUsuario() {
             const uid = sessionStorage.getItem("UsuarioId") || "default";
-            return `fitboom_cliente_panel_${uid}`;
+            return `fitboom_cliente_panel_v2_${uid}`;
         }
 
         function guardarEstadoDashboard() {
@@ -777,6 +977,7 @@
             document.getElementById("progresoPorcentaje").textContent = `${pct}%`;
             document.getElementById("calActuales").textContent = estado.calActuales.toLocaleString("es-CO");
             document.getElementById("calMeta").textContent = `de ${estado.calMeta.toLocaleString("es-CO")} kcal`;
+            document.querySelector(".cal-circle-container").style.setProperty("--progress", `${pct}%`);
 
             const pctProt = Math.min(100, Math.round((estado.protActual / Math.max(1, estado.protMeta)) * 100));
             const pctCarb = Math.min(100, Math.round((estado.carbActual / Math.max(1, estado.carbMeta)) * 100));
@@ -802,6 +1003,8 @@
 
         function cargarEstadoDashboard() {
             try {
+                const uid = sessionStorage.getItem("UsuarioId") || "default";
+                localStorage.removeItem(`fitboom_cliente_panel_${uid}`);
                 const guardado = localStorage.getItem(claveEstadoUsuario());
                 if (guardado) {
                     estado = { ...estadoDefault, ...JSON.parse(guardado) };

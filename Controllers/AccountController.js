@@ -60,6 +60,9 @@ export class AccountController {
     const direccion = (payload.direccion ?? "").trim();
     const objetivo = (payload.objetivo ?? "").trim();
     const plan = (payload.plan ?? "").trim();
+    const programa = (payload.programa ?? "").trim();
+    const mensaje = (payload.mensaje ?? "").trim();
+    const origen = (payload.origen ?? "registro").trim();
 
     if (!nombre || !correo || !password) {
       return {
@@ -93,6 +96,9 @@ export class AccountController {
           direccion,
           objetivo,
           plan,
+          programa,
+          mensaje,
+          origen,
         }),
       });
 
@@ -220,10 +226,20 @@ export class AccountController {
       const perfil = {
         id: data.perfil.id,
         nombre: data.perfil.nombre || "Usuario",
+        nombres: data.perfil.nombres || "",
+        apellidos: data.perfil.apellidos || "",
         correo: data.perfil.correo || "",
         rol: data.perfil.rol || "Cliente",
+        documento: data.perfil.documento || "",
+        fechaNacimiento: data.perfil.fechaNacimiento || "",
+        genero: data.perfil.genero || "",
+        ciudad: data.perfil.ciudad || "",
+        direccion: data.perfil.direccion || "",
+        telefono: data.perfil.telefono || "",
         fotoRuta: data.perfil.fotoRuta || FOTO_POR_DEFECTO,
+        tieneFotoPersonalizada: Boolean(data.perfil.fotoRuta),
         restriccionesAlimenticias: data.perfil.restriccionesAlimenticias || "",
+        restriccionesFisicas: data.perfil.restriccionesFisicas || "",
       };
 
       return { ok: true, perfil };
@@ -236,11 +252,43 @@ export class AccountController {
     }
   }
 
-  // EDITAR PERFIL + SUBIR FOTO (POST)
-  async actualizarPerfil({ nombre, restriccionesAlimenticias, fotoArchivo }) {
+  // EDITAR PERFIL + SUBIR / QUITAR FOTO (POST)
+  async actualizarPerfil({
+    nombre,
+    nombres,
+    apellidos,
+    documento,
+    fechaNacimiento,
+    genero,
+    ciudad,
+    direccion,
+    telefono,
+    correo,
+    restriccionesAlimenticias,
+    restriccionesFisicas,
+    fotoArchivo,
+    quitarFoto = false,
+  }) {
     const formData = new FormData();
-    formData.append("nombre", (nombre ?? "").trim());
-    formData.append("restriccionesAlimenticias", restriccionesAlimenticias ?? "");
+    if (nombre !== undefined) formData.append("nombre", (nombre ?? "").trim());
+    if (nombres !== undefined) formData.append("nombres", (nombres ?? "").trim());
+    if (apellidos !== undefined) formData.append("apellidos", (apellidos ?? "").trim());
+    if (documento !== undefined) formData.append("documento", (documento ?? "").trim());
+    if (fechaNacimiento !== undefined) formData.append("fechaNacimiento", (fechaNacimiento ?? "").trim());
+    if (genero !== undefined) formData.append("genero", (genero ?? "").trim());
+    if (ciudad !== undefined) formData.append("ciudad", (ciudad ?? "").trim());
+    if (direccion !== undefined) formData.append("direccion", (direccion ?? "").trim());
+    if (telefono !== undefined) formData.append("telefono", (telefono ?? "").trim());
+    if (correo !== undefined) formData.append("correo", (correo ?? "").trim());
+    if (restriccionesAlimenticias !== undefined) {
+      formData.append("restriccionesAlimenticias", restriccionesAlimenticias ?? "");
+    }
+    if (restriccionesFisicas !== undefined) {
+      formData.append("restriccionesFisicas", restriccionesFisicas ?? "");
+    }
+    if (quitarFoto) {
+      formData.append("quitarFoto", "1");
+    }
 
     if (fotoArchivo && fotoArchivo.size > 0) {
       formData.append("fotoArchivo", fotoArchivo);
@@ -250,7 +298,7 @@ export class AccountController {
       const response = await fetch(`${this.apiUrl}?action=perfil`, {
         method: "POST",
         credentials: "include",
-        body: formData, // No poner Content-Type manual con FormData
+        body: formData,
       });
 
       const data = await response.json();
@@ -262,17 +310,22 @@ export class AccountController {
         };
       }
 
-      const nombreActualizado = nombre?.trim() || "Usuario";
+      const nombreActualizado =
+        `${(nombres ?? "").trim()} ${(apellidos ?? "").trim()}`.trim() ||
+        nombre?.trim() ||
+        "Usuario";
       sessionStorage.setItem("UsuarioNombre", nombreActualizado);
 
-      if (data.fotoRuta) {
+      if (quitarFoto) {
+        sessionStorage.setItem("UsuarioFoto", FOTO_POR_DEFECTO);
+      } else if (data.fotoRuta) {
         sessionStorage.setItem("UsuarioFoto", data.fotoRuta);
       }
 
       return {
         ok: true,
-        fotoRuta: data.fotoRuta,
-        message: data.message || "Perfil actualizado correctamente.",
+        fotoRuta: data.fotoRuta || FOTO_POR_DEFECTO,
+        message: data.message || "Datos personales actualizados correctamente.",
       };
     } catch (error) {
       return {

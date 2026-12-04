@@ -3,16 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil</title>
-    <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Mi Perfil - FITBOOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .chip-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #12151c;
+            border: 1px solid #3a4252;
+            color: #e4e4e7;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .chip-check input {
+            accent-color: #ADFF2F;
+            cursor: pointer;
+        }
+        .chip-check:has(input:checked) {
+            background-color: rgba(173, 255, 47, 0.15);
+            border-color: #ADFF2F;
+            color: #ADFF2F;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body class="bg-black">
 
-    <div class="container py-4" style="color: #ffffff; max-width: 900px;">
+    <div class="container py-4" style="color: #ffffff; max-width: 940px;">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="mb-0" style="color: #ADFF2F; font-weight: bold;">Mi Perfil</h2>
-            <a href="../Cliente/Index.html" id="btnVolverPanel" class="btn btn-outline-light btn-sm">Volver al Panel</a>
+            <a href="../Cliente/Index.html" id="btnVolverPanel" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Volver al Panel
+            </a>
         </div>
 
         <!-- Alerta de Éxito -->
@@ -31,7 +64,7 @@
             <div class="row g-4">
                 <!-- Columna Izquierda: Foto de Perfil -->
                 <div class="col-md-4">
-                    <div class="card p-3 text-center text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
+                    <div class="card p-3 text-center text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;">
                         <div class="mb-3 d-flex justify-content-center">
                             <img id="previewFoto" src="../../Models/Usuario.php?action=fotoDefault"
                                  onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
@@ -46,7 +79,7 @@
 
                 <!-- Columna Derecha: Información de Perfil -->
                 <div class="col-md-8">
-                    <div class="card p-4 text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 8px;">
+                    <div class="card p-4 text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;">
                         <div class="mb-3">
                             <label class="form-label fw-bold text-white">Nombre Completo</label>
                             <input type="text" id="inputNombre" class="form-control bg-secondary text-white border-0 py-2" name="Nombre" required />
@@ -62,9 +95,42 @@
                             <input type="text" id="inputRol" class="form-control bg-secondary text-white border-0 py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" />
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label fw-bold text-white">Restricciones Alimenticias</label>
-                            <textarea id="inputRestricciones" class="form-control bg-secondary text-white border-0" name="RestriccionesAlimenticias" rows="3" placeholder="Ej. Intolerante a la lactosa, vegetariano, alergia a frutos secos..."></textarea>
+                        <!-- EXCLUSIVO PARA CLIENTES / USUARIOS (oculto para Entrenador, Nutricionista y Administrador) -->
+                        <div id="bloqueRestriccionesCliente" class="d-none">
+                            <hr class="border-secondary my-3">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-white d-block mb-2">
+                                    <i class="bi bi-heart-pulse text-warning me-1"></i>Restricciones Alimenticias
+                                </label>
+                                <p class="small text-secondary mb-2">Selecciona las restricciones comunes que aplican a ti para que tu nutricionista adapte tu plan:</p>
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsAlimenticias">
+                                    <label class="chip-check"><input type="checkbox" value="Lácteos"> Lácteos</label>
+                                    <label class="chip-check"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label>
+                                    <label class="chip-check"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label>
+                                    <label class="chip-check"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label>
+                                    <label class="chip-check"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label>
+                                    <label class="chip-check"><input type="checkbox" value="Huevo"> Huevo</label>
+                                    <label class="chip-check"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label>
+                                    <label class="chip-check"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label>
+                                </div>
+                                <input type="text" id="inputOtrasAlimenticias" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otras restricciones alimenticias (opcional)..." />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-white d-block mb-2">
+                                    <i class="bi bi-bandaid text-info me-1"></i>Condiciones Médicas / Restricciones Físicas
+                                </label>
+                                <p class="small text-secondary mb-2">Indica si tienes alguna lesión o condición física para que tu entrenador adapte tus rutinas:</p>
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsFisicas">
+                                    <label class="chip-check"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label>
+                                    <label class="chip-check"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label>
+                                    <label class="chip-check"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label>
+                                    <label class="chip-check"><input type="checkbox" value="Hipertensión"> Hipertensión</label>
+                                    <label class="chip-check"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label>
+                                    <label class="chip-check"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label>
+                                </div>
+                                <input type="text" id="inputOtrasFisicas" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otra condición médica o lesión (opcional)..." />
+                            </div>
                         </div>
 
                         <div class="mt-2">
@@ -78,30 +144,25 @@
         </form>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Script para la vista previa de la imagen -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function mostrarVistaPrevia(input) {
             if (input.files && input.files[0]) {
                 var reader = new FileReader();
                 reader.onload = function (e) {
                     document.getElementById('previewFoto').src = e.target.result;
-                }
+                };
                 reader.readAsDataURL(input.files[0]);
             }
         }
     </script>
 
-    <!-- Conexión del perfil con la base de datos -->
     <script type="module">
-        import { accountController } from "../../Controllers/AccountController.js?v=4";
+        import { accountController } from "../../Controllers/AccountController.js?v=5";
 
         const inputNombre = document.getElementById("inputNombre");
         const inputCorreo = document.getElementById("inputCorreo");
         const inputRol = document.getElementById("inputRol");
-        const inputRestricciones = document.getElementById("inputRestricciones");
         const inputFoto = document.getElementById("inputFoto");
         const previewFoto = document.getElementById("previewFoto");
         const btnVolver = document.getElementById("btnVolverPanel");
@@ -109,24 +170,73 @@
         const textoExito = document.getElementById("textoMensajeExito");
         const alertaError = document.getElementById("alertaError");
         const textoError = document.getElementById("textoMensajeError");
+        const bloqueRestricciones = document.getElementById("bloqueRestriccionesCliente");
+        const inputOtrasAlimenticias = document.getElementById("inputOtrasAlimenticias");
+        const inputOtrasFisicas = document.getElementById("inputOtrasFisicas");
+
+        let esClienteActual = false;
+
+        function aplicarRestriccionesGuardadas(texto, containerSelector, inputOtros) {
+            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const checkboxes = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]`));
+            const valoresConocidos = new Set(checkboxes.map((cb) => cb.value.toLowerCase()));
+            const sobrantes = [];
+
+            partes.forEach((p) => {
+                const match = checkboxes.find((cb) => cb.value.toLowerCase() === p.toLowerCase());
+                if (match) {
+                    match.checked = true;
+                } else if (!valoresConocidos.has(p.toLowerCase())) {
+                    sobrantes.push(p);
+                }
+            });
+            if (inputOtros) {
+                inputOtros.value = sobrantes.join(", ");
+            }
+        }
+
+        function recolectarRestricciones(containerSelector, inputOtros) {
+            const seleccionadas = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]:checked`))
+                .map((cb) => cb.value);
+            const extras = (inputOtros?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+            return [...seleccionadas, ...extras].join(", ");
+        }
 
         async function cargarPerfil() {
             const res = await accountController.obtenerPerfil();
             if (!res.ok || !res.perfil) {
-                window.location.href = "../Home/Index.html";
+                window.location.href = "../Home/Index.html?login=1";
                 return;
             }
 
             inputNombre.value = res.perfil.nombre || "";
             inputCorreo.value = res.perfil.correo || "";
             inputRol.value = res.perfil.rol || "Cliente";
-            inputRestricciones.value = res.perfil.restriccionesAlimenticias || "";
+
+            const rolLower = String(res.perfil.rol || "").toLowerCase().trim();
+            esClienteActual = rolLower === "cliente" || rolLower === "usuario" || rolLower === "";
+
+            if (esClienteActual) {
+                bloqueRestricciones?.classList.remove("d-none");
+                aplicarRestriccionesGuardadas(res.perfil.restriccionesAlimenticias, "#chipsAlimenticias", inputOtrasAlimenticias);
+                aplicarRestriccionesGuardadas(res.perfil.restriccionesFisicas, "#chipsFisicas", inputOtrasFisicas);
+            } else {
+                bloqueRestricciones?.classList.add("d-none");
+            }
 
             if (res.perfil.fotoRuta) {
                 previewFoto.src = res.perfil.fotoRuta;
             }
-            if (btnVolver && String(res.perfil.rol).toLowerCase().includes("admin")) {
-                btnVolver.href = "../Admin/Index.html";
+            if (btnVolver) {
+                if (rolLower.includes("admin")) {
+                    btnVolver.href = "../Admin/Index.html";
+                } else if (rolLower.includes("entrenador")) {
+                    btnVolver.href = "../Entrenador/Index.html";
+                } else if (rolLower.includes("nutricion")) {
+                    btnVolver.href = "../Nutricionista/Index.html";
+                } else {
+                    btnVolver.href = "../Cliente/Index.html";
+                }
             }
         }
 
@@ -137,11 +247,17 @@
             alertaExito.style.display = "none";
             alertaError.style.display = "none";
 
-            const res = await accountController.actualizarPerfil({
+            const payload = {
                 nombre: inputNombre.value,
-                restriccionesAlimenticias: inputRestricciones.value,
                 fotoArchivo: inputFoto.files?.[0] || null,
-            });
+            };
+
+            if (esClienteActual) {
+                payload.restriccionesAlimenticias = recolectarRestricciones("#chipsAlimenticias", inputOtrasAlimenticias);
+                payload.restriccionesFisicas = recolectarRestricciones("#chipsFisicas", inputOtrasFisicas);
+            }
+
+            const res = await accountController.actualizarPerfil(payload);
 
             if (!res.ok) {
                 textoError.textContent = res.message || "No se pudo actualizar el perfil.";

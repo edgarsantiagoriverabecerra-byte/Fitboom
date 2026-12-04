@@ -3,278 +3,1246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - FITBOOM Admin</title>
-    <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Panel Administrador - FITBOOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        .text-neon {
-            color: #ccff00 !important;
+        :root {
+            --bg-main: #09090b;
+            --bg-sidebar: #111114;
+            --bg-card: #18181b;
+            --border-subtle: #27272a;
+            --border-card: #3f3f46;
+            --neon: #ADFF2F;
+            --neon-soft: rgba(173, 255, 47, 0.12);
+            --text-muted: #a1a1aa;
         }
-        .card-metric {
-            background-color: #1f1f23;
-            border: 1px solid #3f3f46;
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-main);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .text-neon { color: var(--neon) !important; }
+        .bg-neon { background-color: var(--neon) !important; color: #000000 !important; }
+        .btn-neon {
+            background-color: var(--neon);
+            color: #000000;
+            border: none;
+            font-weight: 700;
+        }
+        .btn-neon:hover { background-color: #9be626; color: #000000; }
+
+        /* Layout con Sidebar estilo lateral moderno */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar-panel {
+            width: 264px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1040;
+            transition: transform 0.25s ease;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.25rem 0.75rem 1.5rem 0.75rem;
+            text-decoration: none;
+        }
+        .sidebar-brand-icon {
+            color: var(--neon);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .sidebar-brand-text {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+        .sidebar-role-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--neon);
+            text-transform: uppercase;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+        .sidebar-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.78rem 1rem;
             border-radius: 12px;
-            padding: 1.25rem;
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .sidebar-link i {
+            font-size: 1.15rem;
+            width: 22px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: color 0.18s ease;
+        }
+        .sidebar-link:hover {
+            background-color: #1c1c21;
+            color: #ffffff;
+        }
+        .sidebar-link:hover i {
+            color: var(--neon);
+        }
+        .sidebar-link.active {
+            background-color: var(--neon-soft);
+            color: var(--neon);
+            font-weight: 700;
+        }
+        .sidebar-link.active i {
+            color: var(--neon);
+        }
+        .sidebar-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 4px;
+            border-radius: 0 6px 6px 0;
+            background-color: var(--neon);
+        }
+        .sidebar-badge-count {
+            margin-left: auto;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+        .sidebar-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        .btn-logout-sidebar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: #f87171;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: background-color 0.18s ease;
+        }
+        .btn-logout-sidebar:hover {
+            background-color: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
         }
 
+        /* Contenido Principal */
+        .main-content {
+            margin-left: 264px;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar-main {
+            background-color: rgba(17, 17, 20, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+        .content-body {
+            padding: 1.75rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1035;
+        }
+        @media (max-width: 991.98px) {
+            .sidebar-panel { transform: translateX(-100%); }
+            .sidebar-panel.open { transform: translateX(0); }
+            .sidebar-backdrop.show { display: block; }
+            .main-content { margin-left: 0; }
+            .content-body { padding: 1.25rem; }
+            .topbar-main { padding: 0.85rem 1rem; }
+        }
+
+        /* Tarjetas y tablas */
+        .card-metric {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.2rem;
+            height: 100%;
+        }
         .card-dashboard {
-            background-color: #1f1f23;
-            border: 1px solid #3f3f46;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
             border-radius: 16px;
             padding: 1.5rem;
         }
-
-        .badge-activo {
-            background-color: #14532d;
-            color: #4ade80;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.4rem 0.75rem;
-            border-radius: 6px;
-        }
-
-        .staff-card-item {
-            background-color: #27272a;
-            border: 1px solid #3f3f46;
-            border-radius: 12px;
-            transition: background-color 0.2s;
-        }
-
-        .staff-card-item:hover {
-            background-color: #3f3f46;
-        }
-
-        .staff-avatar {
-            width: 44px;
-            height: 44px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 2px solid #ccff00;
-        }
-
-        /* Estilos para la tabla sin fondos blancos */
-        .table-dark-custom {
-            color: #f4f4f5 !important;
-            background-color: transparent !important;
-        }
-
+        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; }
         .table-dark-custom th {
             color: #a1a1aa !important;
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             border-bottom: 2px solid #3f3f46 !important;
             background-color: transparent !important;
-            padding-bottom: 0.8rem;
+            padding-bottom: 0.75rem;
         }
-
         .table-dark-custom td {
             color: #f4f4f5 !important;
             border-bottom: 1px solid #27272a !important;
             background-color: transparent !important;
-            padding: 1rem 0.5rem;
+            padding: 0.85rem 0.5rem;
             vertical-align: middle;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
         }
+        .table-dark-custom tr { background-color: transparent !important; }
 
-        .table-dark-custom tr {
-            background-color: transparent !important;
-        }
+        .badge-aceptada { background-color: #14532d; color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-pendiente { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-rechazada { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-completada { background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-cat-entreno { background-color: rgba(173, 255, 47, 0.14); color: #ADFF2F; border: 1px solid rgba(173, 255, 47, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 6px; }
+        .badge-cat-nutri { background-color: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 6px; }
 
-        .btn-nuevo-plan {
+        .filter-pill {
             background-color: #27272a;
-            color: #ccff00;
+            color: #d4d4d8;
             border: 1px solid #3f3f46;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            border-radius: 8px;
-            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            padding: 0.35rem 0.9rem;
         }
-
-        .btn-nuevo-plan:hover {
-            background-color: #3f3f46;
-            color: #ccff00;
+        .filter-pill.active, .filter-pill:hover {
+            background-color: var(--neon);
+            color: #000000;
+            border-color: var(--neon);
         }
+        .notif-dropdown {
+            width: 370px;
+            max-width: 92vw;
+            max-height: 420px;
+            overflow-y: auto;
+            background-color: #18181b;
+            border: 1px solid #3f3f46;
+        }
+        .notif-item {
+            border-bottom: 1px solid #27272a;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+        }
+        .notif-item:hover { background-color: #27272a; }
+        .notif-item.unread { background-color: rgba(173, 255, 47, 0.08); border-left: 3px solid var(--neon); }
 
-        .log-dot {
-            width: 10px;
-            height: 10px;
-            background-color: #ccff00;
+        .pro-card {
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+        .pro-avatar {
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 10px #ccff00;
+            border: 2px solid var(--neon);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #18181b;
+            color: var(--neon);
+            font-weight: 800;
+            flex-shrink: 0;
         }
-
-        .log-dot-gray {
-            width: 10px;
-            height: 10px;
-            background-color: #a1a1aa;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
     </style>
 </head>
-<body class="bg-black text-white">
+<body>
 
-    <div class="container py-4">
-        <!-- Tarjetas Métricas Superiores -->
-        <div class="row g-3 mb-4">
-            <div class="col-xl-3 col-md-6">
-                <div class="card-metric shadow-sm">
-                    <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px;">Total Usuarios</span>
-                    <div class="d-flex align-items-baseline justify-content-between mt-2">
-                        <h3 class="fw-bold text-white mb-0" style="font-size: 1.8rem;">12,840</h3>
-                        <span class="text-neon fw-bold small"><i class="bi bi-arrow-up-short fs-5"></i>12%</span>
-                    </div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app-shell">
+        <!-- PANEL LATERAL IZQUIERDO (ADMIN) -->
+        <aside class="sidebar-panel" id="sidebarAdmin">
+            <a href="#dashboard" class="sidebar-brand" data-view-link="dashboard">
+                <span class="sidebar-brand-icon"><i class="bi bi-layers-fill"></i></span>
+                <div>
+                    <div class="sidebar-brand-text">FITBOOM</div>
+                    <div class="sidebar-role-tag">Administrador</div>
                 </div>
+            </a>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="sidebar-link active" data-view="dashboard">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Panel Principal</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="solicitudes">
+                    <i class="bi bi-inbox-fill"></i>
+                    <span>Solicitudes</span>
+                    <span id="sidebarBadgePendientes" class="sidebar-badge-count d-none">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="usuarios">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Usuarios</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="profesionales">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <span>Profesionales</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="datos">
+                    <i class="bi bi-person-vcard"></i>
+                    <span>Mis Datos Personales</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btnSalirAdmin" class="btn-logout-sidebar">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Cerrar sesión</span>
+                </button>
             </div>
+        </aside>
 
-            <div class="col-xl-3 col-md-6">
-                <div class="card-metric shadow-sm">
-                    <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px;">Ingresos Mes</span>
-                    <div class="d-flex align-items-baseline justify-content-between mt-2">
-                        <h3 class="fw-bold text-white mb-0" style="font-size: 1.8rem;">$42.5M</h3>
-                        <span class="text-neon fw-bold small"><i class="bi bi-arrow-up-short fs-5"></i>8.4%</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6">
-                <div class="card-metric shadow-sm">
-                    <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px;">Planes Pro/Elite</span>
-                    <div class="d-flex align-items-baseline justify-content-between mt-2">
-                        <h3 class="fw-bold text-white mb-0" style="font-size: 1.8rem;">64%</h3>
-                        <span class="text-light small fw-semibold">Ratio conversión</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6">
-                <div class="card-metric shadow-sm">
-                    <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px;">Nuevos Hoy</span>
-                    <div class="d-flex align-items-baseline justify-content-between mt-2">
-                        <h3 class="fw-bold text-white mb-0" style="font-size: 1.8rem;">+124</h3>
-                        <span class="text-neon fw-bold small">+ Alta</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Fila Central: Membresías y Nuestro Equipo -->
-        <div class="row g-4 mb-4">
-            <!-- Gestión de Membresías -->
-            <div class="col-xl-8">
-                <div class="card-dashboard h-100 shadow-sm">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5 class="fw-bold text-white mb-0">Gestión de Membresías</h5>
-                        <a href="#" class="btn btn-nuevo-plan text-decoration-none">
-                            <i class="bi bi-plus-lg me-1"></i> Nuevo Plan
-                        </a>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-dark-custom align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Nombre Plan</th>
-                                    <th>Precio</th>
-                                    <th>Usuarios</th>
-                                    <th>Estado</th>
-                                    <th class="text-end">Acción</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="fw-bold text-white">Básico</td>
-                                    <td class="text-light">$80,000</td>
-                                    <td class="text-light">4,520</td>
-                                    <td><span class="badge-activo">ACTIVO</span></td>
-                                    <td class="text-end">
-                                        <a href="#" class="text-light"><i class="bi bi-pencil-square fs-5"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold text-white">PRO</td>
-                                    <td class="text-light">$230,000</td>
-                                    <td class="text-light">6,120</td>
-                                    <td><span class="badge-activo">ACTIVO</span></td>
-                                    <td class="text-end">
-                                        <a href="#" class="text-light"><i class="bi bi-pencil-square fs-5"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold text-white">ÉLITE</td>
-                                    <td class="text-light">$900,000</td>
-                                    <td class="text-light">2,200</td>
-                                    <td><span class="badge-activo">ACTIVO</span></td>
-                                    <td class="text-end">
-                                        <a href="#" class="text-light"><i class="bi bi-pencil-square fs-5"></i></a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nuestro Equipo -->
-            <div class="col-xl-4">
-                <div class="card-dashboard h-100 d-flex flex-column justify-content-between shadow-sm">
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content">
+            <header class="topbar-main">
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnToggleSidebar" class="btn btn-dark border-secondary d-lg-none">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
                     <div>
-                        <h5 class="fw-bold text-white mb-3">Nuestro Equipo</h5>
+                        <h5 id="topbarTitle" class="fw-bold mb-0 text-white">Panel Principal</h5>
+                        <small class="text-secondary d-none d-sm-inline" id="topbarSubtitle">Resumen general de FITBOOM</small>
+                    </div>
+                </div>
 
-                        <div class="d-flex flex-column gap-2 mb-3">
-                            <!-- Miembro 1 -->
-                            <div class="staff-card-item p-2 px-3 d-flex align-items-center justify-content-between">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="staff-avatar" />
-                                    <div>
-                                        <h6 class="fw-bold text-white mb-0" style="font-size: 0.95rem;">Carlos Méndez</h6>
-                                        <small class="text-neon fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">ADMINISTRADOR</small>
-                                    </div>
-                                </div>
-                                <i class="bi bi-three-dots text-light"></i>
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnRefrescarAdmin" class="btn btn-outline-light btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="bi bi-arrow-clockwise"></i> Actualizar
+                    </button>
+
+                    <!-- Campana de notificaciones -->
+                    <div class="dropdown">
+                        <button class="btn btn-dark border border-secondary position-relative rounded-circle p-2"
+                            id="btnNotifAdmin" data-bs-toggle="dropdown" aria-expanded="false"
+                            title="Notificaciones" style="width: 40px; height: 40px;">
+                            <i class="bi bi-bell-fill text-neon"></i>
+                            <span id="badgeNotifAdmin" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg p-0" aria-labelledby="btnNotifAdmin">
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom border-secondary">
+                                <span class="fw-bold small text-white">Notificaciones</span>
+                                <button type="button" id="btnMarcarTodasAdmin" class="btn btn-link btn-sm text-neon text-decoration-none p-0 small">
+                                    Marcar leídas
+                                </button>
                             </div>
-
-                            <!-- Miembro 2 -->
-                            <div class="staff-card-item p-2 px-3 d-flex align-items-center justify-content-between">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="staff-avatar" />
-                                    <div>
-                                        <h6 class="fw-bold text-white mb-0" style="font-size: 0.95rem;">Laura Gómez</h6>
-                                        <small class="text-neon fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">NUTRICIONISTA</small>
-                                    </div>
-                                </div>
-                                <i class="bi bi-three-dots text-light"></i>
+                            <div id="listaNotifAdmin">
+                                <div class="p-3 text-center text-secondary small">Cargando...</div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-                            <!-- Miembro 3 -->
-                            <div class="staff-card-item p-2 px-3 d-flex align-items-center justify-content-between">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="staff-avatar" />
-                                    <div>
-                                        <h6 class="fw-bold text-white mb-0" style="font-size: 0.95rem;">Mateo Silva</h6>
-                                        <small class="text-neon fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">ENTRENADOR</small>
-                                    </div>
-                                </div>
-                                <i class="bi bi-three-dots text-light"></i>
+            <main class="content-body">
+                <!-- Alerta global -->
+                <div id="feedbackAdminGlobal" class="alert d-none py-2 small mb-4"></div>
+
+                <!-- ==================== 1. PANEL PRINCIPAL (DASHBOARD) ==================== -->
+                <section id="view-dashboard" class="view-section active">
+                    <div id="alertaNuevaNotifAdmin" class="alert alert-warning bg-dark text-white border-warning d-none align-items-center justify-content-between mb-4">
+                        <div>
+                            <i class="bi bi-bell-fill text-neon me-2"></i>
+                            <span id="textoAlertaNotifAdmin">Tienes nuevas solicitudes pendientes por gestionar.</span>
+                        </div>
+                        <button type="button" class="btn btn-neon btn-sm ms-3" data-jump-view="solicitudes">Ir a Solicitudes</button>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Total Usuarios</span>
+                                <h3 id="metricTotalUsuarios" class="fw-bold text-white mt-2 mb-0">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Pendientes</span>
+                                <h3 id="metricPendientes" class="fw-bold text-warning mt-2 mb-0">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Sol. Entrenador</span>
+                                <h3 id="metricSolEntreno" class="fw-bold text-neon mt-2 mb-0">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Sol. Nutricionista</span>
+                                <h3 id="metricSolNutri" class="fw-bold text-info mt-2 mb-0">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Planes Recetados</span>
+                                <h3 id="metricTotalPlanes" class="fw-bold text-white mt-2 mb-0">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold" style="font-size:0.7rem;">Profesionales</span>
+                                <h3 id="metricTotalPros" class="fw-bold text-neon mt-2 mb-0">0</h3>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-grid mt-2">
-                        <a href="#" class="btn btn-dark border border-secondary text-white py-2 fw-semibold text-decoration-none text-center" style="font-size: 0.85rem; border-radius: 10px;">
-                            Ver Todo El Equipo
-                        </a>
+                    <div class="row g-4 mb-4">
+                        <div class="col-xl-7">
+                            <div class="card-dashboard h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-clock-history text-neon me-2"></i>Últimas Solicitudes Recibidas</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-light" data-jump-view="solicitudes">Ver todas</button>
+                                </div>
+                                <div id="dashboardUltimasSolicitudes" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Cargando...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-5">
+                            <div class="card-dashboard h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-person-badge text-neon me-2"></i>Resumen de Profesionales</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-light" data-jump-view="profesionales">Ver control</button>
+                                </div>
+                                <div id="dashboardResumenPros" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Cargando...</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                    <div class="card-dashboard">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-activity text-neon me-2"></i>Notificaciones y Actividad Reciente</h6>
+                        <div id="logsActividadAdmin" class="d-flex flex-column gap-2">
+                            <div class="text-secondary small">Sin actividad registrada aún.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. SOLICITUDES (ENTRENADOR Y NUTRICIONISTA) ==================== -->
+                <section id="view-solicitudes" class="view-section">
+                    <div class="card-dashboard">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-inbox-fill text-neon me-2"></i>Solicitudes de Usuarios (Entrenador &amp; Nutricionista)
+                                </h5>
+                                <p class="text-secondary small mb-0">
+                                    Visualiza y filtra todas las solicitudes realizadas por los usuarios según el profesional elegido.
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <input type="text" id="buscarSolicitudAdmin" class="form-control form-control-sm bg-black text-white border-secondary"
+                                    placeholder="Buscar por nombre, correo o programa..." style="min-width: 230px;">
+                            </div>
+                        </div>
+
+                        <!-- Filtro principal: Entrenador vs Nutricionista -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 pb-3 border-bottom border-secondary border-opacity-50">
+                            <div class="d-flex flex-wrap align-items-center gap-2" id="filtrosCategoriaAdmin">
+                                <span class="small text-secondary fw-semibold me-1">Tipo de solicitud:</span>
+                                <button type="button" class="btn filter-pill active" data-categoria="Todas">Todas</button>
+                                <button type="button" class="btn filter-pill" data-categoria="Entrenamiento">
+                                    <i class="bi bi-trophy me-1"></i>Entrenador
+                                </button>
+                                <button type="button" class="btn filter-pill" data-categoria="Nutricion">
+                                    <i class="bi bi-heart-pulse me-1"></i>Nutricionista
+                                </button>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <select id="filtroEstadoAdmin" class="form-select form-select-sm bg-black text-white border-secondary">
+                                    <option value="Todas">Todos los estados</option>
+                                    <option value="Pendiente">Pendientes</option>
+                                    <option value="Aceptada">Aceptadas</option>
+                                    <option value="Completada">Completadas</option>
+                                    <option value="Rechazada">Rechazadas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Área Elegida</th>
+                                        <th>Programa</th>
+                                        <th>Necesidades / Notas</th>
+                                        <th>Profesional / Plan</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodySolicitudesAdmin">
+                                    <tr><td colspan="8" class="text-center text-secondary py-4">Cargando solicitudes...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. USUARIOS (DATOS BÁSICOS) ==================== -->
+                <section id="view-usuarios" class="view-section">
+                    <div class="card-dashboard">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-people-fill text-neon me-2"></i>Directorio de Usuarios
+                                </h5>
+                                <p class="text-secondary small mb-0">Datos básicos de todos los usuarios registrados en FITBOOM.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <input type="text" id="buscarUsuarioAdmin" class="form-control form-control-sm bg-black text-white border-secondary"
+                                    placeholder="Buscar nombre, correo o documento..." style="min-width: 220px;">
+                                <select id="filtroRolUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary">
+                                    <option value="Todos">Todos los roles</option>
+                                    <option value="Cliente">Clientes</option>
+                                    <option value="Entrenador">Entrenadores</option>
+                                    <option value="Nutricionista">Nutricionistas</option>
+                                    <option value="Administrador">Administradores</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre Completo</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                        <th>Teléfono</th>
+                                        <th>Documento</th>
+                                        <th>Género / Dirección</th>
+                                        <th>Restricciones (Clientes)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyUsuariosAdmin">
+                                    <tr><td colspan="8" class="text-center text-secondary py-4">Cargando usuarios...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. PROFESIONALES Y CONTROL DE PLANES RECETADOS ==================== -->
+                <section id="view-profesionales" class="view-section">
+                    <div class="card-dashboard mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-person-badge-fill text-neon me-2"></i>Control de Profesionales y Planes Recetados
+                                </h5>
+                                <p class="text-secondary small mb-0">
+                                    Lleva control de cuántos y cuáles trabajos o planes ha recetado cada Entrenador y Nutricionista a los usuarios.
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2" id="filtrosProRol">
+                                <button type="button" class="btn filter-pill active" data-pro-rol="Todos">Todos</button>
+                                <button type="button" class="btn filter-pill" data-pro-rol="Entrenador">Entrenadores</button>
+                                <button type="button" class="btn filter-pill" data-pro-rol="Nutricionista">Nutricionistas</button>
+                            </div>
+                        </div>
+
+                        <div id="gridProfesionalesAdmin" class="row g-4">
+                            <div class="col-12 text-center text-secondary py-4">Cargando control de profesionales...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 5. MIS DATOS PERSONALES ==================== -->
+                <section id="view-datos" class="view-section">
+                    <div id="contenedorDatosPersonales"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Gestionar Solicitud -->
+    <div class="modal fade" id="modalGestionAdmin" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold text-neon">
+                        <i class="bi bi-clipboard2-check me-2"></i>Gestionar Solicitud
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
+                <form id="formGestionAdmin">
+                    <div class="modal-body">
+                        <input type="hidden" id="gestionIdSolicitud">
+                        <div class="p-3 rounded bg-black border border-secondary mb-3 small">
+                            <div class="fw-bold text-white fs-6" id="gestionNombreUsuario"></div>
+                            <div class="text-secondary" id="gestionContactoUsuario"></div>
+                            <div class="mt-2 d-flex gap-2 flex-wrap">
+                                <span class="badge bg-neon text-dark" id="gestionProgramaUsuario"></span>
+                                <span class="badge bg-secondary" id="gestionCategoriaUsuario"></span>
+                            </div>
+                            <div class="mt-2 text-light" id="gestionMensajeUsuario"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="gestionEstado" class="form-label small text-uppercase text-secondary fw-semibold">Estado</label>
+                            <select id="gestionEstado" class="form-select bg-black text-white border-secondary" required>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Aceptada">Aceptada</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Rechazada">Rechazada</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="bloqueAsignarEntrenador">
+                            <label for="gestionEntrenador" class="form-label small text-uppercase text-secondary fw-semibold">Asignar Entrenador</label>
+                            <select id="gestionEntrenador" class="form-select bg-black text-white border-secondary">
+                                <option value="">Sin asignar aún</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="gestionNotas" class="form-label small text-uppercase text-secondary fw-semibold">Notas de gestión</label>
+                            <textarea id="gestionNotas" class="form-control bg-black text-white border-secondary" rows="3"
+                                placeholder="Añade notas de seguimiento o asignación..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary">
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-neon btn-sm px-4">Guardar</button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        <!-- Logs de Actividad Reciente -->
-        <div class="row">
-            <div class="col-12">
-                <div class="card-dashboard shadow-sm">
-                    <h5 class="fw
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=6";
+        import { adminController } from "../../Controllers/AdminController.js?v=5";
+        import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1";
+
+        let vistaActual = "dashboard";
+        let categoriaFiltro = "Todas";
+        let estadoFiltro = "Todas";
+        let proRolFiltro = "Todos";
+        let solicitudesCache = [];
+        let usuariosCache = [];
+        let profesionalesCache = [];
+        let entrenadoresCache = [];
+
+        const modalGestion = new bootstrap.Modal(document.getElementById("modalGestionAdmin"));
+
+        const TITULOS_VISTA = {
+            dashboard: ["Panel Principal", "Resumen general de FITBOOM"],
+            solicitudes: ["Solicitudes", "Listado y filtro de solicitudes para Entrenador y Nutricionista"],
+            usuarios: ["Usuarios", "Datos básicos de los usuarios registrados"],
+            profesionales: ["Profesionales", "Control de planes y trabajos recetados por cada profesional"],
+            datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"],
+        };
+
+        function esc(str = "") {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function fmtFecha(fechaStr) {
+            if (!fechaStr) return "-";
+            const d = new Date(String(fechaStr).replace(" ", "T"));
+            return isNaN(d.getTime()) ? fechaStr : d.toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" });
+        }
+
+        function badgeEstado(estado) {
+            if (estado === "Aceptada") return `<span class="badge-aceptada">ACEPTADA</span>`;
+            if (estado === "Rechazada") return `<span class="badge-rechazada">RECHAZADA</span>`;
+            if (estado === "Completada") return `<span class="badge-completada">COMPLETADA</span>`;
+            return `<span class="badge-pendiente">PENDIENTE</span>`;
+        }
+
+        function badgeRol(rol) {
+            const r = String(rol || "").toLowerCase();
+            if (r.includes("admin")) return `<span class="badge bg-danger">Administrador</span>`;
+            if (r.includes("entrenador")) return `<span class="badge bg-neon text-dark">Entrenador</span>`;
+            if (r.includes("nutricion")) return `<span class="badge bg-info text-dark">Nutricionista</span>`;
+            return `<span class="badge bg-primary">Cliente</span>`;
+        }
+
+        function mostrarFeedback(ok, msg) {
+            const box = document.getElementById("feedbackAdminGlobal");
+            box.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-4`;
+            box.textContent = msg;
+            box.classList.remove("d-none");
+            setTimeout(() => box.classList.add("d-none"), 4500);
+        }
+
+        // Navegación del Sidebar
+        function cambiarVista(vista) {
+            vistaActual = vista;
+            document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+            document.getElementById(`view-${vista}`)?.classList.add("active");
+
+            document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-view") === vista);
+            });
+
+            const [titulo, sub] = TITULOS_VISTA[vista] || ["Panel Principal", ""];
+            document.getElementById("topbarTitle").textContent = titulo;
+            document.getElementById("topbarSubtitle").textContent = sub;
+
+            // Cerrar sidebar en móvil
+            document.getElementById("sidebarAdmin").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        }
+
+        document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-view")));
+        });
+        document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-jump-view")));
+        });
+        document.getElementById("btnToggleSidebar")?.addEventListener("click", () => {
+            document.getElementById("sidebarAdmin").classList.toggle("open");
+            document.getElementById("sidebarBackdrop").classList.toggle("show");
+        });
+        document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+            document.getElementById("sidebarAdmin").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        });
+
+        async function verificarSesion() {
+            const res = await accountController.obtenerPerfil();
+            if (!res.ok || !res.perfil) {
+                window.location.href = "../Home/Index.html?login=1";
+                return false;
+            }
+            const rol = String(res.perfil.rol || "").toLowerCase();
+            if (!rol.includes("admin")) {
+                window.location.href = accountController.resolverRutaPorRol(res.perfil.rol);
+                return false;
+            }
+            montarDatosPersonales("contenedorDatosPersonales", res.perfil);
+            return true;
+        }
+
+        async function cargarEntrenadores() {
+            const res = await adminController.listarEntrenadores();
+            entrenadoresCache = res.entrenadores || [];
+            const select = document.getElementById("gestionEntrenador");
+            select.innerHTML = `<option value="">Sin asignar aún</option>` + entrenadoresCache.map((e) => {
+                const nombre = `${e.Nombre || ""} ${e.Apellido || ""}`.trim();
+                return `<option value="${e.idUsuario}" data-nombre="${esc(nombre)}">${esc(nombre)} (${esc(e.Correo)})</option>`;
+            }).join("");
+        }
+
+        async function cargarResumen() {
+            const res = await adminController.obtenerResumen();
+            if (!res.ok || !res.resumen) return;
+            const r = res.resumen;
+            document.getElementById("metricTotalUsuarios").textContent = r.totalUsuarios ?? 0;
+            document.getElementById("metricPendientes").textContent = r.solicitudesPendientes ?? 0;
+            document.getElementById("metricSolEntreno").textContent = r.solicitudesEntrenamiento ?? 0;
+            document.getElementById("metricSolNutri").textContent = r.solicitudesNutricion ?? 0;
+            document.getElementById("metricTotalPlanes").textContent = r.totalPlanesRecetados ?? 0;
+            document.getElementById("metricTotalPros").textContent = r.totalProfesionales ?? 0;
+
+            const badgeSide = document.getElementById("sidebarBadgePendientes");
+            if ((r.solicitudesPendientes ?? 0) > 0) {
+                badgeSide.textContent = r.solicitudesPendientes;
+                badgeSide.classList.remove("d-none");
+            } else {
+                badgeSide.classList.add("d-none");
+            }
+        }
+
+        async function cargarNotificaciones() {
+            const res = await adminController.obtenerNotificaciones();
+            if (!res.ok) return;
+
+            const noLeidas = res.noLeidas || 0;
+            const badge = document.getElementById("badgeNotifAdmin");
+            const alertaBanner = document.getElementById("alertaNuevaNotifAdmin");
+
+            if (noLeidas > 0) {
+                badge.textContent = noLeidas;
+                badge.classList.remove("d-none");
+                alertaBanner.classList.remove("d-none");
+                alertaBanner.classList.add("d-flex");
+                document.getElementById("textoAlertaNotifAdmin").textContent =
+                    `Tienes ${noLeidas} notificación(es) nueva(s) de solicitudes de entrenamiento por revisar.`;
+            } else {
+                badge.classList.add("d-none");
+                alertaBanner.classList.add("d-none");
+                alertaBanner.classList.remove("d-flex");
+            }
+
+            const lista = document.getElementById("listaNotifAdmin");
+            const logs = document.getElementById("logsActividadAdmin");
+            const items = res.notificaciones || [];
+
+            if (items.length === 0) {
+                lista.innerHTML = `<div class="p-3 text-center text-secondary small">No tienes notificaciones todavía.</div>`;
+                logs.innerHTML = `<div class="text-secondary small">Sin actividad registrada aún.</div>`;
+                return;
+            }
+
+            lista.innerHTML = items.map((n) => `
+                <div class="notif-item ${Number(n.leida) === 0 ? "unread" : ""}" data-id-notif="${n.idNotificacion}">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="text-white small">${esc(n.titulo)}</strong>
+                        ${Number(n.leida) === 0 ? `<span class="badge bg-neon text-dark" style="font-size:0.65rem;">NUEVA</span>` : ""}
+                    </div>
+                    <p class="text-secondary small mb-1 mt-1">${esc(n.mensaje)}</p>
+                    <small class="text-secondary" style="font-size:0.72rem;"><i class="bi bi-clock me-1"></i>${fmtFecha(n.fechaCreacion)}</small>
+                </div>
+            `).join("");
+
+            logs.innerHTML = items.slice(0, 6).map((n) => `
+                <div class="d-flex justify-content-between align-items-start gap-3 py-2 border-bottom border-secondary border-opacity-25">
+                    <div>
+                        <div class="fw-semibold text-white small">
+                            <i class="bi bi-circle-fill me-2 ${Number(n.leida) === 0 ? "text-neon" : "text-secondary"}" style="font-size:0.5rem;"></i>
+                            ${esc(n.titulo)}
+                        </div>
+                        <div class="text-secondary small ms-3">${esc(n.mensaje)}</div>
+                    </div>
+                    <small class="text-secondary text-nowrap">${fmtFecha(n.fechaCreacion)}</small>
+                </div>
+            `).join("");
+        }
+
+        function renderSolicitudes() {
+            const q = (document.getElementById("buscarSolicitudAdmin")?.value || "").toLowerCase().trim();
+            const filtradas = solicitudesCache.filter((s) => {
+                if (!q) return true;
+                return (
+                    String(s.nombre || "").toLowerCase().includes(q) ||
+                    String(s.correo || "").toLowerCase().includes(q) ||
+                    String(s.programa || "").toLowerCase().includes(q)
+                );
+            });
+
+            const tbody = document.getElementById("tbodySolicitudesAdmin");
+            if (filtradas.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No hay solicitudes con los filtros seleccionados.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtradas.map((s) => {
+                const esNutri = s.categoria === "Nutricion";
+                const catBadge = esNutri
+                    ? `<span class="badge-cat-nutri"><i class="bi bi-heart-pulse me-1"></i>Nutricionista</span>`
+                    : `<span class="badge-cat-entreno"><i class="bi bi-trophy me-1"></i>Entrenador</span>`;
+
+                const planInfo = esNutri
+                    ? (s.idPlanRecetado ? `<div class="small text-info mt-1"><i class="bi bi-clipboard2-heart me-1"></i>Plan: ${esc(s.nombrePlan)}</div>` : "")
+                    : (s.idPlanEntrenoRecetado ? `<div class="small text-neon mt-1"><i class="bi bi-lightning-charge me-1"></i>Plan: ${esc(s.planEntrenoBase)}</div>` : "");
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="fw-bold text-white">${esc(s.nombre)}</div>
+                            <div class="small text-secondary">${esc(s.correo)}</div>
+                            <div class="small text-secondary"><i class="bi bi-telephone me-1"></i>${esc(s.telefono)}</div>
+                        </td>
+                        <td>${catBadge}</td>
+                        <td><span class="small fw-semibold text-white">${esc(s.programa)}</span></td>
+                        <td style="max-width: 220px;">
+                            <div class="small text-light">${s.mensaje ? esc(s.mensaje) : '<span class="text-secondary fst-italic">Sin notas</span>'}</div>
+                        </td>
+                        <td>
+                            <div class="small text-white">${s.asignadoA ? `<i class="bi bi-person-check text-neon me-1"></i>${esc(s.asignadoA)}` : '<span class="text-secondary">Sin asignar</span>'}</div>
+                            ${planInfo}
+                        </td>
+                        <td>${badgeEstado(s.estado)}</td>
+                        <td class="small text-secondary text-nowrap">${fmtFecha(s.fechaCreacion)}</td>
+                        <td class="text-end text-nowrap">
+                            ${s.estado === "Pendiente" ? `
+                                <button type="button" class="btn btn-sm btn-neon me-1 btn-rapido-aceptar" data-id="${s.idSolicitud}" title="Aceptar">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            ` : ""}
+                            <button type="button" class="btn btn-sm btn-outline-light btn-abrir-gestion" data-id="${s.idSolicitud}">
+                                <i class="bi bi-sliders"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        async function cargarSolicitudes() {
+            const res = await adminController.obtenerSolicitudes({
+                categoria: categoriaFiltro,
+                estado: estadoFiltro,
+            });
+            if (!res.ok) return;
+            solicitudesCache = res.solicitudes || [];
+            renderSolicitudes();
+
+            // También actualizar preview del Dashboard (con todas las más recientes)
+            const resAll = (categoriaFiltro === "Todas" && estadoFiltro === "Todas")
+                ? res
+                : await adminController.obtenerSolicitudes();
+            const ultimas = (resAll.solicitudes || []).slice(0, 5);
+            const dashBox = document.getElementById("dashboardUltimasSolicitudes");
+            if (ultimas.length === 0) {
+                dashBox.innerHTML = `<div class="text-secondary small">Aún no hay solicitudes registradas.</div>`;
+            } else {
+                dashBox.innerHTML = ultimas.map((s) => `
+                    <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold text-white small">${esc(s.nombre)} <span class="text-secondary fw-normal">· ${esc(s.programa)}</span></div>
+                            <div class="small text-secondary">${s.categoria === "Nutricion" ? "Área: Nutricionista" : "Área: Entrenador"} · ${fmtFecha(s.fechaCreacion)}</div>
+                        </div>
+                        ${badgeEstado(s.estado)}
+                    </div>
+                `).join("");
+            }
+        }
+
+        function renderUsuarios() {
+            const q = (document.getElementById("buscarUsuarioAdmin")?.value || "").toLowerCase().trim();
+            const rolSel = document.getElementById("filtroRolUsuarioAdmin")?.value || "Todos";
+
+            const filtrados = usuariosCache.filter((u) => {
+                if (rolSel !== "Todos" && String(u.Rol || "") !== rolSel) return false;
+                if (!q) return true;
+                const full = `${u.Nombre || ""} ${u.Apellido || ""} ${u.Correo || ""} ${u.Documento || ""}`.toLowerCase();
+                return full.includes(q);
+            });
+
+            const tbody = document.getElementById("tbodyUsuariosAdmin");
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No se encontraron usuarios.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map((u) => {
+                const esCli = String(u.Rol || "").toLowerCase() === "cliente";
+                const nombre = `${u.Nombre || ""} ${u.Apellido || ""}`.trim();
+                const restAlim = esCli && u.restriccionesAlimenticias ? `<div class="small text-warning">Alim: ${esc(u.restriccionesAlimenticias)}</div>` : "";
+                const restFis = esCli && u.restriccionesFisicas ? `<div class="small text-info">Fís: ${esc(u.restriccionesFisicas)}</div>` : "";
+                const restCell = esCli
+                    ? ((restAlim || restFis) ? `${restAlim}${restFis}` : '<span class="text-secondary small">Ninguna</span>')
+                    : '<span class="text-secondary small">N/A</span>';
+
+                return `
+                    <tr>
+                        <td class="text-secondary small">#${u.idUsuario}</td>
+                        <td class="fw-semibold text-white">${esc(nombre)}</td>
+                        <td class="text-light small">${esc(u.Correo)}</td>
+                        <td>${badgeRol(u.Rol)}</td>
+                        <td class="small text-light">${esc(u.Telefono || "—")}</td>
+                        <td class="small text-light">${esc(u.Documento || "—")}</td>
+                        <td class="small text-secondary">${esc(u.Genero || "—")}${u.Direccion ? ` · ${esc(u.Direccion)}` : ""}</td>
+                        <td>${restCell}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        async function cargarUsuarios() {
+            const res = await adminController.listarUsuariosAdmin();
+            if (!res.ok) return;
+            usuariosCache = res.usuarios || [];
+            renderUsuarios();
+        }
+
+        function renderProfesionales() {
+            const filtrados = profesionalesCache.filter((p) => proRolFiltro === "Todos" || p.rol === proRolFiltro);
+            const grid = document.getElementById("gridProfesionalesAdmin");
+            const dashPros = document.getElementById("dashboardResumenPros");
+
+            if (profesionalesCache.length === 0) {
+                dashPros.innerHTML = `<div class="text-secondary small">No hay profesionales registrados.</div>`;
+            } else {
+                dashPros.innerHTML = profesionalesCache.slice(0, 5).map((p) => {
+                    const ini = p.nombre.split(/\s+/).map((x) => x[0] || "").join("").slice(0, 2).toUpperCase();
+                    return `
+                        <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="pro-avatar" style="width:36px;height:36px;font-size:0.8rem;">${esc(ini)}</div>
+                                <div>
+                                    <div class="fw-bold text-white small">${esc(p.nombre)}</div>
+                                    <div class="text-neon" style="font-size:0.7rem;font-weight:700;">${esc(p.rol.toUpperCase())}</div>
+                                </div>
+                            </div>
+                            <span class="badge bg-dark border border-secondary text-white">${p.totalPlanesRecetados} planes</span>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            if (filtrados.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center text-secondary py-4">No hay profesionales en esta categoría.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtrados.map((p) => {
+                const ini = p.nombre.split(/\s+/).map((x) => x[0] || "").join("").slice(0, 2).toUpperCase();
+                const planesHtml = p.planes.length === 0
+                    ? `<div class="small text-secondary fst-italic py-2">Aún no ha recetado planes o trabajos a usuarios.</div>`
+                    : `<div class="table-responsive mt-2">
+                        <table class="table table-dark-custom table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Plan / Trabajo Recetado</th>
+                                    <th>Usuario</th>
+                                    <th>Detalle</th>
+                                    <th>Adaptación</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${p.planes.map((pl) => `
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold text-white small">${esc(pl.nombrePlan)}</div>
+                                            <div class="text-secondary" style="font-size:0.75rem;">${esc(pl.programa)}</div>
+                                        </td>
+                                        <td>
+                                            <div class="small text-white">${esc(pl.usuario)}</div>
+                                            <div class="text-secondary" style="font-size:0.74rem;">${esc(pl.correoUsuario)}</div>
+                                        </td>
+                                        <td class="small text-light">${esc(pl.detalleExtra)}</td>
+                                        <td>
+                                            ${pl.modificado
+                                                ? `<span class="badge bg-warning text-dark" style="font-size:0.7rem;">Adaptado</span>
+                                                   <div class="text-secondary" style="font-size:0.72rem;">${esc(pl.restricciones)}</div>`
+                                                : `<span class="badge bg-secondary" style="font-size:0.7rem;">Estándar</span>`}
+                                        </td>
+                                        <td class="small text-secondary text-nowrap">${fmtFecha(pl.fecha)}</td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                       </div>`;
+
+                return `
+                    <div class="col-12">
+                        <div class="pro-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 border-bottom border-secondary border-opacity-50">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="pro-avatar">${esc(ini)}</div>
+                                    <div>
+                                        <h6 class="fw-bold text-white mb-0">${esc(p.nombre)}</h6>
+                                        <div class="small text-secondary">${esc(p.correo)}</div>
+                                    </div>
+                                    ${badgeRol(p.rol)}
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-dark border border-secondary px-3 py-2">
+                                        <i class="bi bi-check2-circle text-info me-1"></i>Solicitudes atendidas: <strong>${p.solicitudesAsignadas}</strong>
+                                    </span>
+                                    <span class="badge bg-neon text-dark px-3 py-2">
+                                        <i class="bi bi-clipboard2-check-fill me-1"></i>Planes recetados: <strong>${p.totalPlanesRecetados}</strong>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <div class="small text-uppercase text-secondary fw-bold mb-1">Planes y trabajos recetados:</div>
+                                ${planesHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function cargarProfesionales() {
+            const res = await adminController.obtenerControlProfesionales();
+            if (!res.ok) return;
+            profesionalesCache = res.profesionales || [];
+            renderProfesionales();
+        }
+
+        async function refrescarTodo() {
+            await Promise.all([
+                cargarResumen(),
+                cargarNotificaciones(),
+                cargarSolicitudes(),
+                cargarUsuarios(),
+                cargarProfesionales(),
+            ]);
+        }
+
+        // Eventos filtros Solicitudes
+        document.getElementById("filtrosCategoriaAdmin")?.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-categoria]");
+            if (!btn) return;
+            document.querySelectorAll("#filtrosCategoriaAdmin .filter-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            categoriaFiltro = btn.getAttribute("data-categoria");
+            cargarSolicitudes();
+        });
+        document.getElementById("filtroEstadoAdmin")?.addEventListener("change", (e) => {
+            estadoFiltro = e.target.value;
+            cargarSolicitudes();
+        });
+        document.getElementById("buscarSolicitudAdmin")?.addEventListener("input", renderSolicitudes);
+
+        // Eventos filtros Usuarios
+        document.getElementById("buscarUsuarioAdmin")?.addEventListener("input", renderUsuarios);
+        document.getElementById("filtroRolUsuarioAdmin")?.addEventListener("change", renderUsuarios);
+
+        // Eventos filtros Profesionales
+        document.getElementById("filtrosProRol")?.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-pro-rol]");
+            if (!btn) return;
+            document.querySelectorAll("#filtrosProRol .filter-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            proRolFiltro = btn.getAttribute("data-pro-rol");
+            renderProfesionales();
+        });
+
+        // Notificaciones
+        document.getElementById("btnMarcarTodasAdmin")?.addEventListener("click", async () => {
+            await adminController.marcarNotificacionLeida({ todas: true });
+            await cargarNotificaciones();
+        });
+        document.getElementById("listaNotifAdmin")?.addEventListener("click", async (e) => {
+            const item = e.target.closest(".notif-item");
+            if (!item) return;
+            const idNotif = Number(item.getAttribute("data-id-notif"));
+            if (idNotif) {
+                await adminController.marcarNotificacionLeida({ idNotificacion: idNotif });
+                await cargarNotificaciones();
+            }
+            cambiarVista("solicitudes");
+        });
+
+        // Acciones tabla Solicitudes
+        document.getElementById("tbodySolicitudesAdmin")?.addEventListener("click", async (e) => {
+            const btnAceptar = e.target.closest(".btn-rapido-aceptar");
+            if (btnAceptar) {
+                const idSolicitud = Number(btnAceptar.getAttribute("data-id"));
+                const res = await adminController.gestionarSolicitud({
+                    idSolicitud,
+                    estado: "Aceptada",
+                    notasGestion: "Solicitud aceptada por Administración.",
+                });
+                mostrarFeedback(res.ok, res.message || "Solicitud aceptada.");
+                await refrescarTodo();
+                return;
+            }
+            const btnGest = e.target.closest(".btn-abrir-gestion");
+            if (btnGest) {
+                const id = Number(btnGest.getAttribute("data-id"));
+                const sol = solicitudesCache.find((x) => Number(x.idSolicitud) === id);
+                if (!sol) return;
+                document.getElementById("gestionIdSolicitud").value = sol.idSolicitud;
+                document.getElementById("gestionNombreUsuario").textContent = sol.nombre;
+                document.getElementById("gestionContactoUsuario").textContent = `${sol.correo} · ${sol.telefono}`;
+                document.getElementById("gestionProgramaUsuario").textContent = sol.programa;
+                document.getElementById("gestionCategoriaUsuario").textContent = sol.categoria === "Nutricion" ? "Nutricionista" : "Entrenador";
+                document.getElementById("gestionMensajeUsuario").textContent = sol.mensaje ? `Necesidades: ${sol.mensaje}` : "Sin notas adicionales.";
+                document.getElementById("gestionEstado").value = sol.estado || "Pendiente";
+                document.getElementById("bloqueAsignarEntrenador").classList.toggle("d-none", sol.categoria === "Nutricion");
+                document.getElementById("gestionEntrenador").value = sol.idProfesionalAsignado ? String(sol.idProfesionalAsignado) : "";
+                document.getElementById("gestionNotas").value = sol.notasGestion || "";
+                modalGestion.show();
+            }
+        });
+
+        document.getElementById("formGestionAdmin")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const idSolicitud = Number(document.getElementById("gestionIdSolicitud").value);
+            const estado = document.getElementById("gestionEstado").value;
+            const selectEnt = document.getElementById("gestionEntrenador");
+            const optSel = selectEnt.options[selectEnt.selectedIndex];
+            const idProfesionalAsignado = selectEnt.value ? Number(selectEnt.value) : "";
+            const asignadoA = optSel?.getAttribute("data-nombre") || "";
+            const notasGestion = document.getElementById("gestionNotas").value.trim();
+
+            const res = await adminController.gestionarSolicitud({
+                idSolicitud,
+                estado,
+                idProfesionalAsignado,
+                asignadoA,
+                notasGestion,
+            });
+            modalGestion.hide();
+            mostrarFeedback(res.ok, res.message || "Solicitud actualizada.");
+            await refrescarTodo();
+        });
+
+        document.getElementById("btnRefrescarAdmin")?.addEventListener("click", refrescarTodo);
+
+        document.getElementById("btnSalirAdmin")?.addEventListener("click", async () => {
+            await accountController.logout();
+            window.location.href = "../Home/Index.html";
+        });
+
+        verificarSesion().then(async (ok) => {
+            if (!ok) return;
+            await cargarEntrenadores();
+            await refrescarTodo();
+            setInterval(refrescarTodo, 15000);
+        });
+    </script>
+</body>
+</html>

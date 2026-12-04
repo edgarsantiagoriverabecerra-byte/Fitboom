@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Nutricionista - FITBOOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #09090b;
+            --bg-sidebar: #111114;
+            --bg-card: #18181b;
+            --border-subtle: #27272a;
+            --border-card: #3f3f46;
+            --neon: #ADFF2F;
+            --neon-soft: rgba(173, 255, 47, 0.12);
+            --text-muted: #a1a1aa;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-main);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .text-neon { color: var(--neon) !important; }
+        .bg-neon { background-color: var(--neon) !important; color: #000000 !important; }
+        .btn-neon { background-color: var(--neon); color: #000000; border: none; font-weight: 700; }
+        .btn-neon:hover { background-color: #9be626; color: #000000; }
+
+        .app-shell { display: flex; min-height: 100vh; }
+        .sidebar-panel {
+            width: 264px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1040;
+            transition: transform 0.25s ease;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.25rem 0.75rem 1.5rem 0.75rem;
+            text-decoration: none;
+        }
+        .sidebar-brand-icon { color: var(--neon); font-size: 1.5rem; line-height: 1; }
+        .sidebar-brand-text { font-weight: 800; font-size: 1.3rem; letter-spacing: 0.8px; color: #ffffff; line-height: 1.1; }
+        .sidebar-role-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; color: var(--neon); text-transform: uppercase; }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        .sidebar-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.78rem 1rem;
+            border-radius: 12px;
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .sidebar-link i { font-size: 1.15rem; width: 22px; text-align: center; color: var(--text-muted); }
+        .sidebar-link:hover { background-color: #1c1c21; color: #ffffff; }
+        .sidebar-link:hover i { color: var(--neon); }
+        .sidebar-link.active { background-color: var(--neon-soft); color: var(--neon); font-weight: 700; }
+        .sidebar-link.active i { color: var(--neon); }
+        .sidebar-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 4px;
+            border-radius: 0 6px 6px 0;
+            background-color: var(--neon);
+        }
+        .sidebar-badge-count {
+            margin-left: auto;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+        .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 1rem; margin-top: 1rem; }
+        .btn-logout-sidebar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: #f87171;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+        .btn-logout-sidebar:hover { background-color: rgba(239, 68, 68, 0.12); color: #fca5a5; }
+
+        .main-content { margin-left: 264px; flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+        .topbar-main {
+            background-color: rgba(17, 17, 20, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+        .content-body { padding: 1.75rem; max-width: 1400px; width: 100%; }
+        .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1035; }
+        @media (max-width: 991.98px) {
+            .sidebar-panel { transform: translateX(-100%); }
+            .sidebar-panel.open { transform: translateX(0); }
+            .sidebar-backdrop.show { display: block; }
+            .main-content { margin-left: 0; }
+            .content-body { padding: 1.25rem; }
+            .topbar-main { padding: 0.85rem 1rem; }
+        }
+
+        .card-metric { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.2rem; height: 100%; }
+        .card-panel { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; padding: 1.5rem; }
+        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; }
+        .table-dark-custom th { color: #a1a1aa !important; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #3f3f46 !important; background-color: transparent !important; padding-bottom: 0.75rem; }
+        .table-dark-custom td { color: #f4f4f5 !important; border-bottom: 1px solid #27272a !important; background-color: transparent !important; padding: 0.85rem 0.5rem; vertical-align: middle; font-size: 0.88rem; }
+        .table-dark-custom tr { background-color: transparent !important; }
+
+        .badge-aceptada { background-color: #14532d; color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-pendiente { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-rechazada { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        .badge-plan { background-color: rgba(173, 255, 47, 0.16); color: var(--neon); border: 1px solid var(--neon); font-size: 0.72rem; font-weight: 700; padding: 0.28rem 0.65rem; border-radius: 6px; }
+
+        .filter-pill { background-color: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; font-size: 0.8rem; font-weight: 600; border-radius: 20px; padding: 0.35rem 0.9rem; }
+        .filter-pill.active, .filter-pill:hover { background-color: var(--neon); color: #000000; border-color: var(--neon); }
+
+        .notif-dropdown { width: 370px; max-width: 92vw; max-height: 420px; overflow-y: auto; background-color: #18181b; border: 1px solid #3f3f46; }
+        .notif-item { border-bottom: 1px solid #27272a; padding: 0.75rem 1rem; cursor: pointer; }
+        .notif-item:hover { background-color: #27272a; }
+        .notif-item.unread { background-color: rgba(173, 255, 47, 0.08); border-left: 3px solid var(--neon); }
+
+        .plan-option-card {
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+        .plan-option-card:hover { border-color: var(--neon); }
+        .plan-option-card.selected {
+            border-color: var(--neon);
+            background-color: rgba(173, 255, 47, 0.09);
+            box-shadow: 0 0 0 1px var(--neon);
+        }
+
+        .chip-restriccion {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .chip-restriccion input { accent-color: #facc15; cursor: pointer; }
+        .chip-restriccion:has(input:checked) {
+            background-color: rgba(250, 204, 21, 0.16);
+            border-color: #facc15;
+            color: #facc15;
+            font-weight: 600;
+        }
+
+        .plan-card {
+            background-color: #111114;
+            border: 1px solid #3f3f46;
+            border-radius: 14px;
+            padding: 1.2rem;
+            height: 100%;
+        }
+        .plan-card:hover { border-color: var(--neon); }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app-shell">
+        <!-- PANEL LATERAL IZQUIERDO (NUTRICIONISTA) -->
+        <aside class="sidebar-panel" id="sidebarNutri">
+            <a href="#dashboard" class="sidebar-brand">
+                <span class="sidebar-brand-icon"><i class="bi bi-layers-fill"></i></span>
+                <div>
+                    <div class="sidebar-brand-text">FITBOOM</div>
+                    <div class="sidebar-role-tag">Nutricionista</div>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="sidebar-link active" data-view="dashboard">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Panel Principal</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="actividades">
+                    <i class="bi bi-calendar2-check-fill"></i>
+                    <span>Actividades</span>
+                    <span id="sidebarBadgeNutri" class="sidebar-badge-count d-none">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="recetar">
+                    <i class="bi bi-clipboard2-heart-fill"></i>
+                    <span>Recetar Plan</span>
+                </button>
+                <button type="button" class="sidebar-link" data-view="datos">
+                    <i class="bi bi-person-vcard"></i>
+                    <span>Mis Datos Personales</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btnSalirNutri" class="btn-logout-sidebar">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content">
+            <header class="topbar-main">
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnToggleSidebar" class="btn btn-dark border-secondary d-lg-none">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h5 id="topbarTitle" class="fw-bold mb-0 text-white">Panel Principal</h5>
+                        <small class="text-secondary d-none d-sm-inline" id="topbarSubtitle">Resumen de Nutrición &amp; Estilo de Vida</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" id="btnRefrescarNutri" class="btn btn-outline-light btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="bi bi-arrow-clockwise"></i> Actualizar
+                    </button>
+
+                    <!-- Campana de Notificaciones -->
+                    <div class="dropdown">
+                        <button class="btn btn-dark border border-secondary position-relative rounded-circle p-2"
+                            id="btnNotifNutri" data-bs-toggle="dropdown" aria-expanded="false"
+                            title="Notificaciones de Nutrición" style="width: 40px; height: 40px;">
+                            <i class="bi bi-bell-fill text-neon"></i>
+                            <span id="badgeNotifNutri" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg p-0" aria-labelledby="btnNotifNutri">
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom border-secondary">
+                                <span class="fw-bold small text-white">Notificaciones de Nutrición</span>
+                                <button type="button" id="btnMarcarTodasNutri" class="btn btn-link btn-sm text-neon text-decoration-none p-0 small">
+                                    Marcar leídas
+                                </button>
+                            </div>
+                            <div id="listaNotifNutri">
+                                <div class="p-3 text-center text-secondary small">Cargando...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div id="feedbackNutriGlobal" class="alert d-none py-2 small mb-4"></div>
+
+                <!-- ==================== 1. PANEL PRINCIPAL (DASHBOARD) ==================== -->
+                <section id="view-dashboard" class="view-section active">
+                    <div id="alertaNotifNutri" class="alert alert-warning bg-dark text-white border-warning d-none align-items-center justify-content-between mb-4">
+                        <div>
+                            <i class="bi bi-bell-fill text-neon me-2"></i>
+                            <span id="textoAlertaNutri">Tienes nuevas solicitudes de Nutrición &amp; Estilo de Vida por revisar.</span>
+                        </div>
+                        <button type="button" class="btn btn-neon btn-sm ms-3" data-jump-view="actividades">Ver Actividades</button>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Pendientes</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="nutriMetricPendientes" class="fw-bold text-warning mb-0">0</h3>
+                                    <i class="bi bi-hourglass-split text-warning fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Usuarios Aceptados</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="nutriMetricAceptadas" class="fw-bold text-neon mb-0">0</h3>
+                                    <i class="bi bi-person-check-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Planes Recetados</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="nutriMetricPlanes" class="fw-bold text-info mb-0">0</h3>
+                                    <i class="bi bi-clipboard2-heart-fill text-info fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="card-metric">
+                                <span class="text-uppercase text-secondary fw-bold small">Notif. Sin Leer</span>
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <h3 id="nutriMetricNoLeidas" class="fw-bold text-white mb-0">0</h3>
+                                    <i class="bi bi-bell-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card-panel h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-calendar2-check text-neon me-2"></i>Solicitudes Nutricionales Recientes</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-light" data-jump-view="actividades">Ver todas</button>
+                                </div>
+                                <div id="dashNutriSolicitudes" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Cargando...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card-panel h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-clipboard2-heart text-neon me-2"></i>Últimos Planes Recetados</h6>
+                                    <button type="button" class="btn btn-sm btn-neon" data-jump-view="recetar">+ Recetar Plan</button>
+                                </div>
+                                <div id="dashNutriPlanes" class="d-flex flex-column gap-2">
+                                    <div class="text-secondary small">Aún no has recetado planes nutricionales.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. ACTIVIDADES (SOLICITUDES + DETALLES) ==================== -->
+                <section id="view-actividades" class="view-section">
+                    <div class="card-panel">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-calendar2-check-fill text-neon me-2"></i>Actividades — Solicitudes de Nutrición &amp; Estilo de Vida
+                                </h5>
+                                <p class="text-secondary small mb-0">Consulta las solicitudes realizadas por cada usuario, revisa sus detalles y acéptalos para recetar su plan.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2" id="filtrosEstadoNutri">
+                                <button type="button" class="btn filter-pill active" data-estado="Todas">Todas</button>
+                                <button type="button" class="btn filter-pill" data-estado="Pendiente">Pendientes</button>
+                                <button type="button" class="btn filter-pill" data-estado="Aceptada">Aceptadas</button>
+                                <button type="button" class="btn filter-pill" data-estado="Rechazada">Rechazadas</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Necesidades / Restricciones</th>
+                                        <th>Estado</th>
+                                        <th>Plan Nutricional</th>
+                                        <th>Fecha</th>
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodySolicitudesNutri">
+                                    <tr><td colspan="6" class="text-center text-secondary py-4">Cargando solicitudes...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. RECETAR PLAN (PLANES ESTABLECIDOS + RESTRICCIONES COMUNES) ==================== -->
+                <section id="view-recetar" class="view-section">
+                    <div class="card-panel mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="bi bi-clipboard2-heart-fill text-neon me-2"></i>Recetar Plan Nutricional
+                                </h5>
+                                <p class="text-secondary small mb-0">
+                                    Receta un plan establecido según el nivel u objetivo del usuario. Si presenta alguna condición o restricción alimenticia, el menú se modificará automáticamente.
+                                </p>
+                            </div>
+                            <span id="badgePlanNutriModificado" class="badge bg-warning text-dark d-none px-3 py-2">
+                                <i class="bi bi-shield-exclamation me-1"></i>Plan modificado automáticamente por restricciones alimenticias
+                            </span>
+                        </div>
+
+                        <form id="formRecetarPlanNutri">
+                            <input type="hidden" id="nutriIdPlanRecetado">
+                            <input type="hidden" id="nutriIdSolicitud">
+                            <input type="hidden" id="nutriIdUsuario">
+
+                            <!-- Paso 1: Elegir Usuario -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="selectUsuarioNutri" class="form-label small text-uppercase text-secondary fw-bold">
+                                        1. Seleccionar Usuario *
+                                    </label>
+                                    <select id="selectUsuarioNutri" class="form-select bg-black text-white border-secondary" required>
+                                        <option value="">Selecciona un usuario...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase text-secondary fw-bold">Información del Usuario</label>
+                                    <div id="infoUsuarioNutri" class="p-2 px-3 rounded bg-black border border-secondary small text-secondary" style="min-height: 38px;">
+                                        Elige un usuario para ver sus necesidades y restricciones alimenticias guardadas.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Paso 2: Planes Nutricionales Establecidos -->
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase text-secondary fw-bold d-block mb-2">
+                                    2. Seleccionar Plan Nutricional Establecido *
+                                </label>
+                                <div class="row g-2" id="gridPlanesEstablecidosNutri"></div>
+                            </div>
+
+                            <!-- Paso 3: Restricciones Alimenticias Comunes -->
+                            <div class="mb-4 p-3 rounded bg-black border border-secondary">
+                                <label class="form-label small text-uppercase text-warning fw-bold d-block mb-1">
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i>3. Restricciones Alimenticias (divididas por las más comunes)
+                                </label>
+                                <p class="small text-secondary mb-2">
+                                    Selecciona las condiciones alimenticias del usuario para sustituir automáticamente los alimentos incompatibles en el menú:
+                                </p>
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsRestriccionesNutri">
+                                    <label class="chip-restriccion"><input type="checkbox" value="Lácteos"> Lácteos</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Huevo"> Huevo</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label>
+                                    <label class="chip-restriccion"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label>
+                                </div>
+                                <input type="text" id="nutriOtraRestriccion" class="form-control form-control-sm bg-dark text-white border-secondary mt-2"
+                                    placeholder="Otras alergias o condiciones alimenticias específicas (opcional)...">
+                            </div>
+
+                            <!-- Paso 4: Plan y Menú Editable -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="planNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre del Plan *</label>
+                                    <input type="text" id="planNombre" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="planObjetivo" class="form-label small text-uppercase text-secondary fw-semibold">Objetivo Nutricional *</label>
+                                    <input type="text" id="planObjetivo" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6 col-md">
+                                    <label for="planCalorias" class="form-label small text-secondary fw-semibold">Calorías / día</label>
+                                    <input type="number" id="planCalorias" class="form-control bg-black text-white border-secondary" min="800" max="8000" value="2000" required>
+                                </div>
+                                <div class="col-6 col-md">
+                                    <label for="planProteinas" class="form-label small text-secondary fw-semibold">Proteínas (g)</label>
+                                    <input type="number" id="planProteinas" class="form-control bg-black text-white border-secondary" min="20" max="500" value="140" required>
+                                </div>
+                                <div class="col-6 col-md">
+                                    <label for="planCarbohidratos" class="form-label small text-secondary fw-semibold">Carbos (g)</label>
+                                    <input type="number" id="planCarbohidratos" class="form-control bg-black text-white border-secondary" min="10" max="900" value="210" required>
+                                </div>
+                                <div class="col-6 col-md">
+                                    <label for="planGrasas" class="form-label small text-secondary fw-semibold">Grasas (g)</label>
+                                    <input type="number" id="planGrasas" class="form-control bg-black text-white border-secondary" min="15" max="300" value="65" required>
+                                </div>
+                                <div class="col-12 col-md">
+                                    <label for="planHidratacion" class="form-label small text-secondary fw-semibold">Agua (vasos)</label>
+                                    <input type="number" id="planHidratacion" class="form-control bg-black text-white border-secondary" min="4" max="20" value="8" required>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="planDesayuno" class="form-label small text-uppercase text-secondary fw-semibold">Desayuno</label>
+                                    <textarea id="planDesayuno" class="form-control bg-black text-white border-secondary" rows="2"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="planAlmuerzo" class="form-label small text-uppercase text-secondary fw-semibold">Almuerzo</label>
+                                    <textarea id="planAlmuerzo" class="form-control bg-black text-white border-secondary" rows="2"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="planMerienda" class="form-label small text-uppercase text-secondary fw-semibold">Merienda / Snack</label>
+                                    <textarea id="planMerienda" class="form-control bg-black text-white border-secondary" rows="2"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="planCena" class="form-label small text-uppercase text-secondary fw-semibold">Cena</label>
+                                    <textarea id="planCena" class="form-control bg-black text-white border-secondary" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-3">
+                                    <label for="planFechaInicio" class="form-label small text-uppercase text-secondary fw-semibold">Fecha Inicio</label>
+                                    <input type="date" id="planFechaInicio" class="form-control bg-black text-white border-secondary">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="planFechaFin" class="form-label small text-uppercase text-secondary fw-semibold">Fecha Fin / Revisión</label>
+                                    <input type="date" id="planFechaFin" class="form-control bg-black text-white border-secondary">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="planRecomendaciones" class="form-label small text-uppercase text-secondary fw-semibold">Recomendaciones y Adaptaciones</label>
+                                    <textarea id="planRecomendaciones" class="form-control bg-black text-white border-secondary" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" id="btnLimpiarNutri" class="btn btn-outline-light btn-sm px-3">Limpiar</button>
+                                <button type="submit" id="btnGuardarPlan" class="btn btn-neon px-4">
+                                    <i class="bi bi-send-check me-1"></i>Recetar y Enviar Plan Nutricional
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Planes Recetados -->
+                    <div class="card-panel">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-file-medical-fill text-neon me-2"></i>Planes Nutricionales Recetados</h5>
+                        <div id="gridPlanesRecetados" class="row g-3">
+                            <div class="col-12 text-secondary small">Aún no has recetado planes nutricionales.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. MIS DATOS PERSONALES ==================== -->
+                <section id="view-datos" class="view-section">
+                    <div id="contenedorDatosPersonales"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Detalles de Solicitud (Nutricionista) -->
+    <div class="modal fade" id="modalDetalleNutri" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-info-circle-fill me-2"></i>Detalles de la Solicitud Nutricional</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body small" id="bodyDetalleNutri"></div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" id="btnModalRecetarNutriDetalle" class="btn btn-neon btn-sm">
+                        <i class="bi bi-clipboard2-heart-fill me-1"></i>Recetar Plan Nutricional
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=6";
+        import { nutricionistaController } from "../../Controllers/NutricionistaController.js?v=2";
+        import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1";
+
+        let estadoFiltro = "Todas";
+        let solicitudesCache = [];
+        let usuariosRecetarCache = [];
+        let planesRecetadosCache = [];
+        let planBaseSeleccionado = null;
+        let detalleSolicitudActual = null;
+
+        const modalDetalle = new bootstrap.Modal(document.getElementById("modalDetalleNutri"));
+
+        const TITULOS_VISTA = {
+            dashboard: ["Panel Principal", "Resumen de Nutrición & Estilo de Vida"],
+            actividades: ["Actividades", "Solicitudes de nutrición realizadas por cada usuario y sus detalles"],
+            recetar: ["Recetar Plan", "Planes nutricionales establecidos con adaptación por restricciones alimenticias"],
+            datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"],
+        };
+
+        // Catálogo de planes nutricionales establecidos en FITBOOM
+        const PLANES_ESTABLECIDOS = [
+            {
+                id: "deficit",
+                nombre: "Déficit Calórico Limpio",
+                etiqueta: "Pérdida de grasa",
+                objetivo: "Pérdida de grasa corporal preservando la masa magra",
+                calorias: 1850,
+                proteinas: 145,
+                carbos: 175,
+                grasas: 60,
+                agua: 9,
+                desayuno: "3 claras + 1 huevo revuelto, 40g avena con leche descremada y fruta fresca.",
+                almuerzo: "180g pechuga de pollo a la plancha, 120g arroz integral, ensalada verde y aguacate.",
+                merienda: "150g yogur griego natural + 20g almendras y frutos rojos.",
+                cena: "180g pescado blanco al vapor con vegetales salteados y papa cocida.",
+                recomendaciones: "Evitar ultraprocesados, priorizar saciedad con vegetales verdes y cumplir hidratación diaria.",
+            },
+            {
+                id: "volumen",
+                nombre: "Volumen Muscular Limpio",
+                etiqueta: "Ganancia muscular",
+                objetivo: "Superávit calórico controlado para hipertrofia y rendimiento",
+                calorias: 2800,
+                proteinas: 185,
+                carbos: 345,
+                grasas: 75,
+                agua: 10,
+                desayuno: "3 huevos enteros, 80g avena con leche, tostadas de trigo integral, banano y mantequilla de maní.",
+                almuerzo: "200g carne magra o pollo, 220g pasta integral o arroz, lentejas y ensalada.",
+                merienda: "Batido de proteína whey con yogur griego, banano y 30g nueces/almendras.",
+                cena: "180g salmón al horno con 200g batata y brócoli al vapor.",
+                recomendaciones: "Acompañar con entrenamiento de fuerza progresivo y descanso de 7-8 horas.",
+            },
+            {
+                id: "principiante",
+                nombre: "Principiante (0-6 meses)",
+                etiqueta: "Bienestar base",
+                objetivo: "Adherencia nutricional, sustitución de ultraprocesados y balance diario",
+                calorias: 2000,
+                proteinas: 135,
+                carbos: 225,
+                grasas: 65,
+                agua: 8,
+                desayuno: "Huevos revueltos, avena cocida, tostada de pan integral y fruta de temporada.",
+                almuerzo: "Pechuga a la plancha, arroz integral y ensalada mixta.",
+                merienda: "Yogur griego natural con almendras y semillas.",
+                cena: "Pescado blanco al vapor con vegetales salteados.",
+                recomendaciones: "4 comidas estructuradas al día manteniendo horarios regulares e hidratación continua.",
+            },
+            {
+                id: "intermedio",
+                nombre: "Intermedio (6-18 meses)",
+                etiqueta: "Rendimiento",
+                objetivo: "Macros precisos y recarga energética pre y post-entrenamiento",
+                calorias: 2450,
+                proteinas: 165,
+                carbos: 285,
+                grasas: 70,
+                agua: 9,
+                desayuno: "Tostadas de centeno con salmón o huevo, aguacate y fruta.",
+                almuerzo: "Quinoa, 180g carne magra, lentejas/legumbres y brócoli al vapor.",
+                merienda: "Batido de proteína con yogur y puñado de almendras.",
+                cena: "Tilapia al horno con batata y espinacas salteadas.",
+                recomendaciones: "Asegurar carbohidratos complejos antes y después de entrenar para mejor recuperación.",
+            },
+            {
+                id: "avanzado",
+                nombre: "Avanzado (18+ meses)",
+                etiqueta: "Alta demanda",
+                objetivo: "Periodización de carbohidratos para alto volumen de entrenamiento",
+                calorias: 3100,
+                proteinas: 200,
+                carbos: 400,
+                grasas: 78,
+                agua: 11,
+                desayuno: "4 huevos, 90g avena con leche, pan integral y fruta + miel natural.",
+                almuerzo: "220g pollo o carne magra, 250g pasta integral o arroz, aguacate y ensalada.",
+                merienda: "Yogur griego doble proteína, granola con frutos secos y batido recovery.",
+                cena: "200g salmón o pescado blanco, 220g papa/batata y vegetales.",
+                recomendaciones: "Ajustar carbohidratos en días de descanso (-15%) y priorizar timing intra/post-entreno.",
+            },
+            {
+                id: "keto",
+                nombre: "Enfoque Cetogénico KETO",
+                etiqueta: "Bajo en carbos",
+                objetivo: "Flexibilidad metabólica con grasas saludables y bajo aporte de carbohidratos",
+                calorias: 2050,
+                proteinas: 135,
+                carbos: 40,
+                grasas: 145,
+                agua: 10,
+                desayuno: "Omelette de 3 huevos con queso curado, espinacas y 1/2 aguacate.",
+                almuerzo: "200g salmón a la plancha con espárragos, ensalada verde y aceite de oliva.",
+                merienda: "30g almendras/nueces de macadamia y aceitunas verdes.",
+                cena: "180g muslo de pollo al horno con coliflor y calabacín en aceite de oliva.",
+                recomendaciones: "Mantener buen aporte de electrolitos (sodio, potasio y magnesio) y mínimo 2.5 L de agua.",
+            },
+        ];
+
+        // Reglas de modificación automática según las restricciones alimenticias más comunes
+        const REGLAS_RESTRICCIONES = {
+            "Lácteos": {
+                nota: "• Sin Lácteos: Se eliminan leche, yogur tradicional, queso y proteína whey láctea; se sustituyen por bebida vegetal (coco/arroz), yogur vegetal y proteína vegetal/aislada sin lactosa.",
+                reemplazos: [
+                    [/yogur griego doble proteína|yogur griego natural|yogur griego|yogur/gi, "yogur vegetal sin lactosa (coco o avena)"],
+                    [/leche descremada|leche/gi, "bebida vegetal sin azúcar"],
+                    [/queso curado|queso/gi, "aguacate / queso vegano sin lácteos"],
+                    [/proteína whey/gi, "proteína vegetal aislada (arveja/arroz)"],
+                ],
+            },
+            "Harinas / Gluten": {
+                nota: "• Sin Harinas / Gluten: Se eliminan pan, tostadas de trigo/centeno, pasta tradicional y granola con gluten; se sustituyen por arepa de maíz natural, arroz integral, quinoa, papa o batata.",
+                reemplazos: [
+                    [/tostadas de trigo integral|tostada de pan integral|tostadas de centeno|pan integral/gi, "arepa de maíz 100% natural o galletas de arroz integral"],
+                    [/pasta integral o arroz|pasta integral/gi, "arroz integral o quinoa (libre de gluten)"],
+                    [/avena cocida|avena/gi, "quinoa cocida o avena certificada sin gluten"],
+                    [/granola/gi, "arroz inflado sin gluten"],
+                ],
+            },
+            "Granos / Frutos secos": {
+                nota: "• Sin Granos / Frutos secos: Se eliminan almendras, nueces, maní y mantequilla de maní; se sustituyen por aguacate, aceite de oliva extra virgen y aceitunas como fuente de grasas saludables.",
+                reemplazos: [
+                    [/mantequilla de maní/gi, "1/2 aguacate fresco"],
+                    [/30g nueces\/almendras|30g almendras\/nueces de macadamia|20g almendras|puñado de almendras|almendras|frutos secos/gi, "1/2 aguacate o 1 cda de aceite de oliva + fruta fresca"],
+                    [/semillas/gi, "porción de aguacate"],
+                ],
+            },
+            "Azúcares / Diabetes": {
+                nota: "• Control Glucémico / Sin Azúcares: Se elimina miel y frutas de alto índice glucémico (banano); se sustituyen por frutos rojos (fresas/arándanos) o manzana verde con mayor fibra.",
+                reemplazos: [
+                    [/\+ miel natural|miel natural/gi, "(sin miel ni azúcares añadidos)"],
+                    [/banano/gi, "manzana verde o frutos rojos (bajo índice glucémico)"],
+                    [/fruta fresca|fruta de temporada|fruta/gi, "frutos rojos o manzana verde (bajo IG)"],
+                ],
+            },
+            "Pescados y Mariscos": {
+                nota: "• Sin Pescados ni Mariscos: Se sustituyen salmón, tilapia y pescado blanco por pechuga de pavo, pollo magro o corte magro de res + semillas de chía/linaza para omega-3.",
+                reemplazos: [
+                    [/salmón al horno|salmón a la plancha|salmón/gi, "pechuga de pavo a la plancha (con aceite de oliva)"],
+                    [/pescado blanco al vapor|pescado blanco|tilapia al horno|tilapia/gi, "pechuga de pollo o pavo al vapor/plancha"],
+                ],
+            },
+            "Huevo": {
+                nota: "• Sin Huevo: Se sustituyen huevos y claras por tofu revuelto con cúrcuma, pechuga de pavo desmechada o porción de proteína vegetal.",
+                reemplazos: [
+                    [/3 claras \+ 1 huevo revuelto|3 huevos enteros|4 huevos|Omelette de 3 huevos|Huevos revueltos|huevo/gi, "150g tofu revuelto con especias o 120g pechuga de pavo a la plancha"],
+                ],
+            },
+            "Soya y Legumbres": {
+                nota: "• Sin Soya ni Legumbres: Se eliminan lentejas, garbanzos, fríjoles y tofu/soya; se sustituyen por carbohidratos de fácil digestión (arroz/papa/batata) y proteínas magras.",
+                reemplazos: [
+                    [/lentejas\/legumbres|lentejas/gi, "papa o batata al vapor"],
+                    [/tofu revuelto con especias|tofu/gi, "pechuga de pavo a la plancha"],
+                ],
+            },
+            "Vegetariano / Vegano": {
+                nota: "• Enfoque Vegetariano / Vegano: Se sustituyen todas las carnes, pollo, pavo y pescados por tofu firme, tempeh, legumbres (lentejas/garbanzos) y proteína vegetal.",
+                reemplazos: [
+                    [/180g pechuga de pollo a la plancha|pechuga a la plancha|200g carne magra o pollo|180g carne magra|220g pollo o carne magra|180g muslo de pollo al horno|pechuga de pavo a la plancha|pechuga de pollo o pavo al vapor\/plancha/gi, "180g tofu firme o tempeh salteado + 100g garbanzos/lentejas"],
+                    [/180g pescado blanco al vapor|pescado blanco al vapor|180g salmón al horno|200g salmón a la plancha|200g salmón o pescado blanco|tilapia al horno|salmón/gi, "180g tofu a la plancha o hamburguesa de lentejas y quinoa"],
+                ],
+            },
+        };
+
+        function esc(str = "") {
+            return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function fmtFecha(fechaStr) {
+            if (!fechaStr) return "-";
+            const d = new Date(String(fechaStr).replace(" ", "T"));
+            return isNaN(d.getTime()) ? fechaStr : d.toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" });
+        }
+
+        function fechaISO(diasOffset = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + diasOffset);
+            return d.toISOString().slice(0, 10);
+        }
+
+        function badgeEstado(estado) {
+            if (estado === "Aceptada") return `<span class="badge-aceptada">ACEPTADA</span>`;
+            if (estado === "Rechazada") return `<span class="badge-rechazada">RECHAZADA</span>`;
+            return `<span class="badge-pendiente">PENDIENTE</span>`;
+        }
+
+        function mostrarFeedback(ok, msg) {
+            const box = document.getElementById("feedbackNutriGlobal");
+            box.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-4`;
+            box.textContent = msg;
+            box.classList.remove("d-none");
+            setTimeout(() => box.classList.add("d-none"), 5000);
+        }
+
+        function cambiarVista(vista) {
+            document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+            document.getElementById(`view-${vista}`)?.classList.add("active");
+            document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-view") === vista);
+            });
+            const [titulo, sub] = TITULOS_VISTA[vista] || ["Panel Principal", ""];
+            document.getElementById("topbarTitle").textContent = titulo;
+            document.getElementById("topbarSubtitle").textContent = sub;
+            document.getElementById("sidebarNutri").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        }
+
+        document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-view")));
+        });
+        document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+            btn.addEventListener("click", () => cambiarVista(btn.getAttribute("data-jump-view")));
+        });
+        document.getElementById("btnToggleSidebar")?.addEventListener("click", () => {
+            document.getElementById("sidebarNutri").classList.toggle("open");
+            document.getElementById("sidebarBackdrop").classList.toggle("show");
+        });
+        document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+            document.getElementById("sidebarNutri").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        });
+
+        function renderPlanesEstablecidos() {
+            const grid = document.getElementById("gridPlanesEstablecidosNutri");
+            grid.innerHTML = PLANES_ESTABLECIDOS.map((p) => `
+                <div class="col-md-4 col-lg-2">
+                    <div class="plan-option-card ${planBaseSeleccionado?.id === p.id ? "selected" : ""}" data-plan-id="${p.id}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-dark border border-secondary text-neon" style="font-size:0.65rem;">${esc(p.etiqueta)}</span>
+                        </div>
+                        <div class="fw-bold text-white small">${esc(p.nombre)}</div>
+                        <div class="text-secondary mt-1" style="font-size:0.74rem;">${p.calorias} kcal · ${p.proteinas}g P</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function obtenerRestriccionesNutri() {
+            const cbs = Array.from(document.querySelectorAll("#chipsRestriccionesNutri input:checked")).map((c) => c.value);
+            const otra = document.getElementById("nutriOtraRestriccion")?.value.trim();
+            if (otra) cbs.push(otra);
+            return cbs;
+        }
+
+        function aplicarPlanNutriYAdaptaciones() {
+            const base = planBaseSeleccionado || PLANES_ESTABLECIDOS[0];
+            if (!planBaseSeleccionado) {
+                planBaseSeleccionado = base;
+                renderPlanesEstablecidos();
+            }
+
+            const restricciones = obtenerRestriccionesNutri();
+            let desayuno = base.desayuno;
+            let almuerzo = base.almuerzo;
+            let merienda = base.merienda;
+            let cena = base.cena;
+            const notasAdapt = [];
+            let nombreFinal = base.nombre;
+
+            restricciones.forEach((r) => {
+                const regla = REGLAS_RESTRICCIONES[r];
+                if (regla) {
+                    notasAdapt.push(regla.nota);
+                    (regla.reemplazos || []).forEach(([regex, rep]) => {
+                        desayuno = desayuno.replace(regex, rep);
+                        almuerzo = almuerzo.replace(regex, rep);
+                        merienda = merienda.replace(regex, rep);
+                        cena = cena.replace(regex, rep);
+                    });
+                } else {
+                    notasAdapt.push(`• Restricción personalizada (${r}): Excluir ingredientes relacionados y validar etiquetas antes del consumo.`);
+                }
+            });
+
+            if (restricciones.length > 0) {
+                nombreFinal = `${base.nombre} (Adaptado)`;
+                document.getElementById("badgePlanNutriModificado").classList.remove("d-none");
+            } else {
+                document.getElementById("badgePlanNutriModificado").classList.add("d-none");
+            }
+
+            document.getElementById("planNombre").value = nombreFinal;
+            document.getElementById("planObjetivo").value = base.objetivo;
+            document.getElementById("planCalorias").value = base.calorias;
+            document.getElementById("planProteinas").value = base.proteinas;
+            document.getElementById("planCarbohidratos").value = base.carbos;
+            document.getElementById("planGrasas").value = base.grasas;
+            document.getElementById("planHidratacion").value = base.agua;
+            document.getElementById("planDesayuno").value = desayuno;
+            document.getElementById("planAlmuerzo").value = almuerzo;
+            document.getElementById("planMerienda").value = merienda;
+            document.getElementById("planCena").value = cena;
+            document.getElementById("planRecomendaciones").value = notasAdapt.length > 0
+                ? `${base.recomendaciones}\n${notasAdapt.join("\n")}`
+                : base.recomendaciones;
+            if (!document.getElementById("planFechaInicio").value) {
+                document.getElementById("planFechaInicio").value = fechaISO(0);
+            }
+            if (!document.getElementById("planFechaFin").value) {
+                document.getElementById("planFechaFin").value = fechaISO(30);
+            }
+        }
+
+        document.getElementById("gridPlanesEstablecidosNutri")?.addEventListener("click", (e) => {
+            const card = e.target.closest(".plan-option-card");
+            if (!card) return;
+            planBaseSeleccionado = PLANES_ESTABLECIDOS.find((p) => p.id === card.getAttribute("data-plan-id")) || null;
+            renderPlanesEstablecidos();
+            aplicarPlanNutriYAdaptaciones();
+        });
+
+        document.getElementById("chipsRestriccionesNutri")?.addEventListener("change", aplicarPlanNutriYAdaptaciones);
+        document.getElementById("nutriOtraRestriccion")?.addEventListener("change", aplicarPlanNutriYAdaptaciones);
+
+        function preseleccionarRestriccionesNutri(texto) {
+            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const cbs = Array.from(document.querySelectorAll("#chipsRestriccionesNutri input[type='checkbox']"));
+            cbs.forEach((cb) => { cb.checked = false; });
+            const extras = [];
+            partes.forEach((p) => {
+                const lower = p.toLowerCase();
+                const m = cbs.find((cb) => cb.value.toLowerCase() === lower || cb.value.toLowerCase().includes(lower) || lower.includes(cb.value.toLowerCase().split(" ")[0]));
+                if (m) m.checked = true;
+                else extras.push(p);
+            });
+            document.getElementById("nutriOtraRestriccion").value = extras.join(", ");
+        }
+
+        function actualizarUsuarioSeleccionadoNutri() {
+            const clave = document.getElementById("selectUsuarioNutri").value;
+            const u = usuariosRecetarCache.find((x) => x.clave === clave);
+            const infoBox = document.getElementById("infoUsuarioNutri");
+            if (!u) {
+                document.getElementById("nutriIdSolicitud").value = "";
+                document.getElementById("nutriIdUsuario").value = "";
+                infoBox.innerHTML = "Elige un usuario para ver sus necesidades y restricciones alimenticias guardadas.";
+                return;
+            }
+            document.getElementById("nutriIdSolicitud").value = u.idSolicitud || "";
+            document.getElementById("nutriIdUsuario").value = u.idUsuario || "";
+            infoBox.innerHTML = `
+                <div class="text-white fw-semibold">${esc(u.nombre)} <span class="text-secondary fw-normal">(${esc(u.correo)})</span></div>
+                ${u.mensaje ? `<div class="text-light mt-1">Necesidades: ${esc(u.mensaje)}</div>` : ""}
+                ${u.restriccionesAlimenticias
+                    ? `<div class="text-warning mt-1"><i class="bi bi-exclamation-triangle me-1"></i>Restricciones en perfil: <strong>${esc(u.restriccionesAlimenticias)}</strong></div>`
+                    : `<div class="text-secondary mt-1">Sin restricciones alimenticias registradas en el perfil.</div>`}
+            `;
+            preseleccionarRestriccionesNutri(u.restriccionesAlimenticias || "");
+            if (!planBaseSeleccionado) {
+                planBaseSeleccionado = PLANES_ESTABLECIDOS[0];
+                renderPlanesEstablecidos();
+            }
+            aplicarPlanNutriYAdaptaciones();
+        }
+
+        document.getElementById("selectUsuarioNutri")?.addEventListener("change", actualizarUsuarioSeleccionadoNutri);
+
+        async function verificarSesion() {
+            const res = await accountController.obtenerPerfil();
+            if (!res.ok || !res.perfil) {
+                window.location.href = "../Home/Index.html?login=1";
+                return false;
+            }
+            const rol = String(res.perfil.rol || "").toLowerCase();
+            if (!rol.includes("nutricion")) {
+                window.location.href = accountController.resolverRutaPorRol(res.perfil.rol);
+                return false;
+            }
+            montarDatosPersonales("contenedorDatosPersonales", res.perfil);
+            return true;
+        }
+
+        async function cargarNotificaciones() {
+            const res = await nutricionistaController.obtenerNotificaciones();
+            if (!res.ok) return;
+            const noLeidas = res.noLeidas || 0;
+            const badge = document.getElementById("badgeNotifNutri");
+            const alerta = document.getElementById("alertaNotifNutri");
+            document.getElementById("nutriMetricNoLeidas").textContent = noLeidas;
+
+            if (noLeidas > 0) {
+                badge.textContent = noLeidas;
+                badge.classList.remove("d-none");
+                alerta.classList.remove("d-none");
+                alerta.classList.add("d-flex");
+                document.getElementById("textoAlertaNutri").textContent =
+                    `Tienes ${noLeidas} notificación(es) nueva(s) de Nutrición & Estilo de Vida.`;
+            } else {
+                badge.classList.add("d-none");
+                alerta.classList.add("d-none");
+                alerta.classList.remove("d-flex");
+            }
+
+            const lista = document.getElementById("listaNotifNutri");
+            const items = res.notificaciones || [];
+            if (items.length === 0) {
+                lista.innerHTML = `<div class="p-3 text-center text-secondary small">Sin notificaciones todavía.</div>`;
+                return;
+            }
+            lista.innerHTML = items.map((n) => `
+                <div class="notif-item ${Number(n.leida) === 0 ? "unread" : ""}" data-id-notif="${n.idNotificacion}">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="text-white small">${esc(n.titulo)}</strong>
+                        ${Number(n.leida) === 0 ? `<span class="badge bg-neon text-dark" style="font-size:0.65rem;">NUEVA</span>` : ""}
+                    </div>
+                    <p class="text-secondary small mb-1 mt-1">${esc(n.mensaje)}</p>
+                    <small class="text-secondary" style="font-size:0.72rem;"><i class="bi bi-clock me-1"></i>${fmtFecha(n.fechaCreacion)}</small>
+                </div>
+            `).join("");
+        }
+
+        async function cargarUsuariosParaRecetar() {
+            const res = await nutricionistaController.listarUsuariosParaRecetar();
+            if (!res.ok) return;
+            usuariosRecetarCache = res.usuarios || [];
+            const sel = document.getElementById("selectUsuarioNutri");
+            const prev = sel.value;
+            sel.innerHTML = `<option value="">Selecciona un usuario...</option>` + usuariosRecetarCache.map((u) => {
+                const tag = u.origen === "solicitud" ? "[Solicitud Nutrición]" : "[Cliente registrado]";
+                return `<option value="${esc(u.clave)}">${esc(u.nombre)} (${esc(u.correo)}) ${tag}</option>`;
+            }).join("");
+            if (prev && usuariosRecetarCache.some((u) => u.clave === prev)) {
+                sel.value = prev;
+            }
+        }
+
+        async function cargarPlanesRecetados() {
+            const res = await nutricionistaController.listarPlanesNutricion();
+            if (!res.ok) return;
+            planesRecetadosCache = res.planes || [];
+            document.getElementById("nutriMetricPlanes").textContent = planesRecetadosCache.length;
+
+            const dashBox = document.getElementById("dashNutriPlanes");
+            const grid = document.getElementById("gridPlanesRecetados");
+
+            if (planesRecetadosCache.length === 0) {
+                dashBox.innerHTML = `<div class="text-secondary small">Aún no has recetado planes nutricionales.</div>`;
+                grid.innerHTML = `<div class="col-12 text-secondary small">Aún no has recetado planes nutricionales.</div>`;
+                return;
+            }
+
+            dashBox.innerHTML = planesRecetadosCache.slice(0, 4).map((p) => `
+                <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold text-white small">${esc(p.nombrePlan)}</div>
+                        <div class="small text-secondary">${esc(p.nombreCliente)} · ${p.caloriasDiarias} kcal · ${p.proteinasG}g P</div>
+                    </div>
+                    ${Number(p.planModificado) === 1
+                        ? `<span class="badge bg-warning text-dark" style="font-size:0.7rem;">Adaptado</span>`
+                        : `<span class="badge bg-neon text-dark" style="font-size:0.7rem;">Estándar</span>`}
+                </div>
+            `).join("");
+
+            grid.innerHTML = planesRecetadosCache.map((p) => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="plan-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge-plan">${esc(p.nombrePlan)}</span>
+                                ${Number(p.planModificado) === 1 ? `<span class="badge bg-warning text-dark">Adaptado</span>` : ""}
+                            </div>
+                            <h6 class="fw-bold text-white mb-0">${esc(p.nombreCliente)}</h6>
+                            <div class="small text-secondary mb-2">${esc(p.correoCliente)}</div>
+                            <div class="small text-light mb-2"><strong>Objetivo:</strong> ${esc(p.objetivo)}</div>
+                            <div class="d-flex flex-wrap gap-2 small text-secondary mb-2">
+                                <span><strong class="text-neon">${p.caloriasDiarias}</strong> kcal</span> ·
+                                <span><strong class="text-white">${p.proteinasG}g</strong> P</span> ·
+                                <span><strong class="text-white">${p.carbohidratosG}g</strong> C</span> ·
+                                <span><strong class="text-white">${p.grasasG}g</strong> G</span>
+                            </div>
+                            ${p.restriccionesAlimenticias ? `<div class="small text-warning mb-2"><i class="bi bi-exclamation-triangle me-1"></i><strong>Restricciones:</strong> ${esc(p.restriccionesAlimenticias)}</div>` : ""}
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-secondary border-opacity-25">
+                            <small class="text-secondary">${fmtFecha(p.fechaActualizacion || p.fechaCreacion)}</small>
+                            <button type="button" class="btn btn-sm btn-outline-light btn-editar-plan-nutri" data-id="${p.idPlanRecetado}">
+                                <i class="bi bi-pencil-square me-1"></i>Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function cargarSolicitudes() {
+            const resTodas = await nutricionistaController.obtenerSolicitudes();
+            const todas = resTodas.ok ? (resTodas.solicitudes || []) : [];
+            const pendientes = todas.filter((s) => s.estado === "Pendiente").length;
+            document.getElementById("nutriMetricPendientes").textContent = pendientes;
+            document.getElementById("nutriMetricAceptadas").textContent = todas.filter((s) => s.estado === "Aceptada").length;
+
+            const badgeSide = document.getElementById("sidebarBadgeNutri");
+            if (pendientes > 0) {
+                badgeSide.textContent = pendientes;
+                badgeSide.classList.remove("d-none");
+            } else {
+                badgeSide.classList.add("d-none");
+            }
+
+            const dashSol = document.getElementById("dashNutriSolicitudes");
+            if (todas.length === 0) {
+                dashSol.innerHTML = `<div class="text-secondary small">Aún no hay solicitudes de Nutrición &amp; Estilo de Vida.</div>`;
+            } else {
+                dashSol.innerHTML = todas.slice(0, 5).map((s) => `
+                    <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold text-white small">${esc(s.nombre)}</div>
+                            <div class="small text-secondary">${esc(s.correo)} · ${fmtFecha(s.fechaCreacion)}</div>
+                        </div>
+                        ${badgeEstado(s.estado)}
+                    </div>
+                `).join("");
+            }
+
+            const res = await nutricionistaController.obtenerSolicitudes({ estado: estadoFiltro });
+            const tbody = document.getElementById("tbodySolicitudesNutri");
+            if (!res.ok) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${esc(res.message)}</td></tr>`;
+                return;
+            }
+
+            solicitudesCache = res.solicitudes || [];
+            if (solicitudesCache.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-secondary py-4">No hay solicitudes con el filtro actual.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = solicitudesCache.map((s) => `
+                <tr>
+                    <td>
+                        <div class="fw-bold text-white">${esc(s.nombre)}</div>
+                        <div class="small text-secondary">${esc(s.correo)}</div>
+                        <div class="small text-secondary"><i class="bi bi-telephone me-1"></i>${esc(s.telefono)}</div>
+                    </td>
+                    <td style="max-width: 260px;">
+                        <div class="small text-light">${s.mensaje ? esc(s.mensaje) : '<span class="text-secondary fst-italic">Sin notas</span>'}</div>
+                        ${s.usuarioRestriccionesAlimenticias ? `<div class="small text-warning mt-1"><i class="bi bi-exclamation-triangle me-1"></i>${esc(s.usuarioRestriccionesAlimenticias)}</div>` : ""}
+                    </td>
+                    <td>${badgeEstado(s.estado)}</td>
+                    <td>
+                        ${s.idPlanRecetado
+                            ? `<span class="badge-plan">${esc(s.nombrePlan)}</span>`
+                            : `<span class="small text-secondary">Sin plan asignado</span>`}
+                    </td>
+                    <td class="small text-secondary text-nowrap">${fmtFecha(s.fechaCreacion)}</td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-info me-1 btn-nutri-detalle" data-id="${s.idSolicitud}" title="Ver detalles">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        ${s.estado === "Pendiente" ? `
+                            <button type="button" class="btn btn-sm btn-neon me-1 btn-nutri-aceptar" data-id="${s.idSolicitud}">
+                                <i class="bi bi-person-check-fill me-1"></i>Aceptar
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger me-1 btn-nutri-rechazar" data-id="${s.idSolicitud}" title="Rechazar">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        ` : ""}
+                        ${s.estado !== "Rechazada" ? `
+                            <button type="button" class="btn btn-sm btn-outline-light btn-ir-recetar-nutri" data-id="${s.idSolicitud}">
+                                <i class="bi bi-clipboard2-heart me-1"></i>Recetar
+                            </button>
+                        ` : ""}
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function irARecetarSolicitudNutri(idSolicitud) {
+            cambiarVista("recetar");
+            const sel = document.getElementById("selectUsuarioNutri");
+            const clave = `sol_${idSolicitud}`;
+            if (Array.from(sel.options).some((o) => o.value === clave)) {
+                sel.value = clave;
+                actualizarUsuarioSeleccionadoNutri();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function refrescarTodo() {
+            await Promise.all([
+                cargarNotificaciones(),
+                cargarSolicitudes(),
+                cargarUsuariosParaRecetar(),
+                cargarPlanesRecetados(),
+            ]);
+        }
+
+        document.getElementById("filtrosEstadoNutri")?.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-estado]");
+            if (!btn) return;
+            document.querySelectorAll("#filtrosEstadoNutri .filter-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            estadoFiltro = btn.getAttribute("data-estado");
+            cargarSolicitudes();
+        });
+
+        document.getElementById("btnMarcarTodasNutri")?.addEventListener("click", async () => {
+            await nutricionistaController.marcarNotificacionLeida({ todas: true });
+            await cargarNotificaciones();
+        });
+        document.getElementById("listaNotifNutri")?.addEventListener("click", async (e) => {
+            const item = e.target.closest(".notif-item");
+            if (!item) return;
+            const idNotif = Number(item.getAttribute("data-id-notif"));
+            if (idNotif) {
+                await nutricionistaController.marcarNotificacionLeida({ idNotificacion: idNotif });
+                await cargarNotificaciones();
+            }
+            cambiarVista("actividades");
+        });
+
+        // Acciones tabla Actividades
+        document.getElementById("tbodySolicitudesNutri")?.addEventListener("click", async (e) => {
+            const btnDet = e.target.closest(".btn-nutri-detalle");
+            if (btnDet) {
+                const s = solicitudesCache.find((x) => Number(x.idSolicitud) === Number(btnDet.getAttribute("data-id")));
+                if (!s) return;
+                detalleSolicitudActual = s;
+                document.getElementById("bodyDetalleNutri").innerHTML = `
+                    <div class="mb-2"><strong class="text-white fs-6">${esc(s.nombre)}</strong></div>
+                    <div class="text-secondary mb-3">${esc(s.correo)} · ${esc(s.telefono)}</div>
+                    <div class="p-3 rounded bg-black border border-secondary">
+                        <div class="mb-1"><span class="text-secondary">Programa:</span> <strong class="text-neon">${esc(s.programa)}</strong></div>
+                        <div class="mb-1"><span class="text-secondary">Estado:</span> ${badgeEstado(s.estado)}</div>
+                        <div class="mb-1"><span class="text-secondary">Fecha:</span> ${fmtFecha(s.fechaCreacion)}</div>
+                        <div class="mt-2"><span class="text-secondary d-block">Necesidades / Objetivos reportados:</span> ${s.mensaje ? esc(s.mensaje) : "Sin notas adicionales."}</div>
+                        ${s.usuarioRestriccionesAlimenticias ? `<div class="mt-2 text-warning"><i class="bi bi-exclamation-triangle me-1"></i><strong>Restricciones alimenticias en perfil:</strong> ${esc(s.usuarioRestriccionesAlimenticias)}</div>` : ""}
+                    </div>
+                `;
+                modalDetalle.show();
+                return;
+            }
+            const btnAc = e.target.closest(".btn-nutri-aceptar");
+            if (btnAc) {
+                const res = await nutricionistaController.aceptarUsuario(Number(btnAc.getAttribute("data-id")));
+                mostrarFeedback(res.ok, res.ok ? "Usuario aceptado correctamente. Ahora puedes recetarle su plan nutricional." : res.message);
+                await refrescarTodo();
+                return;
+            }
+            const btnRe = e.target.closest(".btn-nutri-rechazar");
+            if (btnRe) {
+                const res = await nutricionistaController.rechazarSolicitud(Number(btnRe.getAttribute("data-id")), "Solicitud rechazada por nutrición.");
+                mostrarFeedback(res.ok, res.message || "Solicitud actualizada.");
+                await refrescarTodo();
+                return;
+            }
+            const btnRec = e.target.closest(".btn-ir-recetar-nutri");
+            if (btnRec) {
+                irARecetarSolicitudNutri(Number(btnRec.getAttribute("data-id")));
+            }
+        });
+
+        document.getElementById("btnModalRecetarNutriDetalle")?.addEventListener("click", () => {
+            modalDetalle.hide();
+            if (detalleSolicitudActual) {
+                irARecetarSolicitudNutri(detalleSolicitudActual.idSolicitud);
+            }
+        });
+
+        // Editar plan ya recetado
+        document.getElementById("gridPlanesRecetados")?.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-editar-plan-nutri");
+            if (!btn) return;
+            const p = planesRecetadosCache.find((x) => Number(x.idPlanRecetado) === Number(btn.getAttribute("data-id")));
+            if (!p) return;
+
+            document.getElementById("nutriIdPlanRecetado").value = p.idPlanRecetado;
+            const sel = document.getElementById("selectUsuarioNutri");
+            const optMatch = Array.from(sel.options).find((o) => o.textContent.includes(p.correoCliente));
+            if (optMatch) sel.value = optMatch.value;
+
+            document.getElementById("planNombre").value = p.nombrePlan || "";
+            document.getElementById("planObjetivo").value = p.objetivo || "";
+            document.getElementById("planCalorias").value = p.caloriasDiarias || 2000;
+            document.getElementById("planProteinas").value = p.proteinasG || 140;
+            document.getElementById("planCarbohidratos").value = p.carbohidratosG || 210;
+            document.getElementById("planGrasas").value = p.grasasG || 65;
+            document.getElementById("planHidratacion").value = p.hidratacionVasos || 8;
+            document.getElementById("planDesayuno").value = p.desayuno || "";
+            document.getElementById("planAlmuerzo").value = p.almuerzo || "";
+            document.getElementById("planMerienda").value = p.merienda || "";
+            document.getElementById("planCena").value = p.cena || "";
+            document.getElementById("planFechaInicio").value = p.fechaInicio || fechaISO(0);
+            document.getElementById("planFechaFin").value = p.fechaFin || fechaISO(30);
+            document.getElementById("planRecomendaciones").value = p.recomendaciones || "";
+            preseleccionarRestriccionesNutri(p.restriccionesAlimenticias || "");
+            document.getElementById("badgePlanNutriModificado").classList.toggle("d-none", Number(p.planModificado) !== 1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Guardar plan nutricional recetado
+        document.getElementById("formRecetarPlanNutri")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const clave = document.getElementById("selectUsuarioNutri").value;
+            const u = usuariosRecetarCache.find((x) => x.clave === clave);
+            if (!u) {
+                mostrarFeedback(false, "Debes seleccionar un usuario para recetar el plan nutricional.");
+                return;
+            }
+
+            const restricciones = obtenerRestriccionesNutri();
+            const payload = {
+                idPlanRecetado: document.getElementById("nutriIdPlanRecetado").value || undefined,
+                idSolicitud: u.idSolicitud || undefined,
+                idUsuarioCliente: u.idUsuario || undefined,
+                correoCliente: u.correo,
+                nombreCliente: u.nombre,
+                planBase: planBaseSeleccionado?.nombre || document.getElementById("planNombre").value.trim(),
+                nombrePlan: document.getElementById("planNombre").value.trim(),
+                objetivo: document.getElementById("planObjetivo").value.trim(),
+                restriccionesAlimenticias: restricciones,
+                planModificado: restricciones.length > 0 ? 1 : 0,
+                necesidades: u.mensaje || restricciones.join(", "),
+                caloriasDiarias: Number(document.getElementById("planCalorias").value),
+                proteinasG: Number(document.getElementById("planProteinas").value),
+                carbohidratosG: Number(document.getElementById("planCarbohidratos").value),
+                grasasG: Number(document.getElementById("planGrasas").value),
+                hidratacionVasos: Number(document.getElementById("planHidratacion").value),
+                desayuno: document.getElementById("planDesayuno").value.trim(),
+                almuerzo: document.getElementById("planAlmuerzo").value.trim(),
+                merienda: document.getElementById("planMerienda").value.trim(),
+                cena: document.getElementById("planCena").value.trim(),
+                fechaInicio: document.getElementById("planFechaInicio").value,
+                fechaFin: document.getElementById("planFechaFin").value,
+                recomendaciones: document.getElementById("planRecomendaciones").value.trim(),
+            };
+
+            const btn = document.getElementById("btnGuardarPlan");
+            btn.disabled = true;
+            const res = await nutricionistaController.recetarPlan(payload);
+            btn.disabled = false;
+
+            if (!res.ok) {
+                mostrarFeedback(false, res.message || "Error al recetar el plan nutricional.");
+                return;
+            }
+
+            document.getElementById("nutriIdPlanRecetado").value = "";
+            mostrarFeedback(true, res.message || "Plan nutricional recetado y enviado al usuario.");
+            await refrescarTodo();
+        });
+
+        document.getElementById("btnLimpiarNutri")?.addEventListener("click", () => {
+            document.getElementById("formRecetarPlanNutri").reset();
+            document.getElementById("nutriIdPlanRecetado").value = "";
+            document.getElementById("badgePlanNutriModificado").classList.add("d-none");
+            planBaseSeleccionado = null;
+            renderPlanesEstablecidos();
+            actualizarUsuarioSeleccionadoNutri();
+        });
+
+        document.getElementById("btnRefrescarNutri")?.addEventListener("click", refrescarTodo);
+        document.getElementById("btnSalirNutri")?.addEventListener("click", async () => {
+            await accountController.logout();
+            window.location.href = "../Home/Index.html";
+        });
+
+        renderPlanesEstablecidos();
+        verificarSesion().then(async (ok) => {
+            if (!ok) return;
+            await refrescarTodo();
+            setInterval(refrescarTodo, 15000);
+        });
+    </script>
+</body>
+</html>

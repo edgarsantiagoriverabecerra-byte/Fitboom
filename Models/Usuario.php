@@ -135,6 +135,29 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $db = $modelo->getConexion();
         $cols = $modelo->obtenerColumnas('usuarios');
 
+        // Asegurar columnas de perfil opcionales en usuarios
+        $asegurarCol = static function (PDO $pdo, array &$columnas, string $nombreCol, string $definicion): void {
+            foreach ($columnas as $c) {
+                if (mb_strtolower($c, 'UTF-8') === mb_strtolower($nombreCol, 'UTF-8')) {
+                    return;
+                }
+            }
+            try {
+                $pdo->exec("ALTER TABLE usuarios ADD COLUMN `{$nombreCol}` {$definicion}");
+                $columnas[] = $nombreCol;
+            } catch (Throwable $ignored) {
+            }
+        };
+        $asegurarCol($db, $cols, 'fotoRuta', 'VARCHAR(255) NULL');
+        $asegurarCol($db, $cols, 'documento', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'fechaNacimiento', 'DATE NULL');
+        $asegurarCol($db, $cols, 'genero', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'ciudad', 'VARCHAR(80) NULL');
+        $asegurarCol($db, $cols, 'direccion', 'VARCHAR(150) NULL');
+        $asegurarCol($db, $cols, 'telefono', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'restriccionesAlimenticias', 'TEXT NULL');
+        $asegurarCol($db, $cols, 'restriccionesFisicas', 'TEXT NULL');
+
         $colId = $modelo->resolverColumna($cols, ['idUsuario', 'id_usuario', 'id']) ?? ($cols[0] ?? 'idUsuario');
         $colNombre = $modelo->resolverColumna($cols, ['nombre', 'nombres', 'nombreCompleto', 'nombre_completo', 'nombreUsuario', 'usuario']);
         $colApellido = $modelo->resolverColumna($cols, ['apellido', 'apellidos']);
@@ -142,7 +165,13 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $colPassword = $modelo->resolverColumna($cols, ['contraseña', 'contrasena', 'contrasenia', 'password', 'passwordHash', 'password_hash', 'clave', 'pass']);
         $colRol = $modelo->resolverColumna($cols, ['rol', 'tipoUsuario', 'tipo_usuario', 'perfil', 'idRol']);
         $colFoto = $modelo->resolverColumna($cols, ['fotoRuta', 'foto_ruta', 'foto', 'fotoUrl', 'imagen']);
+        $colDocumento = $modelo->resolverColumna($cols, ['documento', 'cedula', 'numeroDocumento']);
+        $colFechaNac = $modelo->resolverColumna($cols, ['fechaNacimiento', 'fecha_nacimiento']);
+        $colGenero = $modelo->resolverColumna($cols, ['genero', 'sexo']);
+        $colCiudad = $modelo->resolverColumna($cols, ['ciudad', 'ciudadResidencia']);
+        $colDireccion = $modelo->resolverColumna($cols, ['direccion', 'domicilio']);
         $colRestricciones = $modelo->resolverColumna($cols, ['restriccionesAlimenticias', 'restricciones_alimenticias', 'restricciones']);
+        $colRestriccionesFisicas = $modelo->resolverColumna($cols, ['restriccionesFisicas', 'restricciones_fisicas', 'condicionMedica']);
         $colTelefono = $modelo->resolverColumna($cols, ['telefono', 'celular', 'tel']);
         $colActivo = $modelo->resolverColumna($cols, ['activo', 'estado']);
 
@@ -168,6 +197,9 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             $direccion = trim((string)($body['direccion'] ?? ''));
             $objetivo = trim((string)($body['objetivo'] ?? ''));
             $plan = trim((string)($body['plan'] ?? ''));
+            $programa = trim((string)($body['programa'] ?? ''));
+            $mensaje = trim((string)($body['mensaje'] ?? ''));
+            $origen = trim((string)($body['origen'] ?? 'registro'));
 
             if ($nombreCompleto === '' || $correo === '' || $password === '') {
                 $responder(400, ['ok' => false, 'message' => 'Nombre, correo y contraseña son obligatorios.']);
@@ -188,7 +220,30 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 ]);
             }
 
-            if ($modelo->obtenerPorCorreo($correo)) {
+            $usuarioExistente = $modelo->obtenerPorCorreo($correo);
+            if ($usuarioExistente) {
+                $hashExistente = (string)($usuarioExistente[$colPassword] ?? '');
+                $passValidaExistente = password_verify($password, $hashExistente) || hash_equals($hashExistente, $password);
+                if ($origen === 'contacto' && $programa !== '' && $passValidaExistente) {
+                    require_once __DIR__ . '/Solicitud.php';
+                    $solModel = new Solicitud();
+                    $textoNota = trim(($objetivo !== '' ? "Objetivo: {$objetivo}. " : '') . ($plan !== '' ? "Plan: {$plan}. " : '') . $mensaje);
+                    $resSol = $solModel->crearSolicitud([
+                        'nombre' => $nombreCompleto,
+                        'correo' => $correo,
+                        'telefono' => $telefono !== '' ? $telefono : 'Sin teléfono',
+                        'programa' => $programa,
+                        'mensaje' => $textoNota,
+                    ]);
+                    $destTexto = implode(' y ', $resSol['destinatarios']);
+                    $responder(200, [
+                        'ok' => true,
+                        'yaRegistrado' => true,
+                        'idSolicitud' => $resSol['idSolicitud'],
+                        'destinatarios' => $resSol['destinatarios'],
+                        'message' => "Tu cuenta ya estaba registrada. Se envió tu nueva solicitud para \"{$programa}\" y se notificó a {$destTexto}.",
+                    ]);
+                }
                 $responder(409, ['ok' => false, 'message' => 'Ya existe una cuenta registrada con ese correo.']);
             }
 
@@ -243,9 +298,32 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $campos[] = "`{$colTelefono}`";
                 $valores[':telefono'] = $telefono;
             }
+            if ($colDocumento && $documento !== '') {
+                $campos[] = "`{$colDocumento}`";
+                $valores[':documento'] = $documento;
+            }
+            if ($colFechaNac && $fechaNacimiento !== '') {
+                $campos[] = "`{$colFechaNac}`";
+                $valores[':fechaNacimiento'] = $fechaNacimiento;
+            }
+            if ($colGenero && $genero !== '') {
+                $campos[] = "`{$colGenero}`";
+                $valores[':genero'] = $genero;
+            }
+            if ($colDireccion && $direccion !== '') {
+                $campos[] = "`{$colDireccion}`";
+                $valores[':direccion'] = $direccion;
+            }
             if ($colActivo) {
                 $campos[] = "`{$colActivo}`";
                 $valores[':activo'] = 1;
+            }
+
+            // Asegurar que clientes.Telefono y clientes.Direccion soporten valores completos
+            try {
+                $db->exec("ALTER TABLE clientes MODIFY COLUMN Telefono VARCHAR(30) NULL");
+                $db->exec("ALTER TABLE clientes MODIFY COLUMN Direccion VARCHAR(150) NULL");
+            } catch (Throwable $ignored) {
             }
 
             $db->beginTransaction();
@@ -314,15 +392,43 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             $_SESSION['usuario_nombre'] = $nombreCompleto;
             $_SESSION['usuario_rol'] = 'Cliente';
 
+            // Si seleccionó un programa de interés, crear automáticamente la solicitud y notificaciones
+            $resSolicitud = null;
+            $msgNotif = '';
+            if ($programa !== '') {
+                try {
+                    require_once __DIR__ . '/Solicitud.php';
+                    $solModel = new Solicitud();
+                    $partesNota = [];
+                    if ($objetivo !== '') $partesNota[] = "Objetivo: {$objetivo}";
+                    if ($plan !== '') $partesNota[] = "Membresía: {$plan}";
+                    if ($mensaje !== '') $partesNota[] = $mensaje;
+                    $resSolicitud = $solModel->crearSolicitud([
+                        'nombre' => $nombreCompleto,
+                        'correo' => $correo,
+                        'telefono' => $telefono !== '' ? $telefono : 'Sin teléfono',
+                        'programa' => $programa,
+                        'mensaje' => implode(' · ', $partesNota),
+                    ]);
+                    $destTexto = implode(' y ', $resSolicitud['destinatarios']);
+                    $msgNotif = " Además, tu solicitud para \"{$programa}\" fue notificada a {$destTexto}.";
+                } catch (Throwable $ignored) {
+                    // El registro del usuario ya se completó con éxito
+                }
+            }
+
             $responder(201, [
                 'ok' => true,
-                'message' => "¡Registro exitoso! Bienvenido a FITBOOM, {$nombreCompleto}.",
+                'message' => "¡Registro exitoso! Bienvenido a FITBOOM, {$nombreCompleto}.{$msgNotif}",
+                'idSolicitud' => $resSolicitud['idSolicitud'] ?? null,
+                'destinatarios' => $resSolicitud['destinatarios'] ?? [],
                 'usuario' => [
                     'id' => $nuevoId,
                     'nombre' => $nombreCompleto,
                     'correo' => $correo,
                     'rol' => 'Cliente',
                     'plan' => $plan,
+                    'programa' => $programa,
                 ],
                 'redirectUrl' => '/Views/Cliente/Index.html',
             ]);
@@ -372,47 +478,159 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 if (!$usuario) {
                     $responder(404, ['ok' => false, 'message' => 'Usuario no encontrado.']);
                 }
-                $nombreCompletoPerfil = trim(
-                    ($colNombre ? ($usuario[$colNombre] ?? '') : '') . ' ' .
-                    ($colApellido ? ($usuario[$colApellido] ?? '') : '')
-                );
+                $nombresVal = $colNombre ? trim((string)($usuario[$colNombre] ?? '')) : '';
+                $apellidosVal = $colApellido ? trim((string)($usuario[$colApellido] ?? '')) : '';
+                $nombreCompletoPerfil = trim($nombresVal . ' ' . $apellidosVal);
+                $correoVal = $colCorreo ? (string)($usuario[$colCorreo] ?? '') : '';
+                $rolPerfil = $colRol ? ($usuario[$colRol] ?? 'Cliente') : 'Cliente';
+                $esCliente = mb_strtolower(trim((string)$rolPerfil), 'UTF-8') === 'cliente';
+
+                $docVal = $colDocumento ? (string)($usuario[$colDocumento] ?? '') : '';
+                $fechaNacVal = $colFechaNac ? (string)($usuario[$colFechaNac] ?? '') : '';
+                $generoVal = $colGenero ? (string)($usuario[$colGenero] ?? '') : '';
+                $ciudadVal = $colCiudad ? (string)($usuario[$colCiudad] ?? '') : '';
+                $direccionVal = $colDireccion ? (string)($usuario[$colDireccion] ?? '') : '';
+                $telefonoVal = $colTelefono ? (string)($usuario[$colTelefono] ?? '') : '';
+
+                // Respaldo desde tablas clientes / entrenadores / nutricionistas si faltan campos
+                try {
+                    if ($esCliente) {
+                        $stC = $db->prepare("SELECT Documento, Telefono, fechaNacimiento, Genero, Direccion FROM clientes WHERE idUsuario = :id LIMIT 1");
+                        $stC->execute([':id' => (int)$idUsuario]);
+                        if ($rc = $stC->fetch()) {
+                            if ($docVal === '') $docVal = (string)($rc['Documento'] ?? '');
+                            if ($telefonoVal === '') $telefonoVal = (string)($rc['Telefono'] ?? '');
+                            if ($fechaNacVal === '') $fechaNacVal = (string)($rc['fechaNacimiento'] ?? '');
+                            if ($generoVal === '') $generoVal = (string)($rc['Genero'] ?? '');
+                            if ($direccionVal === '') $direccionVal = (string)($rc['Direccion'] ?? '');
+                        }
+                    } elseif (stripos((string)$rolPerfil, 'entrenador') !== false && $correoVal !== '') {
+                        $stE = $db->prepare("SELECT Documento, Telefono FROM entrenadores WHERE LOWER(Correo) = LOWER(:c) LIMIT 1");
+                        $stE->execute([':c' => $correoVal]);
+                        if ($re = $stE->fetch()) {
+                            if ($docVal === '') $docVal = (string)($re['Documento'] ?? '');
+                            if ($telefonoVal === '') $telefonoVal = (string)($re['Telefono'] ?? '');
+                        }
+                    } elseif (stripos((string)$rolPerfil, 'nutricion') !== false && $correoVal !== '') {
+                        $stN = $db->prepare("SELECT Documento, Telefono FROM nutricionistas WHERE LOWER(Correo) = LOWER(:c) LIMIT 1");
+                        $stN->execute([':c' => $correoVal]);
+                        if ($rn = $stN->fetch()) {
+                            if ($docVal === '') $docVal = (string)($rn['Documento'] ?? '');
+                            if ($telefonoVal === '') $telefonoVal = (string)($rn['Telefono'] ?? '');
+                        }
+                    }
+                } catch (Throwable $ignored) {
+                }
+
                 $responder(200, [
                     'ok' => true,
                     'perfil' => [
                         'id' => (int)$usuario[$colId],
-                        'nombre' => $nombreCompletoPerfil ?: 'Cliente',
-                        'correo' => $colCorreo ? ($usuario[$colCorreo] ?? '') : '',
-                        'rol' => $colRol ? ($usuario[$colRol] ?? 'Cliente') : 'Cliente',
+                        'nombre' => $nombreCompletoPerfil ?: 'Usuario',
+                        'nombres' => $nombresVal,
+                        'apellidos' => $apellidosVal,
+                        'correo' => $correoVal,
+                        'rol' => $rolPerfil,
+                        'documento' => $docVal,
+                        'fechaNacimiento' => $fechaNacVal,
+                        'genero' => $generoVal,
+                        'ciudad' => $ciudadVal,
+                        'direccion' => $direccionVal,
+                        'telefono' => $telefonoVal,
                         'fotoRuta' => $colFoto ? ($usuario[$colFoto] ?? null) : null,
-                        'restriccionesAlimenticias' => $colRestricciones ? ($usuario[$colRestricciones] ?? '') : '',
+                        'restriccionesAlimenticias' => ($esCliente && $colRestricciones) ? ($usuario[$colRestricciones] ?? '') : '',
+                        'restriccionesFisicas' => ($esCliente && $colRestriccionesFisicas) ? ($usuario[$colRestriccionesFisicas] ?? '') : '',
                     ],
                 ]);
             }
             if ($method === 'POST') {
+                $usuarioActual = $modelo->obtenerPorId((int)$idUsuario);
+                $rolActual = $colRol ? ($usuarioActual[$colRol] ?? 'Cliente') : 'Cliente';
+                $esCliente = mb_strtolower(trim((string)$rolActual), 'UTF-8') === 'cliente';
+
+                $nombresPost = trim((string)($_POST['nombres'] ?? ''));
+                $apellidosPost = trim((string)($_POST['apellidos'] ?? ''));
                 $nombreCompleto = trim((string)($_POST['nombre'] ?? ''));
-                $restricciones = trim((string)($_POST['restriccionesAlimenticias'] ?? ''));
+                if ($nombresPost !== '' || $apellidosPost !== '') {
+                    $nombreCompleto = trim($nombresPost . ' ' . $apellidosPost);
+                }
+
                 $sets = [];
                 $params = [':id' => $idUsuario];
                 if ($colNombre && $nombreCompleto !== '') {
                     if ($colApellido) {
-                        $partes = preg_split('/\s+/', $nombreCompleto, 2);
-                        $sets[] = "`{$colNombre}` = :nombre";
-                        $params[':nombre'] = $partes[0] ?? $nombreCompleto;
-                        $sets[] = "`{$colApellido}` = :apellido";
-                        $params[':apellido'] = $partes[1] ?? '';
+                        if ($nombresPost !== '' || $apellidosPost !== '') {
+                            $sets[] = "`{$colNombre}` = :nombre";
+                            $params[':nombre'] = $nombresPost !== '' ? $nombresPost : $nombreCompleto;
+                            $sets[] = "`{$colApellido}` = :apellido";
+                            $params[':apellido'] = $apellidosPost;
+                        } else {
+                            $partes = preg_split('/\s+/', $nombreCompleto, 2);
+                            $sets[] = "`{$colNombre}` = :nombre";
+                            $params[':nombre'] = $partes[0] ?? $nombreCompleto;
+                            $sets[] = "`{$colApellido}` = :apellido";
+                            $params[':apellido'] = $partes[1] ?? '';
+                        }
                     } else {
                         $sets[] = "`{$colNombre}` = :nombre";
                         $params[':nombre'] = $nombreCompleto;
                     }
                     $_SESSION['usuario_nombre'] = $nombreCompleto;
                 }
-                if ($colRestricciones) {
-                    $sets[] = "`{$colRestricciones}` = :restricciones";
-                    $params[':restricciones'] = $restricciones;
+
+                if ($colDocumento && array_key_exists('documento', $_POST)) {
+                    $sets[] = "`{$colDocumento}` = :documento";
+                    $params[':documento'] = trim((string)$_POST['documento']) !== '' ? trim((string)$_POST['documento']) : null;
+                }
+                if ($colFechaNac && array_key_exists('fechaNacimiento', $_POST)) {
+                    $fn = trim((string)$_POST['fechaNacimiento']);
+                    $sets[] = "`{$colFechaNac}` = :fechaNacimiento";
+                    $params[':fechaNacimiento'] = $fn !== '' ? $fn : null;
+                }
+                if ($colGenero && array_key_exists('genero', $_POST)) {
+                    $gn = trim((string)$_POST['genero']);
+                    $sets[] = "`{$colGenero}` = :genero";
+                    $params[':genero'] = $gn !== '' ? $gn : null;
+                }
+                if ($colCiudad && array_key_exists('ciudad', $_POST)) {
+                    $cd = trim((string)$_POST['ciudad']);
+                    $sets[] = "`{$colCiudad}` = :ciudad";
+                    $params[':ciudad'] = $cd !== '' ? $cd : null;
+                }
+                if ($colDireccion && array_key_exists('direccion', $_POST)) {
+                    $dr = trim((string)$_POST['direccion']);
+                    $sets[] = "`{$colDireccion}` = :direccion";
+                    $params[':direccion'] = $dr !== '' ? $dr : null;
+                }
+                if ($colTelefono && array_key_exists('telefono', $_POST)) {
+                    $tl = trim((string)$_POST['telefono']);
+                    $sets[] = "`{$colTelefono}` = :telefono";
+                    $params[':telefono'] = $tl !== '' ? $tl : null;
+                }
+                if ($colCorreo && array_key_exists('correo', $_POST)) {
+                    $cr = trim((string)$_POST['correo']);
+                    if ($cr !== '' && filter_var($cr, FILTER_VALIDATE_EMAIL)) {
+                        $sets[] = "`{$colCorreo}` = :correo";
+                        $params[':correo'] = $cr;
+                    }
                 }
 
-                $fotoRuta = null;
-                if (!empty($_FILES['fotoArchivo']['tmp_name'])) {
+                if ($esCliente && $colRestricciones && array_key_exists('restriccionesAlimenticias', $_POST)) {
+                    $sets[] = "`{$colRestricciones}` = :restricciones";
+                    $params[':restricciones'] = trim((string)$_POST['restriccionesAlimenticias']);
+                }
+                if ($esCliente && $colRestriccionesFisicas && array_key_exists('restriccionesFisicas', $_POST)) {
+                    $sets[] = "`{$colRestriccionesFisicas}` = :restriccionesFisicas";
+                    $params[':restriccionesFisicas'] = trim((string)$_POST['restriccionesFisicas']);
+                }
+
+                $fotoRuta = $colFoto ? ($usuarioActual[$colFoto] ?? null) : null;
+                $quitarFoto = !empty($_POST['quitarFoto']) && $_POST['quitarFoto'] === '1';
+
+                if ($quitarFoto && $colFoto) {
+                    $sets[] = "`{$colFoto}` = NULL";
+                    $fotoRuta = null;
+                } elseif (!empty($_FILES['fotoArchivo']['tmp_name'])) {
                     $dirDestino = __DIR__ . '/../images/perfiles/';
                     if (!is_dir($dirDestino)) {
                         mkdir($dirDestino, 0775, true);
@@ -434,7 +652,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $responder(200, [
                     'ok' => true,
                     'fotoRuta' => $fotoRuta,
-                    'message' => 'Perfil actualizado correctamente.',
+                    'message' => 'Datos personales actualizados correctamente.',
                 ]);
             }
         }
