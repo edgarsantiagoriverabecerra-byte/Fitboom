@@ -57,6 +57,7 @@ export class AccountController {
     const documento = (payload.documento ?? "").trim();
     const fechaNacimiento = (payload.fechaNacimiento ?? "").trim();
     const genero = (payload.genero ?? "").trim();
+    const ciudad = (payload.ciudad ?? "").trim();
     const direccion = (payload.direccion ?? "").trim();
     const objetivo = (payload.objetivo ?? "").trim();
     const plan = (payload.plan ?? "").trim();
@@ -93,6 +94,7 @@ export class AccountController {
           documento,
           fechaNacimiento,
           genero,
+          ciudad,
           direccion,
           objetivo,
           plan,

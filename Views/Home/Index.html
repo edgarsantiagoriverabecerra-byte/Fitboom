@@ -756,6 +756,13 @@
                             </div>
 
                             <div class="mb-3">
+                                <label for="contactoCiudad"
+                                    class="form-label small text-uppercase text-secondary fw-semibold">Ciudad</label>
+                                <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                    id="contactoCiudad" name="ciudad" placeholder="Ej. Bogotá" maxlength="80" required>
+                            </div>
+
+                            <div class="mb-3">
                                 <label for="contactoDireccion"
                                     class="form-label small text-uppercase text-secondary fw-semibold">Dirección</label>
                                 <input type="text" class="form-control bg-dark text-white border-secondary py-2"
@@ -1020,6 +1027,12 @@
                         </div>
 
                         <div class="mb-3">
+                            <label for="onboardingCiudad" class="form-label small text-uppercase">Ciudad</label>
+                            <input type="text" class="form-control bg-black text-white border-secondary"
+                                id="onboardingCiudad" name="ciudad" placeholder="Ej. Bogotá" maxlength="80" required>
+                        </div>
+
+                        <div class="mb-3">
                             <label for="onboardingDireccion" class="form-label small text-uppercase">Dirección</label>
                             <input type="text" class="form-control bg-black text-white border-secondary"
                                 id="onboardingDireccion" name="direccion" placeholder="Tu dirección de residencia" required>
@@ -1154,6 +1167,7 @@
             const documento = document.getElementById("contactoDocumento").value.trim();
             const fechaNacimiento = document.getElementById("contactoFechaNacimiento").value;
             const genero = document.getElementById("contactoGenero").value;
+            const ciudad = document.getElementById("contactoCiudad").value.trim();
             const direccion = document.getElementById("contactoDireccion").value.trim();
             const objetivo = document.getElementById("contactoObjetivo").value;
             const plan = document.getElementById("contactoPlan").value;
@@ -1175,6 +1189,7 @@
                 documento,
                 fechaNacimiento,
                 genero,
+                ciudad,
                 direccion,
                 objetivo,
                 plan,
@@ -1283,6 +1298,7 @@
                 const documento = document.getElementById("onboardingDocumento").value.trim();
                 const fechaNacimiento = document.getElementById("onboardingFechaNacimiento").value;
                 const genero = document.getElementById("onboardingGenero").value;
+                const ciudad = document.getElementById("onboardingCiudad").value.trim();
                 const direccion = document.getElementById("onboardingDireccion").value.trim();
                 const password = document.getElementById("onboardingPassword").value;
                 const password_confirmation = document.getElementById("onboardingPasswordConfirm").value;
@@ -1299,6 +1315,7 @@
                     documento,
                     fechaNacimiento,
                     genero,
+                    ciudad,
                     direccion,
                     password,
                     password_confirmation,

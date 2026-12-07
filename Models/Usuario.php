@@ -194,6 +194,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             $documento = trim((string)($body['documento'] ?? ''));
             $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? ''));
             $genero = trim((string)($body['genero'] ?? ''));
+            $ciudad = trim((string)($body['ciudad'] ?? ''));
             $direccion = trim((string)($body['direccion'] ?? ''));
             $objetivo = trim((string)($body['objetivo'] ?? ''));
             $plan = trim((string)($body['plan'] ?? ''));
@@ -310,6 +311,10 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $campos[] = "`{$colGenero}`";
                 $valores[':genero'] = $genero;
             }
+            if ($colCiudad && $ciudad !== '') {
+                $campos[] = "`{$colCiudad}`";
+                $valores[':ciudad'] = $ciudad;
+            }
             if ($colDireccion && $direccion !== '') {
                 $campos[] = "`{$colDireccion}`";
                 $valores[':direccion'] = $direccion;
@@ -342,6 +347,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 $cColDocumento = $modelo->resolverColumna($colsClientes, ['documento', 'cedula', 'numeroDocumento']);
                 $cColFechaNac = $modelo->resolverColumna($colsClientes, ['fechaNacimiento', 'fecha_nacimiento']);
                 $cColGenero = $modelo->resolverColumna($colsClientes, ['genero', 'sexo']);
+                $cColCiudad = $modelo->resolverColumna($colsClientes, ['ciudad', 'ciudadResidencia']);
                 $cColDireccion = $modelo->resolverColumna($colsClientes, ['direccion', 'domicilio']);
                 $cColObjetivo = $modelo->resolverColumna($colsClientes, ['objetivo', 'objetivoPrincipal']);
 
@@ -372,6 +378,10 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 if ($cColGenero && $genero !== '') {
                     $cCampos[] = "`{$cColGenero}`";
                     $cValores[':genero'] = $genero;
+                }
+                if ($cColCiudad && $ciudad !== '') {
+                    $cCampos[] = "`{$cColCiudad}`";
+                    $cValores[':ciudad'] = $ciudad;
                 }
                 if ($cColDireccion && $direccion !== '') {
                     $cCampos[] = "`{$cColDireccion}`";
