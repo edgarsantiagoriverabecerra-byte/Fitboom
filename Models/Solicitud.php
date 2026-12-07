@@ -1505,7 +1505,9 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
             if (!in_array($rolSesion, ['Entrenador', 'Administrador'], true)) {
                 $responder(403, ['ok' => false, 'message' => 'Sin permiso para ver planes de entrenamiento.']);
             }
-            $planes = $modelo->listarPlanesEntrenamiento();
+            $planes = $rolSesion === 'Entrenador'
+                ? $modelo->listarPlanesEntrenamiento($idSesion)
+                : $modelo->listarPlanesEntrenamiento();
             $responder(200, ['ok' => true, 'planes' => $planes]);
         }
 
