@@ -1380,7 +1380,12 @@
                 }
 
                 onboardingFeedback.className = "alert alert-success py-2 small";
-                onboardingFeedback.textContent = resultado.message;
+                onboardingFeedback.textContent = `${resultado.message} Ya puedes ir al panel para completar tu pago de prueba. `;
+                const irAPagar = document.createElement("a");
+                irAPagar.href = "../Cliente/Index.html#membresiasCliente";
+                irAPagar.className = "alert-link";
+                irAPagar.textContent = "Ir a pagar";
+                onboardingFeedback.appendChild(irAPagar);
                 onboardingFeedback.classList.remove("d-none");
                 formOnboarding.reset();
                 actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);

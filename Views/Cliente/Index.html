@@ -343,10 +343,37 @@
             color: var(--accent-green);
             font-size: 0.9rem;
             border: 1px solid #262626;
+            cursor: pointer;
+            padding: 0;
         }
 
         .drop-item.inactive {
             color: #3a3a3a;
+        }
+
+        .hydration-actions {
+            display: flex;
+            gap: 10px;
+            margin: 14px 0 10px;
+        }
+
+        .hydration-actions button {
+            border: 1px solid var(--accent-green);
+            border-radius: 20px;
+            padding: 7px 16px;
+            background: transparent;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .hydration-actions button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .hydration-actions .btn-add-water {
+            background: var(--accent-green);
+            color: #121212;
         }
 
         .hydration-footer-text {
@@ -358,6 +385,20 @@
         .hydration-footer-text span {
             color: var(--text-main);
             font-weight: 600;
+        }
+
+        .checkout-plan {
+            height: 100%;
+            background: #121212;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .checkout-plan-price {
+            color: var(--accent-green);
+            font-size: 1.4rem;
+            font-weight: 800;
         }
 
         /* Sección de Planes de Nutrición */
@@ -513,6 +554,7 @@
             <a href="Index.html" class="nav-pill-item active">Nutrición</a>
             <a href="Rutinas.html" class="nav-pill-item">Rutinas</a>
             <a href="Comunidad.html" class="nav-pill-item">Comunidad</a>
+            <a href="#membresiasCliente" class="nav-pill-item">Membresía</a>
         </div>
 
         <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
@@ -536,6 +578,36 @@
                 </div>
                 <div id="clienteNotifLista" class="d-flex flex-column gap-2"></div>
             </div>
+        </div>
+
+        <section id="membresiasCliente" class="dashboard-box">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Membresías y pagos</h2>
+                    <p class="small text-secondary mb-0">Checkout de demostración: no se realizan cobros reales ni se solicitan datos de tarjeta.</p>
+                </div>
+                <div style="min-width:220px;">
+                    <label for="metodoPagoSimulado" class="form-label small text-secondary">Método de pago de prueba</label>
+                    <select id="metodoPagoSimulado" class="form-select bg-black text-white border-secondary">
+                        <option value="Targeta de Credito">Tarjeta de crédito (simulada)</option>
+                        <option value="Nequi">Nequi (simulado)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="checkoutFeedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div>
+            <div id="membresiasCheckoutGrid" class="row g-3">
+                <div class="col-12 small text-secondary">Cargando membresías...</div>
+            </div>
+            <div id="membresiaActivaCliente" class="small mt-3 text-secondary" aria-live="polite"></div>
+            <div class="mt-4">
+                <h3 class="h6 fw-bold">Historial de pagos</h3>
+                <div id="historialPagosCliente" class="small text-secondary">Cargando historial...</div>
+            </div>
+        </section>
+
+        <div id="planesPersonalizadosBloqueados" class="alert alert-warning d-none mb-4" role="status">
+            Los planes personalizados de entrenador y nutricionista requieren una membresía Pro o Élite.
+            <a href="#membresiasCliente" class="alert-link">Ver membresías</a>
         </div>
 
         <!-- Plan Nutricional Recetado por el Nutricionista -->
@@ -720,16 +792,12 @@
                         <span class="hydration-counter" id="hydrationCounter">0 / 8 vasos</span>
                     </div>
                     <div class="water-drops" id="waterDrops">
-                        <div class="drop-item inactive" role="button" data-vaso="1"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="2"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="3"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="4"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="5"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="6"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="7"><i class="fa-solid fa-droplet"></i></div>
-                        <div class="drop-item inactive" role="button" data-vaso="8"><i class="fa-solid fa-droplet"></i></div>
                     </div>
-                    <p class="hydration-footer-text" id="hydrationFooter">Te faltan <span>8 vasos</span> para la meta diaria.</p>
+                    <div class="hydration-actions">
+                        <button type="button" id="btnQuitarVaso" aria-label="Quitar un vaso de agua">− Quitar vaso</button>
+                        <button type="button" id="btnAgregarVaso" class="btn-add-water" aria-label="Registrar un vaso de agua">+ Registrar vaso</button>
+                    </div>
+                    <p class="hydration-footer-text" id="hydrationFooter" aria-live="polite">Te faltan <span>8 vasos</span> para la meta diaria.</p>
                 </div>
             </div>
         </div>
@@ -807,6 +875,7 @@
     <script type="module">
         import { accountController } from "../../Controllers/AccountController.js?v=4";
         import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1";
+        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1";
 
         const saludoEl = document.getElementById("clienteSaludo");
         const avatarEl = document.getElementById("clienteAvatar");
@@ -839,6 +908,7 @@
         sincronizarCliente().then(() => {
             cargarEstadoDashboard();
             cargarPlanYNotificacionesCliente();
+            cargarCheckout();
         });
 
         let planRecetadoActual = null;
@@ -847,12 +917,114 @@
             return String(str ?? "")
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
+
+        function formatoPesosCOP(valor) {
+            return new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0,
+            }).format(Number(valor) || 0);
+        }
+
+        function mostrarCheckoutFeedback(texto, ok = false) {
+            const feedback = document.getElementById("checkoutFeedback");
+            feedback.textContent = texto;
+            feedback.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small`;
+        }
+
+        async function cargarCheckout() {
+            const [planesRes, historialRes] = await Promise.all([
+                checkoutController.listarMembresias(),
+                checkoutController.obtenerHistorial(),
+            ]);
+            const grid = document.getElementById("membresiasCheckoutGrid");
+            const activaEl = document.getElementById("membresiaActivaCliente");
+            const historial = document.getElementById("historialPagosCliente");
+
+            if (!planesRes.ok) {
+                grid.innerHTML = `<div class="col-12 text-danger small">${escaparHtmlCliente(planesRes.message)}</div>`;
+                return;
+            }
+
+            const membresias = Array.isArray(planesRes.membresias) ? planesRes.membresias : [];
+            const tieneActiva = Boolean(planesRes.activa);
+            if (activaEl) {
+                activaEl.textContent = tieneActiva
+                    ? `Membresía activa: ${planesRes.activa.membresia} hasta ${planesRes.activa.fechaFin}.`
+                    : "No tienes una membresía activa.";
+                activaEl.classList.toggle("text-success", tieneActiva);
+                activaEl.classList.toggle("text-secondary", !tieneActiva);
+            }
+
+            grid.innerHTML = membresias.length
+                ? membresias.map((plan) => `
+                    <div class="col-md-4">
+                        <article class="checkout-plan">
+                            <h3 class="h5 fw-bold">${escaparHtmlCliente(plan.Nombre)}</h3>
+                            <div class="checkout-plan-price">${formatoPesosCOP(plan.Precio)}</div>
+                            <p class="small text-secondary">${escaparHtmlCliente(plan.Descripcion || "Membresía FITBOOM")}</p>
+                            <p class="small text-secondary">${Number(plan.Duracion)} mes(es)</p>
+                            <button type="button" class="btn btn-success w-100" data-comprar-membresia="${Number(plan.idMembresia)}" ${tieneActiva ? "disabled" : ""}>
+                                ${tieneActiva ? "Membresía activa" : "Simular pago"}
+                            </button>
+                        </article>
+                    </div>
+                `).join("")
+                : `<div class="col-12 small text-secondary">No hay membresías activas disponibles.</div>`;
+
+            if (!historialRes.ok) {
+                historial.textContent = historialRes.message || "No se pudo cargar el historial.";
+                return;
+            }
+            const pagos = Array.isArray(historialRes.pagos) ? historialRes.pagos : [];
+            historial.innerHTML = pagos.length
+                ? `<div class="table-responsive"><table class="table table-dark table-sm align-middle">
+                    <thead><tr><th>Fecha</th><th>Membresía</th><th>Método</th><th class="text-end">Valor</th></tr></thead>
+                    <tbody>${pagos.map((pago) => `
+                        <tr>
+                            <td>${escaparHtmlCliente(pago.fechaPago)}</td>
+                            <td>${escaparHtmlCliente(pago.membresia || pago.Concepto)}</td>
+                            <td>${pago.MetodoPago === "Targeta de Credito" ? "Tarjeta de crédito (simulada)" : "Nequi (simulado)"}</td>
+                            <td class="text-end">${formatoPesosCOP(pago.Valor)}</td>
+                        </tr>
+                    `).join("")}</tbody>
+                </table></div>`
+                : "Aún no tienes pagos registrados.";
+        }
+
+        document.getElementById("membresiasCheckoutGrid")?.addEventListener("click", async (event) => {
+            const button = event.target.closest("button[data-comprar-membresia]");
+            if (!button || button.disabled) return;
+            const metodoPago = document.getElementById("metodoPagoSimulado").value;
+            if (!window.confirm("Se registrará una compra de prueba en tu cuenta. No se realizará ningún cobro real. ¿Deseas continuar?")) {
+                return;
+            }
+
+            button.disabled = true;
+            const result = await checkoutController.realizarPago(
+                Number(button.getAttribute("data-comprar-membresia")),
+                metodoPago
+            );
+            if (!result.ok) {
+                mostrarCheckoutFeedback(result.message);
+                button.disabled = false;
+                return;
+            }
+
+            sessionStorage.setItem("UsuarioPlan", result.pago.membresia);
+            mostrarCheckoutFeedback(result.message, true);
+            await cargarCheckout();
+        });
 
         async function cargarPlanYNotificacionesCliente() {
             const res = await solicitudesController.obtenerMiPlanNutricional();
             if (!res.ok) return;
+            document.getElementById("planesPersonalizadosBloqueados")
+                ?.classList.toggle("d-none", Boolean(res.puedeVerPlanesPersonalizados));
 
             // Mostrar notificaciones no leídas o recientes del cliente
             const notifs = (res.notificaciones || []).filter((n) => Number(n.leida) === 0);
@@ -875,6 +1047,9 @@
             const planSection = document.getElementById("planRecetadoSection");
             if (plan && planSection) {
                 planRecetadoActual = plan;
+                estado.vasosMeta = Number(plan.hidratacionVasos) || 8;
+                guardarEstadoDashboard();
+                renderizarDashboard();
                 planSection.classList.remove("d-none");
                 document.getElementById("recetadoNombrePlan").textContent = plan.nombrePlan || "Plan Personalizado";
                 document.getElementById("recetadoNutricionista").textContent = plan.nombreNutricionista || "Nutricionista FITBOOM";
@@ -938,6 +1113,7 @@
             estado.protMeta = Number(planRecetadoActual.proteinasG) || estado.protMeta;
             estado.carbMeta = Number(planRecetadoActual.carbohidratosG) || estado.carbMeta;
             estado.grasaMeta = Number(planRecetadoActual.grasasG) || estado.grasaMeta;
+            estado.vasosMeta = Number(planRecetadoActual.hidratacionVasos) || 8;
             guardarEstadoDashboard();
             renderizarDashboard();
             mostrarFeedbackComida(`Metas actualizadas con tu plan recetado: ${planRecetadoActual.nombrePlan} (${estado.calMeta} kcal).`);
@@ -950,6 +1126,13 @@
         });
 
         // Estado interactivo por usuario (calorías, macros, hidratación y plan)
+        function fechaLocalHoy() {
+            const fecha = new Date();
+            const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+            const dia = String(fecha.getDate()).padStart(2, "0");
+            return `${fecha.getFullYear()}-${mes}-${dia}`;
+        }
+
         const estadoDefault = {
             calActuales: 0,
             calMeta: 2300,
@@ -960,6 +1143,7 @@
             grasaActual: 0,
             grasaMeta: 72,
             vasos: 0,
+            fechaHidratacion: fechaLocalHoy(),
         };
         let estado = { ...estadoDefault };
 
@@ -990,12 +1174,22 @@
             document.getElementById("macroGrasaText").textContent = `${estado.grasaActual} / ${estado.grasaMeta} g`;
             document.getElementById("macroGrasaBar").style.width = `${pctGrasa}%`;
 
-            document.getElementById("hydrationCounter").textContent = `${estado.vasos} / 8 vasos`;
+            const metaAgua = Math.max(1, Number(estado.vasosMeta) || 8);
+            const waterDrops = document.getElementById("waterDrops");
+            if (waterDrops.childElementCount !== metaAgua) {
+                waterDrops.innerHTML = Array.from({ length: metaAgua }, (_, index) => {
+                    const vaso = index + 1;
+                    return `<button type="button" class="drop-item inactive" data-vaso="${vaso}" aria-label="Registrar hasta ${vaso} vasos de agua" aria-pressed="false"><i class="fa-solid fa-droplet" aria-hidden="true"></i></button>`;
+                }).join("");
+            }
+            document.getElementById("hydrationCounter").textContent = `${estado.vasos} / ${metaAgua} vasos`;
             document.querySelectorAll("#waterDrops .drop-item").forEach((drop) => {
-                const n = Number(drop.getAttribute("data-vaso"));
-                drop.classList.toggle("inactive", n > estado.vasos);
+                const activo = Number(drop.getAttribute("data-vaso")) <= estado.vasos;
+                drop.classList.toggle("inactive", !activo);
+                drop.setAttribute("aria-pressed", String(activo));
             });
-            const faltan = Math.max(0, 8 - estado.vasos);
+            document.getElementById("btnQuitarVaso").disabled = estado.vasos <= 0;
+            const faltan = Math.max(0, metaAgua - estado.vasos);
             document.getElementById("hydrationFooter").innerHTML = faltan === 0
                 ? "<span>¡Meta diaria de hidratación completada!</span>"
                 : `Te faltan <span>${faltan} vasos</span> para la meta diaria.`;
@@ -1008,6 +1202,12 @@
                 const guardado = localStorage.getItem(claveEstadoUsuario());
                 if (guardado) {
                     estado = { ...estadoDefault, ...JSON.parse(guardado) };
+                }
+                const hoy = fechaLocalHoy();
+                if (estado.fechaHidratacion !== hoy) {
+                    estado.vasos = 0;
+                    estado.fechaHidratacion = hoy;
+                    guardarEstadoDashboard();
                 }
             } catch {
                 estado = { ...estadoDefault };
@@ -1060,14 +1260,28 @@
             });
         });
 
-        // Gotas de Hidratación
-        document.querySelectorAll("#waterDrops .drop-item").forEach((drop) => {
-            drop.addEventListener("click", () => {
-                const n = Number(drop.getAttribute("data-vaso"));
-                estado.vasos = (estado.vasos === n) ? n - 1 : n;
-                guardarEstadoDashboard();
-                renderizarDashboard();
-            });
+        // Registro diario de vasos de agua
+        document.getElementById("btnAgregarVaso")?.addEventListener("click", () => {
+            estado.vasos += 1;
+            estado.fechaHidratacion = fechaLocalHoy();
+            guardarEstadoDashboard();
+            renderizarDashboard();
+        });
+
+        document.getElementById("btnQuitarVaso")?.addEventListener("click", () => {
+            estado.vasos = Math.max(0, estado.vasos - 1);
+            estado.fechaHidratacion = fechaLocalHoy();
+            guardarEstadoDashboard();
+            renderizarDashboard();
+        });
+
+        document.getElementById("waterDrops")?.addEventListener("click", (event) => {
+            const drop = event.target.closest("button[data-vaso]");
+            if (!drop) return;
+            estado.vasos = Number(drop.getAttribute("data-vaso"));
+            estado.fechaHidratacion = fechaLocalHoy();
+            guardarEstadoDashboard();
+            renderizarDashboard();
         });
 
         // Tarjetas de Planes de Nutrición
