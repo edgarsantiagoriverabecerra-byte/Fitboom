@@ -183,24 +183,170 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $action = $_GET['action'] ?? ''; // Obtiene la acción solicitada por parámetro GET
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET'; // Obtiene el método HTTP de la petición actual
 
-        if ($action === 'registro' && $method === 'POST') { // Procesa el registro de un nuevo usuario vía POST
-            $nombreInput = trim((string)($body['nombre'] ?? '')); // Obtiene y limpia el nombre enviado
-            $apellidoInput = trim((string)($body['apellido'] ?? '')); // Obtiene y limpia el apellido enviado
-            $nombreCompleto = trim($nombreInput . ' ' . $apellidoInput); // Construye el nombre completo concatenando nombre y apellido
-            $correo = trim((string)($body['correo'] ?? $body['email'] ?? '')); // Obtiene y limpia el correo electrónico
-            $password = (string)($body['password'] ?? $body['contrasena'] ?? ''); // Obtiene la contraseña ingresada
-            $passwordConfirm = (string)($body['password_confirmation'] ?? $body['confirmarContrasena'] ?? $password); // Obtiene la confirmación de contraseña
-            $telefono = trim((string)($body['telefono'] ?? '')); // Obtiene y limpia el número de teléfono
-            $documento = trim((string)($body['documento'] ?? '')); // Obtiene y limpia el documento de identidad
-            $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? '')); // Obtiene y limpia la fecha de nacimiento
-            $genero = trim((string)($body['genero'] ?? '')); // Obtiene y limpia el género
-            $ciudad = trim((string)($body['ciudad'] ?? '')); // Obtiene y limpia la ciudad
-            $direccion = trim((string)($body['direccion'] ?? '')); // Obtiene y limpia la dirección
-            $objetivo = trim((string)($body['objetivo'] ?? '')); // Obtiene y limpia el objetivo físico
-            $plan = trim((string)($body['plan'] ?? '')); // Obtiene y limpia el plan o membresía elegida
-            $programa = trim((string)($body['programa'] ?? '')); // Obtiene y limpia el programa de interés
-            $mensaje = trim((string)($body['mensaje'] ?? '')); // Obtiene y limpia el mensaje adicional
-            $origen = trim((string)($body['origen'] ?? 'registro')); // Identifica el origen del formulario de registro
+        if (in_array($action, ['adminCrearUsuario', 'adminEditarUsuario', 'adminEliminarUsuario', 'adminCambiarEstadoUsuario'], true)) {
+            if ($method !== 'POST') {
+                $responder(405, ['ok' => false, 'message' => 'Método no permitido.']);
+            }
+            $idAdminSesion = (int)($_SESSION['usuario_id'] ?? 0);
+            $adminActual = $idAdminSesion > 0 ? $modelo->obtenerPorId($idAdminSesion) : null;
+            $activoAdmin = $colActivo ? strtolower(trim((string)($adminActual[$colActivo] ?? '1'))) : '1';
+            if ($activoAdmin === '') {
+                $activoAdmin = '1';
+            }
+            if (
+                !$adminActual
+                || strcasecmp((string)($adminActual[$colRol] ?? ''), 'Administrador') !== 0
+                || !in_array($activoAdmin, ['1', 'true', 'activo', 'active'], true)
+            ) {
+                $responder(403, ['ok' => false, 'message' => 'La sesión ya no tiene permisos de administrador.']);
+            }
+
+            $idUsuario = (int)($body['idUsuario'] ?? 0);
+
+            if ($action === 'adminCambiarEstadoUsuario') {
+                if (!$colActivo) {
+                    $responder(500, ['ok' => false, 'message' => 'No se encontró la columna de estado en la tabla usuarios.']);
+                }
+                if ($idUsuario <= 0) {
+                    $responder(400, ['ok' => false, 'message' => 'El usuario seleccionado no es válido.']);
+                }
+                if (!array_key_exists('activo', $body) || !in_array($body['activo'], [true, false, 0, 1, '0', '1'], true)) {
+                    $responder(400, ['ok' => false, 'message' => 'El estado solicitado no es válido.']);
+                }
+                $nuevoEstado = in_array($body['activo'], [true, 1, '1'], true) ? 1 : 0;
+                $usuarioObjetivo = $modelo->obtenerPorId($idUsuario);
+                if (!$usuarioObjetivo) {
+                    $responder(404, ['ok' => false, 'message' => 'El usuario seleccionado no existe.']);
+                }
+                if ($nuevoEstado === 0 && strcasecmp((string)($usuarioObjetivo[$colRol] ?? ''), 'Administrador') === 0) {
+                    $responder(400, ['ok' => false, 'message' => 'No se puede desactivar una cuenta de Administrador.']);
+                }
+                $valorEstado = $nuevoEstado ? 'Activo' : 'Inactivo';
+                $db->prepare("UPDATE usuarios SET `{$colActivo}` = :activo WHERE `{$colId}` = :id")
+                    ->execute([':activo' => $valorEstado, ':id' => $idUsuario]);
+                $responder(200, [
+                    'ok' => true,
+                    'message' => $nuevoEstado ? 'Cuenta activada correctamente.' : 'Cuenta desactivada correctamente.',
+                ]);
+            }
+
+            if ($action === 'adminEliminarUsuario') {
+                if ($idUsuario <= 0) {
+                    $responder(400, ['ok' => false, 'message' => 'El usuario seleccionado no es válido.']);
+                }
+                if ($idUsuario === $idAdminSesion) {
+                    $responder(400, ['ok' => false, 'message' => 'No puedes eliminar tu propia cuenta.']);
+                }
+                $usuarioObjetivo = $modelo->obtenerPorId($idUsuario);
+                if (!$usuarioObjetivo) {
+                    $responder(404, ['ok' => false, 'message' => 'El usuario no existe.']);
+                }
+                if (strcasecmp((string)($usuarioObjetivo[$colRol] ?? ''), 'Administrador') === 0) {
+                    $responder(400, ['ok' => false, 'message' => 'No se puede eliminar una cuenta de Administrador.']);
+                }
+                $db->prepare("DELETE FROM usuarios WHERE `{$colId}` = :id")->execute([':id' => $idUsuario]);
+                $responder(200, ['ok' => true, 'message' => 'Usuario eliminado correctamente.']);
+            }
+
+            $nombre = trim((string)($body['nombre'] ?? ''));
+            $apellido = trim((string)($body['apellido'] ?? ''));
+            $correo = trim((string)($body['correo'] ?? ''));
+            $rol = trim((string)($body['rol'] ?? 'Cliente'));
+            $password = (string)($body['password'] ?? '');
+            $telefono = trim((string)($body['telefono'] ?? ''));
+            $documento = trim((string)($body['documento'] ?? ''));
+            $fechaNac = trim((string)($body['fechaNacimiento'] ?? ''));
+            $genero = trim((string)($body['genero'] ?? ''));
+            $ciudad = trim((string)($body['ciudad'] ?? ''));
+            $direccion = trim((string)($body['direccion'] ?? ''));
+            $restAlim = trim((string)($body['restriccionesAlimenticias'] ?? ''));
+            $restFis = trim((string)($body['restriccionesFisicas'] ?? ''));
+
+            if ($nombre === '' || $correo === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+                $responder(400, ['ok' => false, 'message' => 'Nombre y correo válido son obligatorios.']);
+            }
+
+            if ($action === 'adminCrearUsuario') {
+                if (strlen($password) < 6) {
+                    $responder(400, ['ok' => false, 'message' => 'La contraseña debe tener al menos 6 caracteres.']);
+                }
+                $stmtDup = $db->prepare("SELECT `{$colId}` FROM usuarios WHERE `{$colCorreo}` = :correo LIMIT 1");
+                $stmtDup->execute([':correo' => $correo]);
+                if ($stmtDup->fetch()) {
+                    $responder(409, ['ok' => false, 'message' => 'Ya existe un usuario con ese correo.']);
+                }
+                $campos = [$colNombre => $nombre, $colCorreo => $correo, $colPassword => password_hash($password, PASSWORD_DEFAULT), $colRol => $rol];
+                if ($colApellido) $campos[$colApellido] = $apellido;
+                if ($colTelefono) $campos[$colTelefono] = $telefono;
+                if ($colDocumento) $campos[$colDocumento] = $documento;
+                if ($colFechaNac && $fechaNac !== '') $campos[$colFechaNac] = $fechaNac;
+                if ($colGenero && $genero !== '') $campos[$colGenero] = $genero;
+                if ($colCiudad) $campos[$colCiudad] = $ciudad;
+                if ($colDireccion) $campos[$colDireccion] = $direccion;
+                if ($colRestricciones) $campos[$colRestricciones] = $restAlim;
+                if ($colRestriccionesFisicas) $campos[$colRestriccionesFisicas] = $restFis;
+                if ($colActivo) $campos[$colActivo] = 'Activo';
+
+                $colsSql = implode(', ', array_map(fn($c) => "`{$c}`", array_keys($campos)));
+                $valsSql = implode(', ', array_map(fn($c) => ":{$c}", array_keys($campos)));
+                $params = [];
+                foreach ($campos as $k => $v) $params[":{$k}"] = $v;
+                $db->prepare("INSERT INTO usuarios ({$colsSql}) VALUES ({$valsSql})")->execute($params);
+                $responder(201, ['ok' => true, 'message' => 'Usuario creado correctamente.']);
+            }
+
+            if ($action === 'adminEditarUsuario') {
+                if ($idUsuario <= 0) {
+                    $responder(400, ['ok' => false, 'message' => 'El usuario seleccionado no es válido.']);
+                }
+                $stmtDup = $db->prepare("SELECT `{$colId}` FROM usuarios WHERE `{$colCorreo}` = :correo AND `{$colId}` <> :id LIMIT 1");
+                $stmtDup->execute([':correo' => $correo, ':id' => $idUsuario]);
+                if ($stmtDup->fetch()) {
+                    $responder(409, ['ok' => false, 'message' => 'Otro usuario ya usa ese correo.']);
+                }
+                $campos = [$colNombre => $nombre, $colCorreo => $correo, $colRol => $rol];
+                if ($colApellido) $campos[$colApellido] = $apellido;
+                if ($colTelefono) $campos[$colTelefono] = $telefono;
+                if ($colDocumento) $campos[$colDocumento] = $documento;
+                if ($colFechaNac) $campos[$colFechaNac] = $fechaNac !== '' ? $fechaNac : null;
+                if ($colGenero) $campos[$colGenero] = $genero;
+                if ($colCiudad) $campos[$colCiudad] = $ciudad;
+                if ($colDireccion) $campos[$colDireccion] = $direccion;
+                if ($colRestricciones) $campos[$colRestricciones] = $restAlim;
+                if ($colRestriccionesFisicas) $campos[$colRestriccionesFisicas] = $restFis;
+                if ($password !== '') {
+                    if (strlen($password) < 6) {
+                        $responder(400, ['ok' => false, 'message' => 'La contraseña debe tener al menos 6 caracteres.']);
+                    }
+                    $campos[$colPassword] = password_hash($password, PASSWORD_DEFAULT);
+                }
+
+                $sets = implode(', ', array_map(fn($c) => "`{$c}` = :{$c}", array_keys($campos)));
+                $params = [':id_target' => $idUsuario];
+                foreach ($campos as $k => $v) $params[":{$k}"] = $v;
+                $db->prepare("UPDATE usuarios SET {$sets} WHERE `{$colId}` = :id_target")->execute($params);
+                $responder(200, ['ok' => true, 'message' => 'Usuario actualizado correctamente.']);
+            }
+        }
+
+        if ($action === 'registro' && $method === 'POST') {
+            $nombreInput = trim((string)($body['nombre'] ?? ''));
+            $apellidoInput = trim((string)($body['apellido'] ?? ''));
+            $nombreCompleto = trim($nombreInput . ' ' . $apellidoInput);
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
+            $password = (string)($body['password'] ?? $body['contrasena'] ?? '');
+            $passwordConfirm = (string)($body['password_confirmation'] ?? $body['confirmarContrasena'] ?? $password);
+            $telefono = trim((string)($body['telefono'] ?? ''));
+            $documento = trim((string)($body['documento'] ?? ''));
+            $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? ''));
+            $genero = trim((string)($body['genero'] ?? ''));
+            $ciudad = trim((string)($body['ciudad'] ?? ''));
+            $direccion = trim((string)($body['direccion'] ?? ''));
+            $objetivo = trim((string)($body['objetivo'] ?? ''));
+            $plan = trim((string)($body['plan'] ?? ''));
+            $programa = trim((string)($body['programa'] ?? ''));
+            $mensaje = trim((string)($body['mensaje'] ?? ''));
+            $origen = trim((string)($body['origen'] ?? 'registro'));
 
             if ($nombreCompleto === '' || $correo === '' || $password === '') { // Valida que los campos obligatorios no estén vacíos
                 $responder(400, ['ok' => false, 'message' => 'Nombre, correo y contraseña son obligatorios.']); // Devuelve error 400 por campos faltantes

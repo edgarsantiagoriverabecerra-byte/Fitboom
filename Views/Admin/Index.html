@@ -560,37 +560,132 @@
                                 <!-- Campo de búsqueda por nombre, correo o documento del usuario -->
                                 <input type="text" id="buscarUsuarioAdmin" class="form-control form-control-sm bg-black text-white border-secondary"
                                     placeholder="Buscar nombre, correo o documento..." style="min-width: 220px;">
-                                <select id="filtroRolUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary"> <!-- Desplegable para filtrar usuarios por rol -->
-                                    <option value="Todos">Todos los roles</option> <!-- Muestra usuarios de todos los roles -->
-                                    <option value="Cliente">Clientes</option> <!-- Filtra usuarios con rol Cliente -->
-                                    <option value="Entrenador">Entrenadores</option> <!-- Filtra usuarios con rol Entrenador -->
-                                    <option value="Nutricionista">Nutricionistas</option> <!-- Filtra usuarios con rol Nutricionista -->
-                                    <option value="Administrador">Administradores</option> <!-- Filtra usuarios con rol Administrador -->
-                                </select> <!-- Cierre del selector de rol -->
-                            </div> <!-- Cierre del bloque de controles -->
-                        </div> <!-- Cierre del encabezado de usuarios -->
+                                <select id="filtroRolUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary">
+                                    <option value="Todos">Todos los roles</option>
+                                    <option value="Cliente">Clientes</option>
+                                    <option value="Entrenador">Entrenadores</option>
+                                    <option value="Nutricionista">Nutricionistas</option>
+                                    <option value="Administrador">Administradores</option>
+                                </select>
+                                <select id="filtroEstadoUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary">
+                                    <option value="Todos">Todos los estados</option>
+                                    <option value="Activo">Activos</option>
+                                    <option value="Inactivo">Inactivos</option>
+                                </select>
+                                <button type="button" id="btnNuevoUsuarioAdmin" class="btn btn-sm btn-neon fw-semibold">
+                                    <i class="bi bi-person-plus-fill me-1"></i>Nuevo usuario
+                                </button>
+                            </div>
+                        </div>
 
-                        <div class="table-responsive"> <!-- Contenedor responsivo para la tabla de usuarios -->
-                            <table class="table table-dark-custom align-middle mb-0"> <!-- Tabla con el listado de usuarios -->
-                                <thead> <!-- Encabezado de columnas de usuarios -->
-                                    <tr> <!-- Fila de títulos -->
-                                        <th>ID</th> <!-- Identificador único del usuario -->
-                                        <th>Nombre Completo</th> <!-- Nombre y apellido del usuario -->
-                                        <th>Correo</th> <!-- Dirección de correo electrónico -->
-                                        <th>Rol</th> <!-- Rol asignado en el sistema -->
-                                        <th>Teléfono</th> <!-- Número telefónico de contacto -->
-                                        <th>Documento</th> <!-- Documento de identidad -->
-                                        <th>Género / Dirección</th> <!-- Género y dirección registrada -->
-                                        <th>Restricciones (Clientes)</th> <!-- Restricciones alimenticias y físicas si aplica -->
-                                    </tr> <!-- Cierre de la fila de títulos -->
-                                </thead> <!-- Cierre del thead -->
-                                <tbody id="tbodyUsuariosAdmin"> <!-- Cuerpo dinámico donde se renderizan los usuarios -->
-                                    <tr><td colspan="8" class="text-center text-secondary py-4">Cargando usuarios...</td></tr> <!-- Mensaje provisional de carga -->
-                                </tbody> <!-- Cierre del tbody -->
-                            </table> <!-- Cierre de la tabla de usuarios -->
-                        </div> <!-- Cierre del contenedor responsivo -->
-                    </div> <!-- Cierre de la tarjeta de usuarios -->
-                </section> <!-- Cierre de la sección Usuarios -->
+                        <div class="table-responsive">
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre Completo</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                        <th>Teléfono</th>
+                                        <th>Documento</th>
+                                        <th>Género / Dirección</th>
+                                        <th>Restricciones (Clientes)</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyUsuariosAdmin">
+                                    <tr><td colspan="10" class="text-center text-secondary py-4">Cargando usuarios...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="modal fade" id="modalUsuarioAdmin" tabindex="-1" aria-labelledby="tituloModalUsuarioAdmin" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content bg-dark text-white border-secondary">
+                            <div class="modal-header border-secondary">
+                                <h5 class="modal-title fw-bold" id="tituloModalUsuarioAdmin">Crear usuario</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <form id="formUsuarioAdmin">
+                                <div class="modal-body">
+                                    <div id="usuarioAdminFeedback" class="alert d-none py-2 small"></div>
+                                    <input type="hidden" id="usuarioAdminId" value="">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminNombre" class="form-label small">Nombre</label>
+                                            <input id="usuarioAdminNombre" type="text" class="form-control bg-black text-white border-secondary" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminApellido" class="form-label small">Apellido</label>
+                                            <input id="usuarioAdminApellido" type="text" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminCorreo" class="form-label small">Correo</label>
+                                            <input id="usuarioAdminCorreo" type="email" class="form-control bg-black text-white border-secondary" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminRol" class="form-label small">Rol</label>
+                                            <select id="usuarioAdminRol" class="form-select bg-black text-white border-secondary" required>
+                                                <option value="Cliente">Cliente</option>
+                                                <option value="Entrenador">Entrenador</option>
+                                                <option value="Nutricionista">Nutricionista</option>
+                                                <option value="Administrador">Administrador</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminPassword" class="form-label small">Contraseña <span id="usuarioAdminPasswordHint" class="text-secondary">(obligatoria)</span></label>
+                                            <input id="usuarioAdminPassword" type="password" class="form-control bg-black text-white border-secondary" minlength="6" autocomplete="new-password">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminTelefono" class="form-label small">Teléfono</label>
+                                            <input id="usuarioAdminTelefono" type="text" class="form-control bg-black text-white border-secondary" maxlength="30">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminDocumento" class="form-label small">Documento</label>
+                                            <input id="usuarioAdminDocumento" type="text" class="form-control bg-black text-white border-secondary" maxlength="30">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminFechaNacimiento" class="form-label small">Fecha de nacimiento</label>
+                                            <input id="usuarioAdminFechaNacimiento" type="date" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="usuarioAdminGenero" class="form-label small">Género</label>
+                                            <select id="usuarioAdminGenero" class="form-select bg-black text-white border-secondary">
+                                                <option value="">Sin especificar</option>
+                                                <option value="Masculino">Masculino</option>
+                                                <option value="Femenino">Femenino</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="usuarioAdminCiudad" class="form-label small">Ciudad</label>
+                                            <input id="usuarioAdminCiudad" type="text" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="usuarioAdminDireccion" class="form-label small">Dirección</label>
+                                            <input id="usuarioAdminDireccion" type="text" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminRestriccionesAlimenticias" class="form-label small">Restricciones alimenticias</label>
+                                            <input id="usuarioAdminRestriccionesAlimenticias" type="text" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="usuarioAdminRestriccionesFisicas" class="form-label small">Restricciones físicas</label>
+                                            <input id="usuarioAdminRestriccionesFisicas" type="text" class="form-control bg-black text-white border-secondary">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-secondary">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" id="btnGuardarUsuarioAdmin" class="btn btn-neon fw-semibold">Crear usuario</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- ==================== 4. PROFESIONALES Y CONTROL DE PLANES RECETADOS ==================== -->
                 <section id="view-profesionales" class="view-section"> <!-- Sección para supervisar a entrenadores y nutricionistas -->
@@ -681,11 +776,11 @@
         </div> <!-- Cierre del diálogo del modal -->
     </div> <!-- Cierre del modal de gestión -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el paquete JS de Bootstrap para dropdowns y modales -->
-    <script type="module"> // Inicio del script modular ES6 del panel administrador
-        import { accountController } from "../../Controllers/AccountController.js?v=6"; // Importa el controlador de sesión, perfil y rutas por rol
-        import { adminController } from "../../Controllers/AdminController.js?v=5"; // Importa el controlador con las llamadas API del administrador
-        import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1"; // Importa el widget reutilizable de datos personales
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { accountController } from "../../Controllers/AccountController.js?v=6";
+        import { adminController } from "../../Controllers/AdminController.js?v=7";
+        import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1";
 
         let vistaActual = "dashboard"; // Almacena el identificador de la sección actualmente visible
         let categoriaFiltro = "Todas"; // Filtro activo por categoría de solicitud (Todas, Entrenamiento o Nutricion)
@@ -972,31 +1067,44 @@
             } // Cierre del condicional de últimas solicitudes
         } // Cierre de cargarSolicitudes
 
-        function renderUsuarios() { // Filtra por texto y rol local y renderiza la tabla del directorio de usuarios
-            const q = (document.getElementById("buscarUsuarioAdmin")?.value || "").toLowerCase().trim(); // Lee el texto de búsqueda normalizado
-            const rolSel = document.getElementById("filtroRolUsuarioAdmin")?.value || "Todos"; // Lee el rol seleccionado en el filtro
+        function usuarioEstaActivo(usuario) {
+            return ["1", "true", "activo", "active"].includes(String(usuario.Estado ?? usuario.Activo ?? "1").toLowerCase());
+        }
 
-            const filtrados = usuariosCache.filter((u) => { // Filtra los usuarios almacenados en caché
-                if (rolSel !== "Todos" && String(u.Rol || "") !== rolSel) return false; // Descarta si no coincide con el rol elegido
-                if (!q) return true; // Mantiene todos si no hay texto de búsqueda
-                const full = `${u.Nombre || ""} ${u.Apellido || ""} ${u.Correo || ""} ${u.Documento || ""}`.toLowerCase(); // Concatena campos buscables en minúsculas
-                return full.includes(q); // Retorna verdadero si el texto buscado está contenido
-            }); // Cierre de filter de usuarios
+        function renderUsuarios() {
+            const q = (document.getElementById("buscarUsuarioAdmin")?.value || "").toLowerCase().trim();
+            const rolSel = document.getElementById("filtroRolUsuarioAdmin")?.value || "Todos";
+            const estadoSel = document.getElementById("filtroEstadoUsuarioAdmin")?.value || "Todos";
 
-            const tbody = document.getElementById("tbodyUsuariosAdmin"); // Referencia al cuerpo de la tabla de usuarios
-            if (filtrados.length === 0) { // Si no hay coincidencias
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No se encontraron usuarios.</td></tr>`; // Muestra fila vacía
-                return; // Finaliza el renderizado
-            } // Cierre de condición sin usuarios
+            const filtrados = usuariosCache.filter((u) => {
+                if (rolSel !== "Todos" && String(u.Rol || "") !== rolSel) return false;
+                const activo = usuarioEstaActivo(u);
+                if (estadoSel === "Activo" && !activo) return false;
+                if (estadoSel === "Inactivo" && activo) return false;
+                if (!q) return true;
+                const full = `${u.Nombre || ""} ${u.Apellido || ""} ${u.Correo || ""} ${u.Documento || ""}`.toLowerCase();
+                return full.includes(q);
+            });
 
-            tbody.innerHTML = filtrados.map((u) => { // Transforma cada usuario filtrado en una fila de tabla HTML
-                const esCli = String(u.Rol || "").toLowerCase() === "cliente"; // Verifica si el usuario tiene rol Cliente
-                const nombre = `${u.Nombre || ""} ${u.Apellido || ""}`.trim(); // Construye el nombre completo
-                const restAlim = esCli && u.restriccionesAlimenticias ? `<div class="small text-warning">Alim: ${esc(u.restriccionesAlimenticias)}</div>` : ""; // Bloque de restricciones alimenticias del cliente
-                const restFis = esCli && u.restriccionesFisicas ? `<div class="small text-info">Fís: ${esc(u.restriccionesFisicas)}</div>` : ""; // Bloque de restricciones físicas del cliente
-                const restCell = esCli // Define el contenido de la celda de restricciones según sea cliente o no
-                    ? ((restAlim || restFis) ? `${restAlim}${restFis}` : '<span class="text-secondary small">Ninguna</span>') // Muestra restricciones o "Ninguna"
-                    : '<span class="text-secondary small">N/A</span>'; // Muestra N/A para roles no clientes
+            const tbody = document.getElementById("tbodyUsuariosAdmin");
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="text-center text-secondary py-4">No se encontraron usuarios.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map((u) => {
+                const esCli = String(u.Rol || "").toLowerCase() === "cliente";
+                const nombre = `${u.Nombre || ""} ${u.Apellido || ""}`.trim();
+                const restAlim = esCli && u.restriccionesAlimenticias ? `<div class="small text-warning">Alim: ${esc(u.restriccionesAlimenticias)}</div>` : "";
+                const restFis = esCli && u.restriccionesFisicas ? `<div class="small text-info">Fís: ${esc(u.restriccionesFisicas)}</div>` : "";
+                const restCell = esCli
+                    ? ((restAlim || restFis) ? `${restAlim}${restFis}` : '<span class="text-secondary small">Ninguna</span>')
+                    : '<span class="text-secondary small">N/A</span>';
+                const activo = usuarioEstaActivo(u);
+                const idUsuario = Number(u.idUsuario);
+                const esAdminUsuario = String(u.Rol || "").toLowerCase() === "administrador";
+                const estadoBloqueado = activo && esAdminUsuario;
+                const textoEstado = activo ? "Activo" : "Inactivo";
 
                 // Plantilla HTML de la fila del usuario con sus datos básicos y restricciones
                 return `
@@ -1009,6 +1117,20 @@
                         <td class="small text-light">${esc(u.Documento || "—")}</td>
                         <td class="small text-secondary">${esc(u.Genero || "—")}${u.Direccion ? ` · ${esc(u.Direccion)}` : ""}</td>
                         <td>${restCell}</td>
+                        <td>
+                            <button type="button" class="badge border-0 ${activo ? "bg-success" : "bg-danger"}"
+                                style="cursor: ${estadoBloqueado ? "not-allowed" : "pointer"};"
+                                data-user-toggle-status="${idUsuario}" ${estadoBloqueado ? "disabled" : ""}
+                                aria-pressed="${activo}">${textoEstado}</button>
+                        </td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-info me-1" data-user-edit="${idUsuario}" aria-label="Editar ${esc(nombre)}" title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-user-delete="${idUsuario}" ${esAdminUsuario ? "disabled" : ""} aria-label="Eliminar ${esc(nombre)}" title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
                     </tr>
                 `; // Cierre del retorno de la fila de usuario
             }).join(""); // Une todas las filas y las inserta en tbody
@@ -1158,8 +1280,132 @@
         document.getElementById("buscarSolicitudAdmin")?.addEventListener("input", renderSolicitudes); // Filtra en vivo la tabla de solicitudes al escribir
 
         // Eventos filtros Usuarios
-        document.getElementById("buscarUsuarioAdmin")?.addEventListener("input", renderUsuarios); // Filtra en vivo el directorio de usuarios al escribir
-        document.getElementById("filtroRolUsuarioAdmin")?.addEventListener("change", renderUsuarios); // Filtra usuarios al cambiar el rol seleccionado
+        document.getElementById("buscarUsuarioAdmin")?.addEventListener("input", renderUsuarios);
+        document.getElementById("filtroRolUsuarioAdmin")?.addEventListener("change", renderUsuarios);
+        document.getElementById("filtroEstadoUsuarioAdmin")?.addEventListener("change", renderUsuarios);
+
+        const modalUsuarioEl = document.getElementById("modalUsuarioAdmin");
+        const modalUsuario = modalUsuarioEl ? new bootstrap.Modal(modalUsuarioEl) : null;
+
+        document.getElementById("btnNuevoUsuarioAdmin")?.addEventListener("click", () => {
+            document.getElementById("formUsuarioAdmin").reset();
+            document.getElementById("usuarioAdminId").value = "";
+            document.getElementById("tituloModalUsuarioAdmin").textContent = "Crear usuario";
+            document.getElementById("btnGuardarUsuarioAdmin").textContent = "Crear usuario";
+            document.getElementById("usuarioAdminPassword").required = true;
+            document.getElementById("usuarioAdminPasswordHint").textContent = "(obligatoria)";
+            document.getElementById("usuarioAdminFeedback").classList.add("d-none");
+            modalUsuario?.show();
+        });
+
+        document.getElementById("tbodyUsuariosAdmin")?.addEventListener("click", async (event) => {
+            const botonEstado = event.target.closest("button[data-user-toggle-status]");
+            if (botonEstado) {
+                const id = Number(botonEstado.getAttribute("data-user-toggle-status"));
+                const usuario = usuariosCache.find((item) => Number(item.idUsuario) === id);
+                if (!usuario || botonEstado.dataset.loading === "1") return;
+
+                const activo = usuarioEstaActivo(usuario);
+                const nuevoEstado = !activo;
+                botonEstado.dataset.loading = "1";
+                botonEstado.textContent = nuevoEstado ? "Activo" : "Inactivo";
+                botonEstado.classList.toggle("bg-success", nuevoEstado);
+                botonEstado.classList.toggle("bg-danger", !nuevoEstado);
+                botonEstado.setAttribute("aria-pressed", String(nuevoEstado));
+
+                const resultado = await adminController.cambiarEstadoUsuarioAdmin(id, nuevoEstado);
+                delete botonEstado.dataset.loading;
+                mostrarFeedback(resultado.ok, resultado.message || "No se pudo cambiar el estado.");
+                usuario.Estado = nuevoEstado ? 1 : 0;
+                usuario.Activo = nuevoEstado ? 1 : 0;
+                renderUsuarios();
+                return;
+            }
+
+            const botonEditar = event.target.closest("button[data-user-edit]");
+            if (botonEditar) {
+                const id = Number(botonEditar.getAttribute("data-user-edit"));
+                const usuario = usuariosCache.find((item) => Number(item.idUsuario) === id);
+                if (!usuario) return;
+
+                document.getElementById("formUsuarioAdmin").reset();
+                document.getElementById("usuarioAdminId").value = String(id);
+                document.getElementById("usuarioAdminNombre").value = usuario.Nombre || "";
+                document.getElementById("usuarioAdminApellido").value = usuario.Apellido || "";
+                document.getElementById("usuarioAdminCorreo").value = usuario.Correo || "";
+                document.getElementById("usuarioAdminRol").value = usuario.Rol || "Cliente";
+                document.getElementById("usuarioAdminPassword").value = "";
+                document.getElementById("usuarioAdminPassword").required = false;
+                document.getElementById("usuarioAdminPasswordHint").textContent = "(opcional; déjala vacía para conservarla)";
+                document.getElementById("usuarioAdminTelefono").value = usuario.Telefono || "";
+                document.getElementById("usuarioAdminDocumento").value = usuario.Documento || "";
+                document.getElementById("usuarioAdminFechaNacimiento").value = usuario.FechaNacimiento || usuario.fechaNacimiento || "";
+                document.getElementById("usuarioAdminGenero").value = usuario.Genero || usuario.genero || "";
+                document.getElementById("usuarioAdminCiudad").value = usuario.Ciudad || usuario.ciudad || "";
+                document.getElementById("usuarioAdminDireccion").value = usuario.Direccion || usuario.direccion || "";
+                document.getElementById("usuarioAdminRestriccionesAlimenticias").value = usuario.restriccionesAlimenticias || "";
+                document.getElementById("usuarioAdminRestriccionesFisicas").value = usuario.restriccionesFisicas || "";
+                document.getElementById("tituloModalUsuarioAdmin").textContent = "Editar usuario";
+                document.getElementById("btnGuardarUsuarioAdmin").textContent = "Guardar cambios";
+                document.getElementById("usuarioAdminFeedback").classList.add("d-none");
+                modalUsuario?.show();
+                return;
+            }
+
+            const botonEliminar = event.target.closest("button[data-user-delete]");
+            if (botonEliminar) {
+                const id = Number(botonEliminar.getAttribute("data-user-delete"));
+                const usuario = usuariosCache.find((item) => Number(item.idUsuario) === id);
+                if (!usuario) return;
+                const nombre = `${usuario.Nombre || ""} ${usuario.Apellido || ""}`.trim();
+                if (!window.confirm(`¿Eliminar definitivamente a ${nombre}?`)) return;
+
+                const resultado = await adminController.eliminarUsuarioAdmin(id);
+                mostrarFeedback(resultado.ok, resultado.message || "No se pudo eliminar el usuario.");
+                if (resultado.ok) {
+                    await cargarUsuarios();
+                }
+            }
+        });
+
+        document.getElementById("formUsuarioAdmin")?.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const id = Number(document.getElementById("usuarioAdminId").value || 0);
+            const datos = {
+                idUsuario: id,
+                nombre: document.getElementById("usuarioAdminNombre").value.trim(),
+                apellido: document.getElementById("usuarioAdminApellido").value.trim(),
+                correo: document.getElementById("usuarioAdminCorreo").value.trim(),
+                rol: document.getElementById("usuarioAdminRol").value,
+                password: document.getElementById("usuarioAdminPassword").value,
+                telefono: document.getElementById("usuarioAdminTelefono").value.trim(),
+                documento: document.getElementById("usuarioAdminDocumento").value.trim(),
+                fechaNacimiento: document.getElementById("usuarioAdminFechaNacimiento").value,
+                genero: document.getElementById("usuarioAdminGenero").value,
+                ciudad: document.getElementById("usuarioAdminCiudad").value.trim(),
+                direccion: document.getElementById("usuarioAdminDireccion").value.trim(),
+                restriccionesAlimenticias: document.getElementById("usuarioAdminRestriccionesAlimenticias").value.trim(),
+                restriccionesFisicas: document.getElementById("usuarioAdminRestriccionesFisicas").value.trim(),
+            };
+            const botonGuardar = document.getElementById("btnGuardarUsuarioAdmin");
+            const feedback = document.getElementById("usuarioAdminFeedback");
+            botonGuardar.disabled = true;
+            const resultado = id
+                ? await adminController.editarUsuarioAdmin(datos)
+                : await adminController.crearUsuarioAdmin(datos);
+            botonGuardar.disabled = false;
+
+            if (!resultado.ok) {
+                feedback.className = "alert alert-danger py-2 small";
+                feedback.textContent = resultado.message || "No se pudo guardar el usuario.";
+                feedback.classList.remove("d-none");
+                return;
+            }
+
+            modalUsuario?.hide();
+            mostrarFeedback(true, resultado.message || "Usuario guardado correctamente.");
+            await cargarUsuarios();
+        });
 
         // Eventos filtros Profesionales
         document.getElementById("filtrosProRol")?.addEventListener("click", (e) => { // Maneja clics en las píldoras de rol de profesionales
@@ -1249,12 +1495,11 @@
             window.location.href = "../Home/Index.html"; // Redirige a la página de inicio
         }); // Cierre del listener de cierre de sesión
 
-        verificarSesion().then(async (ok) => { // Inicializa el panel tras comprobar sesión y permisos de administrador
-            if (!ok) return; // Detiene la carga si la verificación falló
-            await cargarEntrenadores(); // Carga el catálogo de entrenadores para el modal
-            await refrescarTodo(); // Carga inicial de todos los datos del panel
-            setInterval(refrescarTodo, 15000); // Programa actualización automática cada 15 segundos
-        }); // Cierre del bloque de inicialización
-    </script> <!-- Cierre del bloque de script modular -->
-</body> <!-- Cierre del cuerpo del documento -->
-</html> <!-- Cierre de la etiqueta raíz HTML -->
+        verificarSesion().then(async (ok) => {
+            if (!ok) return;
+            await cargarEntrenadores();
+            await refrescarTodo();
+        });
+    </script>
+</body>
+</html>
