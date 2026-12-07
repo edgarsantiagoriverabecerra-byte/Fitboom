@@ -584,13 +584,13 @@
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
                 <div>
                     <h2 class="h4 fw-bold mb-1">Membresías y pagos</h2>
-                    <p class="small text-secondary mb-0">Checkout de demostración: no se realizan cobros reales ni se solicitan datos de tarjeta.</p>
+                    <p class="small text-secondary mb-0">Entorno de pruebas: no se procesan cobros ni se solicitan datos de tarjeta.</p>
                 </div>
                 <div style="min-width:220px;">
-                    <label for="metodoPagoSimulado" class="form-label small text-secondary">Método de pago de prueba</label>
-                    <select id="metodoPagoSimulado" class="form-select bg-black text-white border-secondary">
-                        <option value="Targeta de Credito">Tarjeta de crédito (simulada)</option>
-                        <option value="Nequi">Nequi (simulado)</option>
+                    <label for="metodoPagoPrueba" class="form-label small text-secondary">Método de pago</label>
+                    <select id="metodoPagoPrueba" class="form-select bg-black text-white border-secondary">
+                        <option value="Targeta de Credito">Tarjeta de crédito (prueba)</option>
+                        <option value="Nequi">Nequi (prueba)</option>
                     </select>
                 </div>
             </div>
@@ -969,7 +969,7 @@
                             <p class="small text-secondary">${escaparHtmlCliente(plan.Descripcion || "Membresía FITBOOM")}</p>
                             <p class="small text-secondary">${Number(plan.Duracion)} mes(es)</p>
                             <button type="button" class="btn btn-success w-100" data-comprar-membresia="${Number(plan.idMembresia)}" ${tieneActiva ? "disabled" : ""}>
-                                ${tieneActiva ? "Membresía activa" : "Simular pago"}
+                                ${tieneActiva ? "Membresía activa" : "Continuar al pago"}
                             </button>
                         </article>
                     </div>
@@ -988,7 +988,7 @@
                         <tr>
                             <td>${escaparHtmlCliente(pago.fechaPago)}</td>
                             <td>${escaparHtmlCliente(pago.membresia || pago.Concepto)}</td>
-                            <td>${pago.MetodoPago === "Targeta de Credito" ? "Tarjeta de crédito (simulada)" : "Nequi (simulado)"}</td>
+                            <td>${pago.MetodoPago === "Targeta de Credito" ? "Tarjeta de crédito (prueba)" : "Nequi (prueba)"}</td>
                             <td class="text-end">${formatoPesosCOP(pago.Valor)}</td>
                         </tr>
                     `).join("")}</tbody>
@@ -999,8 +999,8 @@
         document.getElementById("membresiasCheckoutGrid")?.addEventListener("click", async (event) => {
             const button = event.target.closest("button[data-comprar-membresia]");
             if (!button || button.disabled) return;
-            const metodoPago = document.getElementById("metodoPagoSimulado").value;
-            if (!window.confirm("Se registrará una compra de prueba en tu cuenta. No se realizará ningún cobro real. ¿Deseas continuar?")) {
+            const metodoPago = document.getElementById("metodoPagoPrueba").value;
+            if (!window.confirm("Se registrará una compra en el entorno de pruebas. No se realizará ningún cobro real. ¿Deseas continuar?")) {
                 return;
             }
 

@@ -302,7 +302,7 @@ try {
             ':idInscripcion' => $idInscripcion,
             ':valor' => $plan['Precio'],
             ':metodo' => $metodo,
-            ':concepto' => 'Pago simulado - Membresía ' . $plan['Nombre'],
+            ':concepto' => 'Pago de prueba - Membresía ' . $plan['Nombre'],
         ]);
         $idPago = (int)$db->lastInsertId();
         $db->commit();
@@ -315,7 +315,7 @@ try {
                 'valor' => $plan['Precio'],
                 'fechaFin' => $fechaFin->format('Y-m-d'),
             ],
-            'message' => 'Pago de prueba aprobado. No se realizó ningún cobro real.',
+            'message' => 'Compra aprobada en el entorno de pruebas. No se realizó ningún cobro real.',
         ]);
     }
 
