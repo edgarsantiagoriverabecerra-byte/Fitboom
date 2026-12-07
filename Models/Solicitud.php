@@ -1088,6 +1088,27 @@ class Solicitud
         }
     }
 
+    public function clienteTieneAccesoPlanesPersonalizados(?int $idUsuario): bool
+    {
+        if (!$idUsuario) {
+            return false;
+        }
+
+        $stmt = $this->conexion->prepare("
+            SELECT 1
+            FROM clientes c
+            INNER JOIN inscripciones i ON i.idCliente = c.idCliente
+            INNER JOIN membresias m ON m.idMembresia = i.idMembresia
+            WHERE c.idUsuario = :idUsuario
+              AND i.Estado = 'Activo'
+              AND i.fechaFin >= CURRENT_DATE
+              AND LOWER(m.Nombre) IN ('pro', 'elite', 'élite')
+            LIMIT 1
+        ");
+        $stmt->execute([':idUsuario' => $idUsuario]);
+        return (bool)$stmt->fetchColumn();
+    }
+
     public function obtenerPlanCliente(?int $idUsuario, ?string $correo): ?array
     {
         $stmt = $this->conexion->prepare("
@@ -1532,11 +1553,20 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
 
         // 11. Plan nutricional + Plan de entrenamiento del Cliente autenticado
         if ($action === 'miPlanNutricional' && $method === 'GET') {
-            $plan = $modelo->obtenerPlanCliente($idSesion, $correoSesion);
-            $planEntrenamiento = $modelo->obtenerPlanEntrenamientoCliente($idSesion, $correoSesion);
+            if ($rolSesion !== 'Cliente') {
+                $responder(403, ['ok' => false, 'message' => 'Acceso reservado para clientes.']);
+            }
+            $puedeVerPlanesPersonalizados = $modelo->clienteTieneAccesoPlanesPersonalizados($idSesion);
+            $plan = $puedeVerPlanesPersonalizados
+                ? $modelo->obtenerPlanCliente($idSesion, $correoSesion)
+                : null;
+            $planEntrenamiento = $puedeVerPlanesPersonalizados
+                ? $modelo->obtenerPlanEntrenamientoCliente($idSesion, $correoSesion)
+                : null;
             $notifs = $modelo->obtenerNotificaciones('Cliente', $idSesion, $correoSesion, 10);
             $responder(200, [
                 'ok' => true,
+                'puedeVerPlanesPersonalizados' => $puedeVerPlanesPersonalizados,
                 'plan' => $plan,
                 'planEntrenamiento' => $planEntrenamiento,
                 'notificaciones' => $notifs['notificaciones'],

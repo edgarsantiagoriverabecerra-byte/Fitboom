@@ -189,16 +189,6 @@
                 color: #121212;
             }
 
-        /* Secciones de Contenido por Plan (Ocultas por defecto) */
-        .plan-content {
-            display: none;
-        }
-
-            .plan-content.active {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
         /* Tarjetas de Rutinas */
         .routine-card {
             background-color: var(--card-bg);
@@ -343,137 +333,18 @@
     <div class="container-content">
         <h1 class="section-title">Rutinas de <span>Entrenamiento</span></h1>
         <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p>
+        <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite">
+            Verificando tu membresía...
+        </div>
 
         <!-- Pestañas de Filtro -->
-        <div class="filter-tabs">
-            <button class="filter-btn" onclick="filtrarRutinas('basico', event)">BÁSICO</button>
-            <button class="filter-btn active" onclick="filtrarRutinas('pro', event)">PRO</button>
-            <button class="filter-btn" onclick="filtrarRutinas('elite', event)">ÉLITE</button>
+        <div class="filter-tabs" hidden>
+            <button class="filter-btn" data-nivel="basico" onclick="filtrarRutinas('basico', event)">BÁSICO</button>
+            <button class="filter-btn" data-nivel="pro" onclick="filtrarRutinas('pro', event)">PRO</button>
+            <button class="filter-btn" data-nivel="elite" onclick="filtrarRutinas('elite', event)">ÉLITE</button>
         </div>
 
-        <!-- ================= PLAN BÁSICO ================= -->
-        <div id="plan-basico" class="row plan-content">
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag" style="background-color: #a0a0a0; color: #121212;">BÁSICO</span>
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=600" alt="Full Body Iniciación">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Full Body Iniciación</h3>
-                        <p class="routine-desc">Rutina fundamental para adaptar los músculos, aprender la postura correcta y activar todo el cuerpo.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">45 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">3 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag" style="background-color: #a0a0a0; color: #121212;">BÁSICO</span>
-                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=600" alt="Cardio Base">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Cardio Base & Resistencia</h3>
-                        <p class="routine-desc">Mejora tu capacidad aeróbica y quema grasa de forma controlada con intervalos de bajo impacto.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">30 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">3 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= PLAN PRO (Por defecto visible) ================= -->
-        <div id="plan-pro" class="row plan-content active">
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag">PRO</span>
-                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=600" alt="Hipertrofia Funcional">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Hipertrofia Funcional</h3>
-                        <p class="routine-desc">Enfocada en ganar masa muscular mientras mantienes la movilidad y agilidad necesaria para el día a día.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">60-75 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">4 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag">PRO</span>
-                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=600" alt="Power-Building">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Power-Building</h3>
-                        <p class="routine-desc">Combinación de fuerza máxima (powerlifting) con estética (bodybuilding), el equilibrio perfecto de potencia.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">90 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">5 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag">PRO</span>
-                        <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&q=80&w=600" alt="Quema Metabólica HIIT">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Quema Metabólica HIIT</h3>
-                        <p class="routine-desc">Circuitos de alta intensidad diseñados para maximizar el consumo de oxígeno post-ejercicio (EPOC).</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">45 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">3 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= PLAN ÉLITE ================= -->
-        <div id="plan-elite" class="row plan-content">
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag" style="background-color: #d1b3ff; color: #121212;">ÉLITE</span>
-                        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80&w=600" alt="Fuerza Extrema & Peak">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Fuerza Extrema & Peak</h3>
-                        <p class="routine-desc">Programación avanzada con porcentajes de 1RM, ondas de carga y técnicas de alta intensidad para atletas experimentados.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">100 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">6 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="routine-card">
-                    <div class="routine-img-container">
-                        <span class="badge-tag" style="background-color: #d1b3ff; color: #121212;">ÉLITE</span>
-                        <img src="https://images.unsplash.com/photo-1550259979-ed79b48d2a30?auto=format&fit=crop&q=80&w=600" alt="Acondicionamiento Pro">
-                    </div>
-                    <div class="routine-body">
-                        <h3 class="routine-title">Acondicionamiento Olímpico</h3>
-                        <p class="routine-desc">Trabajo especializado en levantamientos olímpicos (Arrancada y Envión) y optimización de la potencia explosiva.</p>
-                        <div class="routine-footer">
-                            <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">75 min</span></div>
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">5 Días</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div id="catalogoRutinas" class="row g-3"></div>
     </div>
 
     <!-- Pie de página -->
@@ -485,31 +356,94 @@
 
     <!-- Script para alternar los contenidos de cada plan -->
     <script>
+        window.nivelesRutinasPermitidos = [];
+
         function filtrarRutinas(nivel, event) {
-            // Actualizar botones activos del filtro
+            if (!window.nivelesRutinasPermitidos.includes(nivel)) {
+                return;
+            }
+
             const botones = document.querySelectorAll('.filter-btn');
             botones.forEach(btn => btn.classList.remove('active'));
             event.currentTarget.classList.add('active');
 
-            // Ocultar todos los contenidos de planes
-            const planes = document.querySelectorAll('.plan-content');
-            planes.forEach(plan => plan.classList.remove('active'));
-
-            // Mostrar únicamente el plan seleccionado
-            const planSeleccionado = document.getElementById('plan-' + nivel);
-            if (planSeleccionado) {
-                planSeleccionado.classList.add('active');
-            }
+            document.querySelectorAll('.routine-level-card').forEach((card) => {
+                card.hidden = card.dataset.nivel !== nivel;
+            });
         }
     </script>
     <script type="module">
         import { accountController } from "../../Controllers/AccountController.js?v=4";
+        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1";
 
         const saludoEl = document.getElementById("clienteSaludo");
         const nombre = sessionStorage.getItem("UsuarioNombre");
         if (saludoEl && nombre) {
             saludoEl.textContent = `Hola, ${nombre}`;
         }
+
+        function escaparRutina(valor = "") {
+            return String(valor)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        async function cargarAccesoRutinas() {
+            const estado = document.getElementById("estadoAccesoRutinas");
+            const tabs = document.querySelector(".filter-tabs");
+            const catalogo = document.getElementById("catalogoRutinas");
+            const respuesta = await checkoutController.listarRutinas();
+            if (!respuesta.ok) {
+                estado.className = "alert alert-danger";
+                estado.textContent = respuesta.message;
+                if (respuesta.message.includes("membresía activa")) {
+                    estado.className = "alert alert-warning";
+                    const enlace = document.createElement("a");
+                    enlace.href = "Index.html#membresiasCliente";
+                    enlace.className = "alert-link";
+                    enlace.textContent = " Ver membresías";
+                    estado.appendChild(enlace);
+                }
+                return;
+            }
+
+            const nivelActual = { 1: "basico", 2: "pro", 3: "elite" }[Number(respuesta.nivelActual)];
+            const niveles = Array.isArray(respuesta.nivelesPermitidos) ? respuesta.nivelesPermitidos : [];
+            const rutinas = Array.isArray(respuesta.rutinas) ? respuesta.rutinas : [];
+            window.nivelesRutinasPermitidos = niveles;
+            tabs.hidden = false;
+            document.querySelectorAll(".filter-btn").forEach((boton) => {
+                boton.hidden = !niveles.includes(boton.dataset.nivel);
+            });
+            estado.className = "alert alert-success";
+            estado.textContent = `Membresía activa: ${respuesta.membresia}. Tienes acceso a rutinas ${niveles.map((nivel) => nivel.toUpperCase()).join(", ")}.`;
+            catalogo.innerHTML = rutinas.map((rutina) => `
+                <div class="col-md-4 routine-level-card" data-nivel="${escaparRutina(rutina.nivel)}">
+                    <article class="routine-card">
+                        <div class="routine-img-container">
+                            <span class="badge-tag">${escaparRutina(rutina.nivel.toUpperCase())}</span>
+                            <img src="${escaparRutina(rutina.imagen)}" alt="${escaparRutina(rutina.titulo)}">
+                        </div>
+                        <div class="routine-body">
+                            <h3 class="routine-title">${escaparRutina(rutina.titulo)}</h3>
+                            <p class="routine-desc">${escaparRutina(rutina.descripcion)}</p>
+                            <div class="routine-footer">
+                                <div class="stat-box"><span class="stat-label">Duración</span><span class="stat-value">${escaparRutina(rutina.duracion)}</span></div>
+                                <div class="stat-box" style="text-align: right;"><span class="stat-label">Días / Sem</span><span class="stat-value">${escaparRutina(rutina.dias)}</span></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            `).join("");
+
+            const botonNivel = document.querySelector(`.filter-btn[data-nivel="${nivelActual}"]`);
+            window.filtrarRutinas(nivelActual, { currentTarget: botonNivel });
+        }
+
+        cargarAccesoRutinas();
 
         document.getElementById("btnSalirCliente")?.addEventListener("click", async (event) => {
             event.preventDefault();
