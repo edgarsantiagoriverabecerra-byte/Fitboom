@@ -1,0 +1,43 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento configurado en español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración responsiva para distintos tamaños de pantalla -->
+    <title>Panel de Administración</title> <!-- Título mostrado en la pestaña del navegador -->
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga de estilos CSS de Bootstrap 5 -->
+</head> <!-- Cierre de la cabecera -->
+<body class="bg-dark text-white"> <!-- Cuerpo del documento con fondo oscuro y texto blanco -->
+
+    <div class="container-fluid"> <!-- Contenedor de ancho completo para la estructura de panel -->
+        <div class="row"> <!-- Fila principal que agrupa la barra lateral y el contenido -->
+            <!-- Sidebar / Menú de _AdminLayout -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-black sidebar collapse border-end border-secondary p-3" style="min-height: 100vh;"> <!-- Barra lateral izquierda de altura mínima completa -->
+                <h4 class="text-white mb-4" style="color: #ADFF2F !important;">Admin Panel</h4> <!-- Título de la barra lateral en color verde neón -->
+                <ul class="nav flex-column"> <!-- Lista vertical de enlaces de navegación -->
+                    <li class="nav-item mb-2"> <!-- Primer elemento del menú lateral -->
+                        <a href="#" class="nav-link text-white">Dashboard</a> <!-- Enlace hacia el panel principal -->
+                    </li> <!-- Cierre del primer elemento -->
+                    <li class="nav-item mb-2"> <!-- Segundo elemento del menú lateral -->
+                        <a href="#" class="nav-link text-white">Perfil</a> <!-- Enlace hacia la sección de perfil -->
+                    </li> <!-- Cierre del segundo elemento -->
+                    <li class="nav-item mb-2"> <!-- Tercer elemento del menú lateral -->
+                        <a href="#" class="nav-link text-white">Configuración</a> <!-- Enlace hacia la sección de configuración -->
+                    </li> <!-- Cierre del tercer elemento -->
+                </ul> <!-- Cierre de la lista de navegación -->
+            </nav> <!-- Cierre de la barra lateral -->
+
+            <!-- Contenido Principal (Donde se renderizaría la vista) -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4"> <!-- Área principal desplazada a la derecha del sidebar -->
+                <div class="container py-4"> <!-- Contenedor interior para el contenido de la vista -->
+                    <h2 class="mb-4" style="color: #ADFF2F; font-weight: bold;">Contenido de la Vista</h2> <!-- Encabezado de marcador de posición en verde neón -->
+                    <p class="text-muted">Aquí iría el contenido específico de tu página (como el formulario de perfil o configuración que convertimos antes).</p> <!-- Texto explicativo de la plantilla base -->
+                </div> <!-- Cierre del contenedor interior -->
+            </main> <!-- Cierre del área de contenido principal -->
+        </div> <!-- Cierre de la fila principal -->
+    </div> <!-- Cierre del contenedor fluido -->
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Script compilado de Bootstrap 5 -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del elemento raíz HTML -->

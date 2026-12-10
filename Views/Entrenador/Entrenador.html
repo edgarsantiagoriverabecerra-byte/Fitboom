@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<!-- Declara el documento HTML5 y fija el idioma principal en español -->
+<html lang="es">
+<!-- Cabecera del documento con metadatos, recursos externos y estilos internos -->
+<head>
+    <!-- Define la codificación de caracteres UTF-8 -->
+    <meta charset="utf-8" />
+    <!-- Configura el viewport para diseño adaptable en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la pestaña del navegador para el panel del entrenador -->
+    <title>Panel de Entrenador - FITBOOM</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <!-- Hoja de estilos de Bootstrap 5 cargada desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <!-- Librería de iconos FontAwesome 6 cargada desde CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Bloque de estilos CSS personalizados de la vista -->
+    <style>
+        /* Variables CSS globales con la paleta oscura y verde neón de FITBOOM */
+        :root {
+            --bg-color: #121212; /* Color de fondo principal oscuro */
+            --card-bg: #181818; /* Color de fondo para tarjetas y paneles */
+            --accent-green: #ADFF2F; /* Color de acento verde lima corporativo */
+            --text-main: #ffffff; /* Color de texto principal blanco */
+            --text-muted: #a0a0a0; /* Color de texto secundario atenuado */
+        }
+
+        /* Estilos base del cuerpo del documento */
+        body {
+            background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
+            color: var(--text-main); /* Define el color de texto por defecto */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Establece la familia tipográfica principal */
+            margin: 0; /* Elimina el margen externo por defecto del navegador */
+            padding: 0; /* Elimina el relleno interno por defecto del navegador */
+        }
+
+        /* Barra de Navegación Superior */
+        .navbar-fitboom {
+            background-color: var(--bg-color); /* Mantiene el mismo fondo oscuro del cuerpo */
+            padding: 20px 40px; /* Define espaciado interno vertical y horizontal */
+            display: flex; /* Usa Flexbox para alinear elementos */
+            justify-content: flex-end; /* Alinea el contenido hacia la derecha */
+            align-items: center; /* Centra verticalmente los elementos */
+        }
+
+        /* Botón de salida en la barra superior */
+        .btn-salir {
+            background: transparent; /* Fondo transparente */
+            border: 1px solid #2e2e2e; /* Borde sutil gris oscuro */
+            color: var(--text-main); /* Texto en color principal */
+            padding: 6px 18px; /* Espaciado interno del botón */
+            border-radius: 20px; /* Bordes redondeados tipo píldora */
+            font-size: 0.9rem; /* Tamaño de fuente ligeramente reducido */
+            text-decoration: none; /* Elimina el subrayado del enlace */
+            transition: all 0.3s ease; /* Suaviza los cambios de estado */
+        }
+
+        /* Estado hover del botón salir */
+        .btn-salir:hover {
+            border-color: var(--accent-green); /* Cambia el borde a verde neón */
+            color: var(--accent-green); /* Cambia el color del texto a verde neón */
+        }
+
+        /* Cabecera del Usuario y Menú Central */
+        .user-header-container {
+            max-width: 1200px; /* Ancho máximo centrado del contenedor */
+            margin: 10px auto 40px auto; /* Centra horizontalmente con márgenes superior e inferior */
+            padding: 0 20px; /* Relleno lateral para evitar bordes pegados */
+            display: flex; /* Distribuye bloques en fila flexible */
+            justify-content: space-between; /* Separa perfil, menú y ajustes */
+            align-items: center; /* Alinea verticalmente al centro */
+            flex-wrap: wrap; /* Permite salto de línea en pantallas pequeñas */
+            gap: 20px; /* Espacio uniforme entre elementos hijos */
+        }
+
+        /* Contenedor de avatar e información textual del entrenador */
+        .user-profile-info {
+            display: flex; /* Coloca avatar y texto en horizontal */
+            align-items: center; /* Centra verticalmente ambos elementos */
+            gap: 15px; /* Separación entre imagen y texto */
+        }
+
+        /* Imagen circular de avatar del entrenador */
+        .user-avatar {
+            width: 55px; /* Ancho fijo del avatar */
+            height: 55px; /* Alto fijo del avatar */
+            border-radius: 50%; /* Hace la imagen completamente circular */
+            border: 2px solid var(--accent-green); /* Aplica borde resaltado verde neón */
+            object-fit: cover; /* Recorta la imagen proporcionalmente sin deformarla */
+        }
+
+        /* Título del saludo del entrenador */
+        .user-text h4 {
+            margin: 0; /* Quita margen por defecto del encabezado */
+            font-size: 1.2rem; /* Tamaño de fuente del saludo */
+            font-weight: 700; /* Peso tipográfico negrita */
+        }
+
+        /* Subtítulo de adherencia de alumnos */
+        .user-text p {
+            margin: 0; /* Quita margen por defecto del párrafo */
+            font-size: 0.85rem; /* Tamaño de texto secundario */
+            color: var(--text-muted); /* Color de texto atenuado */
+        }
+
+        /* Porcentaje destacado dentro del subtítulo de adherencia */
+        .user-text p span {
+            color: var(--accent-green); /* Resalta el porcentaje en verde neón */
+            font-weight: 700; /* Aplica negrita al dato numérico */
+        }
+
+        /* Contenedor de pestañas de navegación tipo píldora */
+        .nav-pills-custom {
+            display: flex; /* Organiza los enlaces en línea */
+            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
+            padding: 6px; /* Relleno interior del contenedor */
+            border-radius: 30px; /* Bordes redondeados completos */
+            border: 1px solid #2e2e2e; /* Borde gris sutil */
+            gap: 5px; /* Separación entre pestañas */
+        }
+
+        /* Estilo de cada enlace del menú tipo píldora */
+        .nav-pill-item {
+            color: var(--text-muted); /* Texto atenuado en estado inactivo */
+            text-decoration: none; /* Sin subrayado */
+            padding: 8px 22px; /* Relleno interno cómodo */
+            border-radius: 20px; /* Forma redondeada */
+            font-size: 0.9rem; /* Tamaño de texto medio */
+            font-weight: 600; /* Seminegrita */
+            transition: all 0.3s ease; /* Transición suave al cambiar estado */
+        }
+
+        /* Efecto hover en enlace del menú */
+        .nav-pill-item:hover {
+            color: var(--text-main); /* Ilumina el texto a blanco al pasar el cursor */
+        }
+
+        /* Estado activo de la pestaña actual */
+        .nav-pill-item.active {
+            background-color: var(--accent-green); /* Fondo verde neón */
+            color: #121212; /* Texto oscuro para alto contraste */
+        }
+
+        /* Botón circular de acceso a configuración de perfil */
+        .settings-btn {
+            background-color: var(--card-bg); /* Fondo de tarjeta */
+            border: 1px solid #2e2e2e; /* Borde gris oscuro */
+            color: #d1b3ff; /* Color lila suave para el icono */
+            width: 45px; /* Ancho fijo */
+            height: 45px; /* Alto fijo */
+            border-radius: 50%; /* Forma circular */
+            display: flex; /* Usa Flexbox para centrar el icono */
+            align-items: center; /* Centra verticalmente el icono */
+            justify-content: center; /* Centra horizontalmente el icono */
+            cursor: pointer; /* Muestra cursor de puntero */
+            transition: border-color 0.3s; /* Anima el color del borde */
+            text-decoration: none; /* Elimina subrayado del enlace */
+        }
+
+        /* Hover del botón de configuración */
+        .settings-btn:hover {
+            border-color: var(--accent-green); /* Resalta el borde en verde neón */
+            color: var(--accent-green); /* Cambia el icono a verde neón */
+        }
+
+        /* Contenedor Principal */
+        .container-content {
+            max-width: 1200px; /* Limita el ancho máximo del contenido */
+            margin: 0 auto; /* Centra el contenedor horizontalmente */
+            padding: 0 20px; /* Agrega margen interno a los lados */
+        }
+
+        /* Paneles */
+        .dashboard-box {
+            background-color: var(--card-bg); /* Fondo de panel oscuro */
+            border: 1px solid #262626; /* Borde sutil para delimitar la caja */
+            border-radius: 20px; /* Esquinas redondeadas */
+            padding: 25px; /* Espaciado interno amplio */
+            margin-bottom: 25px; /* Separación inferior respecto al siguiente panel */
+        }
+
+        /* Cabecera de título dentro de cada panel */
+        .box-title {
+            font-size: 1.1rem; /* Tamaño del título del bloque */
+            font-weight: 700; /* Negrita */
+            margin-bottom: 18px; /* Separación con el contenido del panel */
+            display: flex; /* Disposición flexible para título y controles */
+            align-items: center; /* Alineación vertical centrada */
+            justify-content: space-between; /* Distribuye título a la izquierda y controles a la derecha */
+            gap: 10px; /* Espacio mínimo entre elementos */
+        }
+
+        /* KPIs */
+        /* Cuadrícula de tres columnas para indicadores numéricos */
+        .kpi-grid {
+            display: grid; /* Activa CSS Grid */
+            grid-template-columns: repeat(3, 1fr); /* Tres columnas iguales */
+            gap: 14px; /* Espacio entre tarjetas KPI */
+        }
+
+        /* Regla responsiva para pantallas móviles pequeñas */
+        @media (max-width: 576px) {
+            /* Apila los KPIs en una sola columna */
+            .kpi-grid {
+                grid-template-columns: 1fr; /* Una columna de ancho completo */
+            }
+        }
+
+        /* Tarjeta individual de indicador KPI */
+        .kpi-card {
+            background-color: #121212; /* Fondo más oscuro dentro del panel */
+            border: 1px solid #262626; /* Borde fino oscuro */
+            border-radius: 14px; /* Esquinas redondeadas */
+            padding: 16px; /* Relleno interno */
+        }
+
+        /* Etiqueta descriptiva del KPI */
+        .kpi-label {
+            font-size: 0.75rem; /* Texto pequeño */
+            color: var(--text-muted); /* Color gris atenuado */
+            text-transform: uppercase; /* Convierte la etiqueta a mayúsculas */
+            font-weight: 700; /* Peso en negrita */
+        }
+
+        /* Valor numérico destacado del KPI */
+        .kpi-value {
+            font-size: 1.5rem; /* Número grande y visible */
+            font-weight: 800; /* Negrita extra */
+            color: var(--accent-green); /* Resaltado en verde neón */
+            margin-top: 4px; /* Pequeña separación superior */
+        }
+
+        /* Formulario Asignar Rutina */
+        /* Estilo común para campos de entrada, selects y textareas */
+        .input-fitboom {
+            background-color: #121212 !important; /* Fondo oscuro forzado sobre Bootstrap */
+            border: 1px solid #2a2a2a !important; /* Borde oscuro forzado */
+            color: var(--text-main) !important; /* Texto blanco forzado */
+            border-radius: 12px; /* Esquinas redondeadas */
+            padding: 12px 15px; /* Espaciado interno del campo */
+            font-size: 0.9rem; /* Tamaño de texto */
+            margin-bottom: 15px; /* Separación inferior entre campos */
+        }
+
+        /* Estado de enfoque en los campos de formulario */
+        .input-fitboom:focus {
+            border-color: var(--accent-green) !important; /* Resalta el borde en verde al enfocar */
+            box-shadow: none !important; /* Elimina el resplandor azul por defecto de Bootstrap */
+        }
+
+        /* Color del texto placeholder dentro de los inputs */
+        .input-fitboom::placeholder {
+            color: var(--text-muted); /* Usa gris atenuado */
+        }
+
+        /* Botón principal de acción para registrar o asignar rutina */
+        .btn-registrar {
+            background-color: var(--accent-green); /* Fondo verde neón */
+            color: #121212; /* Texto oscuro de alto contraste */
+            font-weight: 700; /* Negrita */
+            border: none; /* Sin borde */
+            border-radius: 12px; /* Esquinas redondeadas */
+            padding: 12px; /* Relleno vertical y horizontal */
+            width: 100%; /* Ocupa todo el ancho disponible */
+            font-size: 0.95rem; /* Tamaño de letra legible */
+            transition: opacity 0.3s; /* Transición suave de opacidad */
+        }
+
+        /* Estado hover del botón principal */
+        .btn-registrar:hover {
+            opacity: 0.9; /* Disminuye levemente la opacidad al pasar el cursor */
+        }
+
+        /* Plantillas Rápidas */
+        /* Tarjeta clicable de plantilla rápida de rutina */
+        .rec-card {
+            background-color: #121212; /* Fondo oscuro de contraste */
+            border: 1px solid #262626; /* Borde sutil */
+            border-radius: 14px; /* Esquinas redondeadas */
+            padding: 15px; /* Relleno interno */
+            height: 100%; /* Iguala altura con tarjetas vecinas en la fila */
+            transition: border-color 0.3s; /* Anima el borde al pasar el ratón */
+            cursor: pointer; /* Indica interactividad con cursor de mano */
+        }
+
+        /* Estado hover de la tarjeta de plantilla rápida */
+        .rec-card:hover {
+            border-color: var(--accent-green); /* Resalta el contorno en verde neón */
+        }
+
+        /* Título principal dentro de la tarjeta de plantilla */
+        .rec-food-title {
+            font-size: 0.95rem; /* Tamaño de letra legible */
+            font-weight: 700; /* Negrita */
+            margin-bottom: 4px; /* Separación respecto al subtítulo */
+        }
+
+        /* Subtítulo descriptivo con días y enfoque de la plantilla */
+        .rec-food-sub {
+            font-size: 0.78rem; /* Texto pequeño secundario */
+            color: var(--text-muted); /* Gris atenuado */
+        }
+
+        /* Tabla de Clientes */
+        /* Contenedor de tabla personalizada FITBOOM */
+        .table-fitboom {
+            color: var(--text-main); /* Texto principal blanco */
+            margin-bottom: 0; /* Quita margen inferior por defecto de Bootstrap */
+        }
+
+        /* Celdas de encabezado de la tabla */
+        .table-fitboom thead th {
+            background-color: #121212; /* Fondo más oscuro para diferenciar cabecera */
+            color: var(--text-muted); /* Color gris para encabezados */
+            border-bottom: 1px solid #2a2a2a; /* Línea separadora inferior */
+            font-size: 0.75rem; /* Tamaño pequeño de cabecera */
+            text-transform: uppercase; /* Encabezados en mayúsculas */
+            letter-spacing: 0.5px; /* Espaciado ligero entre letras */
+            padding: 14px; /* Relleno interno cómodo */
+        }
+
+        /* Celdas de datos del cuerpo de la tabla */
+        .table-fitboom tbody td {
+            background-color: var(--card-bg); /* Fondo de tarjeta */
+            color: var(--text-main); /* Texto blanco */
+            border-bottom: 1px solid #222222; /* Separador horizontal entre filas */
+            padding: 14px; /* Espaciado interno uniforme */
+            vertical-align: middle; /* Alineación vertical centrada */
+            font-size: 0.9rem; /* Tamaño de texto estándar */
+        }
+
+        /* Resaltado de fila al pasar el cursor */
+        .table-fitboom tbody tr:hover td {
+            background-color: #1e1e1e; /* Tono ligeramente más claro para feedback visual */
+        }
+
+        /* Insignia estilo FITBOOM para etiquetas destacadas */
+        .badge-fitboom {
+            background-color: rgba(173, 255, 47, 0.14); /* Fondo verde translúcido */
+            color: var(--accent-green); /* Texto verde neón */
+            border: 1px solid rgba(173, 255, 47, 0.35); /* Borde verde semitransparente */
+            font-size: 0.75rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+            padding: 4px 10px; /* Relleno interno */
+            border-radius: 20px; /* Forma de píldora */
+        }
+
+        /* Botón pequeño de acción dentro de filas */
+        .btn-accion-sm {
+            background-color: #121212; /* Fondo oscuro */
+            border: 1px solid #2e2e2e; /* Borde gris oscuro */
+            color: var(--text-main); /* Texto blanco */
+            border-radius: 10px; /* Bordes suavemente redondeados */
+            padding: 6px 12px; /* Relleno compacto */
+            font-size: 0.8rem; /* Texto pequeño */
+            font-weight: 600; /* Seminegrita */
+            transition: all 0.25s ease; /* Suaviza los cambios al interactuar */
+        }
+
+        /* Estado hover del botón pequeño de acción */
+        .btn-accion-sm:hover {
+            border-color: var(--accent-green); /* Borde verde neón */
+            color: var(--accent-green); /* Texto verde neón */
+        }
+
+        /* Sección Inferior de Rutinas Base */
+        /* Título grande de la sección de rutinas base */
+        .section-title {
+            font-size: 2.2rem; /* Tipografía grande y prominente */
+            font-weight: 800; /* Negrita extra */
+            margin-top: 40px; /* Espacio superior para separar secciones */
+            margin-bottom: 5px; /* Pequeño espacio antes del subtítulo */
+        }
+
+        /* Palabra destacada dentro del título de sección */
+        .section-title span {
+            color: var(--accent-green); /* Acento verde neón */
+            font-style: italic; /* Estilo cursivo para dinamismo */
+        }
+
+        /* Subtítulo descriptivo debajo del título de sección */
+        .section-subtitle {
+            color: var(--text-muted); /* Color atenuado */
+            margin-bottom: 30px; /* Separación antes de las tarjetas */
+            font-size: 1rem; /* Tamaño de lectura estándar */
+        }
+
+        /* Tarjeta visual para cada rutina base */
+        .plan-card {
+            background-color: var(--card-bg); /* Fondo de tarjeta oscuro */
+            border-radius: 16px; /* Esquinas redondeadas */
+            overflow: hidden; /* Recorta la imagen superior al radio de borde */
+            border: 1px solid #2a2a2a; /* Borde sutil */
+            transition: transform 0.3s ease, border-color 0.3s ease; /* Anima elevación y borde */
+            margin-bottom: 30px; /* Separación inferior */
+            display: flex; /* Disposición en columna flexible */
+            flex-direction: column; /* Apila imagen y cuerpo verticalmente */
+            height: 100%; /* Ocupa toda la altura disponible de la columna */
+        }
+
+        /* Efecto de elevación en hover sobre tarjeta de plan */
+        .plan-card:hover {
+            transform: translateY(-5px); /* Desplaza la tarjeta ligeramente hacia arriba */
+            border-color: var(--accent-green); /* Ilumina el borde en verde neón */
+        }
+
+        /* Contenedor superior de la imagen de la tarjeta */
+        .plan-img-container {
+            position: relative; /* Permite posicionar la insignia sobre la imagen */
+            height: 170px; /* Altura fija para uniformidad */
+            overflow: hidden; /* Oculta desbordes de imagen */
+        }
+
+        /* Imagen de cabecera dentro de la tarjeta de plan */
+        .plan-img-container img {
+            width: 100%; /* Ancho completo */
+            height: 100%; /* Alto completo */
+            object-fit: cover; /* Cubre el área manteniendo proporción */
+            filter: brightness(0.82); /* Oscurece levemente la foto para contraste */
+        }
+
+        /* Etiqueta flotante de categoría sobre la imagen del plan */
+        .badge-tag {
+            position: absolute; /* Se posiciona sobre el contenedor de imagen */
+            top: 15px; /* Distancia desde el borde superior */
+            left: 15px; /* Distancia desde el borde izquierdo */
+            background-color: var(--accent-green); /* Fondo verde neón */
+            color: #121212; /* Texto oscuro */
+            font-weight: 800; /* Negrita extra */
+            font-size: 0.75rem; /* Tamaño pequeño */
+            padding: 4px 12px; /* Relleno interno */
+            border-radius: 6px; /* Esquinas redondeadas */
+            text-transform: uppercase; /* Texto en mayúsculas */
+        }
+
+        /* Cuerpo textual de la tarjeta de plan */
+        .plan-body {
+            padding: 20px; /* Espaciado interior */
+            display: flex; /* Usa Flexbox en columna */
+            flex-direction: column; /* Organiza título, descripción y pie en vertical */
+            flex-grow: 1; /* Crece para ocupar el espacio restante */
+        }
+
+        /* Título del plan base */
+        .plan-title {
+            font-size: 1.15rem; /* Tamaño de encabezado de tarjeta */
+            font-weight: 700; /* Negrita */
+            margin-bottom: 8px; /* Separación inferior */
+        }
+
+        /* Descripción del plan base */
+        .plan-desc {
+            color: var(--text-muted); /* Color de texto secundario */
+            font-size: 0.85rem; /* Tamaño compacto */
+            margin-bottom: 18px; /* Separación con el pie de tarjeta */
+            line-height: 1.4; /* Interlineado cómodo */
+            flex-grow: 1; /* Empuja el pie de tarjeta hacia la parte inferior */
+        }
+
+        /* Pie de la tarjeta con métricas de frecuencia y nivel */
+        .plan-footer {
+            display: flex; /* Coloca las métricas a izquierda y derecha */
+            justify-content: space-between; /* Separa ambos bloques en los extremos */
+            border-top: 1px solid #2a2a2a; /* Línea superior divisoria */
+            padding-top: 12px; /* Espacio interno superior */
+            margin-top: auto; /* Mantiene el pie anclado al fondo */
+        }
+
+        /* Etiqueta de estadística en el pie de tarjeta */
+        .stat-label {
+            font-size: 0.65rem; /* Letra muy pequeña */
+            color: var(--text-muted); /* Gris atenuado */
+            text-transform: uppercase; /* Mayúsculas */
+            font-weight: 700; /* Negrita */
+            letter-spacing: 0.5px; /* Espaciado entre caracteres */
+            display: block; /* Ocupa su propia línea */
+        }
+
+        /* Valor de estadística en el pie de tarjeta */
+        .stat-value {
+            font-size: 0.9rem; /* Tamaño destacado */
+            font-weight: 700; /* Negrita */
+            color: var(--text-main); /* Color blanco */
+            margin-top: 2px; /* Pequeña separación superior */
+            display: block; /* Se muestra en bloque debajo de la etiqueta */
+        }
+
+        /* Estilos del pie de página global */
+        footer {
+            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
+            border-top: 1px solid #2a2a2a; /* Borde superior separador */
+            padding: 25px 0; /* Relleno vertical */
+            margin-top: 60px; /* Separación respecto al contenido principal */
+            text-align: center; /* Centra el texto legal */
+            color: var(--text-muted); /* Texto gris atenuado */
+            font-size: 0.85rem; /* Tamaño de letra pequeño */
+        }
+
+        /* Marca resaltada dentro del pie de página */
+        footer span {
+            color: var(--accent-green); /* Resalta el nombre FITBOOM en verde */
+            font-weight: bold; /* Negrita */
+        }
+    </style>
+<!-- Fin de la cabecera del documento -->
+</head>
+<!-- Inicio del cuerpo visible de la página -->
+<body>
+
+    <!-- Barra Superior -->
+    <!-- Barra de navegación superior con acción para salir del panel -->
+    <nav class="navbar-fitboom">
+        <!-- Enlace para regresar al inicio y cerrar sesión del entrenador -->
+        <a href="../Home/Index.html" id="btnSalirEntrenador" class="btn-salir">
+            <!-- Icono de salida y etiqueta textual -->
+            <i class="fa-solid fa-right-from-bracket"></i> Salir
+        </a>
+    <!-- Fin de la barra superior -->
+    </nav>
+
+    <!-- Cabecera del Entrenador y Menú Central -->
+    <!-- Contenedor de perfil, navegación central y acceso a ajustes -->
+    <div class="user-header-container">
+        <!-- Bloque de foto de perfil y saludo del entrenador -->
+        <div class="user-profile-info">
+            <!-- Imagen de avatar del entrenador con respaldo por defecto en caso de error -->
+            <img id="entrenadorAvatar"
+                 src="../../images/perfiles/foto predeterminada.jpg"
+                 onerror="this.onerror=null;this.src='../../images/perfiles/foto predeterminada.jpg';"
+                 alt="Avatar Entrenador"
+                 class="user-avatar" />
+            <!-- Contenedor de saludo y métrica de adherencia -->
+            <div class="user-text">
+                <!-- Título dinámico con el nombre del entrenador -->
+                <h4 id="entrenadorSaludo">Hola, Entrenador</h4>
+                <!-- Párrafo informativo con el porcentaje de adherencia del día -->
+                <p>Adherencia de tus alumnos hoy: <span id="adherenciaPorcentaje">86%</span></p>
+            </div>
+        </div>
+
+        <!-- Menú central tipo píldora con accesos rápidos -->
+        <div class="nav-pills-custom">
+            <!-- Pestaña activa de gestión de clientes -->
+            <a href="Entrenador.html" class="nav-pill-item active">Clientes</a>
+            <!-- Enlace ancla hacia la sección inferior de rutinas base -->
+            <a href="#rutinas-base" class="nav-pill-item">Rutinas</a>
+            <!-- Enlace hacia la sección de entrenadores en la página principal -->
+            <a href="../Home/Index.html#entrenadores" class="nav-pill-item">Equipo</a>
+        </div>
+
+        <!-- Botón circular de acceso a la vista de perfil del usuario -->
+        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil">
+            <!-- Icono de engranaje de configuración -->
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <!-- Contenido Principal -->
+    <!-- Contenedor principal centrado con formularios, KPIs, tabla y rutinas -->
+    <div class="container-content">
+
+        <!-- Fila Superior: Asignar Rutina, Resumen y Plantillas Rápidas -->
+        <!-- Fila Bootstrap que divide el panel en dos columnas en pantallas grandes -->
+        <div class="row">
+            <!-- Columna Izquierda: Formulario Asignar Rutina -->
+            <!-- Columna izquierda de 6 unidades en escritorio -->
+            <div class="col-lg-6">
+                <!-- Tarjeta contenedora del formulario de asignación de rutina -->
+                <div class="dashboard-box">
+                    <!-- Encabezado de la tarjeta -->
+                    <div class="box-title">
+                        <!-- Título visible del panel de formulario -->
+                        <span>Asignar rutina</span>
+                    </div>
+                    <!-- Formulario para asignar una rutina personalizada a un cliente -->
+                    <form id="formAsignarRutina">
+                        <!-- Primera fila del formulario: cliente y nombre de rutina -->
+                        <div class="row">
+                            <!-- Columna para seleccionar el cliente destinatario -->
+                            <div class="col-md-6">
+                                <!-- Selector desplegable de clientes asignados -->
+                                <select id="selectClienteRutina" class="form-control input-fitboom" required>
+                                    <!-- Opción inicial vacía para validar selección obligatoria -->
+                                    <option value="">Selecciona un cliente</option>
+                                </select>
+                            </div>
+                            <!-- Columna para escribir el título de la rutina -->
+                            <div class="col-md-6">
+                                <!-- Campo de texto obligatorio para el nombre de la rutina -->
+                                <input type="text" id="tituloRutina" class="form-control input-fitboom"
+                                       placeholder="Nombre de la rutina" required>
+                            </div>
+                        </div>
+                        <!-- Segunda fila del formulario: días por semana y enfoque -->
+                        <div class="row">
+                            <!-- Columna para frecuencia semanal -->
+                            <div class="col-md-6">
+                                <!-- Campo numérico obligatorio de 1 a 7 días por semana -->
+                                <input type="number" id="diasSemana" class="form-control input-fitboom"
+                                       placeholder="Días por semana (ej. 4)" min="1" max="7" required>
+                            </div>
+                            <!-- Columna para elegir el enfoque de entrenamiento -->
+                            <div class="col-md-6">
+                                <!-- Selector de objetivo o enfoque principal de la rutina -->
+                                <select id="enfoqueRutina" class="form-control input-fitboom">
+                                    <!-- Opción de enfoque hipertrofia -->
+                                    <option value="Hipertrofia">Hipertrofia</option>
+                                    <!-- Opción de enfoque definición -->
+                                    <option value="Definición">Definición</option>
+                                    <!-- Opción de enfoque fuerza -->
+                                    <option value="Fuerza">Fuerza</option>
+                                    <!-- Opción de enfoque resistencia -->
+                                    <option value="Resistencia">Resistencia</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Área de texto opcional para observaciones o indicaciones al alumno -->
+                        <textarea id="notasRutina" rows="2" class="form-control input-fitboom"
+                                  placeholder="Notas o indicaciones para el cliente"></textarea>
+                        <!-- Contenedor oculto para mostrar mensajes de respuesta del formulario -->
+                        <div id="rutinaFeedback" class="small mb-2 d-none" style="color: var(--accent-green);"></div>
+                        <!-- Botón de envío para guardar y asignar la rutina -->
+                        <button type="submit" id="btnAsignarRutina" class="btn-registrar">+ ASIGNAR RUTINA</button>
+                    <!-- Fin del formulario de asignación -->
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Resumen y Plantillas Rápidas -->
+            <!-- Columna derecha de 6 unidades en escritorio -->
+            <div class="col-lg-6">
+                <!-- Panel de métricas resumidas del día -->
+                <div class="dashboard-box">
+                    <!-- Encabezado del resumen diario -->
+                    <div class="box-title">
+                        <!-- Título del bloque de KPIs -->
+                        <span>Resumen del día</span>
+                    </div>
+                    <!-- Cuadrícula con las tres tarjetas de indicadores clave -->
+                    <div class="kpi-grid">
+                        <!-- Indicador de número total de clientes -->
+                        <div class="kpi-card">
+                            <!-- Etiqueta del indicador de clientes -->
+                            <div class="kpi-label">Clientes</div>
+                            <!-- Valor numérico actualizado dinámicamente -->
+                            <div class="kpi-value" id="kpiTotalClientes">0</div>
+                        </div>
+                        <!-- Indicador de rutinas actualmente activas -->
+                        <div class="kpi-card">
+                            <!-- Etiqueta del indicador de rutinas activas -->
+                            <div class="kpi-label">Rutinas activas</div>
+                            <!-- Valor numérico actualizado dinámicamente -->
+                            <div class="kpi-value" id="kpiRutinasActivas">0</div>
+                        </div>
+                        <!-- Indicador de sesiones programadas hoy -->
+                        <div class="kpi-card">
+                            <!-- Etiqueta del indicador de sesiones de hoy -->
+                            <div class="kpi-label">Sesiones hoy</div>
+                            <!-- Valor numérico actualizado dinámicamente -->
+                            <div class="kpi-value" id="kpiSesionesHoy">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de plantillas rápidas preconfiguradas -->
+                <div class="dashboard-box">
+                    <!-- Encabezado con icono de rayo y título -->
+                    <div class="box-title">
+                        <!-- Título del bloque de plantillas rápidas -->
+                        <span><i class="fa-solid fa-bolt" style="color: var(--accent-green);"></i> Plantillas Rápidas</span>
+                    </div>
+                    <!-- Cuadrícula de 2 columnas con tarjetas clicables -->
+                    <div class="row g-3">
+                        <!-- Primera plantilla rápida: Torso / Pierna -->
+                        <div class="col-6">
+                            <!-- Tarjeta con atributos data para autocompletar el formulario -->
+                            <div class="rec-card" data-titulo="Torso / Pierna Hipertrofia" data-dias="4" data-enfoque="Hipertrofia">
+                                <!-- Nombre e icono de la plantilla -->
+                                <div class="rec-food-title"><i class="fa-solid fa-dumbbell me-1" style="color:#d1b3ff;"></i> Torso / Pierna</div>
+                                <!-- Detalle resumido de frecuencia y enfoque -->
+                                <div class="rec-food-sub">4 días • Hipertrofia</div>
+                            </div>
+                        </div>
+                        <!-- Segunda plantilla rápida: Full Body Metabólico -->
+                        <div class="col-6">
+                            <!-- Tarjeta con atributos data para rutina de definición -->
+                            <div class="rec-card" data-titulo="Full Body Quema Grasa" data-dias="3" data-enfoque="Definición">
+                                <!-- Nombre e icono de la plantilla -->
+                                <div class="rec-food-title"><i class="fa-solid fa-fire me-1" style="color:var(--accent-green);"></i> Full Body Metabólico</div>
+                                <!-- Detalle resumido de frecuencia y enfoque -->
+                                <div class="rec-food-sub">3 días • Definición</div>
+                            </div>
+                        </div>
+                        <!-- Tercera plantilla rápida: Push / Pull / Legs -->
+                        <div class="col-6">
+                            <!-- Tarjeta con atributos data para rutina de 6 días -->
+                            <div class="rec-card" data-titulo="Push / Pull / Legs" data-dias="6" data-enfoque="Hipertrofia">
+                                <!-- Nombre e icono de la plantilla -->
+                                <div class="rec-food-title"><i class="fa-solid fa-layer-group me-1" style="color:var(--accent-green);"></i> Push / Pull / Legs</div>
+                                <!-- Detalle resumido de frecuencia y enfoque -->
+                                <div class="rec-food-sub">6 días • Volumen</div>
+                            </div>
+                        </div>
+                        <!-- Cuarta plantilla rápida: Fuerza Base -->
+                        <div class="col-6">
+                            <!-- Tarjeta con atributos data para rutina de fuerza -->
+                            <div class="rec-card" data-titulo="Fuerza Base Compuestos" data-dias="4" data-enfoque="Fuerza">
+                                <!-- Nombre e icono de la plantilla -->
+                                <div class="rec-food-title"><i class="fa-solid fa-medal me-1" style="color:#d1b3ff;"></i> Fuerza Base</div>
+                                <!-- Detalle resumido de frecuencia y enfoque -->
+                                <div class="rec-food-sub">4 días • Fuerza</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Clientes Asignados -->
+        <!-- Panel contenedor de la tabla interactiva de alumnos -->
+        <div class="dashboard-box">
+            <!-- Cabecera del panel con título y buscador -->
+            <div class="box-title">
+                <!-- Título de la tabla de clientes -->
+                <span>Clientes asignados</span>
+                <!-- Campo de búsqueda para filtrar clientes en tiempo real -->
+                <input type="search" id="buscarCliente" class="form-control input-fitboom mb-0"
+                       style="max-width: 260px; padding: 8px 14px;" placeholder="Buscar cliente...">
+            </div>
+            <!-- Envoltorio responsivo para permitir desplazamiento horizontal en móviles -->
+            <div class="table-responsive">
+                <!-- Tabla de listado de clientes asignados al entrenador -->
+                <table class="table table-fitboom">
+                    <!-- Encabezados de columnas de la tabla -->
+                    <thead>
+                        <!-- Fila de títulos de columna -->
+                        <tr>
+                            <!-- Columna con nombre del cliente -->
+                            <th>Cliente</th>
+                            <!-- Columna con objetivo de entrenamiento -->
+                            <th>Objetivo</th>
+                            <!-- Columna con rutina actualmente asignada -->
+                            <th>Rutina actual</th>
+                            <!-- Columna con indicador de progreso -->
+                            <th>Progreso</th>
+                            <!-- Columna alineada a la derecha para botones de acción -->
+                            <th class="text-end">Acción</th>
+                        </tr>
+                    </thead>
+                    <!-- Cuerpo de tabla poblado dinámicamente desde EntrenadorController.js -->
+                    <tbody id="tablaClientesEntrenador">
+                        <!-- Fila inicial de estado mientras cargan los datos -->
+                        <tr>
+                            <!-- Celda combinada con mensaje de espera -->
+                            <td colspan="5" class="text-center" style="color: var(--text-muted);">
+                                Esperando datos desde EntrenadorController.js...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sección Inferior: Rutinas Base -->
+        <!-- Contenedor ancla para el catálogo de programas base -->
+        <div id="rutinas-base">
+            <!-- Título principal de la sección con palabra destacada -->
+            <h2 class="section-title">Rutinas <span>base</span></h2>
+            <!-- Subtítulo explicativo de las rutinas prediseñadas -->
+            <p class="section-subtitle">Programas listos para asignar rápidamente a tus clientes</p>
+
+            <!-- Fila de tres tarjetas de rutinas base -->
+            <div class="row">
+                <!-- Primera columna: tarjeta Fuerza e Hipertrofia -->
+                <div class="col-md-4">
+                    <!-- Tarjeta del programa de fuerza e hipertrofia -->
+                    <div class="plan-card">
+                        <!-- Contenedor superior de imagen e insignia -->
+                        <div class="plan-img-container">
+                            <!-- Etiqueta de categoría del programa -->
+                            <span class="badge-tag">Fuerza</span>
+                            <!-- Imagen ilustrativa del programa -->
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Fuerza e Hipertrofia">
+                        </div>
+                        <!-- Cuerpo descriptivo del programa -->
+                        <div class="plan-body">
+                            <!-- Nombre del plan -->
+                            <h5 class="plan-title">Fuerza e Hipertrofia</h5>
+                            <!-- Breve descripción del enfoque -->
+                            <p class="plan-desc">Enfoque en ejercicios básicos compuestos y sobrecarga progresiva controlada.</p>
+                            <!-- Pie de tarjeta con frecuencia y nivel -->
+                            <div class="plan-footer">
+                                <!-- Bloque de frecuencia semanal -->
+                                <div>
+                                    <!-- Etiqueta de frecuencia -->
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <!-- Valor de días por semana -->
+                                    <span class="stat-value">4 días/sem</span>
+                                </div>
+                                <!-- Bloque de nivel recomendado -->
+                                <div class="text-end">
+                                    <!-- Etiqueta de nivel -->
+                                    <span class="stat-label">NIVEL</span>
+                                    <!-- Valor de nivel -->
+                                    <span class="stat-value">Intermedio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda columna: tarjeta Acondicionamiento HIIT -->
+                <div class="col-md-4">
+                    <!-- Tarjeta del programa de cardio HIIT -->
+                    <div class="plan-card">
+                        <!-- Contenedor superior de imagen e insignia -->
+                        <div class="plan-img-container">
+                            <!-- Etiqueta de categoría Cardio -->
+                            <span class="badge-tag">Cardio</span>
+                            <!-- Imagen ilustrativa del programa -->
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Acondicionamiento HIIT">
+                        </div>
+                        <!-- Cuerpo descriptivo del programa -->
+                        <div class="plan-body">
+                            <!-- Nombre del plan -->
+                            <h5 class="plan-title">Acondicionamiento HIIT</h5>
+                            <!-- Breve descripción del enfoque -->
+                            <p class="plan-desc">Circuitos de alta intensidad para mejorar resistencia cardiovascular y gasto calórico.</p>
+                            <!-- Pie de tarjeta con frecuencia y nivel -->
+                            <div class="plan-footer">
+                                <!-- Bloque de frecuencia semanal -->
+                                <div>
+                                    <!-- Etiqueta de frecuencia -->
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <!-- Valor de días por semana -->
+                                    <span class="stat-value">3 días/sem</span>
+                                </div>
+                                <!-- Bloque de nivel recomendado -->
+                                <div class="text-end">
+                                    <!-- Etiqueta de nivel -->
+                                    <span class="stat-label">NIVEL</span>
+                                    <!-- Valor de nivel -->
+                                    <span class="stat-value">Todos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tercera columna: tarjeta Inicio Seguro -->
+                <div class="col-md-4">
+                    <!-- Tarjeta del programa de adaptación inicial -->
+                    <div class="plan-card">
+                        <!-- Contenedor superior de imagen e insignia -->
+                        <div class="plan-img-container">
+                            <!-- Etiqueta de categoría Adaptación -->
+                            <span class="badge-tag">Adaptación</span>
+                            <!-- Imagen ilustrativa del programa -->
+                            <img src="../../images/perfiles/foto predeterminada.jpg" alt="Inicio Seguro">
+                        </div>
+                        <!-- Cuerpo descriptivo del programa -->
+                        <div class="plan-body">
+                            <!-- Nombre del plan -->
+                            <h5 class="plan-title">Inicio Seguro</h5>
+                            <!-- Breve descripción del enfoque -->
+                            <p class="plan-desc">Técnica postural, movilidad articular y adaptación neuromuscular para nuevos socios.</p>
+                            <!-- Pie de tarjeta con frecuencia y nivel -->
+                            <div class="plan-footer">
+                                <!-- Bloque de frecuencia semanal -->
+                                <div>
+                                    <!-- Etiqueta de frecuencia -->
+                                    <span class="stat-label">FRECUENCIA</span>
+                                    <!-- Valor de días por semana -->
+                                    <span class="stat-value">3 días/sem</span>
+                                </div>
+                                <!-- Bloque de nivel recomendado -->
+                                <div class="text-end">
+                                    <!-- Etiqueta de nivel -->
+                                    <span class="stat-label">NIVEL</span>
+                                    <!-- Valor de nivel -->
+                                    <span class="stat-value">Principiante</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página con derechos de autor de la aplicación -->
+    <footer>
+        <!-- Contenedor centrado del texto del pie -->
+        <div class="container">
+            &copy; 2026 - <span>FITBOOM</span> - Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <!-- Scripts de Bootstrap 5 con Popper incluido desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Módulo controlador JavaScript específico del panel de entrenador -->
+    <script type="module" src="../../Controllers/EntrenadorController.js"></script>
+<!-- Fin del cuerpo del documento -->
+</body>
+<!-- Fin del documento HTML -->
+</html>

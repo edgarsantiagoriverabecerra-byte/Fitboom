@@ -1,0 +1,365 @@
+<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
+<html lang="es"> <!-- Etiqueta raíz del documento con idioma español -->
+<head> <!-- Inicio de la cabecera con metadatos y recursos externos -->
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres en UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configura la vista adaptable para dispositivos móviles -->
+    <title>Gestión de Nutrición</title> <!-- Título que aparece en la pestaña del navegador -->
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga la hoja de estilos de Bootstrap 5 -->
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> <!-- Carga la librería de íconos Bootstrap Icons -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body class="bg-black text-white"> <!-- Cuerpo principal con fondo negro y texto blanco -->
+
+    <div class="container py-4"> <!-- Contenedor centrado de Bootstrap con relleno vertical -->
+        <!-- Botón de retroceso visible con color claro y flecha -->
+        <div class="mb-3"> <!-- Contenedor del enlace para regresar al panel -->
+            <a href="#" class="text-decoration-none text-light d-inline-flex align-items-center gap-2 fw-semibold" style="font-size: 0.95rem;"> <!-- Enlace de retorno estilizado en línea flexible -->
+                <i class="bi bi-arrow-left fs-5"></i> Volver al panel <!-- Ícono de flecha izquierda y texto de navegación -->
+            </a> <!-- Cierre del enlace de retroceso -->
+        </div> <!-- Cierre del contenedor de retroceso -->
+
+        <!-- Encabezado con título y subtítulo -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3"> <!-- Fila flexible adaptable para el encabezado y botón de acción -->
+            <div> <!-- Bloque izquierdo con título principal y descripción -->
+                <h2 class="fw-bold text-white mb-1" style="color: #ADFF2F !important;"> <!-- Título principal resaltado en verde neón -->
+                    <i class="bi bi-egg-fried me-2"></i> Gestión de Nutrición (Alimentos de Usuarios) <!-- Ícono de nutrición y texto del título -->
+                </h2> <!-- Cierre del título principal -->
+                <p class="mb-0" style="color: #bbbbbb; font-size: 0.95rem;"> <!-- Subtítulo descriptivo en tono gris claro -->
+                    Administra, valida, edita o elimina los registros nutricionales y alimentos ingresados por los usuarios. <!-- Texto descriptivo de la vista -->
+                </p> <!-- Cierre del párrafo descriptivo -->
+            </div> <!-- Cierre del bloque de título y subtítulo -->
+            <div> <!-- Bloque derecho para el botón de añadir registro -->
+                <!-- Botón de Añadir Funcional -->
+                <button class="btn btn-outline-light btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalAgregar"> <!-- Botón que abre el modal para crear un nuevo alimento -->
+                    <i class="bi bi-plus-lg me-1"></i> Añadir Registro Nutricional <!-- Ícono de suma y etiqueta del botón -->
+                </button> <!-- Cierre del botón de añadir -->
+            </div> <!-- Cierre del contenedor del botón -->
+        </div> <!-- Cierre del encabezado -->
+
+        <!-- Contenedor de la Tabla con ancho controlado -->
+        <div class="card bg-dark border-secondary shadow-sm mx-auto"> <!-- Tarjeta oscura con borde secundario que aloja la tabla -->
+            <div class="card-body p-0"> <!-- Cuerpo de la tarjeta sin relleno interno -->
+                <div class="table-responsive"> <!-- Contenedor que permite desplazamiento horizontal en pantallas pequeñas -->
+                    <table class="table table-dark table-hover align-middle mb-0" id="tablaAlimentos"> <!-- Tabla oscura interactiva con los registros nutricionales -->
+                        <thead class="table-secondary text-uppercase fs-7 text-secondary border-bottom border-secondary"> <!-- Encabezado de la tabla en mayúsculas -->
+                            <tr> <!-- Fila de títulos de columnas -->
+                                <th class="ps-3 py-3">Alimento / Plato</th> <!-- Columna del nombre del alimento o plato -->
+                                <th>Usuario</th> <!-- Columna del usuario propietario del registro -->
+                                <th>Calorías</th> <!-- Columna de calorías en kcal -->
+                                <th>Proteínas</th> <!-- Columna de gramos de proteína -->
+                                <th>Carbs</th> <!-- Columna de gramos de carbohidratos -->
+                                <th>Grasas</th> <!-- Columna de gramos de grasas -->
+                                <th>Categoría</th> <!-- Columna de categoría de comida -->
+                                <th class="text-end pe-3">Acciones</th> <!-- Columna alineada a la derecha para botones de acción -->
+                            </tr> <!-- Cierre de la fila de encabezado -->
+                        </thead> <!-- Cierre del encabezado de tabla -->
+                        <tbody> <!-- Cuerpo de la tabla con los registros iniciales -->
+                            <!-- Fila 1 -->
+                            <tr> <!-- Primera fila de ejemplo de registro nutricional -->
+                                <td class="ps-3 fw-bold text-white">Avena con plátano</td> <!-- Nombre del alimento de la fila 1 -->
+                                <td> <!-- Celda con avatar e identidad del usuario -->
+                                    <div class="d-flex align-items-center gap-2"> <!-- Contenedor flex para iniciales y nombre -->
+                                        <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">CM</span> <!-- Avatar circular con iniciales del usuario -->
+                                        <span>Carlos Méndez</span> <!-- Nombre completo del usuario -->
+                                    </div> <!-- Cierre del contenedor de usuario -->
+                                </td> <!-- Cierre de la celda de usuario -->
+                                <td>312 kcal</td> <!-- Valor energético del alimento -->
+                                <td>12.5 g</td> <!-- Cantidad de proteínas -->
+                                <td>58 g</td> <!-- Cantidad de carbohidratos -->
+                                <td>4.2 g</td> <!-- Cantidad de grasas -->
+                                <td><span class="badge bg-warning text-dark px-2 py-1">Desayuno</span></td> <!-- Etiqueta visual de la categoría Desayuno -->
+                                <td class="text-end pe-3"> <!-- Celda de botones de edición y eliminación -->
+                                    <button class="btn btn-sm btn-outline-primary" title="Editar" onclick="abrirEditar(this, 'Avena con plátano', 'Carlos Méndez', '312', '12.5', '58', '4.2', 'Desayuno')"> <!-- Botón que abre el modal de edición con los datos de esta fila -->
+                                        <i class="bi bi-pencil-square"></i> <!-- Ícono de lápiz para editar -->
+                                    </button> <!-- Cierre del botón editar -->
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="eliminarFila(this)"> <!-- Botón que invoca la eliminación de esta fila -->
+                                        <i class="bi bi-trash"></i> <!-- Ícono de papelera para eliminar -->
+                                    </button> <!-- Cierre del botón eliminar -->
+                                </td> <!-- Cierre de la celda de acciones -->
+                            </tr> <!-- Cierre de la fila 1 -->
+                            <!-- Fila 2 -->
+                            <tr> <!-- Segunda fila de ejemplo de registro nutricional -->
+                                <td class="ps-3 fw-bold text-white">Pechuga de pollo a la plancha</td> <!-- Nombre del alimento de la fila 2 -->
+                                <td> <!-- Celda con avatar e identidad del usuario -->
+                                    <div class="d-flex align-items-center gap-2"> <!-- Contenedor flex para iniciales y nombre -->
+                                        <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">CM</span> <!-- Avatar circular con iniciales del usuario -->
+                                        <span>Carlos Méndez</span> <!-- Nombre completo del usuario -->
+                                    </div> <!-- Cierre del contenedor de usuario -->
+                                </td> <!-- Cierre de la celda de usuario -->
+                                <td>284 kcal</td> <!-- Valor energético del alimento -->
+                                <td>46 g</td> <!-- Cantidad de proteínas -->
+                                <td>0 g</td> <!-- Cantidad de carbohidratos -->
+                                <td>6.2 g</td> <!-- Cantidad de grasas -->
+                                <td><span class="badge bg-info text-dark px-2 py-1">Almuerzo</span></td> <!-- Etiqueta visual de la categoría Almuerzo -->
+                                <td class="text-end pe-3"> <!-- Celda de botones de edición y eliminación -->
+                                    <button class="btn btn-sm btn-outline-primary" title="Editar" onclick="abrirEditar(this, 'Pechuga de pollo a la plancha', 'Carlos Méndez', '284', '46', '0', '6.2', 'Almuerzo')"> <!-- Botón que abre el modal de edición con los datos de esta fila -->
+                                        <i class="bi bi-pencil-square"></i> <!-- Ícono de lápiz para editar -->
+                                    </button> <!-- Cierre del botón editar -->
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="eliminarFila(this)"> <!-- Botón que invoca la eliminación de esta fila -->
+                                        <i class="bi bi-trash"></i> <!-- Ícono de papelera para eliminar -->
+                                    </button> <!-- Cierre del botón eliminar -->
+                                </td> <!-- Cierre de la celda de acciones -->
+                            </tr> <!-- Cierre de la fila 2 -->
+                            <!-- Fila 3 -->
+                            <tr> <!-- Tercera fila de ejemplo de registro nutricional -->
+                                <td class="ps-3 fw-bold text-white">Salmón salvaje</td> <!-- Nombre del alimento de la fila 3 -->
+                                <td> <!-- Celda con avatar e identidad del usuario -->
+                                    <div class="d-flex align-items-center gap-2"> <!-- Contenedor flex para iniciales y nombre -->
+                                        <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">SR</span> <!-- Avatar circular con iniciales del usuario -->
+                                        <span>Santiago R.</span> <!-- Nombre completo del usuario -->
+                                    </div> <!-- Cierre del contenedor de usuario -->
+                                </td> <!-- Cierre de la celda de usuario -->
+                                <td>206 kcal</td> <!-- Valor energético del alimento -->
+                                <td>30 g</td> <!-- Cantidad de proteínas -->
+                                <td>0 g</td> <!-- Cantidad de carbohidratos -->
+                                <td>9 g</td> <!-- Cantidad de grasas -->
+                                <td><span class="badge bg-success text-white px-2 py-1">Cena</span></td> <!-- Etiqueta visual de la categoría Cena -->
+                                <td class="text-end pe-3"> <!-- Celda de botones de edición y eliminación -->
+                                    <button class="btn btn-sm btn-outline-primary" title="Editar" onclick="abrirEditar(this, 'Salmón salvaje', 'Santiago R.', '206', '30', '0', '9', 'Cena')"> <!-- Botón que abre el modal de edición con los datos de esta fila -->
+                                        <i class="bi bi-pencil-square"></i> <!-- Ícono de lápiz para editar -->
+                                    </button> <!-- Cierre del botón editar -->
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="eliminarFila(this)"> <!-- Botón que invoca la eliminación de esta fila -->
+                                        <i class="bi bi-trash"></i> <!-- Ícono de papelera para eliminar -->
+                                    </button> <!-- Cierre del botón eliminar -->
+                                </td> <!-- Cierre de la celda de acciones -->
+                            </tr> <!-- Cierre de la fila 3 -->
+                        </tbody> <!-- Cierre del cuerpo de la tabla -->
+                    </table> <!-- Cierre de la tabla de alimentos -->
+                </div> <!-- Cierre del contenedor responsivo de la tabla -->
+            </div> <!-- Cierre del cuerpo de la tarjeta -->
+        </div> <!-- Cierre de la tarjeta contenedora -->
+    </div> <!-- Cierre del contenedor principal -->
+
+    <!-- Modal para Añadir Registro Nutricional -->
+    <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true"> <!-- Contenedor principal del modal para crear registros -->
+        <div class="modal-dialog"> <!-- Diálogo del modal de Bootstrap -->
+            <div class="modal-content bg-dark text-white border-secondary"> <!-- Contenido del modal con tema oscuro y borde gris -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal de creación -->
+                    <h5 class="modal-title" id="modalAgregarLabel"><i class="bi bi-plus-circle me-2 text-success"></i>Añadir Nuevo Alimento</h5> <!-- Título del modal con ícono verde -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> <!-- Botón X para cerrar el modal -->
+                </div> <!-- Cierre de la cabecera del modal -->
+                <div class="modal-body"> <!-- Cuerpo del modal que contiene el formulario -->
+                    <form id="formAgregar"> <!-- Formulario para capturar un nuevo registro nutricional -->
+                        <div class="mb-3"> <!-- Grupo de campo para nombre del alimento -->
+                            <label class="form-label text-muted">Alimento / Plato</label> <!-- Etiqueta del campo alimento -->
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="nuevoAlimento" placeholder="Ej. Batido de proteínas" required /> <!-- Entrada de texto obligatoria para el nombre del alimento -->
+                        </div> <!-- Cierre del grupo alimento -->
+                        <div class="mb-3"> <!-- Grupo de campo para usuario -->
+                            <label class="form-label text-muted">Usuario</label> <!-- Etiqueta del campo usuario -->
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="nuevoUsuario" value="Santiago R." required /> <!-- Entrada de texto obligatoria con valor por defecto -->
+                        </div> <!-- Cierre del grupo usuario -->
+                        <div class="row"> <!-- Fila de dos columnas para calorías y proteínas -->
+                            <div class="col-md-6 mb-3"> <!-- Columna izquierda para calorías -->
+                                <label class="form-label text-muted">Calorías (kcal)</label> <!-- Etiqueta del campo calorías -->
+                                <input type="number" class="form-control bg-secondary text-white border-0" id="nuevoCalorias" placeholder="150" required /> <!-- Entrada numérica obligatoria para calorías -->
+                            </div> <!-- Cierre de la columna calorías -->
+                            <div class="col-md-6 mb-3"> <!-- Columna derecha para proteínas -->
+                                <label class="form-label text-muted">Proteínas (g)</label> <!-- Etiqueta del campo proteínas -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="nuevoProteinas" placeholder="20g" required /> <!-- Entrada de texto obligatoria para proteínas -->
+                            </div> <!-- Cierre de la columna proteínas -->
+                        </div> <!-- Cierre de la fila calorías y proteínas -->
+                        <div class="row"> <!-- Fila de dos columnas para carbohidratos y grasas -->
+                            <div class="col-md-6 mb-3"> <!-- Columna izquierda para carbohidratos -->
+                                <label class="form-label text-muted">Carbs (g)</label> <!-- Etiqueta del campo carbohidratos -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="nuevoCarbs" placeholder="5g" required /> <!-- Entrada de texto obligatoria para carbohidratos -->
+                            </div> <!-- Cierre de la columna carbohidratos -->
+                            <div class="col-md-6 mb-3"> <!-- Columna derecha para grasas -->
+                                <label class="form-label text-muted">Grasas (g)</label> <!-- Etiqueta del campo grasas -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="nuevoGrasas" placeholder="3g" required /> <!-- Entrada de texto obligatoria para grasas -->
+                            </div> <!-- Cierre de la columna grasas -->
+                        </div> <!-- Cierre de la fila carbohidratos y grasas -->
+                        <div class="mb-3"> <!-- Grupo de campo para seleccionar categoría -->
+                            <label class="form-label text-muted">Categoría</label> <!-- Etiqueta del selector de categoría -->
+                            <select class="form-select bg-secondary text-white border-0" id="nuevoCategoria"> <!-- Lista desplegable de categorías de comida -->
+                                <option value="Desayuno">Desayuno</option> <!-- Opción Desayuno -->
+                                <option value="Almuerzo">Almuerzo</option> <!-- Opción Almuerzo -->
+                                <option value="Cena">Cena</option> <!-- Opción Cena -->
+                                <option value="Snack">Snack</option> <!-- Opción Snack -->
+                            </select> <!-- Cierre del selector de categoría -->
+                        </div> <!-- Cierre del grupo categoría -->
+                    </form> <!-- Cierre del formulario de creación -->
+                </div> <!-- Cierre del cuerpo del modal -->
+                <div class="modal-footer border-secondary"> <!-- Pie del modal con botones de acción -->
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button> <!-- Botón para descartar y cerrar el modal -->
+                    <button type="button" class="btn btn-success" onclick="agregarRegistro()">Guardar Alimento</button> <!-- Botón que ejecuta agregarRegistro para insertar la fila -->
+                </div> <!-- Cierre del pie del modal -->
+            </div> <!-- Cierre del contenido del modal -->
+        </div> <!-- Cierre del diálogo del modal -->
+    </div> <!-- Cierre del modal de agregar -->
+
+    <!-- Modal para Editar Registro Nutricional -->
+    <div class="modal fade" id="modalEditar" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true"> <!-- Contenedor principal del modal de edición -->
+        <div class="modal-dialog"> <!-- Diálogo del modal de Bootstrap -->
+            <div class="modal-content bg-dark text-white border-secondary"> <!-- Contenido oscuro del modal de edición -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal de edición -->
+                    <h5 class="modal-title" id="modalEditarLabel"><i class="bi bi-pencil-square me-2 text-primary"></i>Editar Registro Nutricional</h5> <!-- Título del modal con ícono azul -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> <!-- Botón X para cerrar el modal -->
+                </div> <!-- Cierre de la cabecera del modal -->
+                <div class="modal-body"> <!-- Cuerpo del modal con el formulario de edición -->
+                    <form id="formEditar"> <!-- Formulario para modificar un registro existente -->
+                        <div class="mb-3"> <!-- Grupo de campo para editar el alimento -->
+                            <label class="form-label text-muted">Alimento / Plato</label> <!-- Etiqueta del campo alimento -->
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="editAlimento" /> <!-- Entrada para editar el nombre del alimento -->
+                        </div> <!-- Cierre del grupo alimento -->
+                        <div class="mb-3"> <!-- Grupo de campo para editar el usuario -->
+                            <label class="form-label text-muted">Usuario</label> <!-- Etiqueta del campo usuario -->
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="editUsuario" /> <!-- Entrada para editar el nombre del usuario -->
+                        </div> <!-- Cierre del grupo usuario -->
+                        <div class="row"> <!-- Fila de dos columnas para editar calorías y proteínas -->
+                            <div class="col-md-6 mb-3"> <!-- Columna izquierda para editar calorías -->
+                                <label class="form-label text-muted">Calorías (kcal)</label> <!-- Etiqueta de calorías -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="editCalorias" /> <!-- Entrada para editar calorías -->
+                            </div> <!-- Cierre de la columna calorías -->
+                            <div class="col-md-6 mb-3"> <!-- Columna derecha para editar proteínas -->
+                                <label class="form-label text-muted">Proteínas (g)</label> <!-- Etiqueta de proteínas -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="editProteinas" /> <!-- Entrada para editar proteínas -->
+                            </div> <!-- Cierre de la columna proteínas -->
+                        </div> <!-- Cierre de la fila calorías y proteínas -->
+                        <div class="row"> <!-- Fila de dos columnas para editar carbohidratos y grasas -->
+                            <div class="col-md-6 mb-3"> <!-- Columna izquierda para editar carbohidratos -->
+                                <label class="form-label text-muted">Carbs (g)</label> <!-- Etiqueta de carbohidratos -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="editCarbs" /> <!-- Entrada para editar carbohidratos -->
+                            </div> <!-- Cierre de la columna carbohidratos -->
+                            <div class="col-md-6 mb-3"> <!-- Columna derecha para editar grasas -->
+                                <label class="form-label text-muted">Grasas (g)</label> <!-- Etiqueta de grasas -->
+                                <input type="text" class="form-control bg-secondary text-white border-0" id="editGrasas" /> <!-- Entrada para editar grasas -->
+                            </div> <!-- Cierre de la columna grasas -->
+                        </div> <!-- Cierre de la fila carbohidratos y grasas -->
+                        <div class="mb-3"> <!-- Grupo de campo para editar categoría -->
+                            <label class="form-label text-muted">Categoría</label> <!-- Etiqueta de categoría -->
+                            <select class="form-select bg-secondary text-white border-0" id="editCategoria"> <!-- Selector para modificar la categoría del registro -->
+                                <option value="Desayuno">Desayuno</option> <!-- Opción Desayuno -->
+                                <option value="Almuerzo">Almuerzo</option> <!-- Opción Almuerzo -->
+                                <option value="Cena">Cena</option> <!-- Opción Cena -->
+                                <option value="Snack">Snack</option> <!-- Opción Snack -->
+                            </select> <!-- Cierre del selector de categoría -->
+                        </div> <!-- Cierre del grupo categoría -->
+                    </form> <!-- Cierre del formulario de edición -->
+                </div> <!-- Cierre del cuerpo del modal -->
+                <div class="modal-footer border-secondary"> <!-- Pie del modal de edición -->
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button> <!-- Botón para cancelar cambios -->
+                    <button type="button" class="btn btn-success" onclick="guardarEdicion()">Guardar Cambios</button> <!-- Botón que invoca guardarEdicion para actualizar la fila -->
+                </div> <!-- Cierre del pie del modal -->
+            </div> <!-- Cierre del contenido del modal -->
+        </div> <!-- Cierre del diálogo del modal -->
+    </div> <!-- Cierre del modal de edición -->
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el paquete JS de Bootstrap con Popper para modales -->
+
+    <!-- Scripts de Funcionalidad -->
+    <script> // Inicio del bloque de lógica JavaScript de la tabla
+        let filaEnEdicion = null; // Almacena la referencia a la fila <tr> que se está editando actualmente
+
+        function abrirEditar(btn, alimento, usuario, calorias, proteinas, carbs, grasas, categoria) { // Precarga los datos de una fila en el modal de edición y lo abre
+            filaEnEdicion = btn.closest('tr'); // Obtiene el elemento <tr> más cercano al botón pulsado
+            document.getElementById('editAlimento').value = alimento; // Rellena el campo de alimento en el modal
+            document.getElementById('editUsuario').value = usuario; // Rellena el campo de usuario en el modal
+            document.getElementById('editCalorias').value = calorias; // Rellena el campo de calorías en el modal
+            document.getElementById('editProteinas').value = proteinas; // Rellena el campo de proteínas en el modal
+            document.getElementById('editCarbs').value = carbs; // Rellena el campo de carbohidratos en el modal
+            document.getElementById('editGrasas').value = grasas; // Rellena el campo de grasas en el modal
+            document.getElementById('editCategoria').value = categoria; // Selecciona la categoría actual en el desplegable
+
+            var myModal = new bootstrap.Modal(document.getElementById('modalEditar')); // Instancia el modal de edición de Bootstrap
+            myModal.show(); // Muestra el modal de edición en pantalla
+        } // Cierre de la función abrirEditar
+
+        function guardarEdicion() { // Aplica los valores modificados del modal sobre la fila seleccionada
+            if (!filaEnEdicion) return; // Aborta si no existe ninguna fila marcada en edición
+
+            const alimento = document.getElementById('editAlimento').value; // Lee el nuevo nombre del alimento
+            const usuario = document.getElementById('editUsuario').value; // Lee el nuevo nombre del usuario
+            const calorias = document.getElementById('editCalorias').value; // Lee las nuevas calorías
+            const proteinas = document.getElementById('editProteinas').value; // Lee las nuevas proteínas
+            const carbs = document.getElementById('editCarbs').value; // Lee los nuevos carbohidratos
+            const grasas = document.getElementById('editGrasas').value; // Lee las nuevas grasas
+            const categoria = document.getElementById('editCategoria').value; // Lee la categoría seleccionada
+
+            const iniciales = usuario.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase(); // Calcula hasta dos iniciales en mayúscula del usuario
+            let badgeClass = 'bg-warning text-dark'; // Clase por defecto del badge para Desayuno
+            if (categoria === 'Almuerzo') badgeClass = 'bg-info text-dark'; // Asigna color azul claro si es Almuerzo
+            else if (categoria === 'Cena') badgeClass = 'bg-success text-white'; // Asigna color verde si es Cena
+            else if (categoria === 'Snack') badgeClass = 'bg-primary text-white'; // Asigna color azul primario si es Snack
+
+            filaEnEdicion.cells[0].innerText = alimento; // Actualiza la celda del nombre del alimento
+            // Actualiza el HTML de la celda de usuario con su avatar de iniciales y nombre completo
+            filaEnEdicion.cells[1].innerHTML = `
+                <div class="d-flex align-items-center gap-2">
+                    <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">${iniciales}</span>
+                    <span>${usuario}</span>
+                </div>`; // Cierra la asignación HTML de la celda de usuario
+            filaEnEdicion.cells[2].innerText = calorias.includes('kcal') ? calorias : calorias + ' kcal'; // Actualiza calorías asegurando la unidad kcal
+            filaEnEdicion.cells[3].innerText = proteinas.includes('g') ? proteinas : proteinas + ' g'; // Actualiza proteínas asegurando la unidad g
+            filaEnEdicion.cells[4].innerText = carbs.includes('g') ? carbs : carbs + ' g'; // Actualiza carbohidratos asegurando la unidad g
+            filaEnEdicion.cells[5].innerText = grasas.includes('g') ? grasas : grasas + ' g'; // Actualiza grasas asegurando la unidad g
+            filaEnEdicion.cells[6].innerHTML = `<span class="badge ${badgeClass} px-2 py-1">${categoria}</span>`; // Actualiza el badge de la categoría
+
+            var myModalEl = document.getElementById('modalEditar'); // Obtiene el elemento DOM del modal de edición
+            var modal = bootstrap.Modal.getInstance(myModalEl); // Recupera la instancia activa del modal de Bootstrap
+            modal.hide(); // Oculta el modal tras guardar los cambios
+        } // Cierre de la función guardarEdicion
+
+        function agregarRegistro() { // Crea e inserta una nueva fila en la tabla con los datos del modal de alta
+            const alimento = document.getElementById('nuevoAlimento').value; // Obtiene el nombre del alimento ingresado
+            const usuario = document.getElementById('nuevoUsuario').value; // Obtiene el usuario ingresado
+            const calorias = document.getElementById('nuevoCalorias').value; // Obtiene las calorías ingresadas
+            const proteinas = document.getElementById('nuevoProteinas').value; // Obtiene las proteínas ingresadas
+            const carbs = document.getElementById('nuevoCarbs').value; // Obtiene los carbohidratos ingresados
+            const grasas = document.getElementById('nuevoGrasas').value; // Obtiene las grasas ingresadas
+            const categoria = document.getElementById('nuevoCategoria').value; // Obtiene la categoría elegida
+
+            if (!alimento || !calorias) { // Valida que alimento y calorías no estén vacíos
+                alert('Por favor complete al menos el alimento y las calorías.'); // Advierte al usuario sobre campos mínimos requeridos
+                return; // Detiene la ejecución si faltan datos obligatorios
+            } // Cierre de la validación
+
+            const iniciales = usuario.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase(); // Genera las iniciales del usuario para el avatar
+            let badgeClass = 'bg-warning text-dark'; // Estilo base de badge para Desayuno
+            if (categoria === 'Almuerzo') badgeClass = 'bg-info text-dark'; // Estilo de badge para Almuerzo
+            else if (categoria === 'Cena') badgeClass = 'bg-success text-white'; // Estilo de badge para Cena
+            else if (categoria === 'Snack') badgeClass = 'bg-primary text-white'; // Estilo de badge para Snack
+
+            const tbody = document.querySelector('#tablaAlimentos tbody'); // Selecciona el cuerpo de la tabla de alimentos
+            const nuevaFila = document.createElement('tr'); // Crea un nuevo elemento fila <tr>
+            // Construye el contenido HTML completo de la nueva fila con sus celdas y botones de acción
+            nuevaFila.innerHTML = `
+                <td class="ps-3 fw-bold text-white">${alimento}</td>
+                <td>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">${iniciales}</span>
+                        <span>${usuario}</span>
+                    </div>
+                </td>
+                <td>${calorias} kcal</td>
+                <td>${proteinas}</td>
+                <td>${carbs}</td>
+                <td>${grasas}</td>
+                <td><span class="badge ${badgeClass} px-2 py-1">${categoria}</span></td>
+                <td class="text-end pe-3">
+                    <button class="btn btn-sm btn-outline-primary" title="Editar" onclick="abrirEditar(this, '${alimento}', '${usuario}', '${calorias}', '${proteinas}', '${carbs}', '${grasas}', '${categoria}')">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="eliminarFila(this)">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            `; // Cierre de la plantilla HTML de la nueva fila
+            tbody.appendChild(nuevaFila); // Inserta la nueva fila al final del tbody
+
+            document.getElementById('formAgregar').reset(); // Restablece los campos del formulario de creación
+            var myModalEl = document.getElementById('modalAgregar'); // Obtiene el elemento DOM del modal de creación
+            var modal = bootstrap.Modal.getInstance(myModalEl); // Obtiene la instancia activa del modal
+            modal.hide(); // Cierra el modal tras añadir el registro
+        } // Cierre de la función agregarRegistro
+
+        function eliminarFila(btn) { // Elimina una fila de la tabla previa confirmación del usuario
+            if (confirm('¿Estás seguro de eliminar este registro?')) { // Solicita confirmación antes de borrar
+                const fila = btn.closest('tr'); // Localiza la fila <tr> correspondiente al botón
+                fila.remove(); // Remueve la fila del DOM
+            } // Cierre de la condición de confirmación
+        } // Cierre de la función eliminarFila
+    </script> <!-- Cierre del bloque de script -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre de la etiqueta raíz HTML -->

@@ -1,0 +1,62 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento configurado en español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración responsiva de la ventana gráfica -->
+    <title>Agregar Nuevo Usuario</title> <!-- Título mostrado en la pestaña del navegador -->
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga de la hoja de estilos de Bootstrap 5 -->
+</head> <!-- Cierre de la cabecera -->
+<body class="bg-black text-white"> <!-- Cuerpo de la página con fondo negro y texto blanco -->
+
+    <div class="container mt-4" style="max-width: 600px;"> <!-- Contenedor principal centrado con ancho máximo de 600px -->
+        <h2 class="mb-4" style="color: #ADFF2F; font-weight: bold;">Agregar Nuevo Usuario</h2> <!-- Título principal en color verde neón y negrita -->
+
+        <div style="background-color: #1a1a1a; padding: 30px; border-radius: 8px; border: 1px solid #333;"> <!-- Caja oscura con borde y relleno para alojar el formulario -->
+            <form action="/Usuarios/Create" method="POST"> <!-- Formulario enviado por POST para crear un usuario -->
+                <!-- Resumen de errores general (Opcional mediante JS) -->
+                <div class="text-danger mb-3" id="errorSummary" style="display: none;"></div> <!-- Contenedor oculto para desplegar errores de validación -->
+
+                <div class="mb-3"> <!-- Grupo de entrada para el nombre -->
+                    <label class="form-label text-muted">Nombre</label> <!-- Etiqueta del campo nombre -->
+                    <input type="text" name="Nombre" class="form-control bg-dark text-white border-secondary" placeholder="Ingrese el nombre" required /> <!-- Campo obligatorio para ingresar el nombre del usuario -->
+                </div> <!-- Cierre del grupo de nombre -->
+
+                <div class="mb-3"> <!-- Grupo de entrada para el apellido -->
+                    <label class="form-label text-muted">Apellido</label> <!-- Etiqueta del campo apellido -->
+                    <input type="text" name="Apellido" class="form-control bg-dark text-white border-secondary" placeholder="Ingrese el apellido" required /> <!-- Campo obligatorio para ingresar el apellido -->
+                </div> <!-- Cierre del grupo de apellido -->
+
+                <div class="mb-3"> <!-- Grupo de entrada para el correo electrónico -->
+                    <label class="form-label text-muted">Correo Electrónico</label> <!-- Etiqueta del campo correo electrónico -->
+                    <input type="email" name="Correo" class="form-control bg-dark text-white border-secondary" placeholder="correo@gmail.com" required /> <!-- Campo obligatorio tipo email para el correo del usuario -->
+                </div> <!-- Cierre del grupo de correo -->
+
+                <div class="mb-3"> <!-- Grupo de entrada para la contraseña -->
+                    <label class="form-label text-muted">Contraseña</label> <!-- Etiqueta del campo contraseña -->
+                    <input type="password" name="Contrasena" class="form-control bg-dark text-white border-secondary" placeholder="********" required /> <!-- Campo obligatorio tipo contraseña -->
+                </div> <!-- Cierre del grupo de contraseña -->
+
+                <div class="mb-4"> <!-- Grupo de selección para el rol del usuario -->
+                    <label class="form-label text-muted">Rol</label> <!-- Etiqueta del selector de rol -->
+                    <select name="Rol" class="form-control bg-dark text-white border-secondary" required> <!-- Selector obligatorio de rol dentro de la plataforma -->
+                        <option value="">Seleccione un rol...</option> <!-- Opción inicial vacía para forzar la selección -->
+                        <option value="Administrador">Administrador</option> <!-- Opción para asignar rol Administrador -->
+                        <option value="Entrenador">Entrenador</option> <!-- Opción para asignar rol Entrenador -->
+                        <option value="Nutricionista">Nutricionista</option> <!-- Opción para asignar rol Nutricionista -->
+                        <option value="Cliente">Cliente</option> <!-- Opción para asignar rol Cliente -->
+                    </select> <!-- Cierre del selector de rol -->
+                </div> <!-- Cierre del grupo de rol -->
+
+                <div class="d-flex justify-content-between align-items-center"> <!-- Fila flexible para los botones de cancelar y guardar -->
+                    <a href="/Usuarios/Index" class="btn btn-outline-secondary px-4">Cancelar</a> <!-- Enlace para cancelar y regresar al listado de usuarios -->
+                    <button type="submit" class="btn fw-bold px-4" style="background-color: #ADFF2F; color: #000; border: none;">Guardar Usuario</button> <!-- Botón neón para enviar el formulario y guardar -->
+                </div> <!-- Cierre de la fila de botones -->
+            </form> <!-- Cierre del formulario de creación de usuario -->
+        </div> <!-- Cierre de la caja contenedora del formulario -->
+    </div> <!-- Cierre del contenedor principal -->
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Script compilado de Bootstrap 5 -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del elemento raíz HTML -->

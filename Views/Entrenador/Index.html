@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<!-- Declara el documento HTML5 y fija el idioma principal en español -->
+<html lang="es">
+<!-- Cabecera del documento con metadatos, librerías externas y estilos internos -->
+<head>
+    <!-- Define la codificación de caracteres UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configura el viewport para diseño adaptable en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña del navegador -->
+    <title>Panel de Entrenador - FITBOOM</title>
+    <!-- Hoja de estilos principal de Bootstrap 5.3.3 desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Paquete de iconos Bootstrap Icons desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Estilos CSS propios del panel del entrenador -->
+    <style>
+        /* Variables CSS globales para paleta oscura y verde neón */
+        :root {
+            --bg-main: #09090b; /* Color de fondo principal casi negro */
+            --bg-sidebar: #111114; /* Color de fondo del panel lateral */
+            --bg-card: #18181b; /* Color de fondo de tarjetas y paneles */
+            --border-subtle: #27272a; /* Color de borde sutil separador */
+            --border-card: #3f3f46; /* Color de borde para tarjetas principales */
+            --neon: #ADFF2F; /* Color de acento verde neón corporativo */
+            --neon-soft: rgba(173, 255, 47, 0.12); /* Fondo suave verde translúcido */
+            --text-muted: #a1a1aa; /* Color de texto secundario gris */
+        }
+        /* Ajusta el modelo de caja global incluyendo padding y borde en el ancho total */
+        * { box-sizing: border-box; }
+        /* Estilos base del cuerpo del documento */
+        body {
+            background-color: var(--bg-main); /* Aplica el fondo principal oscuro */
+            color: #ffffff; /* Define el texto principal en color blanco */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Establece la tipografía base */
+            margin: 0; /* Elimina el margen externo por defecto */
+            min-height: 100vh; /* Asegura altura mínima del cien por ciento de la pantalla */
+        }
+        /* Utilidad para texto resaltado en verde neón */
+        .text-neon { color: var(--neon) !important; }
+        /* Utilidad para fondo verde neón con texto negro */
+        .bg-neon { background-color: var(--neon) !important; color: #000000 !important; }
+        /* Botón corporativo verde neón */
+        .btn-neon { background-color: var(--neon); color: #000000; border: none; font-weight: 700; }
+        /* Estado hover del botón verde neón */
+        .btn-neon:hover { background-color: #9be626; color: #000000; }
+
+        /* Contenedor maestro flexible que aloja barra lateral y contenido */
+        .app-shell { display: flex; min-height: 100vh; }
+        /* Panel lateral izquierdo fijo para navegación del entrenador */
+        .sidebar-panel {
+            width: 264px; /* Ancho fijo de la barra lateral */
+            background-color: var(--bg-sidebar); /* Fondo oscuro del sidebar */
+            border-right: 1px solid var(--border-subtle); /* Borde derecho divisor */
+            display: flex; /* Usa Flexbox en columna */
+            flex-direction: column; /* Apila marca, enlaces y cierre de sesión */
+            padding: 1.5rem 1rem; /* Espaciado interior */
+            position: fixed; /* Fija el panel respecto a la ventana */
+            top: 0; /* Anclado al borde superior */
+            left: 0; /* Anclado al borde izquierdo */
+            bottom: 0; /* Extiende hasta el borde inferior */
+            z-index: 1040; /* Se superpone sobre el contenido en móvil */
+            transition: transform 0.25s ease; /* Anima entrada y salida en vista móvil */
+        }
+        /* Enlace superior de marca dentro del sidebar */
+        .sidebar-brand {
+            display: flex; /* Alinea icono y texto de marca */
+            align-items: center; /* Centra verticalmente los elementos */
+            gap: 10px; /* Espacio entre icono y texto */
+            padding: 0.25rem 0.75rem 1.5rem 0.75rem; /* Relleno inferior amplio para separar del menú */
+            text-decoration: none; /* Sin subrayado */
+        }
+        /* Icono verde de la marca en el sidebar */
+        .sidebar-brand-icon { color: var(--neon); font-size: 1.5rem; line-height: 1; }
+        /* Nombre FITBOOM en el encabezado lateral */
+        .sidebar-brand-text { font-weight: 800; font-size: 1.3rem; letter-spacing: 0.8px; color: #ffffff; line-height: 1.1; }
+        /* Etiqueta de rol debajo del nombre de la marca */
+        .sidebar-role-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; color: var(--neon); text-transform: uppercase; }
+        /* Contenedor de botones de navegación lateral */
+        .sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        /* Botón de enlace individual en el menú lateral */
+        .sidebar-link {
+            position: relative; /* Permite posicionar el indicador lateral activo */
+            display: flex; /* Organiza icono, texto y contador en fila */
+            align-items: center; /* Centra verticalmente el contenido */
+            gap: 12px; /* Espacio entre icono y etiqueta */
+            padding: 0.78rem 1rem; /* Relleno interno cómodo */
+            border-radius: 12px; /* Esquinas redondeadas */
+            color: #d4d4d8; /* Color gris claro en estado normal */
+            text-decoration: none; /* Quita subrayado */
+            font-size: 0.94rem; /* Tamaño de letra legible */
+            font-weight: 500; /* Peso tipográfico medio */
+            border: none; /* Sin borde */
+            background: transparent; /* Fondo transparente */
+            width: 100%; /* Ocupa todo el ancho del panel */
+            text-align: left; /* Alinea el texto a la izquierda */
+            cursor: pointer; /* Cursor interactivo */
+            transition: background-color 0.18s ease, color 0.18s ease; /* Suaviza hover y selección */
+        }
+        /* Icono dentro de cada enlace del sidebar */
+        .sidebar-link i { font-size: 1.15rem; width: 22px; text-align: center; color: var(--text-muted); }
+        /* Efecto hover en enlace del sidebar */
+        .sidebar-link:hover { background-color: #1c1c21; color: #ffffff; }
+        /* Color del icono al pasar el cursor sobre el enlace */
+        .sidebar-link:hover i { color: var(--neon); }
+        /* Estilo del enlace de vista actualmente activa */
+        .sidebar-link.active { background-color: var(--neon-soft); color: var(--neon); font-weight: 700; }
+        /* Color del icono cuando el enlace está activo */
+        .sidebar-link.active i { color: var(--neon); }
+        /* Barra indicadora verde en el borde izquierdo del enlace activo */
+        .sidebar-link.active::before {
+            content: ""; /* Genera el pseudo-elemento visual */
+            position: absolute; /* Posicionado respecto al botón */
+            left: 0; /* Pegado al borde izquierdo */
+            top: 6px; /* Margen superior */
+            bottom: 6px; /* Margen inferior */
+            width: 4px; /* Grosor de la barra */
+            border-radius: 0 6px 6px 0; /* Bordes derechos redondeados */
+            background-color: var(--neon); /* Color verde neón */
+        }
+        /* Insignia numérica roja de pendientes en el menú lateral */
+        .sidebar-badge-count {
+            margin-left: auto; /* Empuja el contador al extremo derecho */
+            background-color: #ef4444; /* Fondo rojo de alerta */
+            color: #ffffff; /* Número blanco */
+            font-size: 0.7rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+            padding: 2px 7px; /* Relleno interno */
+            border-radius: 20px; /* Forma de píldora */
+        }
+        /* Pie del panel lateral separado por línea superior */
+        .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 1rem; margin-top: 1rem; }
+        /* Botón de cierre de sesión en la parte inferior del sidebar */
+        .btn-logout-sidebar {
+            display: flex; /* Alinea icono y texto */
+            align-items: center; /* Centra verticalmente */
+            gap: 12px; /* Separación entre icono y etiqueta */
+            width: 100%; /* Ancho completo */
+            padding: 0.75rem 1rem; /* Espaciado interior */
+            border-radius: 12px; /* Esquinas redondeadas */
+            background: transparent; /* Sin fondo por defecto */
+            border: none; /* Sin borde */
+            color: #f87171; /* Texto rojo suave de acción de salida */
+            font-weight: 600; /* Seminegrita */
+            font-size: 0.94rem; /* Tamaño legible */
+            cursor: pointer; /* Cursor de puntero */
+        }
+        /* Estado hover del botón de cierre de sesión */
+        .btn-logout-sidebar:hover { background-color: rgba(239, 68, 68, 0.12); color: #fca5a5; }
+
+        /* Área principal desplazada a la derecha del sidebar fijo */
+        .main-content { margin-left: 264px; flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+        /* Barra superior pegajosa con título de sección y notificaciones */
+        .topbar-main {
+            background-color: rgba(17, 17, 20, 0.92); /* Fondo oscuro semitransparente */
+            backdrop-filter: blur(8px); /* Efecto de desenfoque del fondo al hacer scroll */
+            border-bottom: 1px solid var(--border-subtle); /* Línea divisoria inferior */
+            padding: 0.85rem 1.75rem; /* Relleno vertical y horizontal */
+            display: flex; /* Distribuye título y acciones en línea */
+            align-items: center; /* Centra verticalmente */
+            justify-content: space-between; /* Separa izquierda y derecha */
+            position: sticky; /* Mantiene la barra visible al desplazarse */
+            top: 0; /* Anclada arriba */
+            z-index: 1020; /* Se mantiene sobre las tarjetas del contenido */
+        }
+        /* Contenedor interior con relleno y ancho máximo para las vistas */
+        .content-body { padding: 1.75rem; max-width: 1400px; width: 100%; }
+        /* Fondo semitransparente detrás del sidebar abierto en pantallas móviles */
+        .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1035; }
+        /* Ajustes responsivos para tabletas y teléfonos (menos de 992px) */
+        @media (max-width: 991.98px) {
+            /* Oculta el sidebar fuera de la pantalla a la izquierda */
+            .sidebar-panel { transform: translateX(-100%); }
+            /* Muestra el sidebar deslizándolo al origen cuando tiene clase open */
+            .sidebar-panel.open { transform: translateX(0); }
+            /* Hace visible el fondo oscuro cuando el menú está abierto */
+            .sidebar-backdrop.show { display: block; }
+            /* Elimina el margen izquierdo del contenido principal en móvil */
+            .main-content { margin-left: 0; }
+            /* Reduce el relleno del contenido en pantallas pequeñas */
+            .content-body { padding: 1.25rem; }
+            /* Reduce el relleno horizontal de la barra superior */
+            .topbar-main { padding: 0.85rem 1rem; }
+        }
+
+        /* Tarjeta compacta de métrica KPI */
+        .card-metric { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.2rem; height: 100%; }
+        /* Panel contenedor principal para formularios, listas y tablas */
+        .card-panel { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; padding: 1.5rem; }
+        /* Tabla personalizada para tema oscuro */
+        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; }
+        /* Encabezados de columna en tabla oscura */
+        .table-dark-custom th { color: #a1a1aa !important; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #3f3f46 !important; background-color: transparent !important; padding-bottom: 0.75rem; }
+        /* Celdas de datos en tabla oscura */
+        .table-dark-custom td { color: #f4f4f5 !important; border-bottom: 1px solid #27272a !important; background-color: transparent !important; padding: 0.85rem 0.5rem; vertical-align: middle; font-size: 0.88rem; }
+        /* Filas transparentes para respetar el fondo del panel */
+        .table-dark-custom tr { background-color: transparent !important; }
+
+        /* Insignia visual para solicitudes en estado Aceptada */
+        .badge-aceptada { background-color: #14532d; color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        /* Insignia visual para solicitudes en estado Pendiente */
+        .badge-pendiente { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        /* Insignia visual para solicitudes en estado Rechazada */
+        .badge-rechazada { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+        /* Insignia visual para solicitudes en estado Completada */
+        .badge-completada { background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; }
+
+        /* Botón de filtro tipo píldora para estados de solicitudes */
+        .filter-pill { background-color: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; font-size: 0.8rem; font-weight: 600; border-radius: 20px; padding: 0.35rem 0.9rem; }
+        /* Estado activo y hover de la píldora de filtro */
+        .filter-pill.active, .filter-pill:hover { background-color: var(--neon); color: #000000; border-color: var(--neon); }
+
+        /* Menú desplegable de notificaciones en la barra superior */
+        .notif-dropdown { width: 370px; max-width: 92vw; max-height: 420px; overflow-y: auto; background-color: #18181b; border: 1px solid #3f3f46; }
+        /* Elemento individual dentro de la lista de notificaciones */
+        .notif-item { border-bottom: 1px solid #27272a; padding: 0.75rem 1rem; cursor: pointer; }
+        /* Resaltado al pasar el cursor sobre una notificación */
+        .notif-item:hover { background-color: #27272a; }
+        /* Estilo diferencial para notificaciones aún no leídas */
+        .notif-item.unread { background-color: rgba(173, 255, 47, 0.08); border-left: 3px solid var(--neon); }
+
+        /* Tarjeta seleccionable de plan base de entrenamiento */
+        .plan-option-card {
+            background-color: #111114; /* Fondo oscuro de contraste */
+            border: 1px solid #3f3f46; /* Borde gris medio */
+            border-radius: 12px; /* Esquinas redondeadas */
+            padding: 0.9rem 1rem; /* Espaciado interior */
+            cursor: pointer; /* Indica selección con clic */
+            transition: all 0.15s ease; /* Transición rápida */
+            height: 100%; /* Misma altura en la cuadrícula */
+        }
+        /* Hover de tarjeta de plan base */
+        .plan-option-card:hover { border-color: var(--neon); }
+        /* Estado seleccionado de tarjeta de plan base */
+        .plan-option-card.selected {
+            border-color: var(--neon); /* Borde verde neón */
+            background-color: rgba(173, 255, 47, 0.09); /* Fondo verde muy tenue */
+            box-shadow: 0 0 0 1px var(--neon); /* Contorno exterior reforzado */
+        }
+
+        /* Chip seleccionable para restricciones físicas y condiciones médicas */
+        .chip-condicion {
+            display: inline-flex; /* Alinea casilla y texto en línea */
+            align-items: center; /* Centra verticalmente */
+            gap: 6px; /* Separación entre checkbox y etiqueta */
+            background-color: #111114; /* Fondo oscuro */
+            border: 1px solid #3f3f46; /* Borde sutil */
+            color: #e4e4e7; /* Texto claro */
+            border-radius: 20px; /* Forma de píldora */
+            padding: 6px 12px; /* Relleno compacto */
+            font-size: 0.8rem; /* Tamaño de letra pequeño */
+            cursor: pointer; /* Puntero clicable */
+            user-select: none; /* Evita selección accidental de texto al hacer clic */
+        }
+        /* Casilla interna del chip de condición médica */
+        .chip-condicion input { accent-color: #facc15; cursor: pointer; }
+        /* Resaltado amarillo del chip cuando su checkbox está marcado */
+        .chip-condicion:has(input:checked) {
+            background-color: rgba(250, 204, 21, 0.16); /* Fondo ámbar translúcido */
+            border-color: #facc15; /* Borde amarillo de advertencia */
+            color: #facc15; /* Texto amarillo */
+            font-weight: 600; /* Seminegrita */
+        }
+
+        /* Tarjeta visual para cada plan de entrenamiento ya recetado */
+        .receta-card {
+            background-color: #111114; /* Fondo oscuro */
+            border: 1px solid #3f3f46; /* Borde gris */
+            border-radius: 14px; /* Esquinas redondeadas */
+            padding: 1.2rem; /* Espaciado interior */
+            height: 100%; /* Iguala altura dentro de la fila */
+        }
+        /* Hover sobre tarjeta de plan recetado */
+        .receta-card:hover { border-color: var(--neon); }
+
+        /* Secciones SPA ocultas por defecto */
+        .view-section { display: none; }
+        /* Sección SPA actualmente visible */
+        .view-section.active { display: block; }
+    </style>
+<!-- Fin de la cabecera del documento -->
+</head>
+<!-- Inicio del cuerpo visible de la aplicación -->
+<body>
+
+    <!-- Capa oscura de fondo cuando el menú lateral se despliega en móvil -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Contenedor general que agrupa la barra lateral y el área principal -->
+    <div class="app-shell">
+        <!-- PANEL LATERAL IZQUIERDO (ENTRENADOR) -->
+        <!-- Barra lateral fija con navegación por secciones del entrenador -->
+        <aside class="sidebar-panel" id="sidebarCoach">
+            <!-- Encabezado de marca que enlaza al panel principal -->
+            <a href="#dashboard" class="sidebar-brand">
+                <!-- Icono corporativo de capas -->
+                <span class="sidebar-brand-icon"><i class="bi bi-layers-fill"></i></span>
+                <!-- Bloque de nombre de marca y etiqueta de rol -->
+                <div>
+                    <!-- Nombre principal de la plataforma -->
+                    <div class="sidebar-brand-text">FITBOOM</div>
+                    <!-- Etiqueta del rol activo -->
+                    <div class="sidebar-role-tag">Entrenador</div>
+                </div>
+            </a>
+
+            <!-- Menú de navegación entre vistas SPA -->
+            <nav class="sidebar-nav">
+                <!-- Botón para mostrar la vista de resumen principal -->
+                <button type="button" class="sidebar-link active" data-view="dashboard">
+                    <!-- Icono de tablero -->
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <!-- Texto del enlace -->
+                    <span>Panel Principal</span>
+                </button>
+                <!-- Botón para mostrar la vista de actividades y solicitudes -->
+                <button type="button" class="sidebar-link" data-view="actividades">
+                    <!-- Icono de calendario verificado -->
+                    <i class="bi bi-calendar2-check-fill"></i>
+                    <!-- Texto del enlace -->
+                    <span>Actividades</span>
+                    <!-- Contador dinámico de solicitudes pendientes -->
+                    <span id="sidebarBadgeCoach" class="sidebar-badge-count d-none">0</span>
+                </button>
+                <!-- Botón para abrir el módulo de prescripción de planes de entrenamiento -->
+                <button type="button" class="sidebar-link" data-view="planes">
+                    <!-- Icono de rayo -->
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <!-- Texto del enlace -->
+                    <span>Planes de Entrenamiento</span>
+                </button>
+                <!-- Botón para consultar y editar los datos personales del entrenador -->
+                <button type="button" class="sidebar-link" data-view="datos">
+                    <!-- Icono de tarjeta de perfil -->
+                    <i class="bi bi-person-vcard"></i>
+                    <!-- Texto del enlace -->
+                    <span>Mis Datos Personales</span>
+                </button>
+            </nav>
+
+            <!-- Sección inferior fija del menú lateral con acción de cierre de sesión -->
+            <div class="sidebar-footer">
+                <!-- Botón para cerrar la sesión activa del entrenador -->
+                <button type="button" id="btnSalirCoach" class="btn-logout-sidebar">
+                    <!-- Icono de salida -->
+                    <i class="bi bi-box-arrow-left"></i>
+                    <!-- Texto del botón de salida -->
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <!-- Columna derecha principal con barra superior y vistas dinámicas -->
+        <div class="main-content">
+            <!-- Barra superior fija con título de sección, recarga y campana de notificaciones -->
+            <header class="topbar-main">
+                <!-- Bloque izquierdo con botón hamburguesa móvil y título de la vista activa -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Botón visible solo en pantallas pequeñas para desplegar el menú lateral -->
+                    <button type="button" id="btnToggleSidebar" class="btn btn-dark border-secondary d-lg-none">
+                        <!-- Icono de menú lista -->
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <!-- Contenedor de título y subtítulo dinámicos -->
+                    <div>
+                        <!-- Título principal de la vista actual -->
+                        <h5 id="topbarTitle" class="fw-bold mb-0 text-white">Panel Principal</h5>
+                        <!-- Subtítulo descriptivo visible desde tamaño sm -->
+                        <small class="text-secondary d-none d-sm-inline" id="topbarSubtitle">Resumen de entrenamientos y solicitudes</small>
+                    </div>
+                </div>
+
+                <!-- Bloque derecho con botón de actualización manual y notificaciones -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Botón para refrescar manualmente solicitudes, planes y notificaciones -->
+                    <button type="button" id="btnRefrescarCoach" class="btn btn-outline-light btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+                        <!-- Icono de recarga y texto -->
+                        <i class="bi bi-arrow-clockwise"></i> Actualizar
+                    </button>
+
+                    <!-- Campana de Notificaciones -->
+                    <!-- Menú desplegable de Bootstrap para mostrar notificaciones recientes -->
+                    <div class="dropdown">
+                        <!-- Botón circular con campana e insignia de cantidad sin leer -->
+                        <button class="btn btn-dark border border-secondary position-relative rounded-circle p-2"
+                            id="btnNotifCoach" data-bs-toggle="dropdown" aria-expanded="false"
+                            title="Notificaciones de entrenamiento" style="width: 40px; height: 40px;">
+                            <!-- Icono de campana en color verde neón -->
+                            <i class="bi bi-bell-fill text-neon"></i>
+                            <!-- Insignia flotante roja oculta cuando no hay pendientes sin leer -->
+                            <span id="badgeNotifCoach" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </button>
+                        <!-- Contenedor desplegable de la bandeja de notificaciones -->
+                        <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg p-0" aria-labelledby="btnNotifCoach">
+                            <!-- Encabezado de la bandeja con botón para marcar todas como leídas -->
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom border-secondary">
+                                <!-- Título del desplegable -->
+                                <span class="fw-bold small text-white">Notificaciones de Entrenamiento</span>
+                                <!-- Botón que marca todas las notificaciones como leídas -->
+                                <button type="button" id="btnMarcarTodasCoach" class="btn btn-link btn-sm text-neon text-decoration-none p-0 small">
+                                    Marcar leídas
+                                </button>
+                            </div>
+                            <!-- Lista dinámica poblada por JavaScript con las notificaciones -->
+                            <div id="listaNotifCoach">
+                                <!-- Mensaje temporal mientras se consulta el servidor -->
+                                <div class="p-3 text-center text-secondary small">Cargando...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cuerpo principal donde se muestran las alertas globales y las 4 vistas -->
+            <main class="content-body">
+                <!-- Alerta global reutilizable para mostrar mensajes de éxito o error -->
+                <div id="feedbackCoachGlobal" class="alert d-none py-2 small mb-4"></div>
+
+                <!-- ==================== 1. PANEL PRINCIPAL (DASHBOARD) ==================== -->
+                <!-- Vista 1: Panel Principal activo inicialmente -->
+                <section id="view-dashboard" class="view-section active">
+                    <!-- Banner de aviso visible cuando existen notificaciones sin leer -->
+                    <div id="alertaNotifCoach" class="alert alert-warning bg-dark text-white border-warning d-none align-items-center justify-content-between mb-4">
+                        <!-- Texto del aviso acompañado de icono de campana -->
+                        <div>
+                            <!-- Icono de notificación -->
+                            <i class="bi bi-bell-fill text-neon me-2"></i>
+                            <!-- Mensaje dinámico con el conteo de notificaciones nuevas -->
+                            <span id="textoAlertaCoach">Tienes nuevas solicitudes de entrenamiento sin revisar.</span>
+                        </div>
+                        <!-- Botón de acceso directo hacia la vista de actividades -->
+                        <button type="button" class="btn btn-neon btn-sm ms-3" data-jump-view="actividades">Ver Actividades</button>
+                    </div>
+
+                    <!-- Fila de cuatro tarjetas de métricas clave (KPIs) -->
+                    <div class="row g-3 mb-4">
+                        <!-- Métrica 1: Solicitudes pendientes -->
+                        <div class="col-md-3 col-6">
+                            <!-- Tarjeta de métrica -->
+                            <div class="card-metric">
+                                <!-- Etiqueta de la métrica -->
+                                <span class="text-uppercase text-secondary fw-bold small">Pendientes</span>
+                                <!-- Fila con valor numérico e icono representativo -->
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <!-- Contador dinámico de solicitudes pendientes -->
+                                    <h3 id="coachMetricPendientes" class="fw-bold text-warning mb-0">0</h3>
+                                    <!-- Icono de reloj de arena -->
+                                    <i class="bi bi-hourglass-split text-warning fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Métrica 2: Solicitudes aceptadas -->
+                        <div class="col-md-3 col-6">
+                            <!-- Tarjeta de métrica -->
+                            <div class="card-metric">
+                                <!-- Etiqueta de la métrica -->
+                                <span class="text-uppercase text-secondary fw-bold small">Aceptadas</span>
+                                <!-- Fila con valor numérico e icono representativo -->
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <!-- Contador dinámico de solicitudes aceptadas -->
+                                    <h3 id="coachMetricAceptadas" class="fw-bold text-neon mb-0">0</h3>
+                                    <!-- Icono de verificación -->
+                                    <i class="bi bi-check-circle-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Métrica 3: Total de planes recetados -->
+                        <div class="col-md-3 col-6">
+                            <!-- Tarjeta de métrica -->
+                            <div class="card-metric">
+                                <!-- Etiqueta de la métrica -->
+                                <span class="text-uppercase text-secondary fw-bold small">Planes Recetados</span>
+                                <!-- Fila con valor numérico e icono representativo -->
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <!-- Contador dinámico de planes recetados -->
+                                    <h3 id="coachMetricPlanes" class="fw-bold text-info mb-0">0</h3>
+                                    <!-- Icono de rayo -->
+                                    <i class="bi bi-lightning-charge-fill text-info fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Métrica 4: Notificaciones sin leer -->
+                        <div class="col-md-3 col-6">
+                            <!-- Tarjeta de métrica -->
+                            <div class="card-metric">
+                                <!-- Etiqueta de la métrica -->
+                                <span class="text-uppercase text-secondary fw-bold small">Notif. Sin Leer</span>
+                                <!-- Fila con valor numérico e icono representativo -->
+                                <div class="d-flex align-items-baseline justify-content-between mt-2">
+                                    <!-- Contador dinámico de notificaciones no leídas -->
+                                    <h3 id="coachMetricNoLeidas" class="fw-bold text-white mb-0">0</h3>
+                                    <!-- Icono de campana -->
+                                    <i class="bi bi-bell-fill text-neon fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fila de resúmenes rápidos: solicitudes recientes y últimos planes -->
+                    <div class="row g-4">
+                        <!-- Columna izquierda: vista previa de solicitudes recientes -->
+                        <div class="col-lg-6">
+                            <!-- Panel de altura completa -->
+                            <div class="card-panel h-100">
+                                <!-- Encabezado con título y botón para ver el listado completo -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <!-- Título de solicitudes recientes -->
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-calendar2-check text-neon me-2"></i>Solicitudes Recientes</h6>
+                                    <!-- Botón que navega a la sección de actividades -->
+                                    <button type="button" class="btn btn-sm btn-outline-light" data-jump-view="actividades">Ver todas</button>
+                                </div>
+                                <!-- Contenedor poblado dinámicamente con las 5 solicitudes más recientes -->
+                                <div id="dashCoachSolicitudes" class="d-flex flex-column gap-2">
+                                    <!-- Indicador inicial de carga -->
+                                    <div class="text-secondary small">Cargando...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Columna derecha: vista previa de los últimos planes recetados -->
+                        <div class="col-lg-6">
+                            <!-- Panel de altura completa -->
+                            <div class="card-panel h-100">
+                                <!-- Encabezado con título y acceso directo a recetar plan -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <!-- Título de últimos planes recetados -->
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-lightning-charge text-neon me-2"></i>Últimos Planes Recetados</h6>
+                                    <!-- Botón que navega directamente a la vista de planes -->
+                                    <button type="button" class="btn btn-sm btn-neon" data-jump-view="planes">+ Recetar Plan</button>
+                                </div>
+                                <!-- Contenedor poblado dinámicamente con los últimos 4 planes -->
+                                <div id="dashCoachPlanes" class="d-flex flex-column gap-2">
+                                    <!-- Estado vacío inicial antes de cargar datos -->
+                                    <div class="text-secondary small">Aún no has recetado planes de entrenamiento.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. ACTIVIDADES (SOLICITUDES + DETALLES) ==================== -->
+                <!-- Vista 2: Gestión y filtrado de solicitudes de entrenamiento -->
+                <section id="view-actividades" class="view-section">
+                    <!-- Panel principal de la tabla de solicitudes -->
+                    <div class="card-panel">
+                        <!-- Cabecera descriptiva de la sección de actividades -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <!-- Título e instrucciones de uso -->
+                            <div>
+                                <!-- Encabezado de la sección -->
+                                <h5 class="fw-bold mb-1"><i class="bi bi-calendar2-check-fill text-neon me-2"></i>Actividades y Solicitudes de Entrenamiento</h5>
+                                <!-- Subtítulo explicativo -->
+                                <p class="text-secondary small mb-0">Revisa cada solicitud realizada por los usuarios, consulta sus detalles completos y acepta o receta su plan.</p>
+                            </div>
+                        </div>
+
+                        <!-- Barra de filtros por estado y por tipo de programa -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <!-- Grupo de botones píldora para filtrar por estado -->
+                            <div class="d-flex flex-wrap gap-2" id="filtrosEstadoCoach">
+                                <!-- Filtro para mostrar todas las solicitudes -->
+                                <button type="button" class="btn filter-pill active" data-estado="Todas">Todas</button>
+                                <!-- Filtro para mostrar solo solicitudes pendientes -->
+                                <button type="button" class="btn filter-pill" data-estado="Pendiente">Pendientes</button>
+                                <!-- Filtro para mostrar solo solicitudes aceptadas -->
+                                <button type="button" class="btn filter-pill" data-estado="Aceptada">Aceptadas</button>
+                                <!-- Filtro para mostrar solo solicitudes completadas -->
+                                <button type="button" class="btn filter-pill" data-estado="Completada">Completadas</button>
+                                <!-- Filtro para mostrar solo solicitudes rechazadas -->
+                                <button type="button" class="btn filter-pill" data-estado="Rechazada">Rechazadas</button>
+                            </div>
+                            <!-- Selector desplegable para filtrar solicitudes por programa -->
+                            <select id="filtroProgramaCoach" class="form-select form-select-sm bg-black text-white border-secondary" style="max-width: 280px;">
+                                <!-- Opción por defecto sin filtro de programa -->
+                                <option value="Todos">Todos los programas</option>
+                                <!-- Opción de entrenamiento personal 1 a 1 -->
+                                <option value="Entrenamiento Personal 1 a 1">Entrenamiento Personal 1 a 1</option>
+                                <!-- Opción de fuerza y acondicionamiento -->
+                                <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                <!-- Opción de HIIT y cardio funcional -->
+                                <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
+                            </select>
+                        </div>
+
+                        <!-- Contenedor responsivo para la tabla de solicitudes -->
+                        <div class="table-responsive">
+                            <!-- Tabla de solicitudes de entrenamiento -->
+                            <table class="table table-dark-custom align-middle mb-0">
+                                <!-- Cabecera de columnas de la tabla -->
+                                <thead>
+                                    <!-- Fila de encabezados -->
+                                    <tr>
+                                        <!-- Datos de contacto del usuario -->
+                                        <th>Usuario</th>
+                                        <!-- Programa solicitado -->
+                                        <th>Programa</th>
+                                        <!-- Notas y restricciones físicas del usuario -->
+                                        <th>Necesidades / Condición Física</th>
+                                        <!-- Plan de entrenamiento asignado si existe -->
+                                        <th>Plan Recetado</th>
+                                        <!-- Estado actual de la solicitud -->
+                                        <th>Estado</th>
+                                        <!-- Fecha de registro de la solicitud -->
+                                        <th>Fecha</th>
+                                        <!-- Botones de detalle, aceptación, rechazo o prescripción -->
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <!-- Cuerpo de tabla llenado dinámicamente por JavaScript -->
+                                <tbody id="tbodySolicitudesCoach">
+                                    <!-- Fila temporal mostrada mientras se obtienen los datos -->
+                                    <tr><td colspan="7" class="text-center text-secondary py-4">Cargando solicitudes...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. PLANES DE ENTRENAMIENTO (RECETAR + ADAPTACIÓN MÉDICA) ==================== -->
+                <!-- Vista 3: Formulario para recetar planes con adaptación automática y listado de planes emitidos -->
+                <section id="view-planes" class="view-section">
+                    <!-- Panel superior con el formulario de prescripción de planes -->
+                    <div class="card-panel mb-4">
+                        <!-- Cabecera del formulario con insignia condicional de adaptación médica -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <!-- Título y guía del flujo de trabajo -->
+                            <div>
+                                <!-- Encabezado del bloque -->
+                                <h5 class="fw-bold mb-1">
+                                    <!-- Icono y texto del título -->
+                                    <i class="bi bi-lightning-charge-fill text-neon me-2"></i>Recetar Plan de Entrenamiento
+                                </h5>
+                                <!-- Descripción del proceso de selección y adaptación automática -->
+                                <p class="text-secondary small mb-0">
+                                    Elige el usuario, selecciona el plan de entrenamiento y, si el usuario tiene alguna restricción física o condición médica, el plan se adaptará automáticamente.
+                                </p>
+                            </div>
+                            <!-- Insignia amarilla visible cuando el plan fue adaptado por restricciones -->
+                            <span id="badgePlanEntrenoModificado" class="badge bg-warning text-dark d-none px-3 py-2">
+                                <!-- Icono de escudo y texto de aviso -->
+                                <i class="bi bi-shield-exclamation me-1"></i>Plan adaptado por restricción física / condición médica
+                            </span>
+                        </div>
+
+                        <!-- Formulario principal para crear o editar un plan de entrenamiento recetado -->
+                        <form id="formRecetarEntreno">
+                            <!-- Campo oculto con el ID del plan si se está editando uno existente -->
+                            <input type="hidden" id="entrenoIdPlan">
+                            <!-- Campo oculto con el ID de la solicitud asociada -->
+                            <input type="hidden" id="entrenoIdSolicitud">
+                            <!-- Campo oculto con el ID del usuario cliente -->
+                            <input type="hidden" id="entrenoIdUsuario">
+
+                            <!-- Paso 1: Elegir Usuario -->
+                            <!-- Fila de selección de usuario y resumen de su perfil -->
+                            <div class="row g-3 mb-4">
+                                <!-- Columna izquierda: selector de usuario destinatario -->
+                                <div class="col-md-6">
+                                    <!-- Etiqueta del selector obligatorio -->
+                                    <label for="selectUsuarioEntreno" class="form-label small text-uppercase text-secondary fw-bold">
+                                        1. Seleccionar Usuario *
+                                    </label>
+                                    <!-- Desplegable poblado con solicitudes y clientes registrados -->
+                                    <select id="selectUsuarioEntreno" class="form-select bg-black text-white border-secondary" required>
+                                        <!-- Opción inicial vacía -->
+                                        <option value="">Selecciona un usuario...</option>
+                                    </select>
+                                </div>
+                                <!-- Columna derecha: resumen dinámico del usuario elegido -->
+                                <div class="col-md-6">
+                                    <!-- Etiqueta del cuadro informativo -->
+                                    <label class="form-label small text-uppercase text-secondary fw-bold">Resumen del Usuario</label>
+                                    <!-- Caja actualizada por JavaScript con correo, programa y condiciones físicas -->
+                                    <div id="infoUsuarioEntreno" class="p-2 px-3 rounded bg-black border border-secondary small text-secondary" style="min-height: 38px;">
+                                        Elige un usuario para ver sus datos, programa solicitado y condiciones físicas.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Paso 2: Elegir Plan de Entrenamiento Establecido -->
+                            <!-- Bloque selector de tarjetas de planes base -->
+                            <div class="mb-4">
+                                <!-- Etiqueta del paso 2 -->
+                                <label class="form-label small text-uppercase text-secondary fw-bold d-block mb-2">
+                                    2. Seleccionar Plan de Entrenamiento Base *
+                                </label>
+                                <!-- Cuadrícula renderizada dinámicamente con el catálogo de planes base -->
+                                <div class="row g-2" id="gridOpcionesPlanEntreno"></div>
+                            </div>
+
+                            <!-- Paso 3: Restricciones Físicas / Condiciones Médicas -->
+                            <!-- Caja de selección de lesiones o condiciones que modifican la rutina automáticamente -->
+                            <div class="mb-4 p-3 rounded bg-black border border-secondary">
+                                <!-- Encabezado del paso 3 en tono amarillo de advertencia -->
+                                <label class="form-label small text-uppercase text-warning fw-bold d-block mb-1">
+                                    <!-- Icono de curita y título -->
+                                    <i class="bi bi-bandaid-fill me-1"></i>3. Restricciones Físicas o Condiciones Médicas (modifica el plan automáticamente)
+                                </label>
+                                <!-- Instrucción breve para el entrenador -->
+                                <p class="small text-secondary mb-2">Marca si el usuario presenta alguna lesión o condición médica para adaptar ejercicios, cargas e impacto:</p>
+                                <!-- Contenedor de chips interactivos con checkboxes -->
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsRestriccionesFisicas">
+                                    <!-- Chip para lesión de rodilla -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label>
+                                    <!-- Chip para lesión de hombro -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label>
+                                    <!-- Chip para dolor lumbar o espalda -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label>
+                                    <!-- Chip para hipertensión -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Hipertensión"> Hipertensión</label>
+                                    <!-- Chip para asma o condición respiratoria -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label>
+                                    <!-- Chip para bajo impacto articular -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label>
+                                    <!-- Chip para embarazo o postparto -->
+                                    <label class="chip-condicion"><input type="checkbox" value="Embarazo / postparto"> Embarazo / postparto</label>
+                                </div>
+                                <!-- Campo opcional para registrar otra condición médica personalizada -->
+                                <input type="text" id="entrenoOtraCondicion" class="form-control form-control-sm bg-dark text-white border-secondary mt-2"
+                                    placeholder="Otra condición médica o lesión específica (opcional)...">
+                            </div>
+
+                            <!-- Paso 4: Configuración y Detalle de la Rutina -->
+                            <!-- Primera fila de parámetros: nombre del plan, programa y nivel -->
+                            <div class="row g-3 mb-3">
+                                <!-- Campo de nombre final del plan -->
+                                <div class="col-md-4">
+                                    <!-- Etiqueta del nombre del plan -->
+                                    <label for="entrenoPlanNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre del Plan *</label>
+                                    <!-- Input obligatorio de nombre del plan -->
+                                    <input type="text" id="entrenoPlanNombre" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                                <!-- Selector de programa de entrenamiento -->
+                                <div class="col-md-4">
+                                    <!-- Etiqueta del programa -->
+                                    <label for="entrenoPrograma" class="form-label small text-uppercase text-secondary fw-semibold">Programa *</label>
+                                    <!-- Desplegable obligatorio con las categorías de programa -->
+                                    <select id="entrenoPrograma" class="form-select bg-black text-white border-secondary" required>
+                                        <!-- Opción entrenamiento personal 1 a 1 -->
+                                        <option value="Entrenamiento Personal 1 a 1">Entrenamiento Personal 1 a 1</option>
+                                        <!-- Opción fuerza y acondicionamiento -->
+                                        <option value="Fuerza & Acondicionamiento">Fuerza &amp; Acondicionamiento</option>
+                                        <!-- Opción HIIT y cardio funcional -->
+                                        <option value="HIIT & Cardio Funcional">HIIT &amp; Cardio Funcional</option>
+                                    </select>
+                                </div>
+                                <!-- Selector de nivel de dificultad -->
+                                <div class="col-md-4">
+                                    <!-- Etiqueta de nivel -->
+                                    <label for="entrenoNivel" class="form-label small text-uppercase text-secondary fw-semibold">Nivel</label>
+                                    <!-- Desplegable con los niveles disponibles -->
+                                    <select id="entrenoNivel" class="form-select bg-black text-white border-secondary">
+                                        <!-- Nivel principiante -->
+                                        <option value="Principiante">Principiante</option>
+                                        <!-- Nivel intermedio seleccionado por defecto -->
+                                        <option value="Intermedio" selected>Intermedio</option>
+                                        <!-- Nivel avanzado -->
+                                        <option value="Avanzado">Avanzado</option>
+                                        <!-- Nivel terapéutico usado en planes adaptados -->
+                                        <option value="Adaptado / Terapéutico">Adaptado / Terapéutico</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Segunda fila de parámetros: objetivo, duración en semanas, días y minutos -->
+                            <div class="row g-3 mb-3">
+                                <!-- Campo de objetivo principal del plan -->
+                                <div class="col-md-6">
+                                    <!-- Etiqueta del campo objetivo -->
+                                    <label for="entrenoObjetivo" class="form-label small text-uppercase text-secondary fw-semibold">Objetivo *</label>
+                                    <!-- Input obligatorio para el objetivo -->
+                                    <input type="text" id="entrenoObjetivo" class="form-control bg-black text-white border-secondary" required>
+                                </div>
+                                <!-- Duración total en semanas -->
+                                <div class="col-4 col-md-2">
+                                    <!-- Etiqueta de semanas -->
+                                    <label for="entrenoSemanas" class="form-label small text-secondary fw-semibold">Semanas</label>
+                                    <!-- Campo numérico de 1 a 52 semanas con valor inicial 6 -->
+                                    <input type="number" id="entrenoSemanas" class="form-control bg-black text-white border-secondary" min="1" max="52" value="6">
+                                </div>
+                                <!-- Frecuencia semanal en días -->
+                                <div class="col-4 col-md-2">
+                                    <!-- Etiqueta de días por semana -->
+                                    <label for="entrenoDias" class="form-label small text-secondary fw-semibold">Días / sem</label>
+                                    <!-- Campo numérico de 1 a 7 días con valor inicial 4 -->
+                                    <input type="number" id="entrenoDias" class="form-control bg-black text-white border-secondary" min="1" max="7" value="4">
+                                </div>
+                                <!-- Duración estimada de cada sesión en minutos -->
+                                <div class="col-4 col-md-2">
+                                    <!-- Etiqueta de minutos por sesión -->
+                                    <label for="entrenoMinutos" class="form-label small text-secondary fw-semibold">Min / sesión</label>
+                                    <!-- Campo numérico de 15 a 180 minutos con valor inicial 60 -->
+                                    <input type="number" id="entrenoMinutos" class="form-control bg-black text-white border-secondary" min="15" max="180" value="60">
+                                </div>
+                            </div>
+
+                            <!-- Bloque para detallar los ejercicios y estructura de la rutina -->
+                            <div class="mb-3">
+                                <!-- Etiqueta del detalle de rutina -->
+                                <label for="entrenoRutinaDetalle" class="form-label small text-uppercase text-secondary fw-semibold">Detalle de la Rutina y Ejercicios *</label>
+                                <!-- Área de texto obligatoria donde se carga o edita la rutina completa -->
+                                <textarea id="entrenoRutinaDetalle" class="form-control bg-black text-white border-secondary" rows="5" required
+                                    placeholder="Selecciona un plan base arriba o escribe los bloques de entrenamiento..."></textarea>
+                            </div>
+
+                            <!-- Fila de campos de texto para adaptaciones médicas y recomendaciones generales -->
+                            <div class="row g-3 mb-3">
+                                <!-- Columna izquierda: adaptaciones médicas -->
+                                <div class="col-md-6">
+                                    <!-- Etiqueta del campo de adaptaciones -->
+                                    <label for="entrenoAdaptaciones" class="form-label small text-uppercase text-warning fw-semibold">Adaptaciones por Condición Médica / Restricción</label>
+                                    <!-- Área de texto autocompletada según las restricciones seleccionadas -->
+                                    <textarea id="entrenoAdaptaciones" class="form-control bg-black text-white border-secondary" rows="3"
+                                        placeholder="Se completará automáticamente si marcas alguna restricción física..."></textarea>
+                                </div>
+                                <!-- Columna derecha: recomendaciones generales -->
+                                <div class="col-md-6">
+                                    <!-- Etiqueta del campo de recomendaciones -->
+                                    <label for="entrenoRecomendaciones" class="form-label small text-uppercase text-secondary fw-semibold">Recomendaciones Generales</label>
+                                    <!-- Área de texto para indicaciones de calentamiento, descanso e hidratación -->
+                                    <textarea id="entrenoRecomendaciones" class="form-control bg-black text-white border-secondary" rows="3"
+                                        placeholder="Calentamiento, respiración, descanso entre series, hidratación..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Barra de botones inferiores del formulario -->
+                            <div class="d-flex justify-content-end gap-2">
+                                <!-- Botón para reiniciar todos los campos del formulario -->
+                                <button type="button" id="btnLimpiarEntreno" class="btn btn-outline-light btn-sm px-3">Limpiar</button>
+                                <!-- Botón de envío para guardar y recetar el plan al cliente -->
+                                <button type="submit" id="btnGuardarEntreno" class="btn btn-neon px-4">
+                                    <!-- Icono de envío verificado y etiqueta del botón -->
+                                    <i class="bi bi-send-check me-1"></i>Recetar Plan de Entrenamiento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Planes Recetados -->
+                    <!-- Panel inferior que muestra todas las tarjetas de planes ya recetados -->
+                    <div class="card-panel">
+                        <!-- Título del listado de planes recetados -->
+                        <h5 class="fw-bold mb-3"><i class="bi bi-collection-play-fill text-neon me-2"></i>Planes de Entrenamiento Recetados</h5>
+                        <!-- Cuadrícula poblada dinámicamente con las tarjetas de planes -->
+                        <div id="gridPlanesEntrenoRecetados" class="row g-3">
+                            <!-- Mensaje inicial cuando todavía no existen planes recetados -->
+                            <div class="col-12 text-secondary small">Aún no se han recetado planes de entrenamiento.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. MIS DATOS PERSONALES ==================== -->
+                <!-- Vista 4: Contenedor donde se monta dinámicamente el widget de datos personales -->
+                <section id="view-datos" class="view-section">
+                    <!-- Nodo destino para DatosPersonalesWidget.js -->
+                    <div id="contenedorDatosPersonales"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Detalles de Solicitud (Entrenador) -->
+    <!-- Ventana modal Bootstrap para inspeccionar el detalle completo de una solicitud -->
+    <div class="modal fade" id="modalDetalleCoach" tabindex="-1" aria-hidden="true">
+        <!-- Contenedor centrado del diálogo modal -->
+        <div class="modal-dialog modal-dialog-centered">
+            <!-- Cuerpo visual oscuro del modal -->
+            <div class="modal-content bg-dark text-white border border-secondary">
+                <!-- Cabecera del modal con título y botón de cierre -->
+                <div class="modal-header border-secondary">
+                    <!-- Título del modal en verde neón -->
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-info-circle-fill me-2"></i>Detalles de la Solicitud</h5>
+                    <!-- Botón X para cerrar la ventana modal -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <!-- Cuerpo dinámico donde se inyecta la ficha de la solicitud -->
+                <div class="modal-body small" id="bodyDetalleCoach"></div>
+                <!-- Pie del modal con botones de cerrar y recetar plan -->
+                <div class="modal-footer border-secondary">
+                    <!-- Botón secundario para descartar el modal -->
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                    <!-- Botón de acción directa para llevar esta solicitud al formulario de planes -->
+                    <button type="button" id="btnModalRecetarDesdeDetalle" class="btn btn-neon btn-sm">
+                        <!-- Icono de rayo y texto -->
+                        <i class="bi bi-lightning-charge-fill me-1"></i>Recetar Plan de Entrenamiento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script inline autoejecutable para navegación SPA, datos personales y cierre de sesión -->
+    <script>
+        // Encapsula la lógica en una IIFE para no contaminar el ámbito global
+        (() => {
+            // Mapa de títulos y subtítulos mostrados en la barra superior según la vista
+            const titulosVista = {
+                dashboard: ["Panel Principal", "Resumen de entrenamientos y solicitudes"], // Textos de la vista dashboard
+                actividades: ["Actividades", "Solicitudes de entrenamiento realizadas por cada usuario y sus detalles"], // Textos de la vista actividades
+                planes: ["Planes de Entrenamiento", "Elige el usuario, receta su plan y adapta por condiciones médicas"], // Textos de la vista planes
+                datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"], // Textos de la vista datos personales
+            };
+            // Promesa en curso para evitar cargas duplicadas del panel de datos personales
+            let cargaDatosPersonales = null;
+
+            // Carga de forma perezosa y monta el widget de datos personales del entrenador
+            async function cargarDatosPersonales() {
+                const contenedor = document.getElementById("contenedorDatosPersonales"); // Obtiene el contenedor destino del widget
+                if (contenedor.dataset.profileLoaded === "true" || cargaDatosPersonales) return cargaDatosPersonales; // Evita recargar si ya está montado o en progreso
+
+                contenedor.innerHTML = '<div class="text-secondary">Cargando datos personales...</div>'; // Muestra mensaje temporal de carga
+                // Inicia la operación asíncrona y guarda su promesa
+                cargaDatosPersonales = (async () => {
+                    try {
+                        // Importa en paralelo los módulos de cuenta y widget de datos personales
+                        const [accountModule, widgetModule] = await Promise.all([
+                            import(new URL("../../Controllers/AccountController.js?v=6", document.baseURI).href), // Importa el controlador de cuenta
+                            import(new URL("../../Controllers/DatosPersonalesWidget.js?v=1", document.baseURI).href), // Importa el widget de perfil
+                        ]);
+                        let perfil = window.fitboomCoachProfile; // Reutiliza el perfil ya cacheado en window si existe
+                        if (!perfil) { // Si no está en caché, lo solicita al servidor
+                            const resultado = await accountModule.accountController.obtenerPerfil(); // Consulta el perfil de la sesión actual
+                            if (!resultado.ok || !resultado.perfil) { // Valida que la respuesta sea exitosa
+                                throw new Error(resultado.message || "No se pudo obtener el perfil."); // Lanza error descriptivo
+                            }
+                            perfil = resultado.perfil; // Asigna el perfil recibido
+                        }
+                        if (!String(perfil.rol || "").toLowerCase().includes("entrenador")) { // Verifica que el rol corresponda a entrenador
+                            throw new Error("La sesión actual no corresponde a un entrenador."); // Bloquea montaje si el rol no coincide
+                        }
+                        widgetModule.montarDatosPersonales(contenedor, perfil); // Renderiza el formulario interactivo de datos personales
+                        contenedor.dataset.profileLoaded = "true"; // Marca el contenedor como ya inicializado
+                    } catch (error) {
+                        console.error("No se pudo cargar el panel de datos personales:", error); // Registra el fallo en consola
+                        contenedor.innerHTML = '<div class="alert alert-danger">No se pudieron cargar tus datos personales. Vuelve a abrir esta sección para intentarlo de nuevo.</div>'; // Muestra alerta de error al usuario
+                    } finally {
+                        cargaDatosPersonales = null; // Libera la referencia de promesa en curso
+                    }
+                })();
+                return cargaDatosPersonales; // Devuelve la promesa de carga
+            }
+
+            // Cambia la sección visible de la SPA y sincroniza barra lateral y cabecera
+            function navegarA(vista) {
+                const seccion = document.getElementById(`view-${vista}`); // Busca la sección correspondiente a la vista
+                if (!seccion) return; // Sale si no existe la vista solicitada
+
+                document.querySelectorAll(".view-section").forEach((item) => item.classList.remove("active")); // Oculta todas las secciones
+                seccion.classList.add("active"); // Muestra únicamente la sección destino
+                // Actualiza el estado activo de los botones del menú lateral
+                document.querySelectorAll(".sidebar-link[data-view]").forEach((boton) => {
+                    boton.classList.toggle("active", boton.getAttribute("data-view") === vista); // Activa solo el botón que coincide con la vista
+                });
+
+                const [titulo, subtitulo] = titulosVista[vista] || ["Panel Principal", ""]; // Recupera título y subtítulo para la vista
+                document.getElementById("topbarTitle").textContent = titulo; // Actualiza el título en la barra superior
+                document.getElementById("topbarSubtitle").textContent = subtitulo; // Actualiza el subtítulo en la barra superior
+                document.getElementById("sidebarCoach").classList.remove("open"); // Cierra el menú lateral en dispositivos móviles
+                document.getElementById("sidebarBackdrop").classList.remove("show"); // Oculta el fondo oscuro del menú móvil
+                if (vista === "datos") cargarDatosPersonales(); // Carga el widget si el usuario entra a Mis Datos Personales
+            }
+
+            // Delegación global de clics para navegación entre vistas y apertura/cierre del sidebar móvil
+            document.addEventListener("click", (evento) => {
+                const objetivo = evento.target.closest(".sidebar-link[data-view], [data-jump-view]"); // Detecta clic en enlaces de navegación o saltos rápidos
+                if (objetivo) {
+                    navegarA(objetivo.getAttribute("data-view") || objetivo.getAttribute("data-jump-view")); // Navega a la vista indicada en el atributo data
+                    return; // Finaliza el manejo del evento
+                }
+
+                if (evento.target.closest("#btnToggleSidebar")) { // Si se pulsa el botón hamburguesa móvil
+                    document.getElementById("sidebarCoach").classList.toggle("open"); // Alterna apertura del panel lateral
+                    document.getElementById("sidebarBackdrop").classList.toggle("show"); // Alterna visibilidad del fondo oscuro
+                } else if (evento.target.closest("#sidebarBackdrop")) { // Si se pulsa fuera del sidebar sobre el backdrop
+                    document.getElementById("sidebarCoach").classList.remove("open"); // Cierra el panel lateral
+                    document.getElementById("sidebarBackdrop").classList.remove("show"); // Oculta el fondo oscuro
+                }
+            });
+
+            // Listener delegado para el botón de cerrar sesión del entrenador
+            document.addEventListener("click", async (evento) => {
+                const boton = evento.target.closest("#btnSalirCoach"); // Comprueba si se pulsó el botón salir
+                if (!boton) return; // Ignora otros clics
+
+                boton.disabled = true; // Deshabilita el botón para evitar envíos duplicados
+                try {
+                    // Solicita al backend el cierre de sesión por POST incluyendo cookies
+                    const respuesta = await fetch(
+                        new URL("../../Models/Usuario.php?action=logout", document.baseURI), // Construye la URL absoluta del endpoint de logout
+                        { method: "POST", credentials: "include" } // Envía petición POST con credenciales de sesión
+                    );
+                    const resultado = await respuesta.json(); // Parsea la respuesta JSON del servidor
+                    if (!respuesta.ok || !resultado.ok) { // Valida respuesta HTTP y bandera ok del backend
+                        throw new Error(resultado.message || "No se pudo cerrar la sesión."); // Lanza error si falló el cierre
+                    }
+
+                    sessionStorage.clear(); // Limpia todos los datos temporales de sesión en el navegador
+                    localStorage.removeItem("usuario"); // Elimina la referencia local del usuario
+                    window.location.href = "../Home/Index.html"; // Redirige a la página pública principal
+                } catch (error) {
+                    console.error("No se pudo cerrar la sesión del entrenador:", error); // Registra el error en consola
+                    window.alert(error.message || "Error de conexión al cerrar sesión. Inténtalo de nuevo."); // Notifica al usuario mediante alerta
+                    boton.disabled = false; // Rehabilita el botón para reintentar
+                }
+            });
+        })();
+    </script>
+    <!-- Carga el bundle JS de Bootstrap 5.3.3 para modales y dropdowns -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Módulo ES6 principal con la lógica de solicitudes, planes, adaptaciones médicas y notificaciones -->
+    <script type="module">
+        // Importa el controlador de autenticación y sesión de cuenta
+        import { accountController } from "../../Controllers/AccountController.js?v=6";
+        // Importa el controlador de operaciones del entrenador
+        import { entrenadorController } from "../../Controllers/EntrenadorController.js?v=2";
+
+        let estadoFiltro = "Todas"; // Filtro activo por estado de solicitud en la tabla
+        let programaFiltro = "Todos"; // Filtro activo por programa solicitado
+        let solicitudesCache = []; // Caché en memoria de solicitudes filtradas actualmente
+        let usuariosRecetarCache = []; // Caché de usuarios disponibles para recetar planes
+        let planesRecetadosCache = []; // Caché de planes de entrenamiento ya recetados
+        let planBaseSeleccionado = null; // Objeto del plan base actualmente elegido en el formulario
+        let detalleSolicitudActual = null; // Solicitud abierta actualmente en el modal de detalles
+
+        const modalDetalleElement = document.getElementById("modalDetalleCoach"); // Referencia al elemento DOM del modal de detalles
+        // Inicializa instancia Bootstrap Modal si la librería está disponible
+        const modalDetalle = window.bootstrap?.Modal
+            ? new window.bootstrap.Modal(modalDetalleElement) // Crea la instancia del modal Bootstrap
+            : null; // Usa respaldo manual si Bootstrap no cargó
+
+        // Muestra el modal de detalles usando Bootstrap o clases manuales de respaldo
+        function mostrarModalDetalle() {
+            if (modalDetalle) { // Si existe la instancia de Bootstrap
+                modalDetalle.show(); // Abre el modal con animación nativa
+                return; // Finaliza la función
+            }
+            modalDetalleElement.classList.add("show"); // Añade clase visible en modo respaldo
+            modalDetalleElement.style.display = "block"; // Fuerza visualización en bloque
+            modalDetalleElement.setAttribute("aria-hidden", "false"); // Actualiza accesibilidad como visible
+        }
+
+        // Oculta el modal de detalles usando Bootstrap o manipulación directa del DOM
+        function cerrarModalDetalle() {
+            if (modalDetalle) { // Si existe la instancia de Bootstrap
+                modalDetalle.hide(); // Cierra el modal con animación nativa
+                return; // Finaliza la función
+            }
+            modalDetalleElement.classList.remove("show"); // Quita la clase de visibilidad
+            modalDetalleElement.style.display = "none"; // Oculta el elemento del flujo visual
+            modalDetalleElement.setAttribute("aria-hidden", "true"); // Marca como oculto para lectores de pantalla
+        }
+
+        // Vincula los botones de cierre del modal para garantizar cierre incluso en modo respaldo
+        modalDetalleElement?.querySelectorAll("[data-bs-dismiss='modal']").forEach((boton) => {
+            boton.addEventListener("click", cerrarModalDetalle); // Ejecuta el cierre al pulsar el botón
+        });
+
+        // Catálogo de títulos y subtítulos de la barra superior por cada vista
+        const TITULOS_VISTA = {
+            dashboard: ["Panel Principal", "Resumen de entrenamientos y solicitudes"], // Cabecera del tablero principal
+            actividades: ["Actividades", "Solicitudes de entrenamiento realizadas por cada usuario y sus detalles"], // Cabecera de actividades
+            planes: ["Planes de Entrenamiento", "Elige el usuario, receta su plan y adapta por condiciones médicas"], // Cabecera de planes
+            datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"], // Cabecera de datos personales
+        };
+
+        // Catálogo de planes establecidos de entrenamiento
+        const PLANES_ENTRENAMIENTO = [
+            {
+                id: "personal_1a1", // Identificador único del plan
+                nombre: "Entrenamiento Personal 1 a 1", // Nombre visible del plan
+                programa: "Entrenamiento Personal 1 a 1", // Programa al que pertenece
+                nivel: "Principiante", // Nivel sugerido por defecto
+                objetivo: "Acondicionamiento integral personalizado con supervisión técnica 1 a 1", // Objetivo principal del plan
+                semanas: 6, // Duración sugerida en semanas
+                dias: 3, // Frecuencia semanal sugerida
+                minutos: 55, // Duración promedio de cada sesión en minutos
+                rutina: "Día 1 (Tren Inferior + Core): Sentadilla guiada 4x10, Puente de glúteo 4x12, Zancada asistida 3x10, Plancha 3x40s.\nDía 2 (Tren Superior): Press con mancuernas 4x10, Remo en polea 4x12, Elevaciones laterales 3x12, Bíceps/Tríceps 3x12.\nDía 3 (Full Body Funcional): Peso muerto rumano ligero 4x10, Empuje en máquina 3x12, Core anti-rotación 3x12, Movilidad 10 min.", // Estructura detallada de sesiones y ejercicios
+                recomendaciones: "Calentamiento articular de 10 min antes de cada sesión. Priorizar técnica sobre peso y controlar la respiración.", // Indicaciones generales del plan
+            },
+            {
+                id: "hipertrofia_fuerza", // Identificador único del plan
+                nombre: "Fuerza & Hipertrofia Funcional", // Nombre visible del plan
+                programa: "Fuerza & Acondicionamiento", // Programa al que pertenece
+                nivel: "Intermedio", // Nivel sugerido por defecto
+                objetivo: "Ganancia de masa muscular, fuerza estructural y progresión técnica segura", // Objetivo principal del plan
+                semanas: 8, // Duración sugerida en semanas
+                dias: 4, // Frecuencia semanal sugerida
+                minutos: 70, // Duración promedio de cada sesión en minutos
+                rutina: "Día 1 (Empuje): Press banca 4x8, Press inclinado 3x10, Press militar 3x10, Fondos/Tríceps 3x12.\nDía 2 (Pierna Fuerza): Sentadilla trasera 4x6, Prensa 4x10, Curl femoral 3x12, Gemelos 4x15.\nDía 3 (Tirón): Dominadas asistidas/Jalón 4x8, Remo con barra 4x8, Facepull 3x15, Curl bíceps 3x12.\nDía 4 (Pierna + Core): Hip thrust 4x10, Peso muerto rumano 4x8, Búlgaras 3x10, Plancha con carga 3x45s.", // Estructura detallada de sesiones y ejercicios
+                recomendaciones: "Descanso de 90-120 seg en compuestos. Registrar cargas semana a semana para sobrecarga progresiva.", // Indicaciones generales del plan
+            },
+            {
+                id: "power_building", // Identificador único del plan
+                nombre: "Power-Building Progresivo", // Nombre visible del plan
+                programa: "Fuerza & Acondicionamiento", // Programa al que pertenece
+                nivel: "Avanzado", // Nivel sugerido por defecto
+                objetivo: "Fuerza máxima en levantamientos base combinada con hipertrofia estética", // Objetivo principal del plan
+                semanas: 8, // Duración sugerida en semanas
+                dias: 5, // Frecuencia semanal sugerida
+                minutos: 80, // Duración promedio de cada sesión en minutos
+                rutina: "Día 1 (Fuerza Tren Inferior): Sentadilla 5x5 (80% 1RM), Peso muerto rumano 4x8, Core pesado.\nDía 2 (Fuerza Empuje): Press banca 5x5, Press hombro 4x8, Accesorios tríceps.\nDía 3 (Tirón + Espalda): Peso muerto convencional 4x5, Remo Pendlay 4x8, Dominadas 4x8.\nDía 4 (Hipertrofia Superior): Press inclinado 4x10, Remo mancuerna 4x10, Hombro lateral/posterior.\nDía 5 (Hipertrofia Pierna): Sentadilla frontal 4x8, Zancadas 3x12, Extensión/Curl 3x15.", // Estructura detallada de sesiones y ejercicios
+                recomendaciones: "Asegurar mínimo 7.5 h de sueño y descarga en semana 5. Calentamiento específico con series de aproximación.", // Indicaciones generales del plan
+            },
+            {
+                id: "hiit_cardio", // Identificador único del plan
+                nombre: "HIIT & Quema Metabólica", // Nombre visible del plan
+                programa: "HIIT & Cardio Funcional", // Programa al que pertenece
+                nivel: "Intermedio", // Nivel sugerido por defecto
+                objetivo: "Maximizar gasto calórico, capacidad cardiovascular y resistencia metabólica", // Objetivo principal del plan
+                semanas: 6, // Duración sugerida en semanas
+                dias: 4, // Frecuencia semanal sugerida
+                minutos: 45, // Duración promedio de cada sesión en minutos
+                rutina: "Bloque 1 (Activación 8 min): Movilidad dinámica y cardio progresivo.\nBloque 2 (Circuito HIIT 24 min - 40s trabajo / 20s descanso x 4 rondas): Burpees / Jumping jacks, Kettlebell swings, Mountain climbers, Sentadilla con salto, Batalla de cuerdas / Remo ergómetro.\nBloque 3 (Core + Enfriamiento 10 min): Plancha, Dead bug y estiramiento guiado.", // Estructura detallada de bloques HIIT
+                recomendaciones: "Mantener hidratación activa durante la sesión. Regular intensidad al 80-85% FC máx en intervalos.", // Indicaciones generales del plan
+            },
+            {
+                id: "cardio_base", // Identificador único del plan
+                nombre: "Cardio Base & Movilidad Activa", // Nombre visible del plan
+                programa: "HIIT & Cardio Funcional", // Programa al que pertenece
+                nivel: "Principiante", // Nivel sugerido por defecto
+                objetivo: "Mejorar resistencia aeróbica y salud articular con progresión amigable", // Objetivo principal del plan
+                semanas: 4, // Duración sugerida en semanas
+                dias: 3, // Frecuencia semanal sugerida
+                minutos: 40, // Duración promedio de cada sesión en minutos
+                rutina: "Sesiones 3 veces/semana:\n- 15 min cardio continuo Zona 2 (caminata inclinada, bici estática o elíptica).\n- 15 min circuito funcional moderado: Sentadilla a cajón 3x12, Remo TRX 3x12, Step-up bajo 3x10, Plancha inclinada 3x30s.\n- 10 min movilidad articular y respiración diafragmática.", // Estructura detallada de cardio base
+                recomendaciones: "Ideal para retomar actividad física o combinar con pérdida de peso sostenible.", // Indicaciones generales del plan
+            },
+        ];
+
+        // Reglas de modificación automática por condición médica / restricción física
+        const ADAPTACIONES_MEDICAS = {
+            // Reglas automáticas para clientes con lesión de rodilla
+            "Lesión de rodilla": {
+                aviso: "• Rodilla: Se eliminan saltos, burpees, sentadilla profunda y zancadas con impacto. Se sustituyen por sentadilla isométrica en pared (45°), puente de glúteo, prensa controlada en rango sin dolor y bicicleta estática sin resistencia alta.", // Nota de adaptación médica
+                reemplazos: [ // Lista de sustituciones regex sobre el texto de la rutina
+                    [/Sentadilla con salto/gi, "Sentadilla isométrica a cajón (sin impacto)"], // Reemplaza sentadilla con salto
+                    [/Sentadilla trasera|Sentadilla frontal|Sentadilla guiada/gi, "Prensa en rango seguro / Sentadilla a cajón controlada"], // Reemplaza sentadillas con carga axial
+                    [/Zancada asistida|Zancadas|Búlgaras/gi, "Puente de glúteo y extensión isométrica de cuádriceps"], // Reemplaza zancadas por trabajo sin impacto
+                    [/Burpees \/ Jumping jacks/gi, "Remo ergómetro o bicicleta a intervalos sin impacto"], // Reemplaza pliométricos por cardio sin impacto
+                ],
+                nivelForzado: "Adaptado / Terapéutico", // Cambia el nivel a terapéutico
+            },
+            // Reglas automáticas para clientes con lesión de hombro
+            "Lesión de hombro": {
+                aviso: "• Hombro: Se evitan press por encima de la cabeza (press militar) y fondos profundos. Se reemplazan por press con agarre neutro inclinado, rotaciones externas con banda elástica y trabajo escapular controlado.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones de ejercicios comprometidos de hombro
+                    [/Press militar|Press hombro/gi, "Press agarre neutro con mancuernas ligeras + rotación externa con banda"], // Sustituye empuje vertical
+                    [/Fondos\/Tríceps/gi, "Extensión de tríceps en polea con cuerda"], // Sustituye fondos por polea controlada
+                    [/Dominadas asistidas\/Jalón|Dominadas/gi, "Jalón al pecho agarre neutro controlado"], // Sustituye tracción exigente por jalón neutro
+                ],
+                nivelForzado: "Adaptado / Terapéutico", // Cambia el nivel a terapéutico
+            },
+            // Reglas automáticas para clientes con dolor lumbar o de espalda
+            "Dolor lumbar / espalda": {
+                aviso: "• Lumbar: Se eliminan peso muerto convencional pesado, remo con barra inclinado y flexiones lumbares con carga. Se sustituyen por remo con pecho apoyado, hip thrust controlado, bird-dog y dead bug para estabilidad del core.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones que protegen la zona lumbar
+                    [/Peso muerto convencional|Peso muerto rumano ligero|Peso muerto rumano/gi, "Hip thrust controlado + Bird-dog (estabilidad lumbar)"], // Sustituye pesos muertos
+                    [/Remo con barra|Remo Pendlay/gi, "Remo en máquina con pecho apoyado"], // Sustituye remos con flexión lumbar
+                    [/Sentadilla trasera/gi, "Prensa con respaldo lumbar neutro"], // Sustituye sentadilla con barra en espalda
+                ],
+                nivelForzado: "Adaptado / Terapéutico", // Cambia el nivel a terapéutico
+            },
+            // Reglas automáticas para clientes con hipertensión
+            "Hipertensión": {
+                aviso: "• Hipertensión: Se reduce intensidad máxima (evitar cargas >75% 1RM y maniobra de Valsalva). Exhalar en cada esfuerzo, descansos extendidos de 90-120s y cardio en Zona 2 monitoreado.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones de intensidad y tiempos de intervalo
+                    [/80% 1RM/gi, "65-70% 1RM controlado (sin apnea)"], // Modera el porcentaje de carga máxima
+                    [/40s trabajo \/ 20s descanso/gi, "30s trabajo moderado / 30s recuperación activa"], // Amplía tiempos de descanso en HIIT
+                ],
+                reducirMin: 5, // Reduce 5 minutos la duración de la sesión
+            },
+            // Reglas automáticas para clientes con asma o condición respiratoria
+            "Asma / respiratoria": {
+                aviso: "• Asma/Respiratoria: Calentamiento progresivo de 12-15 min obligatorio, intervalos moderados con mayor recuperación y evitar cambios bruscos de temperatura/intensidad.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones para regular el esfuerzo respiratorio
+                    [/40s trabajo \/ 20s descanso/gi, "30s trabajo controlado / 30s descanso respiratorio"], // Extiende pausa respiratoria
+                ],
+            },
+            // Reglas automáticas para entrenamiento de bajo impacto articular
+            "Bajo impacto articular": {
+                aviso: "• Bajo impacto: Se eliminan ejercicios pliométricos y saltos. Todo el trabajo cardiovascular se realiza en bicicleta, elíptica, remo o caminata inclinada.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones que eliminan saltos e impacto
+                    [/Burpees \/ Jumping jacks/gi, "Marcha enérgica / Elíptica sin impacto"], // Sustituye saltos por elíptica o marcha
+                    [/Sentadilla con salto/gi, "Sentadilla controlada sin salto"], // Quita el componente pliométrico
+                    [/Mountain climbers/gi, "Plancha inclinada con elevación alterna controlada"], // Reduce impacto en muñecas y rodillas
+                ],
+            },
+            // Reglas automáticas para embarazo o etapa postparto
+            "Embarazo / postparto": {
+                aviso: "• Embarazo/Postparto: Se evitan ejercicios supinos prolongados, alto impacto y presión intraabdominal excesiva. Se prioriza suelo pélvico, postura, movilidad y fuerza ligera controlada.", // Nota de adaptación médica
+                reemplazos: [ // Sustituciones seguras para suelo pélvico y abdomen
+                    [/Plancha con carga|Plancha 3x40s/gi, "Respiración diafragmática + Bird-dog + activación de suelo pélvico"], // Sustituye planchas intensas
+                    [/Burpees \/ Jumping jacks/gi, "Caminata moderada + movilidad articular"], // Sustituye cardio de alto impacto
+                ],
+                nivelForzado: "Adaptado / Terapéutico", // Cambia el nivel a terapéutico
+            },
+        };
+
+        // Escapa caracteres HTML especiales para prevenir inyección XSS en plantillas
+        function esc(str = "") {
+            return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); // Reemplaza símbolos reservados HTML
+        }
+
+        // Formatea una fecha SQL/ISO al formato corto local de Colombia
+        function fmtFecha(fechaStr) {
+            if (!fechaStr) return "-"; // Devuelve guion cuando no hay fecha
+            const d = new Date(String(fechaStr).replace(" ", "T")); // Convierte espacio en T para compatibilidad ISO
+            return isNaN(d.getTime()) ? fechaStr : d.toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" }); // Formatea si es válida o retorna el original
+        }
+
+        // Devuelve el fragmento HTML de la insignia correspondiente al estado de la solicitud
+        function badgeEstado(estado) {
+            if (estado === "Aceptada") return `<span class="badge-aceptada">ACEPTADA</span>`; // Insignia verde para aceptada
+            if (estado === "Rechazada") return `<span class="badge-rechazada">RECHAZADA</span>`; // Insignia roja para rechazada
+            if (estado === "Completada") return `<span class="badge-completada">COMPLETADA</span>`; // Insignia azul para completada
+            return `<span class="badge-pendiente">PENDIENTE</span>`; // Insignia amarilla por defecto para pendiente
+        }
+
+        // Muestra una alerta temporal en la parte superior del área principal
+        function mostrarFeedback(ok, msg) {
+            const box = document.getElementById("feedbackCoachGlobal"); // Obtiene el contenedor de alerta global
+            box.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-4`; // Aplica clase visual verde o roja según resultado
+            box.textContent = msg; // Inserta el texto del mensaje de forma segura
+            box.classList.remove("d-none"); // Hace visible la alerta
+            setTimeout(() => box.classList.add("d-none"), 5000); // Oculta automáticamente la alerta tras 5 segundos
+        }
+
+        // Cambia la vista activa dentro del módulo y actualiza cabecera y sidebar móvil
+        function cambiarVista(vista) {
+            document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active")); // Desactiva todas las secciones
+            document.getElementById(`view-${vista}`)?.classList.add("active"); // Activa la sección solicitada si existe
+            // Sincroniza la clase active en los botones de la barra lateral
+            document.querySelectorAll(".sidebar-link[data-view]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-view") === vista); // Marca activo solo el botón correspondiente
+            });
+            const [titulo, sub] = TITULOS_VISTA[vista] || ["Panel Principal", ""]; // Obtiene título y subtítulo de la vista
+            document.getElementById("topbarTitle").textContent = titulo; // Actualiza título superior
+            document.getElementById("topbarSubtitle").textContent = sub; // Actualiza subtítulo superior
+            document.getElementById("sidebarCoach").classList.remove("open"); // Cierra sidebar en móvil
+            document.getElementById("sidebarBackdrop").classList.remove("show"); // Oculta backdrop en móvil
+        }
+
+        // Renderizar tarjetas de planes base
+        function renderOpcionesPlanes() {
+            const grid = document.getElementById("gridOpcionesPlanEntreno"); // Obtiene el contenedor de opciones de planes
+            // Genera y asigna el HTML de las tarjetas seleccionables para cada plan del catálogo
+            grid.innerHTML = PLANES_ENTRENAMIENTO.map((p) => `
+                <div class="col-md-4 col-lg">
+                    <div class="plan-option-card ${planBaseSeleccionado?.id === p.id ? "selected" : ""}" data-plan-id="${p.id}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-dark border border-secondary text-neon" style="font-size:0.68rem;">${esc(p.nivel)}</span>
+                            <small class="text-secondary">${p.dias}d · ${p.minutos}m</small>
+                        </div>
+                        <div class="fw-bold text-white small">${esc(p.nombre)}</div>
+                        <div class="text-secondary" style="font-size:0.74rem;">${esc(p.programa)}</div>
+                    </div>
+                </div>
+            `).join(""); // Une todas las tarjetas en una sola cadena HTML
+        }
+
+        // Recopila las restricciones físicas marcadas en los chips más la condición personalizada si existe
+        function obtenerRestriccionesSeleccionadas() {
+            const checks = Array.from(document.querySelectorAll("#chipsRestriccionesFisicas input:checked")).map((c) => c.value); // Extrae valores de checkboxes marcados
+            const otra = document.getElementById("entrenoOtraCondicion")?.value.trim(); // Lee el campo de texto opcional sin espacios extremos
+            if (otra) checks.push(otra); // Agrega la condición personalizada si fue escrita
+            return checks; // Devuelve el arreglo final de restricciones
+        }
+
+        // Aplica el plan base elegido y adapta ejercicios, nivel y duración según restricciones médicas
+        function aplicarPlanYAdaptaciones() {
+            const base = planBaseSeleccionado || PLANES_ENTRENAMIENTO[0]; // Usa el plan seleccionado o el primero del catálogo
+            if (!planBaseSeleccionado) { // Si no había plan seleccionado explícitamente
+                planBaseSeleccionado = base; // Asigna el plan inicial como activo
+                renderOpcionesPlanes(); // Refresca visualmente la tarjeta seleccionada
+            }
+
+            const restricciones = obtenerRestriccionesSeleccionadas(); // Obtiene todas las restricciones activas
+            let rutina = base.rutina; // Parte del texto original de la rutina base
+            let nivel = base.nivel; // Parte del nivel sugerido por el plan
+            let minutos = base.minutos; // Parte de la duración original en minutos
+            const avisos = []; // Acumula las notas médicas de adaptación generadas
+            let nombreFinal = base.nombre; // Parte del nombre base del plan
+
+            // Recorre cada restricción seleccionada para aplicar sus reglas de reemplazo
+            restricciones.forEach((r) => {
+                const regla = ADAPTACIONES_MEDICAS[r]; // Busca una regla predefinida para la condición
+                if (regla) { // Si existe regla predefinida
+                    avisos.push(regla.aviso); // Añade el aviso médico detallado
+                    // Aplica cada sustitución regex sobre el texto de la rutina
+                    (regla.reemplazos || []).forEach(([regex, reemplazo]) => {
+                        rutina = rutina.replace(regex, reemplazo); // Reemplaza ejercicios riesgosos por alternativas seguras
+                    });
+                    if (regla.nivelForzado) nivel = regla.nivelForzado; // Ajusta el nivel a terapéutico si corresponde
+                    if (regla.reducirMin) minutos = Math.max(30, minutos - regla.reducirMin); // Reduce minutos sin bajar de 30
+                } else { // Si es una condición personalizada escrita manualmente
+                    avisos.push(`• Condición personalizada (${r}): Supervisión directa, reducir cargas de alto impacto y ajustar rango articular sin dolor.`); // Genera recomendación genérica de seguridad
+                }
+            });
+
+            if (restricciones.length > 0) { // Si hay al menos una restricción médica activa
+                nombreFinal = `${base.nombre} (Adaptado)`; // Sufija el nombre indicando adaptación
+                document.getElementById("badgePlanEntrenoModificado").classList.remove("d-none"); // Muestra la insignia amarilla de plan adaptado
+            } else { // Si no existen restricciones activas
+                document.getElementById("badgePlanEntrenoModificado").classList.add("d-none"); // Oculta la insignia de adaptación
+            }
+
+            document.getElementById("entrenoPlanNombre").value = nombreFinal; // Rellena el campo nombre del plan
+            document.getElementById("entrenoPrograma").value = base.programa; // Selecciona el programa correspondiente
+            document.getElementById("entrenoNivel").value = nivel; // Establece el nivel final del plan
+            document.getElementById("entrenoObjetivo").value = base.objetivo; // Completa el objetivo del plan
+            document.getElementById("entrenoSemanas").value = base.semanas; // Completa la duración en semanas
+            document.getElementById("entrenoDias").value = base.dias; // Completa los días por semana
+            document.getElementById("entrenoMinutos").value = minutos; // Completa los minutos por sesión
+            document.getElementById("entrenoRutinaDetalle").value = rutina; // Carga la rutina original o adaptada
+            document.getElementById("entrenoAdaptaciones").value = avisos.join("\n"); // Inserta las notas de adaptación separadas por salto de línea
+            document.getElementById("entrenoRecomendaciones").value = base.recomendaciones; // Completa las recomendaciones generales
+        }
+
+        // Listener delegado para seleccionar una tarjeta de plan base al hacer clic
+        document.getElementById("gridOpcionesPlanEntreno")?.addEventListener("click", (e) => {
+            const card = e.target.closest(".plan-option-card"); // Identifica la tarjeta pulsada
+            if (!card) return; // Ignora clics fuera de las tarjetas
+            const id = card.getAttribute("data-plan-id"); // Lee el identificador del plan
+            planBaseSeleccionado = PLANES_ENTRENAMIENTO.find((p) => p.id === id) || null; // Busca el objeto del plan en el catálogo
+            renderOpcionesPlanes(); // Vuelve a renderizar marcando la tarjeta activa
+            aplicarPlanYAdaptaciones(); // Autocompleta el formulario con el plan y adaptaciones vigentes
+        });
+
+        // Recalcula adaptaciones cada vez que cambia algún checkbox de restricción física
+        document.getElementById("chipsRestriccionesFisicas")?.addEventListener("change", aplicarPlanYAdaptaciones);
+        // Recalcula adaptaciones cuando cambia el texto de condición personalizada
+        document.getElementById("entrenoOtraCondicion")?.addEventListener("change", aplicarPlanYAdaptaciones);
+
+        // Marca los chips que coincidan con un texto separado por comas y deja el resto en el campo libre
+        function preseleccionarRestriccionesEnChips(texto) {
+            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean); // Divide el texto en condiciones individuales limpias
+            const cbs = Array.from(document.querySelectorAll("#chipsRestriccionesFisicas input[type='checkbox']")); // Obtiene todos los checkboxes de restricciones
+            cbs.forEach((cb) => { cb.checked = false; }); // Desmarca todos antes de aplicar la nueva selección
+            const extras = []; // Guarda condiciones que no coinciden con chips predefinidos
+            // Clasifica cada condición entre chip existente o texto adicional
+            partes.forEach((p) => {
+                const m = cbs.find((cb) => cb.value.toLowerCase() === p.toLowerCase()); // Busca coincidencia insensible a mayúsculas
+                if (m) m.checked = true; // Marca el chip si coincide
+                else extras.push(p); // Conserva en extras si es una condición personalizada
+            });
+            document.getElementById("entrenoOtraCondicion").value = extras.join(", "); // Carga las condiciones adicionales en el input libre
+        }
+
+        // Actualiza el panel resumen del usuario y autocompleta plan y restricciones al seleccionarlo
+        function actualizarUsuarioSeleccionado() {
+            const clave = document.getElementById("selectUsuarioEntreno").value; // Obtiene la clave única del usuario elegido
+            const u = usuariosRecetarCache.find((x) => x.clave === clave); // Busca el registro en la caché
+            const infoBox = document.getElementById("infoUsuarioEntreno"); // Obtiene el recuadro de resumen
+            if (!u) { // Si no hay usuario seleccionado
+                document.getElementById("entrenoIdSolicitud").value = ""; // Limpia el ID de solicitud oculto
+                document.getElementById("entrenoIdUsuario").value = ""; // Limpia el ID de usuario oculto
+                infoBox.innerHTML = "Elige un usuario para ver sus datos, programa solicitado y condiciones físicas."; // Restaura el texto guía
+                return; // Termina ejecución
+            }
+            document.getElementById("entrenoIdSolicitud").value = u.idSolicitud || ""; // Asigna el ID de solicitud si existe
+            document.getElementById("entrenoIdUsuario").value = u.idUsuario || ""; // Asigna el ID de usuario si existe
+            // Renderiza la tarjeta de resumen con datos del usuario, programa, notas y restricciones
+            infoBox.innerHTML = `
+                <div class="text-white fw-semibold">${esc(u.nombre)} <span class="text-secondary fw-normal">(${esc(u.correo)})</span></div>
+                <div>Programa: <span class="text-neon">${esc(u.programa)}</span> · Estado: ${esc(u.estadoSolicitud)}</div>
+                ${u.mensaje ? `<div class="text-light mt-1">Notas: ${esc(u.mensaje)}</div>` : ""}
+                ${u.restriccionesFisicas ? `<div class="text-warning mt-1"><i class="bi bi-bandaid me-1"></i>Condiciones físicas registradas: <strong>${esc(u.restriccionesFisicas)}</strong></div>` : ""}
+            `; // Fin del renderizado del resumen del usuario
+            // Auto-seleccionar plan acorde al programa del usuario
+            const matchPlan = PLANES_ENTRENAMIENTO.find((p) => p.programa === u.programa) || PLANES_ENTRENAMIENTO[0]; // Encuentra el primer plan compatible con el programa
+            planBaseSeleccionado = matchPlan; // Fija el plan sugerido como seleccionado
+            renderOpcionesPlanes(); // Refresca visualmente las tarjetas de planes base
+            preseleccionarRestriccionesEnChips(u.restriccionesFisicas || ""); // Marca automáticamente las restricciones registradas del usuario
+            aplicarPlanYAdaptaciones(); // Llena el formulario con el plan ya adaptado
+        }
+
+        // Escucha cambios en el selector de usuario del formulario de planes
+        document.getElementById("selectUsuarioEntreno")?.addEventListener("change", actualizarUsuarioSeleccionado);
+
+        // Verifica que exista una sesión activa con rol de entrenador antes de cargar el panel
+        async function verificarSesion() {
+            const res = await accountController.obtenerPerfil(); // Consulta el perfil autenticado actual
+            if (!res.ok || !res.perfil) { // Si no hay sesión válida
+                window.location.href = "../Home/Index.html?login=1"; // Redirige a la portada solicitando inicio de sesión
+                return false; // Indica fallo de verificación
+            }
+            const rol = String(res.perfil.rol || "").toLowerCase(); // Normaliza el nombre del rol a minúsculas
+            if (!rol.includes("entrenador")) { // Si el usuario autenticado no es entrenador
+                window.location.href = accountController.resolverRutaPorRol(res.perfil.rol); // Redirige al panel correspondiente a su rol
+                return false; // Impide continuar en esta vista
+            }
+            window.fitboomCoachProfile = res.perfil; // Cachea el perfil globalmente para el widget de datos personales
+            return true; // Autoriza la carga del panel
+        }
+
+        // Consulta y renderiza las notificaciones del entrenador, badges y alerta del dashboard
+        async function cargarNotificaciones() {
+            const res = await entrenadorController.obtenerNotificaciones(); // Solicita las notificaciones al backend
+            if (!res.ok) return; // Aborta si la respuesta falló
+            const noLeidas = res.noLeidas || 0; // Obtiene el contador de notificaciones sin leer
+            const badge = document.getElementById("badgeNotifCoach"); // Insignia roja sobre la campana
+            const alerta = document.getElementById("alertaNotifCoach"); // Banner de aviso en el panel principal
+            document.getElementById("coachMetricNoLeidas").textContent = noLeidas; // Actualiza la métrica KPI de no leídas
+
+            if (noLeidas > 0) { // Si existen notificaciones sin leer
+                badge.textContent = noLeidas; // Muestra el número en la campana
+                badge.classList.remove("d-none"); // Hace visible la insignia
+                alerta.classList.remove("d-none"); // Hace visible el banner del dashboard
+                alerta.classList.add("d-flex"); // Aplica diseño flex al banner
+                // Actualiza el mensaje de aviso con la cantidad exacta
+                document.getElementById("textoAlertaCoach").textContent =
+                    `Tienes ${noLeidas} notificación(es) nueva(s) de solicitudes de entrenamiento.`;
+            } else { // Si todas las notificaciones ya fueron leídas
+                badge.classList.add("d-none"); // Oculta el badge de la campana
+                alerta.classList.add("d-none"); // Oculta el banner del dashboard
+                alerta.classList.remove("d-flex"); // Retira la clase flex para mantener oculto el banner
+            }
+
+            const lista = document.getElementById("listaNotifCoach"); // Contenedor del listado desplegable
+            const items = res.notificaciones || []; // Lista de notificaciones retornadas
+            if (items.length === 0) { // Si no hay notificaciones registradas
+                lista.innerHTML = `<div class="p-3 text-center text-secondary small">Sin notificaciones todavía.</div>`; // Muestra estado vacío
+                return; // Finaliza renderizado
+            }
+            // Genera el HTML de cada notificación resaltando las que no han sido leídas
+            lista.innerHTML = items.map((n) => `
+                <div class="notif-item ${Number(n.leida) === 0 ? "unread" : ""}" data-id-notif="${n.idNotificacion}">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="text-white small">${esc(n.titulo)}</strong>
+                        ${Number(n.leida) === 0 ? `<span class="badge bg-neon text-dark" style="font-size:0.65rem;">NUEVA</span>` : ""}
+                    </div>
+                    <p class="text-secondary small mb-1 mt-1">${esc(n.mensaje)}</p>
+                    <small class="text-secondary" style="font-size:0.72rem;"><i class="bi bi-clock me-1"></i>${fmtFecha(n.fechaCreacion)}</small>
+                </div>
+            `).join(""); // Inserta todas las notificaciones en el desplegable
+        }
+
+        // Carga el listado de usuarios elegibles (con solicitud o registrados) en el selector del formulario
+        async function cargarUsuariosParaRecetar() {
+            const res = await entrenadorController.listarUsuariosParaRecetar(); // Obtiene usuarios disponibles desde el controlador
+            if (!res.ok) return; // Sale si hubo error
+            usuariosRecetarCache = res.usuarios || []; // Actualiza caché en memoria
+            const sel = document.getElementById("selectUsuarioEntreno"); // Referencia al elemento select
+            const prev = sel.value; // Preserva la selección previa antes de regenerar opciones
+            // Reconstruye las opciones del select indicando origen de solicitud o cliente registrado
+            sel.innerHTML = `<option value="">Selecciona un usuario...</option>` + usuariosRecetarCache.map((u) => {
+                const tag = u.origen === "solicitud" ? `[Solicitud: ${u.programa}]` : "[Cliente registrado]"; // Construye etiqueta descriptiva de origen
+                return `<option value="${esc(u.clave)}">${esc(u.nombre)} (${esc(u.correo)}) ${esc(tag)}</option>`; // Retorna la etiqueta option escapada
+            }).join("");
+            if (prev && usuariosRecetarCache.some((u) => u.clave === prev)) { // Restaura la selección previa si sigue disponible
+                sel.value = prev; // Asigna de nuevo el valor seleccionado
+            }
+        }
+
+        // Obtiene y muestra los planes de entrenamiento ya recetados en el dashboard y la vista de planes
+        async function cargarPlanesRecetados() {
+            const res = await entrenadorController.listarPlanesEntrenamiento(); // Consulta los planes recetados al servidor
+            if (!res.ok) return; // Sale si ocurrió un fallo
+            planesRecetadosCache = res.planes || []; // Almacena el listado en caché
+            document.getElementById("coachMetricPlanes").textContent = planesRecetadosCache.length; // Actualiza la métrica KPI de planes
+
+            const dashBox = document.getElementById("dashCoachPlanes"); // Contenedor de vista previa en el dashboard
+            const grid = document.getElementById("gridPlanesEntrenoRecetados"); // Cuadrícula completa en la sección de planes
+
+            if (planesRecetadosCache.length === 0) { // Si todavía no hay planes emitidos
+                dashBox.innerHTML = `<div class="text-secondary small">Aún no has recetado planes de entrenamiento.</div>`; // Estado vacío en dashboard
+                grid.innerHTML = `<div class="col-12 text-secondary small">Aún no se han recetado planes de entrenamiento.</div>`; // Estado vacío en cuadrícula
+                return; // Termina la función
+            }
+
+            // Renderiza los últimos 4 planes recetados en la tarjeta resumen del dashboard
+            dashBox.innerHTML = planesRecetadosCache.slice(0, 4).map((p) => `
+                <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold text-white small">${esc(p.planBase)}</div>
+                        <div class="small text-secondary">${esc(p.nombreCliente)} · ${p.diasSemana} días/sem · ${p.duracionSesionMin} min</div>
+                    </div>
+                    ${Number(p.planModificado) === 1
+                        ? `<span class="badge bg-warning text-dark" style="font-size:0.7rem;">Adaptado</span>`
+                        : `<span class="badge bg-neon text-dark" style="font-size:0.7rem;">Estándar</span>`}
+                </div>
+            `).join(""); // Fin del renderizado resumen en dashboard
+
+            // Renderiza las tarjetas detalladas de todos los planes recetados con botón de edición
+            grid.innerHTML = planesRecetadosCache.map((p) => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="receta-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge bg-neon text-dark">${esc(p.planBase)}</span>
+                                ${Number(p.planModificado) === 1 ? `<span class="badge bg-warning text-dark">Adaptado</span>` : ""}
+                            </div>
+                            <h6 class="fw-bold text-white mb-0">${esc(p.nombreCliente)}</h6>
+                            <div class="small text-secondary mb-2">${esc(p.correoCliente)}</div>
+                            <div class="small text-light mb-2"><strong>Objetivo:</strong> ${esc(p.objetivo)}</div>
+                            <div class="small text-secondary mb-2">
+                                <i class="bi bi-calendar3 text-neon me-1"></i>${p.diasSemana} días/sem · ${p.duracionSesionMin} min · ${p.duracionSemanas} semanas (${esc(p.nivel)})
+                            </div>
+                            ${p.restriccionesFisicas ? `<div class="small text-warning mb-2"><i class="bi bi-bandaid me-1"></i><strong>Restricciones:</strong> ${esc(p.restriccionesFisicas)}</div>` : ""}
+                            <div class="small text-secondary p-2 rounded bg-black border border-secondary border-opacity-50" style="white-space:pre-line; max-height:110px; overflow-y:auto;">${esc(p.rutinaDetalle)}</div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                            <small class="text-secondary">${fmtFecha(p.fechaActualizacion || p.fechaCreacion)}</small>
+                            <button type="button" class="btn btn-sm btn-outline-light btn-editar-plan-entreno" data-id="${p.idPlanEntrenoRecetado}">
+                                <i class="bi bi-pencil-square me-1"></i>Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join(""); // Fin del renderizado de tarjetas en la cuadrícula de planes
+        }
+
+        // Carga las métricas globales de solicitudes, la vista previa del dashboard y la tabla filtrada
+        async function cargarSolicitudes() {
+            const resTodas = await entrenadorController.obtenerSolicitudes(); // Obtiene todas las solicitudes sin filtros para calcular métricas
+            const todas = resTodas.ok ? (resTodas.solicitudes || []) : []; // Extrae el arreglo o usa lista vacía en fallo
+            const pendientes = todas.filter((s) => s.estado === "Pendiente").length; // Cuenta solicitudes en estado pendiente
+            document.getElementById("coachMetricPendientes").textContent = pendientes; // Muestra pendientes en el KPI
+            document.getElementById("coachMetricAceptadas").textContent = todas.filter((s) => s.estado === "Aceptada").length; // Muestra aceptadas en el KPI
+
+            const badgeSide = document.getElementById("sidebarBadgeCoach"); // Insignia de pendientes en el menú lateral
+            if (pendientes > 0) { // Si hay solicitudes pendientes por atender
+                badgeSide.textContent = pendientes; // Escribe la cantidad en el contador lateral
+                badgeSide.classList.remove("d-none"); // Hace visible la insignia
+            } else { // Si no quedan pendientes
+                badgeSide.classList.add("d-none"); // Oculta el contador lateral
+            }
+
+            // Dashboard preview
+            const dashSol = document.getElementById("dashCoachSolicitudes"); // Contenedor de solicitudes recientes en el dashboard
+            if (todas.length === 0) { // Si aún no hay solicitudes registradas
+                dashSol.innerHTML = `<div class="text-secondary small">Aún no hay solicitudes de entrenamiento.</div>`; // Muestra mensaje vacío
+            } else { // Si existen solicitudes, renderiza las 5 más recientes
+                dashSol.innerHTML = todas.slice(0, 5).map((s) => `
+                    <div class="p-2 px-3 rounded bg-black border border-secondary border-opacity-50 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold text-white small">${esc(s.nombre)} <span class="text-neon">· ${esc(s.programa)}</span></div>
+                            <div class="small text-secondary">${esc(s.correo)} · ${fmtFecha(s.fechaCreacion)}</div>
+                        </div>
+                        ${badgeEstado(s.estado)}
+                    </div>
+                `).join(""); // Fin de la vista previa de solicitudes recientes
+            }
+
+            // Consulta nuevamente aplicando los filtros activos de estado y programa para la tabla
+            const res = await entrenadorController.obtenerSolicitudes({
+                estado: estadoFiltro, // Filtro de estado seleccionado
+                programa: programaFiltro, // Filtro de programa seleccionado
+            });
+            const tbody = document.getElementById("tbodySolicitudesCoach"); // Cuerpo de la tabla de actividades
+            if (!res.ok) { // Si ocurrió un error en la consulta filtrada
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">${esc(res.message)}</td></tr>`; // Muestra el mensaje de error en la tabla
+                return; // Finaliza la carga
+            }
+
+            solicitudesCache = res.solicitudes || []; // Actualiza la caché de solicitudes visibles
+            if (solicitudesCache.length === 0) { // Si ninguna solicitud coincide con los filtros
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-secondary py-4">No hay solicitudes con los filtros actuales.</td></tr>`; // Muestra aviso de sin resultados
+                return; // Finaliza la carga
+            }
+
+            // Genera las filas HTML de la tabla con datos del usuario, estado y botones de acción según estado
+            tbody.innerHTML = solicitudesCache.map((s) => `
+                <tr>
+                    <td>
+                        <div class="fw-bold text-white">${esc(s.nombre)}</div>
+                        <div class="small text-secondary">${esc(s.correo)}</div>
+                        <div class="small text-secondary"><i class="bi bi-telephone me-1"></i>${esc(s.telefono)}</div>
+                    </td>
+                    <td><span class="badge bg-dark border border-secondary text-neon">${esc(s.programa)}</span></td>
+                    <td style="max-width: 240px;">
+                        <div class="small text-light">${s.mensaje ? esc(s.mensaje) : '<span class="text-secondary fst-italic">Sin notas</span>'}</div>
+                        ${s.usuarioRestriccionesFisicas ? `<div class="small text-warning mt-1"><i class="bi bi-bandaid me-1"></i>${esc(s.usuarioRestriccionesFisicas)}</div>` : ""}
+                    </td>
+                    <td>
+                        ${s.idPlanEntrenoRecetado
+                            ? `<span class="badge bg-neon text-dark">${esc(s.planEntrenoBase)}</span>`
+                            : `<span class="small text-secondary">Sin recetar</span>`}
+                    </td>
+                    <td>${badgeEstado(s.estado)}</td>
+                    <td class="small text-secondary text-nowrap">${fmtFecha(s.fechaCreacion)}</td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-info me-1 btn-ver-detalle" data-id="${s.idSolicitud}" title="Ver detalles">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        ${s.estado === "Pendiente" ? `
+                            <button type="button" class="btn btn-sm btn-neon me-1 btn-coach-aceptar" data-id="${s.idSolicitud}" title="Aceptar">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger me-1 btn-coach-rechazar" data-id="${s.idSolicitud}" title="Rechazar">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        ` : ""}
+                        ${s.estado !== "Rechazada" ? `
+                            <button type="button" class="btn btn-sm btn-outline-light btn-ir-recetar" data-id="${s.idSolicitud}">
+                                <i class="bi bi-lightning-charge me-1"></i>Recetar
+                            </button>
+                        ` : ""}
+                    </td>
+                </tr>
+            `).join(""); // Inserta todas las filas construidas en el tbody
+        }
+
+        // Navega al formulario de planes y preselecciona al usuario asociado a una solicitud concreta
+        function irARecetarSolicitud(idSolicitud) {
+            cambiarVista("planes"); // Activa la vista de planes de entrenamiento
+            const sel = document.getElementById("selectUsuarioEntreno"); // Obtiene el selector de usuarios
+            const clave = `sol_${idSolicitud}`; // Construye la clave usada para solicitudes en el select
+            if (Array.from(sel.options).some((o) => o.value === clave)) { // Verifica que exista dicha opción
+                sel.value = clave; // Selecciona la solicitud correspondiente
+                actualizarUsuarioSeleccionado(); // Carga el resumen, plan sugerido y restricciones médicas
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" }); // Desplaza suavemente al inicio de la página
+        }
+
+        // Ejecuta en paralelo la actualización completa de todas las secciones del panel
+        async function refrescarTodo() {
+            await Promise.all([
+                cargarNotificaciones(), // Recarga notificaciones y contadores
+                cargarSolicitudes(), // Recarga solicitudes y tabla de actividades
+                cargarUsuariosParaRecetar(), // Recarga selector de usuarios para planes
+                cargarPlanesRecetados(), // Recarga listado de planes recetados
+            ]);
+        }
+
+        // Eventos filtros Actividades
+        // Listener para los botones píldora de filtro por estado de solicitud
+        document.getElementById("filtrosEstadoCoach")?.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-estado]"); // Detecta el botón de estado pulsado
+            if (!btn) return; // Ignora clics fuera de los botones
+            document.querySelectorAll("#filtrosEstadoCoach .filter-pill").forEach((b) => b.classList.remove("active")); // Quita estado activo de todas las píldoras
+            btn.classList.add("active"); // Marca activa la píldora elegida
+            estadoFiltro = btn.getAttribute("data-estado"); // Actualiza la variable de filtro de estado
+            cargarSolicitudes(); // Recarga la tabla con el nuevo filtro
+        });
+        // Listener para el selector desplegable de filtro por programa
+        document.getElementById("filtroProgramaCoach")?.addEventListener("change", (e) => {
+            programaFiltro = e.target.value; // Actualiza la variable de filtro de programa
+            cargarSolicitudes(); // Recarga la tabla aplicando el filtro
+        });
+
+        // Notificaciones
+        // Marca todas las notificaciones del entrenador como leídas al pulsar el botón
+        document.getElementById("btnMarcarTodasCoach")?.addEventListener("click", async () => {
+            await entrenadorController.marcarNotificacionLeida({ todas: true }); // Solicita marcado masivo al backend
+            await cargarNotificaciones(); // Refresca la lista y los badges
+        });
+        // Marca una notificación individual como leída y abre la sección de actividades
+        document.getElementById("listaNotifCoach")?.addEventListener("click", async (e) => {
+            const item = e.target.closest(".notif-item"); // Identifica el elemento de notificación pulsado
+            if (!item) return; // Ignora otros clics
+            const idNotif = Number(item.getAttribute("data-id-notif")); // Extrae el ID numérico de la notificación
+            if (idNotif) { // Si el ID es válido
+                await entrenadorController.marcarNotificacionLeida({ idNotificacion: idNotif }); // Marca esa notificación como leída
+                await cargarNotificaciones(); // Actualiza los contadores visuales
+            }
+            cambiarVista("actividades"); // Redirige al entrenador a la vista de actividades
+        });
+
+        // Acciones tabla Actividades
+        // Delegación de eventos para ver detalle, aceptar, rechazar o recetar desde la tabla
+        document.getElementById("tbodySolicitudesCoach")?.addEventListener("click", async (e) => {
+            const btnDet = e.target.closest(".btn-ver-detalle"); // Detecta botón de ver detalles
+            if (btnDet) {
+                const id = Number(btnDet.getAttribute("data-id")); // Lee el ID de la solicitud
+                const s = solicitudesCache.find((x) => Number(x.idSolicitud) === id); // Busca la solicitud en caché
+                if (!s) return; // Sale si no se encontró
+                detalleSolicitudActual = s; // Guarda la solicitud abierta para el botón del modal
+                // Inserta el resumen detallado de la solicitud dentro del cuerpo del modal
+                document.getElementById("bodyDetalleCoach").innerHTML = `
+                    <div class="mb-2"><strong class="text-white fs-6">${esc(s.nombre)}</strong></div>
+                    <div class="text-secondary mb-3">${esc(s.correo)} · ${esc(s.telefono)}</div>
+                    <div class="p-3 rounded bg-black border border-secondary mb-3">
+                        <div class="mb-1"><span class="text-secondary">Programa solicitado:</span> <strong class="text-neon">${esc(s.programa)}</strong></div>
+                        <div class="mb-1"><span class="text-secondary">Estado:</span> ${badgeEstado(s.estado)}</div>
+                        <div class="mb-1"><span class="text-secondary">Fecha:</span> ${fmtFecha(s.fechaCreacion)}</div>
+                        <div class="mt-2"><span class="text-secondary d-block">Objetivos / Mensaje del usuario:</span> ${s.mensaje ? esc(s.mensaje) : "Sin notas adicionales."}</div>
+                        ${s.usuarioRestriccionesFisicas ? `<div class="mt-2 text-warning"><i class="bi bi-bandaid me-1"></i><strong>Restricciones físicas registradas:</strong> ${esc(s.usuarioRestriccionesFisicas)}</div>` : ""}
+                        ${s.notasGestion ? `<div class="mt-2 text-info"><strong>Notas de gestión:</strong> ${esc(s.notasGestion)}</div>` : ""}
+                    </div>
+                `; // Fin del HTML del detalle en modal
+                mostrarModalDetalle(); // Abre la ventana modal
+                return; // Finaliza el manejador
+            }
+            const btnAc = e.target.closest(".btn-coach-aceptar"); // Detecta botón de aceptar solicitud
+            if (btnAc) {
+                const res = await entrenadorController.aceptarSolicitud(Number(btnAc.getAttribute("data-id")), "Solicitud aceptada por el entrenador."); // Envía aceptación al backend
+                mostrarFeedback(res.ok, res.ok ? "Solicitud aceptada. Ahora puedes recetar el plan de entrenamiento." : res.message); // Muestra feedback visual
+                await refrescarTodo(); // Refresca tabla, métricas y listas
+                return; // Finaliza el manejador
+            }
+            const btnRe = e.target.closest(".btn-coach-rechazar"); // Detecta botón de rechazar solicitud
+            if (btnRe) {
+                const res = await entrenadorController.rechazarSolicitud(Number(btnRe.getAttribute("data-id")), "Solicitud rechazada por el entrenador."); // Envía rechazo al backend
+                mostrarFeedback(res.ok, res.message || "Solicitud actualizada."); // Muestra resultado al entrenador
+                await refrescarTodo(); // Actualiza los datos en pantalla
+                return; // Finaliza el manejador
+            }
+            const btnRec = e.target.closest(".btn-ir-recetar"); // Detecta botón para ir a recetar plan
+            if (btnRec) {
+                irARecetarSolicitud(Number(btnRec.getAttribute("data-id"))); // Navega a planes con la solicitud precargada
+            }
+        });
+
+        // Botón dentro del modal de detalles que lleva directo a recetar el plan de esa solicitud
+        document.getElementById("btnModalRecetarDesdeDetalle")?.addEventListener("click", () => {
+            cerrarModalDetalle(); // Cierra primero el modal
+            if (detalleSolicitudActual) { // Si existe una solicitud seleccionada
+                irARecetarSolicitud(detalleSolicitudActual.idSolicitud); // Abre el formulario con esa solicitud
+            }
+        });
+
+        // Editar plan ya recetado
+        // Carga los datos de un plan existente en el formulario para modificarlo
+        document.getElementById("gridPlanesEntrenoRecetados")?.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-editar-plan-entreno"); // Detecta botón de editar plan
+            if (!btn) return; // Ignora otros clics
+            const id = Number(btn.getAttribute("data-id")); // Lee el ID del plan recetado
+            const p = planesRecetadosCache.find((x) => Number(x.idPlanEntrenoRecetado) === id); // Busca el plan en caché
+            if (!p) return; // Sale si no existe
+
+            document.getElementById("entrenoIdPlan").value = p.idPlanEntrenoRecetado; // Carga ID del plan en modo edición
+            document.getElementById("entrenoIdSolicitud").value = p.idSolicitud || ""; // Carga ID de solicitud asociada
+            document.getElementById("entrenoIdUsuario").value = p.idUsuarioCliente || ""; // Carga ID del cliente
+
+            const sel = document.getElementById("selectUsuarioEntreno"); // Referencia al selector de usuario
+            const optMatch = Array.from(sel.options).find((o) => o.textContent.includes(p.correoCliente)); // Busca la opción correspondiente al correo del cliente
+            if (optMatch) sel.value = optMatch.value; // Selecciona al usuario en el desplegable
+
+            document.getElementById("entrenoPlanNombre").value = p.planBase; // Rellena nombre del plan
+            document.getElementById("entrenoPrograma").value = p.programa; // Rellena programa
+            document.getElementById("entrenoNivel").value = p.nivel; // Rellena nivel
+            document.getElementById("entrenoObjetivo").value = p.objetivo; // Rellena objetivo
+            document.getElementById("entrenoSemanas").value = p.duracionSemanas; // Rellena duración en semanas
+            document.getElementById("entrenoDias").value = p.diasSemana; // Rellena frecuencia semanal
+            document.getElementById("entrenoMinutos").value = p.duracionSesionMin; // Rellena minutos por sesión
+            document.getElementById("entrenoRutinaDetalle").value = p.rutinaDetalle; // Rellena detalle de ejercicios
+            document.getElementById("entrenoAdaptaciones").value = p.adaptacionesMedicas || ""; // Rellena adaptaciones médicas
+            document.getElementById("entrenoRecomendaciones").value = p.recomendaciones || ""; // Rellena recomendaciones generales
+            preseleccionarRestriccionesEnChips(p.restriccionesFisicas || ""); // Marca los chips de restricciones del plan
+            document.getElementById("badgePlanEntrenoModificado").classList.toggle("d-none", Number(p.planModificado) !== 1); // Muestra u oculta insignia de plan adaptado
+            window.scrollTo({ top: 0, behavior: "smooth" }); // Sube la pantalla al inicio del formulario
+        });
+
+        // Guardar / Recetar Plan de Entrenamiento
+        // Maneja el envío del formulario para crear o actualizar un plan recetado
+        document.getElementById("formRecetarEntreno")?.addEventListener("submit", async (e) => {
+            e.preventDefault(); // Evita la recarga nativa de la página
+            const clave = document.getElementById("selectUsuarioEntreno").value; // Obtiene la clave del usuario seleccionado
+            const u = usuariosRecetarCache.find((x) => x.clave === clave); // Busca los datos completos del usuario
+            if (!u) { // Valida que haya un usuario válido elegido
+                mostrarFeedback(false, "Debes seleccionar un usuario para recetar el plan."); // Muestra error de validación
+                return; // Detiene el envío
+            }
+
+            const restricciones = obtenerRestriccionesSeleccionadas(); // Recopila restricciones marcadas o escritas
+            // Construye el objeto JSON que se enviará al controlador
+            const payload = {
+                idPlanEntrenoRecetado: document.getElementById("entrenoIdPlan").value || undefined, // ID si es edición o undefined si es nuevo
+                idSolicitud: u.idSolicitud || undefined, // Solicitud vinculada si aplica
+                idUsuarioCliente: u.idUsuario || undefined, // ID del usuario cliente si aplica
+                correoCliente: u.correo, // Correo electrónico del cliente
+                nombreCliente: u.nombre, // Nombre completo del cliente
+                planBase: document.getElementById("entrenoPlanNombre").value.trim(), // Nombre del plan de entrenamiento
+                programa: document.getElementById("entrenoPrograma").value, // Programa seleccionado
+                nivel: document.getElementById("entrenoNivel").value, // Nivel de dificultad o terapéutico
+                objetivo: document.getElementById("entrenoObjetivo").value.trim(), // Objetivo principal
+                restriccionesFisicas: restricciones, // Arreglo de restricciones físicas o médicas
+                planModificado: restricciones.length > 0 ? 1 : 0, // Bandera que indica si fue adaptado médicamente
+                duracionSemanas: Number(document.getElementById("entrenoSemanas").value) || 4, // Semanas del plan con valor por defecto 4
+                diasSemana: Number(document.getElementById("entrenoDias").value) || 4, // Días por semana con valor por defecto 4
+                duracionSesionMin: Number(document.getElementById("entrenoMinutos").value) || 60, // Minutos por sesión con valor por defecto 60
+                rutinaDetalle: document.getElementById("entrenoRutinaDetalle").value.trim(), // Detalle completo de ejercicios
+                adaptacionesMedicas: document.getElementById("entrenoAdaptaciones").value.trim(), // Notas de adaptación médica
+                recomendaciones: document.getElementById("entrenoRecomendaciones").value.trim(), // Recomendaciones generales
+            };
+
+            const btn = document.getElementById("btnGuardarEntreno"); // Referencia al botón de guardar
+            btn.disabled = true; // Deshabilita el botón mientras se procesa la petición
+            const res = await entrenadorController.recetarPlanEntrenamiento(payload); // Envía el plan al backend
+            btn.disabled = false; // Rehabilita el botón al recibir respuesta
+
+            if (!res.ok) { // Si el servidor reportó un error
+                mostrarFeedback(false, res.message || "Error al recetar el plan."); // Muestra alerta de fallo
+                return; // Conserva los datos en el formulario
+            }
+
+            document.getElementById("entrenoIdPlan").value = ""; // Limpia el ID oculto para volver a modo creación
+            mostrarFeedback(true, res.message || "Plan de entrenamiento recetado correctamente."); // Confirma éxito al entrenador
+            await refrescarTodo(); // Recarga planes, solicitudes y métricas
+        });
+
+        // Reinicia completamente el formulario de planes y deselecciona el plan base
+        document.getElementById("btnLimpiarEntreno")?.addEventListener("click", () => {
+            document.getElementById("formRecetarEntreno").reset(); // Restablece los valores iniciales de los controles HTML
+            document.getElementById("entrenoIdPlan").value = ""; // Limpia el identificador de edición
+            document.getElementById("badgePlanEntrenoModificado").classList.add("d-none"); // Oculta la insignia de plan adaptado
+            planBaseSeleccionado = null; // Quita la selección del plan base
+            renderOpcionesPlanes(); // Re-renderiza las tarjetas sin selección activa
+            actualizarUsuarioSeleccionado(); // Limpia el cuadro resumen del usuario
+        });
+
+        // Asocia el botón superior Actualizar a la recarga completa de datos
+        document.getElementById("btnRefrescarCoach")?.addEventListener("click", refrescarTodo);
+        // Dibuja inicialmente las tarjetas de planes base disponibles
+        renderOpcionesPlanes();
+        // Valida la sesión del entrenador y, si es válida, carga todos los datos con refresco cada 15 segundos
+        verificarSesion().then(async (ok) => {
+            if (!ok) return; // Detiene inicialización si no pasó la validación de sesión
+            await refrescarTodo(); // Carga inicial de notificaciones, solicitudes, usuarios y planes
+            setInterval(refrescarTodo, 15000); // Programa actualización automática periódica cada 15 segundos
+        });
+    </script>
+<!-- Fin del cuerpo del documento -->
+</body>
+<!-- Fin del documento HTML -->
+</html>

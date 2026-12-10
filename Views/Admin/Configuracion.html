@@ -1,0 +1,126 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento en idioma español -->
+<head> <!-- Inicio de la cabecera con metadatos y hojas de estilo -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración adaptable a distintos tamaños de pantalla -->
+    <title>Configuración del Sistema</title> <!-- Título de la pestaña del navegador -->
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga de estilos CSS de Bootstrap 5 -->
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> <!-- Carga de iconos Bootstrap Icons -->
+    <style> /* Inicio del bloque de estilos CSS personalizados */
+        .text-neon, .bg-neon { /* Selector de clases para color de texto verde neón */
+            color: #ADFF2F !important; /* Aplica color verde neón al texto con prioridad */
+        } /* Cierre de regla de color de texto neón */
+        .bg-neon { /* Selector para fondo verde neón */
+            background-color: #ADFF2F !important; /* Aplica color de fondo verde neón con prioridad */
+        } /* Cierre de regla de fondo neón */
+    </style> <!-- Cierre del bloque de estilos CSS -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body class="bg-black text-white"> <!-- Cuerpo de la página con fondo negro y texto blanco -->
+
+    <div class="container py-4"> <!-- Contenedor principal con espaciado vertical -->
+        <!-- Encabezado Principal -->
+        <div class="d-flex justify-content-between align-items-center mb-4"> <!-- Barra superior flexible con título a la izquierda y botón a la derecha -->
+            <div> <!-- Contenedor de título y descripción -->
+                <h3 class="fw-bold text-white mb-0"><i class="bi bi-gear text-neon me-2"></i>Configuración de FITBOOM</h3> <!-- Encabezado con icono de engranaje en color neón -->
+                <p class="text-muted small mb-0">Parámetros generales del sistema y preferencias de la plataforma.</p> <!-- Descripción breve de la vista de configuración -->
+            </div> <!-- Cierre del contenedor de título -->
+            <div> <!-- Contenedor del botón de guardado -->
+                <button type="button" class="btn btn-sm bg-neon text-dark fw-bold" onclick="alert('Configuración guardada correctamente.');"> <!-- Botón neón que muestra confirmación al guardar cambios -->
+                    <i class="bi bi-save me-1"></i> Guardar Cambios <!-- Icono de guardar y etiqueta del botón -->
+                </button> <!-- Cierre del botón de guardar -->
+            </div> <!-- Cierre del contenedor del botón -->
+        </div> <!-- Cierre del encabezado principal -->
+
+        <div class="row g-4"> <!-- Cuadrícula de Bootstrap con separación de 4 unidades entre tarjetas -->
+            <!-- Ajustes Generales -->
+            <div class="col-md-6"> <!-- Columna izquierda de 6 columnas en pantallas medianas o mayores -->
+                <div class="card bg-dark border-secondary shadow-sm h-100"> <!-- Tarjeta oscura de altura completa con borde gris -->
+                    <div class="card-header bg-transparent border-secondary text-white fw-bold"> <!-- Cabecera de la tarjeta de ajustes generales -->
+                        <i class="bi bi-sliders me-2 text-neon"></i> Ajustes Generales <!-- Icono de controles deslizantes y título -->
+                    </div> <!-- Cierre de la cabecera de tarjeta -->
+                    <div class="card-body"> <!-- Cuerpo de la tarjeta con interruptores -->
+                        <div class="form-check form-switch mb-3"> <!-- Interruptor para activar o desactivar modo mantenimiento -->
+                            <input class="form-check-input" type="checkbox" id="mantenimientoSwitch"> <!-- Checkbox tipo switch para modo mantenimiento -->
+                            <label class="form-check-label text-white" for="mantenimientoSwitch">Modo Mantenimiento</label> <!-- Etiqueta asociada al interruptor de mantenimiento -->
+                            <div class="form-text text-muted small">Desactiva temporalmente el acceso público a la plataforma.</div> <!-- Texto de ayuda explicando la opción -->
+                        </div> <!-- Cierre del interruptor de mantenimiento -->
+                        <div class="form-check form-switch mb-3"> <!-- Interruptor para habilitar nuevos registros -->
+                            <input class="form-check-input" type="checkbox" id="registroSwitch" checked> <!-- Checkbox tipo switch marcado por defecto para registros -->
+                            <label class="form-check-label text-white" for="registroSwitch">Permitir Nuevos Registros</label> <!-- Etiqueta asociada al interruptor de registros -->
+                            <div class="form-text text-muted small">Habilita o desgrana la inscripción de nuevos usuarios y clientes.</div> <!-- Texto informativo sobre registros -->
+                        </div> <!-- Cierre del interruptor de nuevos registros -->
+                        <div class="form-check form-switch mb-3"> <!-- Interruptor para alertas automáticas por correo -->
+                            <input class="form-check-input" type="checkbox" id="notifEmailSwitch" checked> <!-- Checkbox tipo switch marcado por defecto para correos -->
+                            <label class="form-check-label text-white" for="notifEmailSwitch">Alertas de Correo Automáticas</label> <!-- Etiqueta asociada al interruptor de alertas -->
+                            <div class="form-text text-muted small">Envía recordatorios de rutinas y membresías a los correos registrados.</div> <!-- Texto informativo sobre correos automáticos -->
+                        </div> <!-- Cierre del interruptor de notificaciones -->
+                    </div> <!-- Cierre del cuerpo de la tarjeta -->
+                </div> <!-- Cierre de la tarjeta de ajustes generales -->
+            </div> <!-- Cierre de la columna izquierda -->
+
+            <!-- Gestión de Datos y Respaldo -->
+            <div class="col-md-6"> <!-- Columna derecha de 6 columnas en pantallas medianas o mayores -->
+                <div class="card bg-dark border-secondary shadow-sm h-100"> <!-- Tarjeta oscura de altura completa para base de datos -->
+                    <div class="card-header bg-transparent border-secondary text-white fw-bold"> <!-- Cabecera de la tarjeta de base de datos -->
+                        <i class="bi bi-database-fill-gear me-2 text-neon"></i> Base de Datos y Mantenimiento <!-- Icono de base de datos y título -->
+                    </div> <!-- Cierre de la cabecera de tarjeta -->
+                    <div class="card-body d-flex flex-column justify-content-between"> <!-- Cuerpo flexible en columna separando controles y botones -->
+                        <div> <!-- Contenedor superior con descripción y selector de frecuencia -->
+                            <p class="text-muted small mb-3">Administra copias de seguridad locales y depura registros antiguos del sistema.</p> <!-- Descripción de las acciones de mantenimiento -->
+                            <div class="mb-3"> <!-- Grupo de formulario para elegir frecuencia de respaldo -->
+                                <label class="form-label text-white small fw-bold">Frecuencia de Respaldo Automático</label> <!-- Etiqueta del selector de frecuencia -->
+                                <select class="form-select bg-secondary text-white border-0 form-select-sm"> <!-- Lista desplegable con las frecuencias disponibles -->
+                                    <option selected>Diario</option> <!-- Opción seleccionada por defecto: respaldo diario -->
+                                    <option>Semanal</option> <!-- Opción de respaldo semanal -->
+                                    <option>Mensual</option> <!-- Opción de respaldo mensual -->
+                                </select> <!-- Cierre del selector de frecuencia -->
+                            </div> <!-- Cierre del grupo de frecuencia -->
+                        </div> <!-- Cierre del contenedor superior -->
+                        <div class="d-flex gap-2 mt-3"> <!-- Contenedor flexible para los botones de respaldo y caché -->
+                            <button type="button" class="btn btn-outline-light btn-sm flex-grow-1" onclick="alert('Generando respaldo de la base de datos...');"> <!-- Botón que simula la generación de un respaldo SQL -->
+                                <i class="bi bi-download me-1"></i> Respaldar SQL <!-- Icono de descarga y texto del botón -->
+                            </button> <!-- Cierre del botón de respaldo -->
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="alert('Caché del sistema limpiada con éxito.');"> <!-- Botón que simula la limpieza de caché -->
+                                <i class="bi bi-trash me-1"></i> Limpiar Caché <!-- Icono de papelera y texto del botón -->
+                            </button> <!-- Cierre del botón de limpiar caché -->
+                        </div> <!-- Cierre del contenedor de botones -->
+                    </div> <!-- Cierre del cuerpo de la tarjeta -->
+                </div> <!-- Cierre de la tarjeta de base de datos -->
+            </div> <!-- Cierre de la columna derecha -->
+
+            <!-- Personalización de Apariencia -->
+            <div class="col-md-12"> <!-- Columna de ancho completo para identidad y apariencia -->
+                <div class="card bg-dark border-secondary shadow-sm"> <!-- Tarjeta oscura para personalización visual -->
+                    <div class="card-header bg-transparent border-secondary text-white fw-bold"> <!-- Cabecera de la tarjeta de apariencia -->
+                        <i class="bi bi-palette me-2 text-neon"></i> Identidad y Apariencia Visual <!-- Icono de paleta y título -->
+                    </div> <!-- Cierre de la cabecera -->
+                    <div class="card-body"> <!-- Cuerpo con los campos de identidad -->
+                        <div class="row g-3"> <!-- Fila de 3 columnas para los parámetros visuales -->
+                            <div class="col-md-4"> <!-- Primera columna: nombre del sistema -->
+                                <label class="form-label text-white small">Nombre del Sistema</label> <!-- Etiqueta del campo de nombre -->
+                                <input type="text" class="form-control bg-secondary text-white border-0 form-control-sm" value="FITBOOM Admin Dashboard" /> <!-- Campo de texto con el nombre actual del sistema -->
+                            </div> <!-- Cierre de la primera columna -->
+                            <div class="col-md-4"> <!-- Segunda columna: color de énfasis -->
+                                <label class="form-label text-white small">Color de Énfasis (Neón)</label> <!-- Etiqueta del selector de color -->
+                                <div class="input-group input-group-sm"> <!-- Grupo de entrada que combina selector visual y código hexadecimal -->
+                                    <input type="color" class="form-control form-control-color bg-secondary border-0" value="#ADFF2F" title="Elige tu color" /> <!-- Selector nativo de color inicializado en verde neón -->
+                                    <input type="text" class="form-control bg-secondary text-white border-0" value="#ADFF2F" /> <!-- Campo de texto con el valor hexadecimal del color -->
+                                </div> <!-- Cierre del grupo de entrada de color -->
+                            </div> <!-- Cierre de la segunda columna -->
+                            <div class="col-md-4"> <!-- Tercera columna: correo de soporte -->
+                                <label class="form-label text-white small">Correo de Contacto / Soporte</label> <!-- Etiqueta del campo de correo de soporte -->
+                                <input type="email" class="form-control bg-secondary text-white border-0 form-control-sm" value="soporte@fitboom.com" /> <!-- Campo de correo con la dirección de soporte -->
+                            </div> <!-- Cierre de la tercera columna -->
+                        </div> <!-- Cierre de la fila de campos visuales -->
+                    </div> <!-- Cierre del cuerpo de la tarjeta -->
+                </div> <!-- Cierre de la tarjeta de apariencia -->
+            </div> <!-- Cierre de la columna de ancho completo -->
+        </div> <!-- Cierre de la cuadrícula principal -->
+    </div> <!-- Cierre del contenedor principal -->
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Script compilado de Bootstrap 5 -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del elemento raíz HTML -->
