@@ -228,7 +228,7 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
             SELECT p.idPago, p.fechaPago, p.Valor, p.MetodoPago, p.Concepto,
                    m.Nombre AS membresia
             FROM pagos p
-            LEFT JOIN inscripciones i ON i.idIncripcion = p.idInscripcion
+            LEFT JOIN inscripciones i ON i.idInscripcion = p.idInscripcion
             LEFT JOIN membresias m ON m.idMembresia = i.idMembresia
             WHERE p.idCliente = :idCliente
             ORDER BY p.idPago DESC

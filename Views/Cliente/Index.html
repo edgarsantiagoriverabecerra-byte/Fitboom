@@ -805,6 +805,7 @@
     <script type="module">
         import { inicializarNavegacionCliente } from "./cliente-sidebar.js";
         import { accountController } from "../../Controllers/AccountController.js?v=4";
+        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1";
         import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1";
 
         const saludoEl = document.getElementById("clienteSaludo");
@@ -1222,6 +1223,8 @@
                 mostrarFeedbackComida(`Plan activo cambiado a: ${plan} (${estado.calMeta} kcal).`); // Notifica el cambio de plan activo
             }); // Cierre de listener clic en tarjeta de plan
         }); // Cierre de recorrido de tarjetas de planes
+
+        cargarCheckout();
     </script> <!-- Cierre del script módulo -->
 </body> <!-- Cierre del cuerpo del documento -->
 </html> <!-- Cierre del documento HTML -->
