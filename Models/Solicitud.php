@@ -2,9 +2,10 @@
 
 require_once __DIR__ . '/../Config/Conexion.php'; // Importa la clase de conexión PDO a la base de datos una sola vez
 
-class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes, notificaciones y planes
-{ // Abre el cuerpo de la clase Solicitud
-    private PDO $conexion; // Propiedad privada que almacena la instancia activa de conexión PDO
+class Solicitud
+{
+    private PDO $conexion;
+    private ?string $columnaEstadoUsuario = null;
 
     public function __construct() // Constructor que inicializa la conexión y verifica la estructura de tablas
     { // Abre el cuerpo del constructor
@@ -32,9 +33,42 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         } // Cierra el bloque catch
     } // Cierra asegurarColumna
 
-    public function asegurarTablas(): void // Crea las tablas principales del módulo si aún no existen y aplica migraciones suaves
-    { // Abre el cuerpo de asegurarTablas
-        // Ejecuta DDL para crear la tabla solicitudes_contacto con índices por categoría/estado y correo
+    private function asegurarColumnaEstadoUsuario(): void
+    {
+        $columnas = $this->conexion->query("DESCRIBE `usuarios`")->fetchAll(PDO::FETCH_COLUMN);
+        $mapaColumnas = [];
+        foreach ($columnas as $columna) {
+            $mapaColumnas[mb_strtolower($columna, 'UTF-8')] = $columna;
+        }
+
+        $this->columnaEstadoUsuario = $mapaColumnas['estado'] ?? $mapaColumnas['activo'] ?? null;
+        if ($this->columnaEstadoUsuario === null) {
+            $this->asegurarColumna('usuarios', 'Estado', "ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo'");
+            $columnas = $this->conexion->query("DESCRIBE `usuarios`")->fetchAll(PDO::FETCH_COLUMN);
+            foreach ($columnas as $columna) {
+                if (mb_strtolower($columna, 'UTF-8') === 'estado') {
+                    $this->columnaEstadoUsuario = $columna;
+                    break;
+                }
+            }
+        }
+
+        if ($this->columnaEstadoUsuario === null) {
+            throw new RuntimeException('No se encontró la columna Estado de los usuarios.');
+        }
+    }
+
+    private function condicionUsuarioActivo(string $alias = ''): string
+    {
+        if ($this->columnaEstadoUsuario === null) {
+            $this->asegurarColumnaEstadoUsuario();
+        }
+        $prefijo = $alias !== '' ? "`{$alias}`." : '';
+        return "LOWER(CAST({$prefijo}`{$this->columnaEstadoUsuario}` AS CHAR)) IN ('1', 'true', 'activo', 'active')";
+    }
+
+    public function asegurarTablas(): void
+    {
         $this->conexion->exec("
             CREATE TABLE IF NOT EXISTS solicitudes_contacto (
                 idSolicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -144,16 +178,23 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         "); // Fin de la creación de la tabla planes_entrenamiento_recetados
 
         // Migraciones suaves sobre tablas ya existentes
-        $this->asegurarColumna('planes_nutricionales_recetados', 'planBase', 'VARCHAR(120) NULL AFTER nombreNutricionista'); // Asegura la columna planBase en planes nutricionales existentes
-        $this->asegurarColumna('planes_nutricionales_recetados', 'restriccionesAlimenticias', 'TEXT NULL AFTER objetivo'); // Asegura la columna de restricciones alimenticias en planes nutricionales
-        $this->asegurarColumna('planes_nutricionales_recetados', 'planModificado', 'TINYINT(1) NOT NULL DEFAULT 0 AFTER restriccionesAlimenticias'); // Asegura el indicador de plan adaptado en planes nutricionales
-        try { // Inicia bloque seguro para permitir valores nulos en idSolicitud
-            $this->conexion->exec("ALTER TABLE planes_nutricionales_recetados MODIFY COLUMN idSolicitud INT UNSIGNED NULL"); // Permite recetar planes nutricionales sin solicitud previa asociada
-        } catch (Throwable $ignored) { // Ignora el error si la columna ya admite valores nulos o no puede modificarse
-        } // Cierra el bloque catch
-        $this->asegurarColumna('usuarios', 'restriccionesAlimenticias', 'TEXT NULL'); // Asegura la columna de restricciones alimenticias en la tabla usuarios
-        $this->asegurarColumna('usuarios', 'restriccionesFisicas', 'TEXT NULL'); // Asegura la columna de restricciones físicas en la tabla usuarios
-    } // Cierra asegurarTablas
+        $this->asegurarColumna('planes_nutricionales_recetados', 'planBase', 'VARCHAR(120) NULL AFTER nombreNutricionista');
+        $this->asegurarColumna('planes_nutricionales_recetados', 'restriccionesAlimenticias', 'TEXT NULL AFTER objetivo');
+        $this->asegurarColumna('planes_nutricionales_recetados', 'planModificado', 'TINYINT(1) NOT NULL DEFAULT 0 AFTER restriccionesAlimenticias');
+        try {
+            $this->conexion->exec("ALTER TABLE planes_nutricionales_recetados MODIFY COLUMN idSolicitud INT UNSIGNED NULL");
+        } catch (Throwable $ignored) {
+        }
+        $this->asegurarColumna('usuarios', 'restriccionesAlimenticias', 'TEXT NULL');
+        $this->asegurarColumna('usuarios', 'restriccionesFisicas', 'TEXT NULL');
+        $this->asegurarColumnaEstadoUsuario();
+        $this->asegurarColumna('usuarios', 'Documento', 'VARCHAR(30) NULL');
+        $this->asegurarColumna('usuarios', 'Telefono', 'VARCHAR(30) NULL');
+        $this->asegurarColumna('usuarios', 'fechaNacimiento', 'DATE NULL');
+        $this->asegurarColumna('usuarios', 'Genero', 'VARCHAR(30) NULL');
+        $this->asegurarColumna('usuarios', 'Ciudad', 'VARCHAR(80) NULL');
+        $this->asegurarColumna('usuarios', 'Direccion', 'VARCHAR(150) NULL');
+    }
 
     public static function determinarCategoria(string $programa): string // Determina la categoría del programa solicitado (Nutricion o Entrenamiento)
     { // Abre el cuerpo de determinarCategoria
@@ -327,7 +368,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
             $params[':programa'] = $programa; // Enlaza el nombre del programa a filtrar
         } // Cierra filtro por programa
 
-        // Construye la consulta principal uniendo solicitudes con usuario, plan nutricional y plan de entrenamiento
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $sql = "
             SELECT
                 s.*,
@@ -368,6 +409,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 pe.nombreEntrenador
             FROM solicitudes_contacto s
             LEFT JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+                AND {$estadoActivoUsuario}
             LEFT JOIN planes_nutricionales_recetados p ON p.idSolicitud = s.idSolicitud
             LEFT JOIN planes_entrenamiento_recetados pe ON pe.idSolicitud = s.idSolicitud
         "; // Fin de la consulta base de listado de solicitudes
@@ -1133,9 +1175,37 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         return (bool)$stmt->fetchColumn(); // Devuelve true si existe al menos una inscripción vigente elegible
     } // Cierra clienteTieneAccesoPlanesPersonalizados
 
-    public function obtenerPlanCliente(?int $idUsuario, ?string $correo): ?array // Obtiene el plan nutricional recetado más reciente del cliente por ID o correo
-    { // Abre el cuerpo de obtenerPlanCliente
-        // Prepara la consulta del último plan nutricional asignado al cliente
+    public function clienteDebeRenovarMembresia(?int $idUsuario): bool
+    {
+        if (!$idUsuario) {
+            return false;
+        }
+
+        $stmt = $this->conexion->prepare("
+            SELECT 1
+            FROM clientes c
+            WHERE c.idUsuario = :idUsuario
+              AND EXISTS (
+                  SELECT 1
+                  FROM inscripciones vencidas
+                  WHERE vencidas.idCliente = c.idCliente
+                    AND vencidas.fechaFin < CURRENT_DATE
+              )
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM inscripciones activas
+                  WHERE activas.idCliente = c.idCliente
+                    AND activas.Estado = 'Activo'
+                    AND activas.fechaFin >= CURRENT_DATE
+              )
+            LIMIT 1
+        ");
+        $stmt->execute([':idUsuario' => $idUsuario]);
+        return (bool)$stmt->fetchColumn();
+    }
+
+    public function obtenerPlanCliente(?int $idUsuario, ?string $correo): ?array
+    {
         $stmt = $this->conexion->prepare("
             SELECT * FROM planes_nutricionales_recetados
             WHERE (:idUsuario IS NOT NULL AND idUsuarioCliente = :idUsuario2)
@@ -1239,7 +1309,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         } // Cierra el recorrido de solicitudes
 
         // 2. Clientes registrados (por si el profesional desea recetar directamente a un cliente registrado)
-        // Consulta todos los usuarios con rol Cliente junto con su teléfono y restricciones
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $stmtCli = $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1250,7 +1320,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.restriccionesFisicas
             FROM usuarios u
             LEFT JOIN clientes c ON c.idUsuario = u.idUsuario
-            WHERE u.Rol = 'Cliente'
+            WHERE u.Rol = 'Cliente' AND {$estadoActivoUsuario}
             ORDER BY u.Nombre ASC
         "); // Fin de consulta de clientes registrados
         foreach ($stmtCli->fetchAll() as $c) { // Recorre cada cliente registrado en el sistema
@@ -1277,20 +1347,20 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         return $lista; // Retorna el listado combinado de solicitantes y clientes
     } // Cierra listarUsuariosParaRecetar
 
-    public function listarEntrenadores(): array // Obtiene la lista de usuarios con rol Entrenador ordenados alfabéticamente
-    { // Abre el cuerpo de listarEntrenadores
-        // Ejecuta consulta SELECT de entrenadores activos para asignación en panel administrativo
+    public function listarEntrenadores(): array
+    {
+        $estadoActivoUsuario = $this->condicionUsuarioActivo();
         return $this->conexion->query("
             SELECT idUsuario, Nombre, Apellido, Correo, Rol
             FROM usuarios
-            WHERE Rol = 'Entrenador'
+            WHERE Rol = 'Entrenador' AND {$estadoActivoUsuario}
             ORDER BY Nombre ASC
         ")->fetchAll(); // Devuelve todos los entrenadores encontrados
     } // Cierra listarEntrenadores
 
-    public function listarUsuariosAdmin(): array // Lista todos los usuarios con sus datos de cliente y restricciones para administración
-    { // Abre el cuerpo de listarUsuariosAdmin
-        // Consulta usuarios unidos opcionalmente a clientes, ordenando primero por jerarquía de rol y luego por ID descendente
+    public function listarUsuariosAdmin(): array
+    {
+        $columnaEstadoUsuario = $this->columnaEstadoUsuario ?? 'Estado';
         return $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1298,22 +1368,24 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.Apellido,
                 u.Correo,
                 u.Rol,
+                u.`{$columnaEstadoUsuario}` AS Activo,
                 u.restriccionesAlimenticias,
                 u.restriccionesFisicas,
-                c.Documento,
-                c.Telefono,
-                c.fechaNacimiento,
-                c.Genero,
-                c.Direccion
+                COALESCE(c.Documento, u.Documento) AS Documento,
+                COALESCE(c.Telefono, u.Telefono) AS Telefono,
+                COALESCE(c.fechaNacimiento, u.fechaNacimiento) AS fechaNacimiento,
+                COALESCE(c.Genero, u.Genero) AS Genero,
+                u.Ciudad,
+                COALESCE(c.Direccion, u.Direccion) AS Direccion
             FROM usuarios u
-            LEFT JOIN clientes c ON c.idUsuario = u.idUsuario
+            LEFT JOIN clientes c ON c.idUsuario = u.idUsuario AND u.Rol = 'Cliente'
             ORDER BY FIELD(u.Rol, 'Administrador', 'Entrenador', 'Nutricionista', 'Cliente'), u.idUsuario DESC
         ")->fetchAll(); // Retorna el arreglo completo de usuarios para el panel Admin
     } // Cierra listarUsuariosAdmin
 
-    public function obtenerControlProfesionales(): array // Genera el reporte de control de Entrenadores y Nutricionistas con sus solicitudes y planes recetados
-    { // Abre el cuerpo de obtenerControlProfesionales
-        // Consulta la lista de profesionales (Entrenadores y Nutricionistas) ordenada por rol y nombre
+    public function obtenerControlProfesionales(): array
+    {
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $profs = $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1322,7 +1394,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.Correo,
                 u.Rol
             FROM usuarios u
-            WHERE u.Rol IN ('Entrenador', 'Nutricionista')
+            WHERE u.Rol IN ('Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}
             ORDER BY FIELD(u.Rol, 'Entrenador', 'Nutricionista'), u.Nombre ASC
         ")->fetchAll(); // Obtiene todos los registros de profesionales
 
@@ -1394,22 +1466,23 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         return $resultado; // Retorna el reporte completo de control profesional
     } // Cierra obtenerControlProfesionales
 
-    public function obtenerResumenAdmin(): array // Calcula indicadores globales y obtiene el listado de staff para el tablero administrativo
-    { // Abre el cuerpo de obtenerResumenAdmin
-        $totalUsuarios = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios")->fetchColumn(); // Cuenta el total de usuarios registrados
-        $totalClientes = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol = 'Cliente'")->fetchColumn(); // Cuenta los usuarios con rol Cliente
-        $totalProfesionales = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol IN ('Entrenador', 'Nutricionista')")->fetchColumn(); // Cuenta entrenadores y nutricionistas
-        $totalPendientes = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE estado = 'Pendiente'")->fetchColumn(); // Cuenta las solicitudes aún pendientes
-        $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Entrenamiento'")->fetchColumn(); // Cuenta las solicitudes de entrenamiento
-        $totalNutricion = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Nutricion'")->fetchColumn(); // Cuenta las solicitudes de nutrición
-        $planesEntrenoCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_entrenamiento_recetados")->fetchColumn(); // Cuenta los planes de entrenamiento recetados
-        $planesNutriCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_nutricionales_recetados")->fetchColumn(); // Cuenta los planes nutricionales recetados
+    public function obtenerResumenAdmin(): array
+    {
+        $estadoActivoUsuario = $this->condicionUsuarioActivo();
+        $totalUsuarios = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE {$estadoActivoUsuario}")->fetchColumn();
+        $totalClientes = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol = 'Cliente' AND {$estadoActivoUsuario}")->fetchColumn();
+        $totalProfesionales = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol IN ('Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}")->fetchColumn();
+        $totalPendientes = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE estado = 'Pendiente'")->fetchColumn();
+        $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Entrenamiento'")->fetchColumn();
+        $totalNutricion = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Nutricion'")->fetchColumn();
+        $planesEntrenoCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_entrenamiento_recetados")->fetchColumn();
+        $planesNutriCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_nutricionales_recetados")->fetchColumn();
 
         // Consulta los miembros del equipo interno (Administradores, Entrenadores y Nutricionistas)
         $staff = $this->conexion->query("
             SELECT idUsuario, Nombre, Apellido, Correo, Rol
             FROM usuarios
-            WHERE Rol IN ('Administrador', 'Entrenador', 'Nutricionista')
+            WHERE Rol IN ('Administrador', 'Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}
             ORDER BY FIELD(Rol, 'Administrador', 'Entrenador', 'Nutricionista'), Nombre ASC
         ")->fetchAll(); // Recupera la lista ordenada del personal
 
@@ -1587,27 +1660,29 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
         } // Cierra la ruta usuariosParaRecetar
 
         // 11. Plan nutricional + Plan de entrenamiento del Cliente autenticado
-        if ($action === 'miPlanNutricional' && $method === 'GET') { // Ruta GET para que un Cliente consulte sus planes recetados y notificaciones
-            if ($rolSesion !== 'Cliente') { // Restringe la ruta exclusivamente al rol Cliente
-                $responder(403, ['ok' => false, 'message' => 'Acceso reservado para clientes.']); // Responde 403 si no es Cliente
-            } // Cierra validación de rol Cliente
-            $puedeVerPlanesPersonalizados = $modelo->clienteTieneAccesoPlanesPersonalizados($idSesion); // Verifica si posee membresía vigente Pro o Élite
-            $plan = $puedeVerPlanesPersonalizados // Carga su plan nutricional solo si tiene acceso habilitado
-                ? $modelo->obtenerPlanCliente($idSesion, $correoSesion) // Obtiene el plan nutricional más reciente del cliente
-                : null; // Retorna null si su membresía no habilita planes personalizados
-            $planEntrenamiento = $puedeVerPlanesPersonalizados // Carga su plan de entrenamiento solo si tiene acceso habilitado
-                ? $modelo->obtenerPlanEntrenamientoCliente($idSesion, $correoSesion) // Obtiene el plan de entrenamiento más reciente del cliente
-                : null; // Retorna null si no tiene acceso habilitado
-            $notifs = $modelo->obtenerNotificaciones('Cliente', $idSesion, $correoSesion, 10); // Obtiene hasta 10 notificaciones recientes del cliente
-            $responder(200, [ // Responde 200 OK con el estado de acceso, planes y notificaciones
-                'ok' => true, // Indica éxito
-                'puedeVerPlanesPersonalizados' => $puedeVerPlanesPersonalizados, // Bandera booleana de acceso según membresía
-                'plan' => $plan, // Plan nutricional activo o null
-                'planEntrenamiento' => $planEntrenamiento, // Plan de entrenamiento activo o null
-                'notificaciones' => $notifs['notificaciones'], // Lista de notificaciones del cliente
-                'noLeidas' => $notifs['noLeidas'], // Conteo de notificaciones sin leer
-            ]); // Finaliza la respuesta de miPlanNutricional
-        } // Cierra la ruta miPlanNutricional
+        if ($action === 'miPlanNutricional' && $method === 'GET') {
+            if ($rolSesion !== 'Cliente') {
+                $responder(403, ['ok' => false, 'message' => 'Acceso reservado para clientes.']);
+            }
+            $puedeVerPlanesPersonalizados = $modelo->clienteTieneAccesoPlanesPersonalizados($idSesion);
+            $debeRenovarMembresia = $modelo->clienteDebeRenovarMembresia($idSesion);
+            $plan = $puedeVerPlanesPersonalizados
+                ? $modelo->obtenerPlanCliente($idSesion, $correoSesion)
+                : null;
+            $planEntrenamiento = $puedeVerPlanesPersonalizados
+                ? $modelo->obtenerPlanEntrenamientoCliente($idSesion, $correoSesion)
+                : null;
+            $notifs = $modelo->obtenerNotificaciones('Cliente', $idSesion, $correoSesion, 10);
+            $responder(200, [
+                'ok' => true,
+                'puedeVerPlanesPersonalizados' => $puedeVerPlanesPersonalizados,
+                'debeRenovarMembresia' => $debeRenovarMembresia,
+                'plan' => $plan,
+                'planEntrenamiento' => $planEntrenamiento,
+                'notificaciones' => $notifs['notificaciones'],
+                'noLeidas' => $notifs['noLeidas'],
+            ]);
+        }
 
         // 12. Entrenadores disponibles
         if ($action === 'entrenadores' && $method === 'GET') { // Ruta GET para obtener la lista de entrenadores disponibles

@@ -136,44 +136,49 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $cols = $modelo->obtenerColumnas('usuarios'); // Obtiene la lista actual de columnas de la tabla usuarios
 
         // Asegurar columnas de perfil opcionales en usuarios
-        $asegurarCol = static function (PDO $pdo, array &$columnas, string $nombreCol, string $definicion): void { // Función auxiliar que crea una columna si aún no existe
-            foreach ($columnas as $c) { // Recorre las columnas actuales de la tabla
-                if (mb_strtolower($c, 'UTF-8') === mb_strtolower($nombreCol, 'UTF-8')) { // Compara sin distinguir mayúsculas ni minúsculas
-                    return; // Sale si la columna ya existe
-                } // Cierra la comparación de existencia
-            } // Cierra el ciclo de búsqueda
-            try { // Intenta agregar la columna a la tabla
-                $pdo->exec("ALTER TABLE usuarios ADD COLUMN `{$nombreCol}` {$definicion}"); // Ejecuta el ALTER TABLE para añadir la nueva columna
-                $columnas[] = $nombreCol; // Registra la columna agregada en el arreglo de columnas
-            } catch (Throwable $ignored) { // Ignora cualquier error si no es posible alterar la tabla
-            } // Cierra el bloque catch silencioso
-        }; // Cierra la función auxiliar $asegurarCol
-        $asegurarCol($db, $cols, 'fotoRuta', 'VARCHAR(255) NULL'); // Asegura la columna fotoRuta
-        $asegurarCol($db, $cols, 'documento', 'VARCHAR(30) NULL'); // Asegura la columna documento
-        $asegurarCol($db, $cols, 'fechaNacimiento', 'DATE NULL'); // Asegura la columna fechaNacimiento
-        $asegurarCol($db, $cols, 'genero', 'VARCHAR(30) NULL'); // Asegura la columna genero
-        $asegurarCol($db, $cols, 'ciudad', 'VARCHAR(80) NULL'); // Asegura la columna ciudad
-        $asegurarCol($db, $cols, 'direccion', 'VARCHAR(150) NULL'); // Asegura la columna direccion
-        $asegurarCol($db, $cols, 'telefono', 'VARCHAR(30) NULL'); // Asegura la columna telefono
-        $asegurarCol($db, $cols, 'restriccionesAlimenticias', 'TEXT NULL'); // Asegura la columna restriccionesAlimenticias
-        $asegurarCol($db, $cols, 'restriccionesFisicas', 'TEXT NULL'); // Asegura la columna restriccionesFisicas
+        $asegurarCol = static function (PDO $pdo, array &$columnas, string $nombreCol, string $definicion): void {
+            foreach ($columnas as $c) {
+                if (mb_strtolower($c, 'UTF-8') === mb_strtolower($nombreCol, 'UTF-8')) {
+                    return;
+                }
+            }
+            try {
+                $pdo->exec("ALTER TABLE usuarios ADD COLUMN `{$nombreCol}` {$definicion}");
+                $columnas[] = $nombreCol;
+            } catch (Throwable $ignored) {
+            }
+        };
+        $asegurarCol($db, $cols, 'fotoRuta', 'VARCHAR(255) NULL');
+        $asegurarCol($db, $cols, 'documento', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'fechaNacimiento', 'DATE NULL');
+        $asegurarCol($db, $cols, 'genero', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'ciudad', 'VARCHAR(80) NULL');
+        $asegurarCol($db, $cols, 'direccion', 'VARCHAR(150) NULL');
+        $asegurarCol($db, $cols, 'telefono', 'VARCHAR(30) NULL');
+        $asegurarCol($db, $cols, 'restriccionesAlimenticias', 'TEXT NULL');
+        $asegurarCol($db, $cols, 'restriccionesFisicas', 'TEXT NULL');
+        if (!$modelo->resolverColumna($cols, ['estado', 'activo'])) {
+            $asegurarCol($db, $cols, 'Estado', "ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo'");
+        }
 
-        $colId = $modelo->resolverColumna($cols, ['idUsuario', 'id_usuario', 'id']) ?? ($cols[0] ?? 'idUsuario'); // Resuelve la columna de identificador principal
-        $colNombre = $modelo->resolverColumna($cols, ['nombre', 'nombres', 'nombreCompleto', 'nombre_completo', 'nombreUsuario', 'usuario']); // Resuelve la columna de nombre
-        $colApellido = $modelo->resolverColumna($cols, ['apellido', 'apellidos']); // Resuelve la columna de apellido
-        $colCorreo = $modelo->resolverColumna($cols, ['correo', 'correoElectronico', 'correo_electronico', 'email', 'mail']); // Resuelve la columna de correo electrónico
-        $colPassword = $modelo->resolverColumna($cols, ['contraseña', 'contrasena', 'contrasenia', 'password', 'passwordHash', 'password_hash', 'clave', 'pass']); // Resuelve la columna de contraseña
-        $colRol = $modelo->resolverColumna($cols, ['rol', 'tipoUsuario', 'tipo_usuario', 'perfil', 'idRol']); // Resuelve la columna de rol
-        $colFoto = $modelo->resolverColumna($cols, ['fotoRuta', 'foto_ruta', 'foto', 'fotoUrl', 'imagen']); // Resuelve la columna de foto de perfil
-        $colDocumento = $modelo->resolverColumna($cols, ['documento', 'cedula', 'numeroDocumento']); // Resuelve la columna de documento de identidad
-        $colFechaNac = $modelo->resolverColumna($cols, ['fechaNacimiento', 'fecha_nacimiento']); // Resuelve la columna de fecha de nacimiento
-        $colGenero = $modelo->resolverColumna($cols, ['genero', 'sexo']); // Resuelve la columna de género
-        $colCiudad = $modelo->resolverColumna($cols, ['ciudad', 'ciudadResidencia']); // Resuelve la columna de ciudad
-        $colDireccion = $modelo->resolverColumna($cols, ['direccion', 'domicilio']); // Resuelve la columna de dirección
-        $colRestricciones = $modelo->resolverColumna($cols, ['restriccionesAlimenticias', 'restricciones_alimenticias', 'restricciones']); // Resuelve la columna de restricciones alimenticias
-        $colRestriccionesFisicas = $modelo->resolverColumna($cols, ['restriccionesFisicas', 'restricciones_fisicas', 'condicionMedica']); // Resuelve la columna de restricciones físicas
-        $colTelefono = $modelo->resolverColumna($cols, ['telefono', 'celular', 'tel']); // Resuelve la columna de teléfono
-        $colActivo = $modelo->resolverColumna($cols, ['activo', 'estado']); // Resuelve la columna de estado activo
+        $colId = $modelo->resolverColumna($cols, ['idUsuario', 'id_usuario', 'id']) ?? ($cols[0] ?? 'idUsuario');
+        $colNombre = $modelo->resolverColumna($cols, ['nombre', 'nombres', 'nombreCompleto', 'nombre_completo', 'nombreUsuario', 'usuario']);
+        $colApellido = $modelo->resolverColumna($cols, ['apellido', 'apellidos']);
+        $colCorreo = $modelo->resolverColumna($cols, ['correo', 'correoElectronico', 'correo_electronico', 'email', 'mail']);
+        $colPassword = $modelo->resolverColumna($cols, ['contraseña', 'contrasena', 'contrasenia', 'password', 'passwordHash', 'password_hash', 'clave', 'pass']);
+        $colRol = $modelo->resolverColumna($cols, ['rol', 'tipoUsuario', 'tipo_usuario', 'perfil', 'idRol']);
+        $colFoto = $modelo->resolverColumna($cols, ['fotoRuta', 'foto_ruta', 'foto', 'fotoUrl', 'imagen']);
+        $colDocumento = $modelo->resolverColumna($cols, ['documento', 'cedula', 'numeroDocumento']);
+        $colFechaNac = $modelo->resolverColumna($cols, ['fechaNacimiento', 'fecha_nacimiento']);
+        $colGenero = $modelo->resolverColumna($cols, ['genero', 'sexo']);
+        $colCiudad = $modelo->resolverColumna($cols, ['ciudad', 'ciudadResidencia']);
+        $colDireccion = $modelo->resolverColumna($cols, ['direccion', 'domicilio']);
+        $colRestricciones = $modelo->resolverColumna($cols, ['restriccionesAlimenticias', 'restricciones_alimenticias', 'restricciones']);
+        $colRestriccionesFisicas = $modelo->resolverColumna($cols, ['restriccionesFisicas', 'restricciones_fisicas', 'condicionMedica']);
+        $colTelefono = $modelo->resolverColumna($cols, ['telefono', 'celular', 'tel']);
+        $colEstado = $modelo->resolverColumna($cols, ['estado', 'activo']);
+        $estadoActivo = mb_strtolower((string)$colEstado, 'UTF-8') === 'estado' ? 'Activo' : 1;
+        $estadoInactivo = mb_strtolower((string)$colEstado, 'UTF-8') === 'estado' ? 'Inactivo' : 0;
 
         $raw = file_get_contents('php://input'); // Lee el cuerpo crudo de la petición HTTP
         $body = ($raw !== false && trim($raw) !== '' && is_array(json_decode($raw, true))) // Verifica si el cuerpo contiene un JSON válido en forma de arreglo
@@ -183,24 +188,282 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
         $action = $_GET['action'] ?? ''; // Obtiene la acción solicitada por parámetro GET
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET'; // Obtiene el método HTTP de la petición actual
 
-        if ($action === 'registro' && $method === 'POST') { // Procesa el registro de un nuevo usuario vía POST
-            $nombreInput = trim((string)($body['nombre'] ?? '')); // Obtiene y limpia el nombre enviado
-            $apellidoInput = trim((string)($body['apellido'] ?? '')); // Obtiene y limpia el apellido enviado
-            $nombreCompleto = trim($nombreInput . ' ' . $apellidoInput); // Construye el nombre completo concatenando nombre y apellido
-            $correo = trim((string)($body['correo'] ?? $body['email'] ?? '')); // Obtiene y limpia el correo electrónico
-            $password = (string)($body['password'] ?? $body['contrasena'] ?? ''); // Obtiene la contraseña ingresada
-            $passwordConfirm = (string)($body['password_confirmation'] ?? $body['confirmarContrasena'] ?? $password); // Obtiene la confirmación de contraseña
-            $telefono = trim((string)($body['telefono'] ?? '')); // Obtiene y limpia el número de teléfono
-            $documento = trim((string)($body['documento'] ?? '')); // Obtiene y limpia el documento de identidad
-            $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? '')); // Obtiene y limpia la fecha de nacimiento
-            $genero = trim((string)($body['genero'] ?? '')); // Obtiene y limpia el género
-            $ciudad = trim((string)($body['ciudad'] ?? '')); // Obtiene y limpia la ciudad
-            $direccion = trim((string)($body['direccion'] ?? '')); // Obtiene y limpia la dirección
-            $objetivo = trim((string)($body['objetivo'] ?? '')); // Obtiene y limpia el objetivo físico
-            $plan = trim((string)($body['plan'] ?? '')); // Obtiene y limpia el plan o membresía elegida
-            $programa = trim((string)($body['programa'] ?? '')); // Obtiene y limpia el programa de interés
-            $mensaje = trim((string)($body['mensaje'] ?? '')); // Obtiene y limpia el mensaje adicional
-            $origen = trim((string)($body['origen'] ?? 'registro')); // Identifica el origen del formulario de registro
+        $accionesAdminUsuario = [
+            'adminCrearUsuario',
+            'adminEditarUsuario',
+            'adminEliminarUsuario',
+            'adminCambiarEstadoUsuario',
+        ];
+        if (in_array($action, $accionesAdminUsuario, true)) {
+            if ($method !== 'POST') {
+                $responder(405, ['ok' => false, 'message' => 'Método no permitido.']);
+            }
+            if (strtolower(trim((string)($_SESSION['usuario_rol'] ?? ''))) !== 'administrador') {
+                $responder(403, ['ok' => false, 'message' => 'Acceso reservado para administradores.']);
+            }
+            if (!$colId || !$colNombre || !$colCorreo || !$colPassword || !$colRol) {
+                $responder(500, ['ok' => false, 'message' => 'No se encontraron las columnas necesarias para gestionar usuarios.']);
+            }
+
+            if ($action === 'adminCrearUsuario' || $action === 'adminEditarUsuario') {
+                $idUsuario = (int)($body['idUsuario'] ?? 0);
+                $nombre = trim((string)($body['nombre'] ?? ''));
+                $apellido = trim((string)($body['apellido'] ?? ''));
+                $correo = trim((string)($body['correo'] ?? ''));
+                $rol = trim((string)($body['rol'] ?? ''));
+                $password = (string)($body['password'] ?? '');
+                $esEdicion = $action === 'adminEditarUsuario';
+
+                $idInvalido = $esEdicion && $idUsuario <= 0;
+                if ($idInvalido || $nombre === '' || $correo === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+                    $responder(400, ['ok' => false, 'message' => 'Nombre, correo válido e ID de usuario son obligatorios.']);
+                }
+                if (!in_array($rol, ['Administrador', 'Entrenador', 'Nutricionista', 'Cliente'], true)) {
+                    $responder(400, ['ok' => false, 'message' => 'El rol seleccionado no es válido.']);
+                }
+                $passwordInvalida = strlen($password) < 6 && (!$esEdicion || $password !== '');
+                if ($passwordInvalida) {
+                    $responder(400, ['ok' => false, 'message' => 'La contraseña debe tener al menos 6 caracteres.']);
+                }
+
+                $sqlCorreo = "SELECT `{$colId}` FROM usuarios WHERE `{$colCorreo}` = :correo";
+                $paramsCorreo = [':correo' => $correo];
+                if ($esEdicion) {
+                    $sqlCorreo .= " AND `{$colId}` <> :id";
+                    $paramsCorreo[':id'] = $idUsuario;
+                    $stmtExiste = $db->prepare("SELECT `{$colId}`, `{$colRol}` FROM usuarios WHERE `{$colId}` = :id LIMIT 1");
+                    $stmtExiste->execute([':id' => $idUsuario]);
+                    $usuarioActual = $stmtExiste->fetch();
+                    if (!$usuarioActual) {
+                        $responder(404, ['ok' => false, 'message' => 'El usuario que intentas editar no existe.']);
+                    }
+                    if ($idUsuario === (int)($_SESSION['usuario_id'] ?? 0) && $rol !== 'Administrador') {
+                        $responder(409, ['ok' => false, 'message' => 'No puedes cambiar tu propia cuenta a otro rol.']);
+                    }
+                }
+                $stmtCorreo = $db->prepare($sqlCorreo);
+                $stmtCorreo->execute($paramsCorreo);
+                if ($stmtCorreo->fetchColumn()) {
+                    $responder(409, ['ok' => false, 'message' => 'Ya existe una cuenta registrada con ese correo.']);
+                }
+
+                $campos = [
+                    $colNombre => $colApellido ? $nombre : trim($nombre . ' ' . $apellido),
+                    $colCorreo => $correo,
+                    $colRol => $rol,
+                ];
+                if ($colApellido) {
+                    $campos[$colApellido] = $apellido;
+                }
+                if ($colTelefono) {
+                    $campos[$colTelefono] = trim((string)($body['telefono'] ?? ''));
+                }
+                if ($colDocumento) {
+                    $campos[$colDocumento] = trim((string)($body['documento'] ?? ''));
+                }
+                if ($colFechaNac) {
+                    $campos[$colFechaNac] = trim((string)($body['fechaNacimiento'] ?? '')) ?: null;
+                }
+                if ($colGenero) {
+                    $campos[$colGenero] = trim((string)($body['genero'] ?? ''));
+                }
+                if ($colCiudad) {
+                    $campos[$colCiudad] = trim((string)($body['ciudad'] ?? ''));
+                }
+                if ($colDireccion) {
+                    $campos[$colDireccion] = trim((string)($body['direccion'] ?? ''));
+                }
+                if ($colRestricciones) {
+                    $campos[$colRestricciones] = trim((string)($body['restriccionesAlimenticias'] ?? ''));
+                }
+                if ($colRestriccionesFisicas) {
+                    $campos[$colRestriccionesFisicas] = trim((string)($body['restriccionesFisicas'] ?? ''));
+                }
+                if (!$esEdicion && $colEstado) {
+                    $campos[$colEstado] = $estadoActivo;
+                }
+                if ($password !== '') {
+                    $campos[$colPassword] = password_hash($password, PASSWORD_DEFAULT);
+                }
+
+                $db->beginTransaction();
+                if ($esEdicion) {
+                    $asignaciones = [];
+                    $parametros = [':id' => $idUsuario];
+                    foreach ($campos as $columna => $valor) {
+                        $parametro = ':campo' . count($asignaciones);
+                        $asignaciones[] = "`{$columna}` = {$parametro}";
+                        $parametros[$parametro] = $valor;
+                    }
+                    $db->prepare("UPDATE usuarios SET " . implode(', ', $asignaciones) . " WHERE `{$colId}` = :id")->execute($parametros);
+                } else {
+                    $nombresColumnas = [];
+                    $marcadores = [];
+                    $parametros = [];
+                    foreach ($campos as $columna => $valor) {
+                        $parametro = ':campo' . count($nombresColumnas);
+                        $nombresColumnas[] = "`{$columna}`";
+                        $marcadores[] = $parametro;
+                        $parametros[$parametro] = $valor;
+                    }
+                    $db->prepare(
+                        "INSERT INTO usuarios (" . implode(', ', $nombresColumnas) . ") VALUES (" . implode(', ', $marcadores) . ")"
+                    )->execute($parametros);
+                    $idUsuario = (int)$db->lastInsertId();
+                }
+
+                $columnasClientes = $modelo->obtenerColumnas('clientes');
+                $colUsuarioCliente = $modelo->resolverColumna($columnasClientes, ['idUsuario', 'id_usuario', 'usuario_id']);
+                if ($rol === 'Cliente' && $colUsuarioCliente) {
+                    $camposCliente = [];
+                    $colNombreCliente = $modelo->resolverColumna($columnasClientes, ['nombre', 'nombreCompleto']);
+                    $colCorreoCliente = $modelo->resolverColumna($columnasClientes, ['correo', 'email']);
+                    $colTelefonoCliente = $modelo->resolverColumna($columnasClientes, ['telefono', 'celular']);
+                    $colDocumentoCliente = $modelo->resolverColumna($columnasClientes, ['documento', 'cedula', 'numeroDocumento']);
+                    $colFechaCliente = $modelo->resolverColumna($columnasClientes, ['fechaNacimiento', 'fecha_nacimiento']);
+                    $colGeneroCliente = $modelo->resolverColumna($columnasClientes, ['genero', 'sexo']);
+                    $colCiudadCliente = $modelo->resolverColumna($columnasClientes, ['ciudad', 'ciudadResidencia']);
+                    $colDireccionCliente = $modelo->resolverColumna($columnasClientes, ['direccion', 'domicilio']);
+                    $colRestriccionesCliente = $modelo->resolverColumna($columnasClientes, ['restriccionesAlimenticias', 'restricciones_alimenticias', 'restricciones']);
+                    $camposCliente[$colUsuarioCliente] = $idUsuario;
+                    if ($colNombreCliente) {
+                        $camposCliente[$colNombreCliente] = trim($nombre . ' ' . $apellido);
+                    }
+                    if ($colCorreoCliente) {
+                        $camposCliente[$colCorreoCliente] = $correo;
+                    }
+                    if ($colTelefonoCliente) {
+                        $camposCliente[$colTelefonoCliente] = trim((string)($body['telefono'] ?? ''));
+                    }
+                    if ($colDocumentoCliente) {
+                        $camposCliente[$colDocumentoCliente] = trim((string)($body['documento'] ?? ''));
+                    }
+                    if ($colFechaCliente) {
+                        $camposCliente[$colFechaCliente] = trim((string)($body['fechaNacimiento'] ?? '')) ?: null;
+                    }
+                    if ($colGeneroCliente) {
+                        $camposCliente[$colGeneroCliente] = trim((string)($body['genero'] ?? ''));
+                    }
+                    if ($colCiudadCliente) {
+                        $camposCliente[$colCiudadCliente] = trim((string)($body['ciudad'] ?? ''));
+                    }
+                    if ($colDireccionCliente) {
+                        $camposCliente[$colDireccionCliente] = trim((string)($body['direccion'] ?? ''));
+                    }
+                    if ($colRestriccionesCliente) {
+                        $camposCliente[$colRestriccionesCliente] = trim((string)($body['restriccionesAlimenticias'] ?? ''));
+                    }
+
+                    $stmtCliente = $db->prepare("SELECT 1 FROM clientes WHERE `{$colUsuarioCliente}` = :id LIMIT 1");
+                    $stmtCliente->execute([':id' => $idUsuario]);
+                    if ($stmtCliente->fetchColumn()) {
+                        $asignacionesCliente = [];
+                        $parametrosCliente = [':id' => $idUsuario];
+                        foreach ($camposCliente as $columna => $valor) {
+                            if ($columna === $colUsuarioCliente) {
+                                continue;
+                            }
+                            $parametro = ':campo' . count($asignacionesCliente);
+                            $asignacionesCliente[] = "`{$columna}` = {$parametro}";
+                            $parametrosCliente[$parametro] = $valor;
+                        }
+                        if ($asignacionesCliente) {
+                            $db->prepare("UPDATE clientes SET " . implode(', ', $asignacionesCliente) . " WHERE `{$colUsuarioCliente}` = :id")
+                                ->execute($parametrosCliente);
+                        }
+                    } else {
+                        $nombresCliente = [];
+                        $marcadoresCliente = [];
+                        $parametrosCliente = [];
+                        foreach ($camposCliente as $columna => $valor) {
+                            $parametro = ':campo' . count($nombresCliente);
+                            $nombresCliente[] = "`{$columna}`";
+                            $marcadoresCliente[] = $parametro;
+                            $parametrosCliente[$parametro] = $valor;
+                        }
+                        $db->prepare(
+                            "INSERT INTO clientes (" . implode(', ', $nombresCliente) . ") VALUES (" . implode(', ', $marcadoresCliente) . ")"
+                        )->execute($parametrosCliente);
+                    }
+                }
+                $db->commit();
+                $responder(200, [
+                    'ok' => true,
+                    'idUsuario' => $idUsuario,
+                    'message' => $esEdicion ? 'Usuario actualizado correctamente.' : 'Usuario creado correctamente.',
+                ]);
+            }
+
+            $idUsuario = (int)($body['idUsuario'] ?? 0);
+            if ($idUsuario <= 0) {
+                $responder(400, ['ok' => false, 'message' => 'ID de usuario inválido.']);
+            }
+            if ($idUsuario === (int)($_SESSION['usuario_id'] ?? 0)) {
+                $responder(409, ['ok' => false, 'message' => 'No puedes desactivar tu propia cuenta.']);
+            }
+            if (!$colEstado) {
+                $responder(500, ['ok' => false, 'message' => 'No se encontró la columna de estado del usuario.']);
+            }
+            $stmtUsuarioEstado = $db->prepare("SELECT `{$colRol}` FROM usuarios WHERE `{$colId}` = :id LIMIT 1");
+            $stmtUsuarioEstado->execute([':id' => $idUsuario]);
+            $rolUsuarioEstado = $stmtUsuarioEstado->fetchColumn();
+            if ($rolUsuarioEstado === false) {
+                $responder(404, ['ok' => false, 'message' => 'El usuario no existe.']);
+            }
+
+            $activo = false;
+            if ($action === 'adminCambiarEstadoUsuario') {
+                if (!array_key_exists('activo', $body)) {
+                    $responder(400, ['ok' => false, 'message' => 'Debes indicar el estado del usuario.']);
+                }
+                $activo = filter_var($body['activo'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+                if ($activo === null) {
+                    $responder(400, ['ok' => false, 'message' => 'El estado seleccionado no es válido.']);
+                }
+            }
+            if (strtolower((string)$rolUsuarioEstado) === 'administrador' && !$activo) {
+                $stmtAdmins = $db->prepare("SELECT COUNT(*) FROM usuarios WHERE `{$colRol}` = 'Administrador' AND `{$colEstado}` = :estadoActivo AND `{$colId}` <> :id");
+                $stmtAdmins->execute([':estadoActivo' => $estadoActivo, ':id' => $idUsuario]);
+                if ((int)$stmtAdmins->fetchColumn() === 0) {
+                    $responder(409, ['ok' => false, 'message' => 'No puedes desactivar al último administrador activo.']);
+                }
+            }
+            $estadoGuardado = $activo ? $estadoActivo : $estadoInactivo;
+            $db->beginTransaction();
+            $db->prepare("UPDATE usuarios SET `{$colEstado}` = :estado WHERE `{$colId}` = :id")
+                ->execute([':estado' => $estadoGuardado, ':id' => $idUsuario]);
+            $stmtEstadoGuardado = $db->prepare("SELECT `{$colEstado}` FROM usuarios WHERE `{$colId}` = :id LIMIT 1");
+            $stmtEstadoGuardado->execute([':id' => $idUsuario]);
+            if ((string)$stmtEstadoGuardado->fetchColumn() !== (string)$estadoGuardado) {
+                $db->rollBack();
+                $responder(500, ['ok' => false, 'message' => 'No se pudo guardar el estado del usuario en la base de datos.']);
+            }
+            $db->commit();
+            $responder(200, [
+                'ok' => true,
+                'estado' => $estadoGuardado,
+                'message' => $activo ? 'Usuario activado correctamente.' : 'Usuario desactivado; su historial se conserva.',
+            ]);
+        }
+
+        if ($action === 'registro' && $method === 'POST') {
+            $nombreInput = trim((string)($body['nombre'] ?? ''));
+            $apellidoInput = trim((string)($body['apellido'] ?? ''));
+            $nombreCompleto = trim($nombreInput . ' ' . $apellidoInput);
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
+            $password = (string)($body['password'] ?? $body['contrasena'] ?? '');
+            $passwordConfirm = (string)($body['password_confirmation'] ?? $body['confirmarContrasena'] ?? $password);
+            $telefono = trim((string)($body['telefono'] ?? ''));
+            $documento = trim((string)($body['documento'] ?? ''));
+            $fechaNacimiento = trim((string)($body['fechaNacimiento'] ?? ''));
+            $genero = trim((string)($body['genero'] ?? ''));
+            $ciudad = trim((string)($body['ciudad'] ?? ''));
+            $direccion = trim((string)($body['direccion'] ?? ''));
+            $objetivo = trim((string)($body['objetivo'] ?? ''));
+            $plan = trim((string)($body['plan'] ?? ''));
+            $programa = trim((string)($body['programa'] ?? ''));
+            $mensaje = trim((string)($body['mensaje'] ?? ''));
+            $origen = trim((string)($body['origen'] ?? 'registro'));
 
             if ($nombreCompleto === '' || $correo === '' || $password === '') { // Valida que los campos obligatorios no estén vacíos
                 $responder(400, ['ok' => false, 'message' => 'Nombre, correo y contraseña son obligatorios.']); // Devuelve error 400 por campos faltantes
@@ -277,52 +540,52 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
                 ? password_hash($password, PASSWORD_DEFAULT) // Genera un hash seguro con el algoritmo por defecto de PHP
                 : mb_substr($password, 0, $maxLenPass, 'UTF-8'); // Recorta la contraseña al máximo soportado si la columna no pudo ampliarse
 
-            $campos = []; // Inicializa el arreglo de nombres de columnas para el INSERT
-            $valores = []; // Inicializa el arreglo de parámetros enlazados para el INSERT
-            if ($colNombre) { // Si existe columna de nombre en la tabla
-                $campos[] = "`{$colNombre}`"; // Agrega la columna de nombre al INSERT
-                $valores[':nombre'] = $colApellido ? $nombre : $nombreCompleto; // Usa solo nombre o nombre completo según exista columna apellido
-            } // Cierra la asignación de nombre
-            if ($colApellido) { // Si existe columna de apellido en la tabla
-                $campos[] = "`{$colApellido}`"; // Agrega la columna de apellido al INSERT
-                $valores[':apellido'] = $apellido; // Asigna el valor del apellido
-            } // Cierra la asignación de apellido
-            $campos[] = "`{$colCorreo}`"; // Agrega la columna de correo al INSERT
-            $valores[':correo'] = $correo; // Asigna el correo electrónico
-            $campos[] = "`{$colPassword}`"; // Agrega la columna de contraseña al INSERT
-            $valores[':password'] = $valorPassword; // Asigna la contraseña procesada
-            if ($colRol) { // Si existe columna de rol en la tabla
-                $campos[] = "`{$colRol}`"; // Agrega la columna de rol al INSERT
-                $valores[':rol'] = 'Cliente'; // Asigna el rol por defecto Cliente
-            } // Cierra la asignación de rol
-            if ($colTelefono && $telefono !== '') { // Si existe columna de teléfono y se proporcionó valor
-                $campos[] = "`{$colTelefono}`"; // Agrega la columna de teléfono al INSERT
-                $valores[':telefono'] = $telefono; // Asigna el valor del teléfono
-            } // Cierra la asignación de teléfono
-            if ($colDocumento && $documento !== '') { // Si existe columna de documento y se proporcionó valor
-                $campos[] = "`{$colDocumento}`"; // Agrega la columna de documento al INSERT
-                $valores[':documento'] = $documento; // Asigna el número de documento
-            } // Cierra la asignación de documento
-            if ($colFechaNac && $fechaNacimiento !== '') { // Si existe columna de fecha de nacimiento y se proporcionó valor
-                $campos[] = "`{$colFechaNac}`"; // Agrega la columna de fecha de nacimiento al INSERT
-                $valores[':fechaNacimiento'] = $fechaNacimiento; // Asigna la fecha de nacimiento
-            } // Cierra la asignación de fecha de nacimiento
-            if ($colGenero && $genero !== '') { // Si existe columna de género y se proporcionó valor
-                $campos[] = "`{$colGenero}`"; // Agrega la columna de género al INSERT
-                $valores[':genero'] = $genero; // Asigna el género
-            } // Cierra la asignación de género
-            if ($colCiudad && $ciudad !== '') { // Si existe columna de ciudad y se proporcionó valor
-                $campos[] = "`{$colCiudad}`"; // Agrega la columna de ciudad al INSERT
-                $valores[':ciudad'] = $ciudad; // Asigna la ciudad
-            } // Cierra la asignación de ciudad
-            if ($colDireccion && $direccion !== '') { // Si existe columna de dirección y se proporcionó valor
-                $campos[] = "`{$colDireccion}`"; // Agrega la columna de dirección al INSERT
-                $valores[':direccion'] = $direccion; // Asigna la dirección
-            } // Cierra la asignación de dirección
-            if ($colActivo) { // Si existe columna de estado activo en la tabla
-                $campos[] = "`{$colActivo}`"; // Agrega la columna de activo al INSERT
-                $valores[':activo'] = 1; // Activa el usuario con valor 1
-            } // Cierra la asignación de estado activo
+            $campos = [];
+            $valores = [];
+            if ($colNombre) {
+                $campos[] = "`{$colNombre}`";
+                $valores[':nombre'] = $colApellido ? $nombre : $nombreCompleto;
+            }
+            if ($colApellido) {
+                $campos[] = "`{$colApellido}`";
+                $valores[':apellido'] = $apellido;
+            }
+            $campos[] = "`{$colCorreo}`";
+            $valores[':correo'] = $correo;
+            $campos[] = "`{$colPassword}`";
+            $valores[':password'] = $valorPassword;
+            if ($colRol) {
+                $campos[] = "`{$colRol}`";
+                $valores[':rol'] = 'Cliente';
+            }
+            if ($colTelefono && $telefono !== '') {
+                $campos[] = "`{$colTelefono}`";
+                $valores[':telefono'] = $telefono;
+            }
+            if ($colDocumento && $documento !== '') {
+                $campos[] = "`{$colDocumento}`";
+                $valores[':documento'] = $documento;
+            }
+            if ($colFechaNac && $fechaNacimiento !== '') {
+                $campos[] = "`{$colFechaNac}`";
+                $valores[':fechaNacimiento'] = $fechaNacimiento;
+            }
+            if ($colGenero && $genero !== '') {
+                $campos[] = "`{$colGenero}`";
+                $valores[':genero'] = $genero;
+            }
+            if ($colCiudad && $ciudad !== '') {
+                $campos[] = "`{$colCiudad}`";
+                $valores[':ciudad'] = $ciudad;
+            }
+            if ($colDireccion && $direccion !== '') {
+                $campos[] = "`{$colDireccion}`";
+                $valores[':direccion'] = $direccion;
+            }
+            if ($colEstado) {
+                $campos[] = "`{$colEstado}`";
+                $valores[':estado'] = $estadoActivo;
+            }
 
             // Asegurar que clientes.Telefono y clientes.Direccion soporten valores completos
             try { // Intenta ampliar las columnas Telefono y Direccion en la tabla clientes
@@ -444,17 +707,21 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             ]); // Cierra la respuesta HTTP 201
         } // Cierra la acción registro
 
-        if ($action === 'login' && $method === 'POST') { // Procesa el inicio de sesión de un usuario vía POST
-            $correo = trim((string)($body['correo'] ?? $body['email'] ?? '')); // Obtiene y limpia el correo enviado
-            $contrasena = (string)($body['contrasena'] ?? $body['password'] ?? ''); // Obtiene la contraseña enviada
-            if ($correo === '' || $contrasena === '') { // Valida que ambos campos hayan sido proporcionados
-                $responder(400, ['ok' => false, 'message' => 'Por favor ingresa correo y contraseña.']); // Responde con error 400 si faltan credenciales
-            } // Cierra la validación de campos vacíos
-            $usuario = $modelo->obtenerPorCorreo($correo); // Busca al usuario por su correo en la base de datos
-            $hashGuardado = (string)($usuario[$colPassword] ?? ''); // Recupera la contraseña almacenada en el registro
-            if (!$usuario || (!password_verify($contrasena, $hashGuardado) && !hash_equals($hashGuardado, $contrasena))) { // Comprueba existencia del usuario y validez de contraseña (hash o texto plano)
-                $responder(401, ['ok' => false, 'message' => 'Usuario o contraseña incorrectos.']); // Responde con error 401 si las credenciales son inválidas
-            } // Cierra la validación de credenciales
+        if ($action === 'login' && $method === 'POST') {
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
+            $contrasena = (string)($body['contrasena'] ?? $body['password'] ?? '');
+            if ($correo === '' || $contrasena === '') {
+                $responder(400, ['ok' => false, 'message' => 'Por favor ingresa correo y contraseña.']);
+            }
+            $usuario = $modelo->obtenerPorCorreo($correo);
+            $hashGuardado = (string)($usuario[$colPassword] ?? '');
+            if (!$usuario || (!password_verify($contrasena, $hashGuardado) && !hash_equals($hashGuardado, $contrasena))) {
+                $responder(401, ['ok' => false, 'message' => 'Usuario o contraseña incorrectos.']);
+            }
+            $activoUsuario = strtolower(trim((string)($usuario[$colEstado] ?? '1')));
+            if (!in_array($activoUsuario, ['1', 'true', 'activo', 'active'], true)) {
+                $responder(403, ['ok' => false, 'message' => 'Esta cuenta está desactivada. Contacta al administrador.']);
+            }
 
             $idUsuario = (int)$usuario[$colId]; // Extrae y convierte a entero el ID del usuario autenticado
             $nombreUsuario = trim(($usuario[$colNombre] ?? '') . ' ' . ($colApellido ? ($usuario[$colApellido] ?? '') : '')); // Compone el nombre completo del usuario
@@ -478,22 +745,28 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             ]); // Cierra la respuesta HTTP 200
         } // Cierra la acción login
 
-        if ($action === 'perfil') { // Gestiona la consulta (GET) y actualización (POST) del perfil del usuario
-            $idUsuario = $_SESSION['usuario_id'] ?? null; // Obtiene el ID del usuario desde la sesión activa
-            if (!$idUsuario) { // Verifica si no hay sesión iniciada
-                $responder(401, ['ok' => false, 'message' => 'Sesión no iniciada.']); // Responde con error 401 de no autorizado
-            } // Cierra la verificación de sesión
-            if ($method === 'GET') { // Maneja la obtención de datos del perfil
-                $usuario = $modelo->obtenerPorId((int)$idUsuario); // Consulta el usuario en la base de datos por su ID
-                if (!$usuario) { // Verifica si el usuario ya no existe
-                    $responder(404, ['ok' => false, 'message' => 'Usuario no encontrado.']); // Responde con error 404
-                } // Cierra la verificación de usuario encontrado
-                $nombresVal = $colNombre ? trim((string)($usuario[$colNombre] ?? '')) : ''; // Extrae y limpia el valor de nombres
-                $apellidosVal = $colApellido ? trim((string)($usuario[$colApellido] ?? '')) : ''; // Extrae y limpia el valor de apellidos
-                $nombreCompletoPerfil = trim($nombresVal . ' ' . $apellidosVal); // Construye el nombre completo para el perfil
-                $correoVal = $colCorreo ? (string)($usuario[$colCorreo] ?? '') : ''; // Extrae el correo del usuario
-                $rolPerfil = $colRol ? ($usuario[$colRol] ?? 'Cliente') : 'Cliente'; // Extrae el rol del usuario
-                $esCliente = mb_strtolower(trim((string)$rolPerfil), 'UTF-8') === 'cliente'; // Determina si el usuario tiene rol de cliente
+        if ($action === 'perfil') {
+            $idUsuario = $_SESSION['usuario_id'] ?? null;
+            if (!$idUsuario) {
+                $responder(401, ['ok' => false, 'message' => 'Sesión no iniciada.']);
+            }
+            if ($method === 'GET') {
+                $usuario = $modelo->obtenerPorId((int)$idUsuario);
+                if (!$usuario) {
+                    $responder(404, ['ok' => false, 'message' => 'Usuario no encontrado.']);
+                }
+                $activoUsuario = strtolower(trim((string)($usuario[$colEstado] ?? '1')));
+                if (!in_array($activoUsuario, ['1', 'true', 'activo', 'active'], true)) {
+                    $_SESSION = [];
+                    session_destroy();
+                    $responder(401, ['ok' => false, 'message' => 'Esta cuenta está desactivada.']);
+                }
+                $nombresVal = $colNombre ? trim((string)($usuario[$colNombre] ?? '')) : '';
+                $apellidosVal = $colApellido ? trim((string)($usuario[$colApellido] ?? '')) : '';
+                $nombreCompletoPerfil = trim($nombresVal . ' ' . $apellidosVal);
+                $correoVal = $colCorreo ? (string)($usuario[$colCorreo] ?? '') : '';
+                $rolPerfil = $colRol ? ($usuario[$colRol] ?? 'Cliente') : 'Cliente';
+                $esCliente = mb_strtolower(trim((string)$rolPerfil), 'UTF-8') === 'cliente';
 
                 $docVal = $colDocumento ? (string)($usuario[$colDocumento] ?? '') : ''; // Extrae el documento desde la tabla usuarios
                 $fechaNacVal = $colFechaNac ? (string)($usuario[$colFechaNac] ?? '') : ''; // Extrae la fecha de nacimiento desde usuarios

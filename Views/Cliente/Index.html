@@ -7,15 +7,16 @@
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga hoja de estilos de Bootstrap 5 -->
     <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga librería de iconos Font Awesome -->
-    <style> /* Inicio de estilos CSS personalizados del panel del cliente */
-        :root { /* Variables de color globales de la vista */
-            --bg-color: #121212; /* Color de fondo general oscuro */
-            --card-bg: #181818; /* Color de fondo para paneles y tarjetas */
-            --accent-green: #ADFF2F; /* Color verde neón distintivo de FITBOOM */
-            --text-main: #ffffff; /* Color de texto principal blanco */
-            --text-muted: #a0a0a0; /* Color de texto secundario atenuado */
-        } /* Cierre de :root */
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="cliente-sidebar.css" />
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #181818;
+            --accent-green: #ADFF2F;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
 
         body { /* Estilos generales del cuerpo del documento */
             background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
@@ -25,48 +26,11 @@
             padding: 0; /* Elimina relleno predeterminado */
         } /* Cierre de body */
 
-        /* Barra de Navegación Superior */
-        .navbar-fitboom { /* Barra superior con botón de salida */
-            background-color: var(--bg-color); /* Fondo oscuro igual al body */
-            padding: 20px 40px; /* Espaciado interno superior/inferior y lateral */
-            display: flex; /* Contenedor flexible */
-            justify-content: flex-end; /* Alinea el botón hacia la derecha */
-            align-items: center; /* Centra verticalmente el contenido */
-        } /* Cierre de navbar-fitboom */
-
-        .btn-salir { /* Estilo del botón de cerrar sesión */
-            background: transparent; /* Fondo transparente por defecto */
-            border: 1px solid #2e2e2e; /* Borde oscuro sutil */
-            color: var(--text-main); /* Texto blanco */
-            padding: 6px 18px; /* Espaciado interno */
-            border-radius: 20px; /* Bordes redondeados tipo píldora */
-            font-size: 0.9rem; /* Tamaño de letra */
-            text-decoration: none; /* Quita subrayado del enlace */
-            transition: all 0.3s ease; /* Animación suave al cambiar estado */
-        } /* Cierre de btn-salir */
-
-        .btn-salir:hover { /* Estado hover del botón salir */
-            border-color: var(--accent-green); /* Cambia el borde a verde neón */
-            color: var(--accent-green); /* Cambia el texto a verde neón */
-        } /* Cierre de hover en btn-salir */
-
-        /* Cabecera del Usuario y Menú Central */
-        .user-header-container { /* Contenedor de perfil, navegación central y ajustes */
-            max-width: 1200px; /* Limita el ancho máximo de la cabecera */
-            margin: 10px auto 40px auto; /* Centra horizontalmente con margen inferior */
-            padding: 0 20px; /* Espaciado lateral interno */
-            display: flex; /* Disposición horizontal flexible */
-            justify-content: space-between; /* Distribuye bloques en el eje horizontal */
-            align-items: center; /* Alinea verticalmente al centro */
-            flex-wrap: wrap; /* Permite ajuste en múltiples líneas */
-            gap: 20px; /* Espacio uniforme entre elementos */
-        } /* Cierre de user-header-container */
-
-        .user-profile-info { /* Bloque que agrupa avatar y textos del usuario */
-            display: flex; /* Imagen y texto en línea */
-            align-items: center; /* Centrado vertical */
-            gap: 15px; /* Separación entre avatar y saludo */
-        } /* Cierre de user-profile-info */
+        .user-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
         .user-avatar { /* Imagen de perfil circular */
             width: 55px; /* Ancho fijo del avatar */
@@ -92,52 +56,6 @@
             color: var(--accent-green); /* Color verde neón */
             font-weight: 700; /* Negrita */
         } /* Cierre de user-text p span */
-
-        .nav-pills-custom { /* Barra central de navegación en forma de píldora */
-            display: flex; /* Pestañas en fila */
-            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
-            padding: 6px; /* Relleno interior */
-            border-radius: 30px; /* Esquinas redondeadas completas */
-            border: 1px solid #2e2e2e; /* Borde oscuro */
-            gap: 5px; /* Separación entre enlaces */
-        } /* Cierre de nav-pills-custom */
-
-        .nav-pill-item { /* Enlace individual dentro de la navegación */
-            color: var(--text-muted); /* Texto gris para pestañas inactivas */
-            text-decoration: none; /* Sin subrayado */
-            padding: 8px 22px; /* Relleno cómodo para clic */
-            border-radius: 20px; /* Esquinas redondeadas */
-            font-size: 0.9rem; /* Tamaño de fuente */
-            font-weight: 600; /* Seminegrita */
-            transition: all 0.3s ease; /* Transición suave de colores */
-        } /* Cierre de nav-pill-item */
-
-        .nav-pill-item:hover { /* Hover en enlace de navegación */
-            color: var(--text-main); /* Ilumina texto a blanco */
-        } /* Cierre de hover en nav-pill-item */
-
-        .nav-pill-item.active { /* Pestaña actualmente seleccionada */
-            background-color: var(--accent-green); /* Fondo verde neón */
-            color: #121212; /* Texto oscuro para contraste */
-        } /* Cierre de nav-pill-item.active */
-
-        .settings-btn { /* Botón circular de acceso a Mi Perfil */
-            background-color: var(--card-bg); /* Fondo oscuro */
-            border: 1px solid #2e2e2e; /* Borde gris oscuro */
-            color: #d1b3ff; /* Color lavanda del icono */
-            width: 45px; /* Ancho fijo */
-            height: 45px; /* Alto fijo */
-            border-radius: 50%; /* Forma circular */
-            display: flex; /* Flexbox para centrar el icono */
-            align-items: center; /* Centrado vertical */
-            justify-content: center; /* Centrado horizontal */
-            cursor: pointer; /* Cursor interactivo */
-            transition: border-color 0.3s; /* Animación de color de borde */
-        } /* Cierre de settings-btn */
-
-        .settings-btn:hover { /* Estado hover del botón de perfil */
-            border-color: var(--accent-green); /* Resalta borde en verde neón */
-        } /* Cierre de hover en settings-btn */
 
         /* Contenedor Principal */
         .container-content { /* Contenedor centrado del panel completo */
@@ -406,7 +324,6 @@
             font-size: 1.4rem; /* Tamaño grande de precio */
             font-weight: 800; /* Negrita extra */
         } /* Cierre de checkout-plan-price */
-
         /* Sección de Planes de Nutrición */
         .nivel-pill-btn { /* Botón selector de nivel nutricional (Principiante, Intermedio, Avanzado) */
             background-color: #121212; /* Fondo oscuro */
@@ -624,45 +541,64 @@
             font-size: 0.74rem; /* Tamaño compacto */
             font-weight: 700; /* Negrita */
         } /* Cierre de .badge-vinculada */
-    </style> <!-- Fin del bloque de estilos internos -->
-</head> <!-- Cierre de la cabecera del documento -->
-<body> <!-- Inicio del cuerpo visible del panel del cliente -->
 
-    <!-- Barra Superior -->
-    <nav class="navbar-fitboom"> <!-- Barra superior con acceso de cierre de sesión -->
-        <a href="../Home/Index.html" id="btnSalirCliente" class="btn-salir"> <!-- Enlace para cerrar sesión -->
-            <i class="fa-solid fa-right-from-bracket"></i> Salir <!-- Icono y texto del botón Salir -->
-        </a> <!-- Cierre de enlace Salir -->
-    </nav> <!-- Cierre de barra superior -->
+    </style>
+</head>
+<body>
 
-    <!-- Cabecera de Usuario y Menú Central -->
-    <div class="user-header-container"> <!-- Cabecera con avatar, progreso, navegación y perfil -->
-        <div class="user-profile-info"> <!-- Bloque con foto del cliente y resumen de avance -->
-            <!-- Imagen de avatar del cliente con imagen de respaldo en caso de error -->
-            <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
-                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                alt="Avatar" class="user-avatar" />
-            <div class="user-text"> <!-- Textos de bienvenida y progreso -->
-                <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo dinámico actualizado con el perfil -->
-                <p>Tu progreso de hoy está al <span id="progresoPorcentaje">0%</span></p> <!-- Indicador porcentual de calorías del día -->
-            </div> <!-- Cierre de user-text -->
-        </div> <!-- Cierre de user-profile-info -->
+    <div class="client-app">
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
 
-        <div class="nav-pills-custom"> <!-- Menú central de navegación del cliente -->
-            <a href="Index.html" class="nav-pill-item active">Nutrición</a> <!-- Pestaña activa del panel de nutrición -->
-            <a href="Rutinas.html" class="nav-pill-item">Rutinas</a> <!-- Enlace a la sección de rutinas -->
-            <a href="Comunidad.html" class="nav-pill-item">Comunidad</a> <!-- Enlace a la sección de comunidad -->
-            <a href="#encuestaEntrenamientoCliente" class="nav-pill-item">Encuesta</a> <!-- Ancla directa hacia la encuesta de entrenamiento personalizado -->
-            <a href="#membresiasCliente" class="nav-pill-item">Membresía</a> <!-- Ancla hacia el módulo de membresías y pagos -->
-        </div> <!-- Cierre de nav-pills-custom -->
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
 
-        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil"> <!-- Botón circular que enlaza al perfil de cuenta -->
-            <i class="fa-solid fa-gear"></i> <!-- Icono de engranaje -->
-        </a> <!-- Cierre de settings-btn -->
-    </div> <!-- Cierre de user-header-container -->
+            <nav class="client-nav" aria-label="Navegación del cliente">
+                <a href="Index.html" class="client-nav-link active" aria-current="page">
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
+                </a>
+                <a href="Rutinas.html" class="client-nav-link">
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
+                </a>
+                <a href="Comunidad.html" class="client-nav-link">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
+                </a>
+                <a href="#encuestaEntrenamientoCliente" class="client-nav-link">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
+                </a>
+                <a href="Membresias.html" class="client-nav-link">
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
+                </a>
+            </nav>
 
-    <!-- Contenido Principal -->
-    <div class="container-content"> <!-- Contenedor principal centrado del dashboard -->
+            <a href="../Account/Perfil.html" class="client-nav-link settings-link">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
+            </a>
+
+            <div class="client-sidebar-footer">
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="client-main">
+            <header class="client-topbar">
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="user-profile-info">
+                    <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
+                        onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                        alt="Avatar" class="user-avatar" />
+                    <div class="user-text">
+                        <h4 id="clienteSaludo">Hola, Cliente</h4>
+                        <p>Tu progreso de hoy está al <span id="progresoPorcentaje">0%</span></p>
+                    </div>
+                </div>
+            </header>
+
+        <!-- Contenido Principal -->
+        <main class="container-content">
 
         <!-- Notificaciones recibidas para el Cliente -->
         <div id="clienteNotifContainer" class="d-none mb-4"> <!-- Contenedor oculto hasta detectar notificaciones no leídas -->
@@ -883,7 +819,7 @@
 
         <div id="planesPersonalizadosBloqueados" class="alert alert-warning d-none mb-4" role="status"> <!-- Aviso cuando la membresía no incluye planes personalizados -->
             Los planes personalizados de entrenador y nutricionista requieren una membresía Pro o Élite. <!-- Explicación de restricción -->
-            <a href="#membresiasCliente" class="alert-link">Ver membresías</a> <!-- Enlace rápido a la sección de membresías -->
+            <a href="Membresias.html" class="alert-link">Ver membresías</a> <!-- Enlace rápido a la vista de membresías -->
         </div> <!-- Cierre de alerta planes bloqueados -->
 
         <!-- Plan Nutricional Recetado por el Nutricionista -->
@@ -1187,28 +1123,36 @@
             </div> <!-- Cierre de columna 3 -->
         </div> <!-- Cierre de fila de planes -->
 
-    </div> <!-- Cierre de container-content -->
+        </main>
 
-    <!-- Pie de página -->
-    <footer> <!-- Pie institucional de FITBOOM -->
-        <div class="container"> <!-- Contenedor Bootstrap centrado -->
-            <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p> <!-- Derechos de autor y lema -->
-        </div> <!-- Cierre de container -->
-    </footer> <!-- Cierre de footer -->
+        <!-- Pie de página -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p>
+            </div>
+        </footer>
+        </div>
+    </div>
 
     <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el paquete JS de Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        if (window.location.hash === "#membresiasCliente") {
+            window.location.replace("Membresias.html#membresiasCliente");
+        }
+    </script>
 
     <!-- Sincronización con el cliente que inició sesión -->
-    <script type="module"> // Script módulo ES6 para perfil, membresías, planes y seguimiento diario
+    <script type="module"> // Script módulo ES6 para perfil, sidebar, membresías, encuesta, planes y seguimiento diario
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js"; // Inicializa el menú lateral del cliente y cierre de sesión
         import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa el controlador de cuentas y autenticación
         import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1"; // Importa el controlador de planes recetados y notificaciones
         import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Importa el controlador de membresías y pagos
         import { encuestaController } from "../../Controllers/EncuestaController.js?v=1"; // Importa el controlador de encuestas y alertas médicas del cliente
 
-        const saludoEl = document.getElementById("clienteSaludo"); // Referencia al saludo de cabecera
-        const avatarEl = document.getElementById("clienteAvatar"); // Referencia a la imagen de avatar
-        const btnSalir = document.getElementById("btnSalirCliente"); // Referencia al botón Salir
+        const saludoEl = document.getElementById("clienteSaludo");
+        const avatarEl = document.getElementById("clienteAvatar");
+        inicializarNavegacionCliente(() => accountController.logout());
 
         const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Recupera el nombre en caché para evitar parpadeo inicial
         if (nombreCache && saludoEl) { // Comprueba si hay nombre en caché y elemento destino
@@ -1818,13 +1762,6 @@
             renderEstadoEncuesta(res.encuesta, res.alertaMedica); // Muestra tarjeta de vinculación al perfil y alerta médica
             await cargarPlanYNotificacionesCliente(); // Recarga las notificaciones del cliente para mostrar inmediatamente cualquier aviso preventivo
         }); // Fin submit definitivo de encuesta
-
-        btnSalir?.addEventListener("click", async (e) => { // Evento para cerrar sesión desde la barra superior
-            e.preventDefault(); // Evita la navegación inmediata del enlace
-            await accountController.logout(); // Cierra la sesión activa en servidor y navegador
-            window.location.href = "../Home/Index.html"; // Redirige a la portada principal
-        }); // Cierre del listener de salida
-
         // Estado interactivo por usuario (calorías, macros, hidratación y plan)
         function fechaLocalHoy() { // Retorna la fecha local actual en formato YYYY-MM-DD
             const fecha = new Date(); // Obtiene la fecha y hora del dispositivo

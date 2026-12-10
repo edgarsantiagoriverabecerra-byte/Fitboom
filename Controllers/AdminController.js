@@ -1,7 +1,7 @@
 import { solicitudesController } from "./SolicitudesController.js"; // Importa el controlador compartido de solicitudes y notificaciones
 
 const API_BASE = new URL("./AdminController.php", import.meta.url).href; // Resuelve la URL absoluta hacia el endpoint PHP del administrador
-const USUARIO_API = new URL("../Models/Usuario.php", import.meta.url).href; // Resuelve la URL absoluta del endpoint PHP de usuarios para operaciones CRUD del administrador
+const USUARIO_API = new URL("../Models/Usuario.php", import.meta.url).href; // Resuelve la URL absoluta del endpoint PHP de usuarios para operaciones CRUD y estado del administrador
 
 export class AdminController { // Exporta la clase controladora para las operaciones del panel administrativo
   constructor(apiUrl = API_BASE) { // Constructor que permite inyectar una URL base alternativa
@@ -264,60 +264,46 @@ export class AdminController { // Exporta la clase controladora para las operaci
     return solicitudesController.listarUsuariosAdmin(); // Retorna el listado administrativo de usuarios
   } // Cierra el método listarUsuariosAdmin
 
-  async crearUsuarioAdmin(payload = {}) { // Crea un nuevo usuario desde el panel de Administración en Models/Usuario.php
-    try { // Inicia bloque de petición POST
-      const response = await fetch(`${USUARIO_API}?action=crearUsuarioAdmin`, { // Envía POST a crearUsuarioAdmin
+  async gestionarUsuarioAdmin(action, datos, keepalive = false) { // Método genérico POST hacia Models/Usuario.php para acciones administrativas
+    try { // Inicia bloque de petición
+      const response = await fetch(`${USUARIO_API}?action=${encodeURIComponent(action)}`, { // Ejecuta POST a la acción solicitada
         method: "POST", // Método HTTP POST
         headers: { "Content-Type": "application/json" }, // Encabezado JSON
         credentials: "include", // Incluye sesión del administrador
-        body: JSON.stringify(payload), // Serializa los datos del usuario
+        keepalive, // Permite mantener la petición viva al cambiar estado
+        body: JSON.stringify(datos), // Serializa los datos enviados
       }); // Cierra fetch
       const data = await response.json(); // Decodifica JSON de respuesta
-      return { // Retorna resultado normalizado
-        ok: Boolean(response.ok && data.ok), // Éxito o fallo
-        idUsuario: data.idUsuario ?? null, // ID del usuario creado
-        message: data.message || (response.ok ? "Usuario creado correctamente." : "No se pudo crear el usuario."), // Mensaje al administrador
-      }; // Cierra retorno
-    } catch { // Captura fallos de red
-      return { ok: false, message: "Error de conexión al crear el usuario." }; // Error de red
+      if (!response.ok || !data.ok) { // Si el backend devolvió error
+        return { ok: false, message: data.message || "No se pudo completar la gestión del usuario." }; // Retorna error controlado
+      } // Cierra validación de error
+      return data; // Retorna la respuesta completa exitosa
+    } catch (error) { // Captura fallos de red
+      return { // Retorna error de conexión
+        ok: false, // Operación fallida
+        message: error.message || "No se pudo conectar con el servicio de usuarios.", // Mensaje descriptivo
+      }; // Cierra objeto de error
     } // Cierra try/catch
+  } // Cierra gestionarUsuarioAdmin
+
+  async crearUsuarioAdmin(payload = {}) { // Crea un nuevo usuario desde el panel de Administración en Models/Usuario.php
+    return this.gestionarUsuarioAdmin("crearUsuarioAdmin", payload); // Envía creación al endpoint de Usuario.php
   } // Cierra crearUsuarioAdmin
 
-  async editarUsuarioAdmin(idUsuario, payload = {}) { // Actualiza un usuario existente desde el panel de Administración
-    try { // Inicia bloque de petición POST
-      const response = await fetch(`${USUARIO_API}?action=editarUsuarioAdmin&id=${encodeURIComponent(idUsuario)}`, { // Envía POST a editarUsuarioAdmin
-        method: "POST", // Método HTTP POST
-        headers: { "Content-Type": "application/json" }, // Encabezado JSON
-        credentials: "include", // Incluye sesión del administrador
-        body: JSON.stringify({ ...payload, idUsuario }), // Serializa campos actualizados e ID
-      }); // Cierra fetch
-      const data = await response.json(); // Decodifica JSON
-      return { // Retorna resultado normalizado
-        ok: Boolean(response.ok && data.ok), // Éxito o fallo
-        message: data.message || (response.ok ? "Usuario actualizado correctamente." : "No se pudo actualizar el usuario."), // Mensaje
-      }; // Cierra retorno
-    } catch { // Captura fallos de red
-      return { ok: false, message: "Error de conexión al actualizar el usuario." }; // Error de red
-    } // Cierra try/catch
+  async editarUsuarioAdmin(idUsuarioOrPayload, payload = null) { // Actualiza un usuario existente aceptando (id, payload) o ({ idUsuario, ... })
+    const datos = (typeof idUsuarioOrPayload === "object" && idUsuarioOrPayload !== null) // Soporta ambas firmas de llamada
+      ? idUsuarioOrPayload // Usa el objeto completo recibido
+      : { ...(payload || {}), idUsuario: idUsuarioOrPayload }; // Combina el ID y los campos editados
+    return this.gestionarUsuarioAdmin("editarUsuarioAdmin", datos); // Envía actualización al endpoint de Usuario.php
   } // Cierra editarUsuarioAdmin
 
   async eliminarUsuarioAdmin(idUsuario) { // Elimina un usuario y sus registros dependientes desde Administración
-    try { // Inicia bloque de petición POST
-      const response = await fetch(`${USUARIO_API}?action=eliminarUsuarioAdmin&id=${encodeURIComponent(idUsuario)}`, { // Envía POST a eliminarUsuarioAdmin
-        method: "POST", // Método HTTP POST
-        headers: { "Content-Type": "application/json" }, // Encabezado JSON
-        credentials: "include", // Incluye sesión del administrador
-        body: JSON.stringify({ idUsuario }), // Envía ID a eliminar
-      }); // Cierra fetch
-      const data = await response.json(); // Decodifica JSON
-      return { // Retorna resultado normalizado
-        ok: Boolean(response.ok && data.ok), // Éxito o fallo
-        message: data.message || (response.ok ? "Usuario eliminado correctamente." : "No se pudo eliminar el usuario."), // Mensaje
-      }; // Cierra retorno
-    } catch { // Captura fallos de red
-      return { ok: false, message: "Error de conexión al eliminar el usuario." }; // Error de red
-    } // Cierra try/catch
+    return this.gestionarUsuarioAdmin("eliminarUsuarioAdmin", { idUsuario }); // Envía eliminación al endpoint de Usuario.php
   } // Cierra eliminarUsuarioAdmin
+
+  cambiarEstadoUsuarioAdmin(idUsuario, activo) { // Activa o desactiva la cuenta de un usuario desde el directorio
+    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo }, true); // Envía cambio de estado con keepalive
+  } // Cierra cambiarEstadoUsuarioAdmin
 
   async obtenerControlProfesionales() { // Delega la consulta de control y rendimiento de profesionales
     return solicitudesController.obtenerControlProfesionales(); // Retorna la información de control profesional
