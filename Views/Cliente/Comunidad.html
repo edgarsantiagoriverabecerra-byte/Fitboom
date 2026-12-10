@@ -1,20 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Comunidad - FITBOOM</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
+<html lang="es"> <!-- Elemento raíz configurado en idioma español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="utf-8" /> <!-- Define codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Activa diseño responsivo para dispositivos móviles -->
+    <title>Comunidad - FITBOOM</title> <!-- Título visible en la pestaña del navegador -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> <!-- Carga estilos CSS de Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga iconos de FontAwesome -->
     <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-        }
+    <style> /* Inicio de estilos CSS internos para la vista de comunidad */
+        :root { /* Variables globales de paleta oscura FITBOOM */
+            --bg-color: #121212; /* Fondo oscuro principal */
+            --card-bg: #181818; /* Fondo base de tarjetas */
+            --accent-green: #ADFF2F; /* Verde neón de acento */
+            --text-main: #ffffff; /* Texto principal blanco */
+            --text-muted: #a0a0a0; /* Texto secundario gris */
+        } /* Cierre de variables :root */
 
         body { /* Estilos generales del cuerpo del documento */
             min-height: 100vh; /* Altura mínima equivalente a toda la pantalla */
@@ -24,11 +24,11 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define la familia tipográfica principal */
         } /* Cierre de estilos del body */
 
-        .user-profile-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .user-profile-info { /* Contenedor horizontal de avatar y datos del cliente */
+            display: flex; /* Dispone elementos en fila */
+            align-items: center; /* Centra verticalmente */
+            gap: 15px; /* Separación entre avatar y texto */
+        } /* Cierre de user-profile-info */
 
         .user-avatar { /* Imagen circular de perfil del cliente */
             width: 55px; /* Ancho fijo del avatar */
@@ -58,7 +58,7 @@
         .container-content { /* Contenedor principal alineado a la izquierda junto a la barra lateral */
             max-width: 1240px; /* Ancho máximo cómodo */
             margin: 0; /* Alineación izquierda */
-        }
+        } /* Cierre de container-content */
 
         .section-eyebrow { /* Etiqueta superior pequeña de la sección */
             margin-bottom: 4px; /* Separación mínima hacia el título */
@@ -121,98 +121,98 @@
             font-size: 0.85rem; /* Tamaño de letra pequeño */
         } /* Cierre de testimonial-membership */
 
-    </style>
-</head>
-<body>
+    </style> <!-- Fin de estilos internos -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body> <!-- Inicio del cuerpo visible de la vista Comunidad -->
     <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
         <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo para cerrar el menú en móvil -->
         <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de tareas del cliente -->
             <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM -->
 
             <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
-            <div class="client-sidebar-profile">
+            <div class="client-sidebar-profile"> <!-- Bloque de perfil del usuario en la barra lateral -->
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" />
-                <div class="user-text">
-                    <h2 id="clienteSaludo">Hola, Cliente</h2>
-                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p>
-                    <span id="estadoProgresoEntrenamiento" class="small text-secondary d-block mt-1" role="status" aria-live="polite" style="font-size:0.72rem;"></span>
-                </div>
-            </div>
+                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto -->
+                <div class="user-text"> <!-- Contenedor de saludo y progreso del cliente -->
+                    <h2 id="clienteSaludo">Hola, Cliente</h2> <!-- Saludo dinámico actualizado con el nombre del cliente -->
+                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p> <!-- Indicador numérico de progreso semanal -->
+                    <span id="estadoProgresoEntrenamiento" class="small text-secondary d-block mt-1" role="status" aria-live="polite" style="font-size:0.72rem;"></span> <!-- Mensaje auxiliar de estado del progreso -->
+                </div> <!-- Cierre de user-text -->
+            </div> <!-- Cierre de client-sidebar-profile -->
 
-            <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="Index.html#nutricion" class="client-nav-link">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
-                </a>
-                <a href="Index.html#rutinas" class="client-nav-link">
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
-                </a>
-                <a href="Index.html#comunidad" class="client-nav-link active" aria-current="page">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
-                </a>
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
-                </a>
-                <a href="Membresias.html" class="client-nav-link">
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
-                </a>
-            </nav>
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
-            </a>
-            <div class="client-sidebar-footer">
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
-                </a>
-            </div>
-        </aside>
+            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Menú principal de secciones del cliente -->
+                <a href="Index.html#nutricion" class="client-nav-link"> <!-- Enlace a la sección Nutrición -->
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta Nutrición -->
+                </a> <!-- Cierre de enlace Nutrición -->
+                <a href="Index.html#rutinas" class="client-nav-link"> <!-- Enlace a la sección Rutinas -->
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta Rutinas -->
+                </a> <!-- Cierre de enlace Rutinas -->
+                <a href="Index.html#comunidad" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a la vista Comunidad -->
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta Comunidad -->
+                </a> <!-- Cierre de enlace Comunidad -->
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta Encuesta -->
+                </a> <!-- Cierre de enlace Encuesta -->
+                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista de Membresías -->
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta Membresía -->
+                </a> <!-- Cierre de enlace Membresía -->
+            </nav> <!-- Cierre de navegación lateral -->
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a configuraciones del usuario -->
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta Configuraciones -->
+            </a> <!-- Cierre de enlace Configuraciones -->
+            <div class="client-sidebar-footer"> <!-- Zona inferior de la barra lateral -->
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Enlace para cerrar sesión -->
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta Salir -->
+                </a> <!-- Cierre de enlace Salir -->
+            </div> <!-- Cierre de client-sidebar-footer -->
+        </aside> <!-- Cierre de la barra lateral -->
 
-        <div class="client-main">
+        <div class="client-main"> <!-- Área principal a la derecha de la barra lateral -->
             <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
-            <header class="client-topbar">
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
-            </header>
+            <header class="client-topbar"> <!-- Barra superior compacta solo para móvil -->
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa para abrir el menú -->
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
+                </button> <!-- Cierre del botón toggle -->
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM en vista móvil -->
+            </header> <!-- Cierre de client-topbar -->
 
     <main class="container-content"> <!-- Contenedor principal de testimonios de la comunidad -->
         <p class="section-eyebrow">// Testimonios</p> <!-- Sobretítulo de la sección -->
         <h1 class="section-title">Lo que dice nuestra <span>comunidad</span></h1> <!-- Título principal con palabra destacada -->
         <p class="section-subtitle">Historias de personas que avanzan hacia sus metas con FITBOOM.</p> <!-- Subtítulo explicativo -->
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p>
-                    <h2 class="testimonial-name">Sebastián R.</h2>
-                    <span class="testimonial-membership">Miembro Pro</span>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p>
-                    <h2 class="testimonial-name">Mariana G.</h2>
-                    <span class="testimonial-membership">Miembro Élite</span>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p>
-                    <h2 class="testimonial-name">David P.</h2>
-                    <span class="testimonial-membership">Miembro Pro</span>
-                </article>
-            </div>
-        </div>
-    </main>
-        </div>
-    </div>
+        <div class="row g-4"> <!-- Cuadrícula de tarjetas de testimonios -->
+            <div class="col-md-4"> <!-- Primera columna de testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del primer miembro -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa de apertura -->
+                    <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p> <!-- Texto del testimonio -->
+                    <h2 class="testimonial-name">Sebastián R.</h2> <!-- Nombre del autor -->
+                    <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del autor -->
+                </article> <!-- Cierre de primera tarjeta -->
+            </div> <!-- Cierre de primera columna -->
+            <div class="col-md-4"> <!-- Segunda columna de testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del segundo miembro -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa de apertura -->
+                    <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p> <!-- Texto del testimonio -->
+                    <h2 class="testimonial-name">Mariana G.</h2> <!-- Nombre de la autora -->
+                    <span class="testimonial-membership">Miembro Élite</span> <!-- Nivel de membresía de la autora -->
+                </article> <!-- Cierre de segunda tarjeta -->
+            </div> <!-- Cierre de segunda columna -->
+            <div class="col-md-4"> <!-- Tercera columna de testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del tercer miembro -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa de apertura -->
+                    <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p> <!-- Texto del testimonio -->
+                    <h2 class="testimonial-name">David P.</h2> <!-- Nombre del autor -->
+                    <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del autor -->
+                </article> <!-- Cierre de tercera tarjeta -->
+            </div> <!-- Cierre de tercera columna -->
+        </div> <!-- Cierre de la cuadrícula de testimonios -->
+    </main> <!-- Cierre del contenido principal -->
+        </div> <!-- Cierre de client-main -->
+    </div> <!-- Cierre de client-app -->
 
-    <script type="module">
+    <script type="module"> // Módulo para sincronizar perfil, progreso semanal y navegación lateral
         import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la barra lateral unificada
         import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js"; // Muestra el progreso semanal en la barra lateral
         import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
@@ -240,11 +240,11 @@
 
         sincronizarPerfilCliente(); // Ejecuta la sincronización del perfil
 
-        inicializarProgresoEntrenamiento({
-            valorId: "progresoEntrenamiento",
-            estadoId: "estadoProgresoEntrenamiento",
-        });
-        inicializarNavegacionCliente(() => accountController.logout());
-    </script>
-</body>
-</html>
+        inicializarProgresoEntrenamiento({ // Carga y muestra el progreso semanal en la barra lateral
+            valorId: "progresoEntrenamiento", // ID del elemento con el valor de progreso
+            estadoId: "estadoProgresoEntrenamiento", // ID del texto auxiliar de estado
+        }); // Cierre de inicializarProgresoEntrenamiento
+        inicializarNavegacionCliente(() => accountController.logout()); // Conecta los eventos de la barra lateral y cierre de sesión
+    </script> <!-- Cierre del módulo JavaScript -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del documento HTML -->

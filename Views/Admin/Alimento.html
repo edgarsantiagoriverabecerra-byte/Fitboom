@@ -7,204 +7,205 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Bootstrap 5.3.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"> <!-- Bootstrap Icons -->
     <style> /* Estilos base oscuros consistentes con el panel de administrador */
-        body { background-color: #09090b; color: #f4f4f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .text-neon { color: #A3FF12 !important; }
-        .btn-neon { background-color: #A3FF12; color: #09090b; font-weight: 700; border: none; }
-        .btn-neon:hover { background-color: #b8ff47; color: #09090b; }
-        .card-dashboard { background-color: #18181b; border: 1px solid #2e2e36; border-radius: 16px; padding: 1.5rem; }
-        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; }
-        .table-dark-custom th { color: #a1a1aa !important; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #3f3f46 !important; background: transparent !important; }
-        .table-dark-custom td { color: #f4f4f5 !important; border-bottom: 1px solid #27272a !important; background: transparent !important; vertical-align: middle; font-size: 0.88rem; }
-    </style>
-</head>
-<body>
-    <div class="container py-4"> <!-- Contenedor principal centrado -->
-        <div class="mb-3"> <!-- Enlace para regresar al panel principal del administrador -->
-            <a href="Index.html#nutricion" class="text-decoration-none text-light d-inline-flex align-items-center gap-2 fw-semibold">
-                <i class="bi bi-arrow-left fs-5"></i> Volver al panel principal
-            </a>
-        </div>
+        body { background-color: #09090b; color: #f4f4f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; } /* Fondo oscuro, texto claro y tipografía base del documento */
+        .text-neon { color: #A3FF12 !important; } /* Clase utilitaria para destacar texto en color verde neón */
+        .btn-neon { background-color: #A3FF12; color: #09090b; font-weight: 700; border: none; } /* Estilo principal del botón con acento verde neón */
+        .btn-neon:hover { background-color: #b8ff47; color: #09090b; } /* Tono neón más brillante al pasar el cursor sobre el botón */
+        .card-dashboard { background-color: #18181b; border: 1px solid #2e2e36; border-radius: 16px; padding: 1.5rem; } /* Tarjeta principal oscura con borde sutil y esquinas redondeadas */
+        .table-dark-custom { color: #f4f4f5 !important; background-color: transparent !important; } /* Base de tabla oscura con fondo transparente */
+        .table-dark-custom th { color: #a1a1aa !important; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #3f3f46 !important; background: transparent !important; } /* Encabezados de tabla en mayúsculas con borde inferior marcado */
+        .table-dark-custom td { color: #f4f4f5 !important; border-bottom: 1px solid #27272a !important; background: transparent !important; vertical-align: middle; font-size: 0.88rem; } /* Celdas de tabla alineadas verticalmente con divisor delgado */
+    </style> <!-- Cierre del bloque de estilos CSS -->
+</head> <!-- Cierre de la cabecera HTML -->
+<body> <!-- Inicio del cuerpo visible de la página -->
+    <div class="container py-4"> <!-- Contenedor principal centrado con relleno vertical -->
+        <div class="mb-3"> <!-- Bloque superior con enlace para regresar al panel principal del administrador -->
+            <a href="Index.html#nutricion" class="text-decoration-none text-light d-inline-flex align-items-center gap-2 fw-semibold"> <!-- Enlace de retorno directo a la vista de nutrición en Index.html -->
+                <i class="bi bi-arrow-left fs-5"></i> Volver al panel principal <!-- Ícono de flecha izquierda y texto de regreso -->
+            </a> <!-- Cierre del enlace de retorno -->
+        </div> <!-- Cierre del contenedor del enlace superior -->
 
         <div class="card-dashboard"> <!-- Tarjeta del módulo de moderación nutricional -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-                <div>
-                    <h2 class="h4 fw-bold text-white mb-1">
-                        <i class="bi bi-egg-fried text-neon me-2"></i>Gestión de Nutrición (Alimentos de Usuarios)
-                    </h2>
-                    <p class="text-secondary small mb-0">
-                        Administra, valida, edita o elimina los registros nutricionales y alimentos ingresados por los usuarios.
-                    </p>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <input type="text" id="buscarAlimentoStandalone" class="form-control form-control-sm bg-black text-white border-secondary" placeholder="Buscar alimento o usuario..." style="min-width: 200px;">
-                    <select id="filtroCatStandalone" class="form-select form-select-sm bg-black text-white border-secondary" style="width: auto;">
-                        <option value="Todas">Todas las categorías</option>
-                        <option value="Desayuno">Desayuno</option>
-                        <option value="Almuerzo">Almuerzo</option>
-                        <option value="Cena">Cena</option>
-                        <option value="Snack">Snack</option>
-                    </select>
-                    <button type="button" id="btnNuevoAlimentoStandalone" class="btn btn-neon btn-sm px-3 py-2 text-nowrap">
-                        + Añadir Registro Nutricional
-                    </button>
-                </div>
-            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"> <!-- Cabecera de la tarjeta con título y controles de filtrado -->
+                <div> <!-- Bloque izquierdo con título y descripción del módulo -->
+                    <h2 class="h4 fw-bold text-white mb-1"> <!-- Título principal de la gestión nutricional -->
+                        <i class="bi bi-egg-fried text-neon me-2"></i>Gestión de Nutrición (Alimentos de Usuarios) <!-- Ícono de nutrición y encabezado -->
+                    </h2> <!-- Cierre del título principal -->
+                    <p class="text-secondary small mb-0"> <!-- Subtítulo explicativo del propósito de la vista -->
+                        Administra, valida, edita o elimina los registros nutricionales y alimentos ingresados por los usuarios. <!-- Texto descriptivo -->
+                    </p> <!-- Cierre del subtítulo -->
+                </div> <!-- Cierre del bloque izquierdo -->
+                <div class="d-flex flex-wrap align-items-center gap-2"> <!-- Bloque derecho con buscador, filtro por categoría y botón crear -->
+                    <input type="text" id="buscarAlimentoStandalone" class="form-control form-control-sm bg-black text-white border-secondary" placeholder="Buscar alimento o usuario..." style="min-width: 200px;"> <!-- Campo de búsqueda en tiempo real por alimento o usuario -->
+                    <select id="filtroCatStandalone" class="form-select form-select-sm bg-black text-white border-secondary" style="width: auto;"> <!-- Selector para filtrar los registros por categoría de comida -->
+                        <option value="Todas">Todas las categorías</option> <!-- Opción que muestra todas las categorías -->
+                        <option value="Desayuno">Desayuno</option> <!-- Filtra registros de desayuno -->
+                        <option value="Almuerzo">Almuerzo</option> <!-- Filtra registros de almuerzo -->
+                        <option value="Cena">Cena</option> <!-- Filtra registros de cena -->
+                        <option value="Snack">Snack</option> <!-- Filtra registros de snack -->
+                    </select> <!-- Cierre del selector de categoría -->
+                    <button type="button" id="btnNuevoAlimentoStandalone" class="btn btn-neon btn-sm px-3 py-2 text-nowrap"> <!-- Botón para abrir el modal de nuevo registro nutricional -->
+                        + Añadir Registro Nutricional <!-- Texto del botón de creación -->
+                    </button> <!-- Cierre del botón añadir registro -->
+                </div> <!-- Cierre del bloque de controles -->
+            </div> <!-- Cierre de la cabecera de la tarjeta -->
 
-            <div id="feedbackStandalone" class="alert d-none py-2 small mb-3"></div>
+            <div id="feedbackStandalone" class="alert d-none py-2 small mb-3"></div> <!-- Banner dinámico para mensajes de éxito o error -->
 
-            <div class="table-responsive">
-                <table class="table table-dark-custom align-middle mb-0" id="tablaAlimentos">
-                    <thead>
-                        <tr>
-                            <th>Alimento/Plato</th>
-                            <th>Usuario</th>
-                            <th>Calorías</th>
-                            <th>Proteínas</th>
-                            <th>Carbs</th>
-                            <th>Grasas</th>
-                            <th>Categoría</th>
-                            <th class="text-end">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbodyAlimentosStandalone">
-                        <tr><td colspan="8" class="text-center text-secondary py-4">Cargando registros nutricionales...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+            <div class="table-responsive"> <!-- Contenedor responsivo para desplazamiento horizontal de la tabla -->
+                <table class="table table-dark-custom align-middle mb-0" id="tablaAlimentos"> <!-- Tabla de registros nutricionales de usuarios -->
+                    <thead> <!-- Encabezado de columnas de la tabla -->
+                        <tr> <!-- Fila de títulos de columna -->
+                            <th>Alimento/Plato</th> <!-- Columna de nombre del alimento y porción -->
+                            <th>Usuario</th> <!-- Columna del usuario asociado al registro -->
+                            <th>Calorías</th> <!-- Columna de calorías en kilocalorías -->
+                            <th>Proteínas</th> <!-- Columna de proteínas en gramos -->
+                            <th>Carbs</th> <!-- Columna de carbohidratos en gramos -->
+                            <th>Grasas</th> <!-- Columna de grasas en gramos -->
+                            <th>Categoría</th> <!-- Columna de categoría de comida -->
+                            <th class="text-end">Acciones</th> <!-- Columna de botones Editar y Eliminar -->
+                        </tr> <!-- Cierre de la fila de títulos -->
+                    </thead> <!-- Cierre del encabezado de tabla -->
+                    <tbody id="tbodyAlimentosStandalone"> <!-- Cuerpo dinámico poblado por JavaScript -->
+                        <tr><td colspan="8" class="text-center text-secondary py-4">Cargando registros nutricionales...</td></tr> <!-- Mensaje provisional mientras se cargan los datos -->
+                    </tbody> <!-- Cierre del cuerpo de la tabla -->
+                </table> <!-- Cierre de la tabla de alimentos -->
+            </div> <!-- Cierre del contenedor responsivo -->
+        </div> <!-- Cierre de la tarjeta del módulo -->
+    </div> <!-- Cierre del contenedor principal -->
 
     <!-- Modal Crear / Editar Registro Nutricional -->
-    <div class="modal fade" id="modalAlimentoStandalone" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content bg-dark text-white border border-secondary">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title fw-bold text-neon" id="tituloModalStandalone">Añadir Registro Nutricional</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <form id="formAlimentoStandalone">
-                    <div class="modal-body">
-                        <input type="hidden" id="standaloneIdEdit" value="">
-                        <div id="standaloneModalAlerta" class="alert d-none py-2 small mb-3"></div>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="standaloneUsuario" class="form-label small text-uppercase text-secondary fw-semibold">Usuario Asociado *</label>
-                                <select id="standaloneUsuario" class="form-select bg-black text-white border-secondary" required></select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="standaloneCategoria" class="form-label small text-uppercase text-secondary fw-semibold">Categoría *</label>
-                                <select id="standaloneCategoria" class="form-select bg-black text-white border-secondary" required>
-                                    <option value="Desayuno">Desayuno</option>
-                                    <option value="Almuerzo">Almuerzo</option>
-                                    <option value="Cena">Cena</option>
-                                    <option value="Snack">Snack</option>
-                                </select>
-                            </div>
-                            <div class="col-md-8">
-                                <label for="standaloneNombre" class="form-label small text-uppercase text-secondary fw-semibold">Alimento / Plato *</label>
-                                <input type="text" id="standaloneNombre" class="form-control bg-black text-white border-secondary" maxlength="120" required>
-                            </div>
-                            <div class="col-md-4">
-                                <label for="standalonePorcion" class="form-label small text-uppercase text-secondary fw-semibold">Porción</label>
-                                <input type="text" id="standalonePorcion" class="form-control bg-black text-white border-secondary" maxlength="40" value="1 porción">
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <label for="standaloneCalorias" class="form-label small text-uppercase text-secondary fw-semibold">Calorías (kcal) *</label>
-                                <input type="number" id="standaloneCalorias" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required>
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <label for="standaloneProteinas" class="form-label small text-uppercase text-secondary fw-semibold">Proteínas (g) *</label>
-                                <input type="number" id="standaloneProteinas" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required>
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <label for="standaloneCarbs" class="form-label small text-uppercase text-secondary fw-semibold">Carbs (g) *</label>
-                                <input type="number" id="standaloneCarbs" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required>
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <label for="standaloneGrasas" class="form-label small text-uppercase text-secondary fw-semibold">Grasas (g) *</label>
-                                <input type="number" id="standaloneGrasas" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer border-secondary">
-                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" id="btnGuardarStandalone" class="btn btn-neon btn-sm px-4 fw-bold">Guardar Registro</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    <div class="modal fade" id="modalAlimentoStandalone" tabindex="-1" aria-hidden="true"> <!-- Modal Bootstrap reutilizado para crear y editar registros nutricionales -->
+        <div class="modal-dialog modal-lg modal-dialog-centered"> <!-- Diálogo amplio centrado verticalmente -->
+            <div class="modal-content bg-dark text-white border border-secondary"> <!-- Contenido oscuro del modal con borde gris -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal -->
+                    <h5 class="modal-title fw-bold text-neon" id="tituloModalStandalone">Añadir Registro Nutricional</h5> <!-- Título dinámico según modo creación o edición -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X para cerrar el modal -->
+                </div> <!-- Cierre de la cabecera del modal -->
+                <form id="formAlimentoStandalone"> <!-- Formulario para enviar la creación o edición del alimento -->
+                    <div class="modal-body"> <!-- Cuerpo del modal con los campos del formulario -->
+                        <input type="hidden" id="standaloneIdEdit" value=""> <!-- Campo oculto con el ID del registro cuando se edita -->
+                        <div id="standaloneModalAlerta" class="alert d-none py-2 small mb-3"></div> <!-- Alerta local para errores de validación dentro del modal -->
+                        <div class="row g-3"> <!-- Grilla responsiva de campos del registro nutricional -->
+                            <div class="col-md-6"> <!-- Columna del selector de usuario asociado -->
+                                <label for="standaloneUsuario" class="form-label small text-uppercase text-secondary fw-semibold">Usuario Asociado *</label> <!-- Etiqueta del campo usuario -->
+                                <select id="standaloneUsuario" class="form-select bg-black text-white border-secondary" required></select> <!-- Selector obligatorio poblado con los usuarios registrados -->
+                            </div> <!-- Cierre de columna usuario -->
+                            <div class="col-md-6"> <!-- Columna del selector de categoría -->
+                                <label for="standaloneCategoria" class="form-label small text-uppercase text-secondary fw-semibold">Categoría *</label> <!-- Etiqueta del campo categoría -->
+                                <select id="standaloneCategoria" class="form-select bg-black text-white border-secondary" required> <!-- Selector obligatorio de categoría de comida -->
+                                    <option value="Desayuno">Desayuno</option> <!-- Categoría Desayuno -->
+                                    <option value="Almuerzo">Almuerzo</option> <!-- Categoría Almuerzo -->
+                                    <option value="Cena">Cena</option> <!-- Categoría Cena -->
+                                    <option value="Snack">Snack</option> <!-- Categoría Snack -->
+                                </select> <!-- Cierre del selector de categoría -->
+                            </div> <!-- Cierre de columna categoría -->
+                            <div class="col-md-8"> <!-- Columna para el nombre del alimento o plato -->
+                                <label for="standaloneNombre" class="form-label small text-uppercase text-secondary fw-semibold">Alimento / Plato *</label> <!-- Etiqueta del campo nombre -->
+                                <input type="text" id="standaloneNombre" class="form-control bg-black text-white border-secondary" maxlength="120" required> <!-- Campo de texto obligatorio del alimento -->
+                            </div> <!-- Cierre de columna nombre -->
+                            <div class="col-md-4"> <!-- Columna para la porción del alimento -->
+                                <label for="standalonePorcion" class="form-label small text-uppercase text-secondary fw-semibold">Porción</label> <!-- Etiqueta del campo porción -->
+                                <input type="text" id="standalonePorcion" class="form-control bg-black text-white border-secondary" maxlength="40" value="1 porción"> <!-- Campo de porción con valor por defecto -->
+                            </div> <!-- Cierre de columna porción -->
+                            <div class="col-md-3 col-6"> <!-- Columna para las calorías -->
+                                <label for="standaloneCalorias" class="form-label small text-uppercase text-secondary fw-semibold">Calorías (kcal) *</label> <!-- Etiqueta de calorías -->
+                                <input type="number" id="standaloneCalorias" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required> <!-- Campo numérico obligatorio de calorías -->
+                            </div> <!-- Cierre de columna calorías -->
+                            <div class="col-md-3 col-6"> <!-- Columna para las proteínas -->
+                                <label for="standaloneProteinas" class="form-label small text-uppercase text-secondary fw-semibold">Proteínas (g) *</label> <!-- Etiqueta de proteínas -->
+                                <input type="number" id="standaloneProteinas" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required> <!-- Campo numérico obligatorio de proteínas -->
+                            </div> <!-- Cierre de columna proteínas -->
+                            <div class="col-md-3 col-6"> <!-- Columna para los carbohidratos -->
+                                <label for="standaloneCarbs" class="form-label small text-uppercase text-secondary fw-semibold">Carbs (g) *</label> <!-- Etiqueta de carbohidratos -->
+                                <input type="number" id="standaloneCarbs" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required> <!-- Campo numérico obligatorio de carbohidratos -->
+                            </div> <!-- Cierre de columna carbohidratos -->
+                            <div class="col-md-3 col-6"> <!-- Columna para las grasas -->
+                                <label for="standaloneGrasas" class="form-label small text-uppercase text-secondary fw-semibold">Grasas (g) *</label> <!-- Etiqueta de grasas -->
+                                <input type="number" id="standaloneGrasas" class="form-control bg-black text-white border-secondary" min="0" step="0.1" required> <!-- Campo numérico obligatorio de grasas -->
+                            </div> <!-- Cierre de columna grasas -->
+                        </div> <!-- Cierre de la grilla de campos -->
+                    </div> <!-- Cierre del cuerpo del modal -->
+                    <div class="modal-footer border-secondary"> <!-- Pie del modal con botones de acción -->
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón para cerrar sin guardar -->
+                        <button type="submit" id="btnGuardarStandalone" class="btn btn-neon btn-sm px-4 fw-bold">Guardar Registro</button> <!-- Botón para enviar y guardar el registro -->
+                    </div> <!-- Cierre del pie del modal -->
+                </form> <!-- Cierre del formulario del modal -->
+            </div> <!-- Cierre del contenido del modal -->
+        </div> <!-- Cierre del diálogo del modal -->
+    </div> <!-- Cierre del modal crear/editar alimento -->
 
     <!-- Modal Confirmar Eliminación -->
-    <div class="modal fade" id="modalEliminarStandalone" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content bg-dark text-white border border-danger">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Eliminar Registro Nutricional</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="standaloneIdEliminar" value="">
-                    <p class="mb-2">¿Seguro que deseas eliminar <strong id="standaloneNombreEliminar" class="text-white"></strong> de <strong id="standaloneUsuarioEliminar" class="text-neon"></strong>?</p>
-                    <p class="small text-secondary mb-0">Esta acción no se puede deshacer.</p>
-                </div>
-                <div class="modal-footer border-secondary">
-                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="button" id="btnConfirmarEliminarStandalone" class="btn btn-danger btn-sm px-4 fw-bold">Sí, eliminar registro</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="modal fade" id="modalEliminarStandalone" tabindex="-1" aria-hidden="true"> <!-- Modal de confirmación antes de eliminar un registro nutricional -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
+            <div class="modal-content bg-dark text-white border border-danger"> <!-- Caja oscura con borde rojo de advertencia -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal de eliminación -->
+                    <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Eliminar Registro Nutricional</h5> <!-- Título con ícono de advertencia -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X para cerrar -->
+                </div> <!-- Cierre de la cabecera -->
+                <div class="modal-body"> <!-- Cuerpo con los datos del registro a eliminar -->
+                    <input type="hidden" id="standaloneIdEliminar" value=""> <!-- Campo oculto que almacena el ID del registro a borrar -->
+                    <p class="mb-2">¿Seguro que deseas eliminar <strong id="standaloneNombreEliminar" class="text-white"></strong> de <strong id="standaloneUsuarioEliminar" class="text-neon"></strong>?</p> <!-- Pregunta explícita con nombre del alimento y usuario -->
+                    <p class="small text-secondary mb-0">Esta acción no se puede deshacer.</p> <!-- Aviso de eliminación permanente -->
+                </div> <!-- Cierre del cuerpo del modal -->
+                <div class="modal-footer border-secondary"> <!-- Pie del modal con botones de confirmación -->
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón para abortar la eliminación -->
+                    <button type="button" id="btnConfirmarEliminarStandalone" class="btn btn-danger btn-sm px-4 fw-bold">Sí, eliminar registro</button> <!-- Botón que ejecuta el borrado definitivo -->
+                </div> <!-- Cierre del pie del modal -->
+            </div> <!-- Cierre del contenido del modal -->
+        </div> <!-- Cierre del diálogo del modal -->
+    </div> <!-- Cierre del modal de confirmación de eliminación -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el bundle JavaScript de Bootstrap para modales -->
     <script type="module"> // Conecta la vista dedicada de Alimento.html al backend real de registros nutricionales
-        import { accountController } from "../../Controllers/AccountController.js?v=8";
-        import { alimentosController } from "../../Controllers/AlimentosController.js?v=1";
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa el controlador de autenticación y perfil
+        import { alimentosController } from "../../Controllers/AlimentosController.js?v=1"; // Importa el controlador CRUD de registros nutricionales
 
-        let registros = [];
-        let usuarios = [];
-        const modalForm = new bootstrap.Modal(document.getElementById("modalAlimentoStandalone"));
-        const modalEliminar = new bootstrap.Modal(document.getElementById("modalEliminarStandalone"));
+        let registros = []; // Arreglo en memoria con los registros nutricionales cargados
+        let usuarios = []; // Arreglo en memoria con los usuarios disponibles para asociar
+        const modalForm = new bootstrap.Modal(document.getElementById("modalAlimentoStandalone")); // Instancia del modal de creación y edición
+        const modalEliminar = new bootstrap.Modal(document.getElementById("modalEliminarStandalone")); // Instancia del modal de confirmación de borrado
 
-        const esc = (s = "") => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        const fmt = (n) => { const v = Number(n || 0); return Number.isInteger(v) ? String(v) : String(Number(v.toFixed(1))); };
-        const badgeCat = (c) => c === "Desayuno"
-            ? `<span class="badge bg-warning text-dark px-2 py-1">Desayuno</span>`
-            : c === "Almuerzo"
-                ? `<span class="badge bg-info text-dark px-2 py-1">Almuerzo</span>`
-                : c === "Cena"
-                    ? `<span class="badge bg-success text-white px-2 py-1">Cena</span>`
-                    : `<span class="badge bg-secondary text-white px-2 py-1">${esc(c || "Snack")}</span>`;
+        const esc = (s = "") => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); // Escapa caracteres HTML para evitar inyección XSS
+        const fmt = (n) => { const v = Number(n || 0); return Number.isInteger(v) ? String(v) : String(Number(v.toFixed(1))); }; // Formatea valores numéricos omitiendo decimales innecesarios
+        const badgeCat = (c) => c === "Desayuno" // Selecciona el badge de Bootstrap correspondiente a la categoría
+            ? `<span class="badge bg-warning text-dark px-2 py-1">Desayuno</span>` // Insignia amarilla para desayuno
+            : c === "Almuerzo" // Verifica si la categoría es almuerzo
+                ? `<span class="badge bg-info text-dark px-2 py-1">Almuerzo</span>` // Insignia celeste para almuerzo
+                : c === "Cena" // Verifica si la categoría es cena
+                    ? `<span class="badge bg-success text-white px-2 py-1">Cena</span>` // Insignia verde para cena
+                    : `<span class="badge bg-secondary text-white px-2 py-1">${esc(c || "Snack")}</span>`; // Insignia gris por defecto para snack u otras categorías
 
-        function mostrarFeedback(tipo, msg) {
-            const box = document.getElementById("feedbackStandalone");
-            box.className = `alert alert-${tipo} py-2 small mb-3`;
-            box.textContent = msg;
-            box.classList.remove("d-none");
-            setTimeout(() => box.classList.add("d-none"), 4500);
-        }
+        function mostrarFeedback(tipo, msg) { // Muestra una alerta temporal en la parte superior de la tabla
+            const box = document.getElementById("feedbackStandalone"); // Obtiene el contenedor de alerta
+            box.className = `alert alert-${tipo} py-2 small mb-3`; // Asigna el estilo Bootstrap según el tipo de alerta
+            box.textContent = msg; // Inserta el mensaje de forma segura
+            box.classList.remove("d-none"); // Hace visible la alerta
+            setTimeout(() => box.classList.add("d-none"), 4500); // Oculta la alerta después de 4.5 segundos
+        } // Cierre de mostrarFeedback
 
-        function poblarUsuarios(idSel = "") {
-            const sel = document.getElementById("standaloneUsuario");
-            sel.innerHTML = `<option value="">Selecciona un usuario...</option>` + usuarios.map((u) => (
-                `<option value="${u.idUsuario}">${esc(u.nombreCompleto)} — ${esc(u.correo)} (${esc(u.rol)})</option>`
-            )).join("");
-            if (idSel) sel.value = String(idSel);
-        }
+        function poblarUsuarios(idSel = "") { // Rellena el selector de usuarios del modal y preselecciona uno si aplica
+            const sel = document.getElementById("standaloneUsuario"); // Referencia al elemento select de usuarios
+            sel.innerHTML = `<option value="">Selecciona un usuario...</option>` + usuarios.map((u) => ( // Construye la opción inicial más cada usuario registrado
+                `<option value="${u.idUsuario}">${esc(u.nombreCompleto)} — ${esc(u.correo)} (${esc(u.rol)})</option>` // Genera la opción con nombre, correo y rol del usuario
+            )).join(""); // Une todas las opciones y las inyecta en el selector
+            if (idSel) sel.value = String(idSel); // Selecciona el usuario correspondiente cuando está en modo edición
+        } // Cierre de poblarUsuarios
 
-        function renderTabla() {
-            const tbody = document.getElementById("tbodyAlimentosStandalone");
-            const q = (document.getElementById("buscarAlimentoStandalone").value || "").trim().toLowerCase();
-            const cat = document.getElementById("filtroCatStandalone").value;
-            const lista = registros.filter((r) => {
-                if (cat !== "Todas" && r.categoria !== cat) return false;
-                if (!q) return true;
-                return `${r.alimento} ${r.porcion} ${r.usuarioNombre} ${r.usuarioCorreo} ${r.categoria}`.toLowerCase().includes(q);
-            });
-            if (!lista.length) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No se encontraron registros nutricionales.</td></tr>`;
-                return;
-            }
+        function renderTabla() { // Filtra los registros nutricionales y renderiza las filas en la tabla
+            const tbody = document.getElementById("tbodyAlimentosStandalone"); // Obtiene el cuerpo de la tabla
+            const q = (document.getElementById("buscarAlimentoStandalone").value || "").trim().toLowerCase(); // Lee y normaliza el texto de búsqueda
+            const cat = document.getElementById("filtroCatStandalone").value; // Lee la categoría seleccionada en el filtro
+            const lista = registros.filter((r) => { // Filtra los registros según categoría y búsqueda libre
+                if (cat !== "Todas" && r.categoria !== cat) return false; // Excluye registros que no coinciden con la categoría elegida
+                if (!q) return true; // Conserva todos los registros si el buscador está vacío
+                return `${r.alimento} ${r.porcion} ${r.usuarioNombre} ${r.usuarioCorreo} ${r.categoria}`.toLowerCase().includes(q); // Verifica coincidencia en alimento, porción, usuario o categoría
+            }); // Cierre del filtrado de registros
+            if (!lista.length) { // Si no hay resultados después de aplicar los filtros
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No se encontraron registros nutricionales.</td></tr>`; // Muestra fila informativa vacía
+                return; // Finaliza el renderizado
+            } // Cierre de validación de lista vacía
+            // Genera el HTML de cada fila con alimento, usuario, macros, categoría y botones de acción
             tbody.innerHTML = lista.map((r) => `
                 <tr>
                     <td><div class="fw-bold text-white">${esc(r.alimento)}</div><small class="text-secondary">${esc(r.porcion)}</small></td>
@@ -224,116 +225,116 @@
                         <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar-st" data-id="${r.idRegistro}"><i class="bi bi-trash"></i></button>
                     </td>
                 </tr>
-            `).join("");
-        }
+            `).join(""); // Inserta todas las filas renderizadas dentro del tbody
+        } // Cierre de renderTabla
 
-        async function cargar() {
-            const perfil = await accountController.obtenerPerfil();
-            if (!perfil.ok || !String(perfil.perfil?.rol || "").toLowerCase().includes("admin")) {
-                window.location.href = "../Home/Index.html?login=1";
-                return;
-            }
-            const res = await alimentosController.listar();
-            if (!res.ok) {
-                mostrarFeedback("danger", res.message || "No se pudieron cargar los registros.");
-                return;
-            }
-            registros = res.registros;
-            usuarios = res.usuarios;
-            poblarUsuarios();
-            renderTabla();
-        }
+        async function cargar() { // Valida sesión de administrador y consulta los registros nutricionales
+            const perfil = await accountController.obtenerPerfil(); // Consulta el perfil del usuario autenticado
+            if (!perfil.ok || !String(perfil.perfil?.rol || "").toLowerCase().includes("admin")) { // Verifica que el usuario sea administrador
+                window.location.href = "../Home/Index.html?login=1"; // Redirige al inicio con login si no tiene permisos
+                return; // Detiene la ejecución
+            } // Cierre de validación de sesión y rol
+            const res = await alimentosController.listar(); // Consulta al backend la lista de registros y usuarios
+            if (!res.ok) { // Si falló la petición al servidor
+                mostrarFeedback("danger", res.message || "No se pudieron cargar los registros."); // Muestra mensaje de error
+                return; // Detiene la carga
+            } // Cierre de manejo de error
+            registros = res.registros; // Almacena los registros recibidos en memoria
+            usuarios = res.usuarios; // Almacena los usuarios recibidos en memoria
+            poblarUsuarios(); // Rellena el selector de usuarios del modal
+            renderTabla(); // Dibuja los registros en la tabla
+        } // Cierre de cargar
 
-        document.getElementById("buscarAlimentoStandalone").addEventListener("input", renderTabla);
-        document.getElementById("filtroCatStandalone").addEventListener("change", renderTabla);
-        document.getElementById("btnNuevoAlimentoStandalone").addEventListener("click", () => {
-            document.getElementById("standaloneIdEdit").value = "";
-            document.getElementById("formAlimentoStandalone").reset();
-            document.getElementById("standalonePorcion").value = "1 porción";
-            document.getElementById("standaloneModalAlerta").classList.add("d-none");
-            poblarUsuarios();
-            document.getElementById("tituloModalStandalone").textContent = "Añadir Registro Nutricional";
-            document.getElementById("btnGuardarStandalone").textContent = "Registrar Alimento";
-            modalForm.show();
-        });
+        document.getElementById("buscarAlimentoStandalone").addEventListener("input", renderTabla); // Filtra la tabla en vivo al escribir en el buscador
+        document.getElementById("filtroCatStandalone").addEventListener("change", renderTabla); // Filtra la tabla al cambiar la categoría seleccionada
+        document.getElementById("btnNuevoAlimentoStandalone").addEventListener("click", () => { // Abre el modal limpio para crear un registro nutricional
+            document.getElementById("standaloneIdEdit").value = ""; // Limpia el ID para indicar modo creación
+            document.getElementById("formAlimentoStandalone").reset(); // Restablece los campos del formulario
+            document.getElementById("standalonePorcion").value = "1 porción"; // Asigna la porción por defecto
+            document.getElementById("standaloneModalAlerta").classList.add("d-none"); // Oculta alertas de validación anteriores
+            poblarUsuarios(); // Actualiza la lista de usuarios en el selector
+            document.getElementById("tituloModalStandalone").textContent = "Añadir Registro Nutricional"; // Ajusta el título del modal
+            document.getElementById("btnGuardarStandalone").textContent = "Registrar Alimento"; // Ajusta el texto del botón guardar
+            modalForm.show(); // Muestra el modal en pantalla
+        }); // Cierre del listener para añadir registro
 
-        document.getElementById("tbodyAlimentosStandalone").addEventListener("click", (e) => {
-            const btnEd = e.target.closest(".btn-editar-st");
-            if (btnEd) {
-                const reg = registros.find((r) => Number(r.idRegistro) === Number(btnEd.dataset.id));
-                if (!reg) return;
-                document.getElementById("standaloneIdEdit").value = String(reg.idRegistro);
-                poblarUsuarios(reg.idUsuario);
-                document.getElementById("standaloneNombre").value = reg.alimento;
-                document.getElementById("standalonePorcion").value = reg.porcion;
-                document.getElementById("standaloneCalorias").value = reg.calorias;
-                document.getElementById("standaloneProteinas").value = reg.proteinas;
-                document.getElementById("standaloneCarbs").value = reg.carbohidratos;
-                document.getElementById("standaloneGrasas").value = reg.grasas;
-                document.getElementById("standaloneCategoria").value = reg.categoria;
-                document.getElementById("standaloneModalAlerta").classList.add("d-none");
-                document.getElementById("tituloModalStandalone").textContent = "Editar Registro Nutricional";
-                document.getElementById("btnGuardarStandalone").textContent = "Guardar Cambios";
-                modalForm.show();
-                return;
-            }
-            const btnEl = e.target.closest(".btn-eliminar-st");
-            if (btnEl) {
-                const reg = registros.find((r) => Number(r.idRegistro) === Number(btnEl.dataset.id));
-                if (!reg) return;
-                document.getElementById("standaloneIdEliminar").value = String(reg.idRegistro);
-                document.getElementById("standaloneNombreEliminar").textContent = reg.alimento;
-                document.getElementById("standaloneUsuarioEliminar").textContent = reg.usuarioNombre;
-                modalEliminar.show();
-            }
-        });
+        document.getElementById("tbodyAlimentosStandalone").addEventListener("click", (e) => { // Delega los clics de editar y eliminar dentro de la tabla
+            const btnEd = e.target.closest(".btn-editar-st"); // Detecta si se pulsó el botón Editar
+            if (btnEd) { // Si corresponde a edición de registro
+                const reg = registros.find((r) => Number(r.idRegistro) === Number(btnEd.dataset.id)); // Busca el registro en memoria por ID
+                if (!reg) return; // Aborta si el registro no existe
+                document.getElementById("standaloneIdEdit").value = String(reg.idRegistro); // Guarda el ID del registro en edición
+                poblarUsuarios(reg.idUsuario); // Selecciona el usuario asociado al registro
+                document.getElementById("standaloneNombre").value = reg.alimento; // Precarga el nombre del alimento
+                document.getElementById("standalonePorcion").value = reg.porcion; // Precarga la porción
+                document.getElementById("standaloneCalorias").value = reg.calorias; // Precarga las calorías
+                document.getElementById("standaloneProteinas").value = reg.proteinas; // Precarga las proteínas
+                document.getElementById("standaloneCarbs").value = reg.carbohidratos; // Precarga los carbohidratos
+                document.getElementById("standaloneGrasas").value = reg.grasas; // Precarga las grasas
+                document.getElementById("standaloneCategoria").value = reg.categoria; // Precarga la categoría
+                document.getElementById("standaloneModalAlerta").classList.add("d-none"); // Oculta alertas previas del modal
+                document.getElementById("tituloModalStandalone").textContent = "Editar Registro Nutricional"; // Actualiza el título para edición
+                document.getElementById("btnGuardarStandalone").textContent = "Guardar Cambios"; // Actualiza el texto del botón guardar
+                modalForm.show(); // Abre el modal de edición
+                return; // Finaliza el manejador
+            } // Cierre del bloque editar
+            const btnEl = e.target.closest(".btn-eliminar-st"); // Detecta si se pulsó el botón Eliminar
+            if (btnEl) { // Si corresponde a eliminación de registro
+                const reg = registros.find((r) => Number(r.idRegistro) === Number(btnEl.dataset.id)); // Busca el registro seleccionado
+                if (!reg) return; // Aborta si no se encuentra
+                document.getElementById("standaloneIdEliminar").value = String(reg.idRegistro); // Guarda el ID a eliminar
+                document.getElementById("standaloneNombreEliminar").textContent = reg.alimento; // Muestra el nombre del alimento en la confirmación
+                document.getElementById("standaloneUsuarioEliminar").textContent = reg.usuarioNombre; // Muestra el usuario asociado en la confirmación
+                modalEliminar.show(); // Abre el modal de confirmación de borrado
+            } // Cierre del bloque eliminar
+        }); // Cierre de la delegación de clics en la tabla
 
-        document.getElementById("formAlimentoStandalone").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const idEdit = Number(document.getElementById("standaloneIdEdit").value || 0);
-            const payload = {
-                idUsuario: Number(document.getElementById("standaloneUsuario").value || 0),
-                alimento: document.getElementById("standaloneNombre").value.trim(),
-                porcion: document.getElementById("standalonePorcion").value.trim() || "1 porción",
-                calorias: Number(document.getElementById("standaloneCalorias").value),
-                proteinas: Number(document.getElementById("standaloneProteinas").value),
-                carbohidratos: Number(document.getElementById("standaloneCarbs").value),
-                grasas: Number(document.getElementById("standaloneGrasas").value),
-                categoria: document.getElementById("standaloneCategoria").value,
-            };
-            const res = idEdit > 0 ? await alimentosController.editar(idEdit, payload) : await alimentosController.crear(payload);
-            if (!res.ok) {
-                const al = document.getElementById("standaloneModalAlerta");
-                al.className = "alert alert-danger py-2 small mb-3";
-                al.textContent = res.message || "Error al guardar.";
-                al.classList.remove("d-none");
-                return;
-            }
-            if (res.data) {
-                const idx = registros.findIndex((r) => Number(r.idRegistro) === Number(res.data.idRegistro));
-                if (idx !== -1) registros[idx] = res.data;
-                else registros.unshift(res.data);
-                renderTabla();
-            }
-            modalForm.hide();
-            mostrarFeedback("success", res.message || "Guardado correctamente.");
-        });
+        document.getElementById("formAlimentoStandalone").addEventListener("submit", async (e) => { // Procesa el envío del formulario para crear o editar
+            e.preventDefault(); // Evita la recarga tradicional de la página
+            const idEdit = Number(document.getElementById("standaloneIdEdit").value || 0); // Obtiene el ID si es edición o 0 si es creación
+            const payload = { // Construye el objeto con los datos nutricionales del formulario
+                idUsuario: Number(document.getElementById("standaloneUsuario").value || 0), // ID del usuario asociado
+                alimento: document.getElementById("standaloneNombre").value.trim(), // Nombre del alimento o plato
+                porcion: document.getElementById("standalonePorcion").value.trim() || "1 porción", // Porción indicada o valor por defecto
+                calorias: Number(document.getElementById("standaloneCalorias").value), // Calorías en kcal
+                proteinas: Number(document.getElementById("standaloneProteinas").value), // Proteínas en gramos
+                carbohidratos: Number(document.getElementById("standaloneCarbs").value), // Carbohidratos en gramos
+                grasas: Number(document.getElementById("standaloneGrasas").value), // Grasas en gramos
+                categoria: document.getElementById("standaloneCategoria").value, // Categoría de comida
+            }; // Cierre del objeto payload
+            const res = idEdit > 0 ? await alimentosController.editar(idEdit, payload) : await alimentosController.crear(payload); // Envía la operación de edición o creación al controlador
+            if (!res.ok) { // Si ocurrió un error de validación o servidor
+                const al = document.getElementById("standaloneModalAlerta"); // Referencia a la alerta dentro del modal
+                al.className = "alert alert-danger py-2 small mb-3"; // Aplica estilo de error rojo
+                al.textContent = res.message || "Error al guardar."; // Muestra el mensaje de error recibido
+                al.classList.remove("d-none"); // Hace visible la alerta
+                return; // Mantiene el modal abierto para corregir
+            } // Cierre del manejo de error al guardar
+            if (res.data) { // Si el servidor retornó el registro actualizado o creado
+                const idx = registros.findIndex((r) => Number(r.idRegistro) === Number(res.data.idRegistro)); // Busca el índice existente en memoria
+                if (idx !== -1) registros[idx] = res.data; // Reemplaza el registro editado
+                else registros.unshift(res.data); // Agrega el nuevo registro al inicio de la lista
+                renderTabla(); // Redibuja la tabla con los cambios
+            } // Cierre de actualización en memoria
+            modalForm.hide(); // Cierra el modal tras guardar con éxito
+            mostrarFeedback("success", res.message || "Guardado correctamente."); // Muestra alerta de confirmación
+        }); // Cierre del listener submit del formulario
 
-        document.getElementById("btnConfirmarEliminarStandalone").addEventListener("click", async () => {
-            const id = Number(document.getElementById("standaloneIdEliminar").value || 0);
-            const res = await alimentosController.eliminar(id);
-            if (!res.ok) {
-                modalEliminar.hide();
-                mostrarFeedback("danger", res.message || "No se pudo eliminar.");
-                return;
-            }
-            registros = registros.filter((r) => Number(r.idRegistro) !== id);
-            renderTabla();
-            modalEliminar.hide();
-            mostrarFeedback("success", res.message || "Eliminado correctamente.");
-        });
+        document.getElementById("btnConfirmarEliminarStandalone").addEventListener("click", async () => { // Ejecuta la eliminación definitiva al confirmar
+            const id = Number(document.getElementById("standaloneIdEliminar").value || 0); // Lee el ID del registro a borrar
+            const res = await alimentosController.eliminar(id); // Envía la solicitud de eliminación al backend
+            if (!res.ok) { // Si no se pudo completar el borrado
+                modalEliminar.hide(); // Cierra el modal de confirmación
+                mostrarFeedback("danger", res.message || "No se pudo eliminar."); // Muestra mensaje de error
+                return; // Finaliza el manejador
+            } // Cierre del manejo de error al eliminar
+            registros = registros.filter((r) => Number(r.idRegistro) !== id); // Elimina el registro del arreglo local
+            renderTabla(); // Actualiza la tabla en pantalla
+            modalEliminar.hide(); // Cierra el modal de confirmación
+            mostrarFeedback("success", res.message || "Eliminado correctamente."); // Muestra confirmación de eliminación
+        }); // Cierre del listener de confirmación de eliminación
 
-        cargar();
-    </script>
-</body>
-</html>
+        cargar(); // Inicia la verificación de sesión y la carga inicial de registros
+    </script> <!-- Cierre del bloque de script modular -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del documento HTML -->

@@ -7,16 +7,16 @@
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga hoja de estilos de Bootstrap 5 -->
     <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga librería de íconos FontAwesome 6 -->
     <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-        }
+    <style> /* Inicio de estilos personalizados de la vista Cliente */
+        :root { /* Variables globales de color del tema oscuro FITBOOM */
+            --bg-color: #121212; /* Color de fondo principal oscuro */
+            --card-bg: #181818; /* Color de fondo para tarjetas y paneles */
+            --accent-green: #ADFF2F; /* Color de acento verde neón corporativo */
+            --text-main: #ffffff; /* Color principal para texto blanco */
+            --text-muted: #a0a0a0; /* Color gris secundario para textos atenuados */
+        } /* Cierre de variables :root */
 
         body { /* Estilos generales del cuerpo del documento */
             background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
@@ -26,11 +26,11 @@
             padding: 0; /* Elimina relleno predeterminado */
         } /* Cierre de body */
 
-        .user-profile-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .user-profile-info { /* Contenedor flex de avatar y saludo del cliente */
+            display: flex; /* Disposición horizontal */
+            align-items: center; /* Centrado vertical de avatar y textos */
+            gap: 15px; /* Separación entre imagen y texto */
+        } /* Cierre de .user-profile-info */
 
         .user-avatar { /* Imagen de perfil circular */
             width: 55px; /* Ancho fijo del avatar */
@@ -567,7 +567,7 @@
             transition: all 0.25s ease; /* Animación suave */
         } /* Cierre de .filter-btn */
 
-        .filter-btn.active,
+        .filter-btn.active, /* Selector del filtro actualmente seleccionado */
         .filter-btn:hover { /* Estado activo y hover del filtro de rutinas */
             background-color: var(--accent-green); /* Fondo verde neón */
             color: #121212; /* Texto oscuro para contraste */
@@ -706,70 +706,71 @@
             font-weight: 600; /* Seminegrita */
         } /* Cierre de estado activo de .perfil-chip-check */
 
-    </style>
-</head>
-<body>
+    </style> <!-- Cierre de estilos internos -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body> <!-- Inicio del cuerpo visible de la aplicación -->
 
-    <div class="client-app">
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
+    <div class="client-app"> <!-- Contenedor raíz del diseño con barra lateral y área principal -->
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo semitransparente clicable para cerrar el menú en móviles -->
 
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral izquierda fija de navegación del cliente -->
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Logotipo de marca con enlace al inicio del panel -->
 
             <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
-            <div class="client-sidebar-profile">
+            <div class="client-sidebar-profile"> <!-- Bloque con avatar, saludo y porcentaje de progreso diario -->
+                <!-- Imagen de avatar del cliente con respaldo automático a foto por defecto -->
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" />
-                <div class="user-text">
-                    <h4 id="clienteSaludo">Hola, Cliente</h4>
-                    <p>Progreso hoy: <span id="progresoPorcentaje">0%</span></p>
-                </div>
-            </div>
+                    alt="Avatar" class="user-avatar" /> <!-- Avatar circular actualizado dinámicamente desde el perfil -->
+                <div class="user-text"> <!-- Contenedor textual del nombre y progreso -->
+                    <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo personalizado con el nombre del usuario -->
+                    <p>Progreso hoy: <span id="progresoPorcentaje">0%</span></p> <!-- Porcentaje diario de calorías consumidas -->
+                </div> <!-- Cierre de user-text -->
+            </div> <!-- Cierre de client-sidebar-profile -->
 
-            <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="#nutricion" class="client-nav-link active" data-cliente-tab="nutricion" aria-current="page">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
-                </a>
-                <a href="#rutinas" class="client-nav-link" data-cliente-tab="rutinas">
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
-                </a>
-                <a href="#comunidad" class="client-nav-link" data-cliente-tab="comunidad">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
-                </a>
-                <a href="#encuestaEntrenamientoCliente" class="client-nav-link" data-cliente-tab="encuesta">
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
-                </a>
-                <a href="Membresias.html" class="client-nav-link">
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
-                </a>
-            </nav>
+            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Menú principal de secciones del cliente -->
+                <a href="#nutricion" class="client-nav-link active" data-cliente-tab="nutricion" aria-current="page"> <!-- Pestaña activa inicial: Nutrición -->
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Ícono y etiqueta Nutrición -->
+                </a> <!-- Cierre de enlace Nutrición -->
+                <a href="#rutinas" class="client-nav-link" data-cliente-tab="rutinas"> <!-- Pestaña para abrir el panel de Rutinas -->
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Ícono y etiqueta Rutinas -->
+                </a> <!-- Cierre de enlace Rutinas -->
+                <a href="#comunidad" class="client-nav-link" data-cliente-tab="comunidad"> <!-- Pestaña para abrir el panel de Comunidad -->
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Ícono y etiqueta Comunidad -->
+                </a> <!-- Cierre de enlace Comunidad -->
+                <a href="#encuestaEntrenamientoCliente" class="client-nav-link" data-cliente-tab="encuesta"> <!-- Enlace directo a la encuesta dentro de Nutrición -->
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Ícono y etiqueta Encuesta -->
+                </a> <!-- Cierre de enlace Encuesta -->
+                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista dedicada de Membresías -->
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Ícono y etiqueta Membresía -->
+                </a> <!-- Cierre de enlace Membresía -->
+            </nav> <!-- Cierre de client-nav -->
 
-            <a href="#configuraciones" class="client-nav-link settings-link" data-cliente-tab="configuraciones">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
-            </a>
+            <a href="#configuraciones" class="client-nav-link settings-link" data-cliente-tab="configuraciones"> <!-- Acceso al panel integrado de Configuraciones y Mi Perfil -->
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Ícono de engranaje y texto Configuraciones -->
+            </a> <!-- Cierre de enlace Configuraciones -->
 
-            <div class="client-sidebar-footer">
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
-                </a>
-            </div>
-        </aside>
+            <div class="client-sidebar-footer"> <!-- Pie de la barra lateral con cierre de sesión -->
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Botón/enlace para cerrar sesión del cliente -->
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Ícono y texto Salir -->
+                </a> <!-- Cierre de enlace Salir -->
+            </div> <!-- Cierre de client-sidebar-footer -->
+        </aside> <!-- Cierre de client-sidebar -->
 
-        <div class="client-main">
+        <div class="client-main"> <!-- Columna derecha que aloja la cabecera móvil, contenido principal y pie -->
             <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
-            <header class="client-topbar">
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
-            </header>
+            <header class="client-topbar"> <!-- Barra superior responsive exclusiva para pantallas pequeñas -->
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa para desplegar la barra lateral -->
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Ícono de barras del menú móvil -->
+                </button> <!-- Cierre de btnToggleSidebar -->
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM centrada en versión móvil -->
+            </header> <!-- Cierre de client-topbar -->
 
         <!-- Contenido Principal al lado derecho de la barra lateral -->
-        <main class="container-content">
+        <main class="container-content"> <!-- Contenedor principal donde se alternan los paneles del cliente -->
 
         <!-- Panel 1: Nutrición y Encuesta -->
-        <div id="panelNutricion" class="cliente-tab-panel">
+        <div id="panelNutricion" class="cliente-tab-panel"> <!-- Contenedor del panel de Nutrición y Encuesta -->
 
         <!-- Notificaciones recibidas para el Cliente -->
         <div id="clienteNotifContainer" class="d-none mb-4"> <!-- Contenedor oculto hasta detectar notificaciones no leídas -->
@@ -1274,24 +1275,24 @@
         </div> <!-- Cierre de #panelNutricion -->
 
         <!-- Panel 2: Rutinas de Entrenamiento (mostrado al lado derecho del menú lateral) -->
-        <section id="panelRutinas" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelRutinas">
+        <section id="panelRutinas" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelRutinas"> <!-- Panel oculto por defecto hasta seleccionar Rutinas -->
             <h1 id="tituloPanelRutinas" class="section-title cliente-panel-header-title">Rutinas de <span>Entrenamiento</span></h1> <!-- Título de la sección Rutinas -->
             <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p> <!-- Subtítulo explicativo -->
 
             <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite"> <!-- Alerta de membresía vigente y acceso a rutinas -->
-                Verificando tu membresía...
+                Verificando tu membresía... <!-- Mensaje inicial mientras se consulta la membresía -->
             </div> <!-- Cierre de estadoAccesoRutinas -->
 
             <div class="dashboard-box mb-4" aria-labelledby="tituloProgresoEntrenamiento"> <!-- Bloque de progreso semanal de entrenamiento -->
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <div>
-                        <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento: <span id="progresoEntrenamiento" style="color: var(--accent-green);">Cargando...</span></h2>
-                        <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p>
-                    </div>
-                    <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success">
-                        Registrar entrenamiento de hoy
-                    </button>
-                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3"> <!-- Fila flexible para indicador y botón de registro -->
+                    <div> <!-- Columna textual del progreso semanal -->
+                        <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento: <span id="progresoEntrenamiento" style="color: var(--accent-green);">Cargando...</span></h2> <!-- Contador de sesiones completadas esta semana -->
+                        <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p> <!-- Mensaje de estado o confirmación del registro diario -->
+                    </div> <!-- Cierre de columna textual -->
+                    <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success"> <!-- Botón para marcar el entrenamiento del día -->
+                        Registrar entrenamiento de hoy <!-- Etiqueta del botón -->
+                    </button> <!-- Cierre de btnEntrenamientoCompletado -->
+                </div> <!-- Cierre de fila flexible -->
             </div> <!-- Cierre de progreso semanal -->
 
             <!-- Pestañas de Filtro por Nivel -->
@@ -1305,156 +1306,157 @@
         </section> <!-- Cierre de #panelRutinas -->
 
         <!-- Panel 3: Comunidad (mostrado al lado derecho del menú lateral) -->
-        <section id="panelComunidad" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelComunidad">
+        <section id="panelComunidad" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelComunidad"> <!-- Panel de testimonios oculto hasta seleccionar Comunidad -->
             <p class="section-eyebrow">// Testimonios</p> <!-- Sobretítulo decorativo -->
             <h1 id="tituloPanelComunidad" class="section-title cliente-panel-header-title">Lo que dice nuestra <span>comunidad</span></h1> <!-- Título principal -->
             <p class="section-subtitle">Historias de personas que avanzan hacia sus metas con FITBOOM.</p> <!-- Subtítulo -->
 
             <div class="row g-4"> <!-- Fila de tarjetas de testimonios -->
-                <div class="col-md-4">
-                    <article class="testimonial-card">
-                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                        <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p>
-                        <h2 class="testimonial-name">Sebastián R.</h2>
-                        <span class="testimonial-membership">Miembro Pro</span>
-                    </article>
-                </div>
-                <div class="col-md-4">
-                    <article class="testimonial-card">
-                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                        <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p>
-                        <h2 class="testimonial-name">Mariana G.</h2>
-                        <span class="testimonial-membership">Miembro Élite</span>
-                    </article>
-                </div>
-                <div class="col-md-4">
-                    <article class="testimonial-card">
-                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                        <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p>
-                        <h2 class="testimonial-name">David P.</h2>
-                        <span class="testimonial-membership">Miembro Pro</span>
-                    </article>
-                </div>
+                <div class="col-md-4"> <!-- Columna del primer testimonio -->
+                    <article class="testimonial-card"> <!-- Tarjeta de historia de éxito 1 -->
+                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa -->
+                        <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p> <!-- Texto de la experiencia -->
+                        <h2 class="testimonial-name">Sebastián R.</h2> <!-- Nombre del miembro -->
+                        <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del miembro -->
+                    </article> <!-- Cierre de testimonial-card 1 -->
+                </div> <!-- Cierre de columna 1 -->
+                <div class="col-md-4"> <!-- Columna del segundo testimonio -->
+                    <article class="testimonial-card"> <!-- Tarjeta de historia de éxito 2 -->
+                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa -->
+                        <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p> <!-- Texto de la experiencia -->
+                        <h2 class="testimonial-name">Mariana G.</h2> <!-- Nombre del miembro -->
+                        <span class="testimonial-membership">Miembro Élite</span> <!-- Nivel de membresía del miembro -->
+                    </article> <!-- Cierre de testimonial-card 2 -->
+                </div> <!-- Cierre de columna 2 -->
+                <div class="col-md-4"> <!-- Columna del tercer testimonio -->
+                    <article class="testimonial-card"> <!-- Tarjeta de historia de éxito 3 -->
+                        <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla decorativa -->
+                        <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p> <!-- Texto de la experiencia -->
+                        <h2 class="testimonial-name">David P.</h2> <!-- Nombre del miembro -->
+                        <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del miembro -->
+                    </article> <!-- Cierre de testimonial-card 3 -->
+                </div> <!-- Cierre de columna 3 -->
             </div> <!-- Cierre de fila de testimonios -->
         </section> <!-- Cierre de #panelComunidad -->
 
         <!-- Panel 4: Configuraciones / Mi Perfil (mostrado al lado derecho del menú lateral) -->
-        <section id="panelConfiguraciones" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelConfiguraciones">
+        <section id="panelConfiguraciones" class="cliente-tab-panel d-none" aria-labelledby="tituloPanelConfiguraciones"> <!-- Panel integrado de edición de perfil oculto por defecto -->
             <h1 id="tituloPanelConfiguraciones" class="section-title cliente-panel-header-title">Configuraciones y <span>Mi Perfil</span></h1> <!-- Título principal del panel -->
             <p class="section-subtitle">Actualiza tu foto, nombre y restricciones alimenticias o físicas para personalizar tu experiencia en FITBOOM.</p> <!-- Subtítulo explicativo -->
 
             <!-- Alerta de éxito al guardar perfil -->
-            <div class="alert alert-success alert-dismissible fade show d-none" role="alert" style="background-color: #1e3a1e; border-color: #2e5a2e; color: #ADFF2F;" id="perfilAlertaExito">
-                <span id="perfilTextoExito"></span>
-                <button type="button" class="btn-close btn-close-white" aria-label="Cerrar" onclick="document.getElementById('perfilAlertaExito').classList.add('d-none')"></button>
-            </div>
+            <div class="alert alert-success alert-dismissible fade show d-none" role="alert" style="background-color: #1e3a1e; border-color: #2e5a2e; color: #ADFF2F;" id="perfilAlertaExito"> <!-- Mensaje visible tras guardar cambios correctamente -->
+                <span id="perfilTextoExito"></span> <!-- Texto dinámico de confirmación -->
+                <button type="button" class="btn-close btn-close-white" aria-label="Cerrar" onclick="document.getElementById('perfilAlertaExito').classList.add('d-none')"></button> <!-- Botón para ocultar la alerta de éxito -->
+            </div> <!-- Cierre de perfilAlertaExito -->
 
             <!-- Alerta de error al guardar perfil -->
-            <div class="alert alert-danger alert-dismissible fade show d-none" role="alert" id="perfilAlertaError">
-                <span id="perfilTextoError"></span>
-                <button type="button" class="btn-close" aria-label="Cerrar" onclick="document.getElementById('perfilAlertaError').classList.add('d-none')"></button>
-            </div>
+            <div class="alert alert-danger alert-dismissible fade show d-none" role="alert" id="perfilAlertaError"> <!-- Mensaje visible si falla la actualización -->
+                <span id="perfilTextoError"></span> <!-- Texto dinámico del error -->
+                <button type="button" class="btn-close" aria-label="Cerrar" onclick="document.getElementById('perfilAlertaError').classList.add('d-none')"></button> <!-- Botón para ocultar la alerta de error -->
+            </div> <!-- Cierre de perfilAlertaError -->
 
             <form id="formPerfilCliente" enctype="multipart/form-data"> <!-- Formulario completo de actualización de perfil -->
-                <div class="row g-4">
+                <div class="row g-4"> <!-- Fila de dos columnas: foto a la izquierda y datos a la derecha -->
                     <!-- Columna izquierda: Foto de perfil -->
-                    <div class="col-md-4">
-                        <div class="dashboard-box text-center mb-0 h-100">
-                            <div class="mb-3 d-flex justify-content-center">
+                    <div class="col-md-4"> <!-- Columna de carga y previsualización de avatar -->
+                        <div class="dashboard-box text-center mb-0 h-100"> <!-- Tarjeta de foto de perfil -->
+                            <div class="mb-3 d-flex justify-content-center"> <!-- Contenedor centrado para la vista previa -->
+                                <!-- Vista previa circular de la foto actual o recién elegida -->
                                 <img id="perfilPreviewFoto" src="../../Models/Usuario.php?action=fotoDefault"
                                      onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
                                      alt="Foto de Perfil"
                                      class="rounded-circle border"
-                                     style="width: 156px; height: 156px; object-fit: cover; border-width: 2px !important; border-color: var(--accent-green) !important;" />
-                            </div>
-                            <label for="perfilInputFoto" class="form-label text-light fw-semibold mb-2">Cambiar Foto de Perfil</label>
-                            <input type="file" id="perfilInputFoto" class="form-control form-control-sm input-fitboom" name="FotoArchivo" accept="image/*" />
-                        </div>
-                    </div>
+                                     style="width: 156px; height: 156px; object-fit: cover; border-width: 2px !important; border-color: var(--accent-green) !important;" /> <!-- Imagen con borde verde neón y respaldo automático -->
+                            </div> <!-- Cierre de contenedor de vista previa -->
+                            <label for="perfilInputFoto" class="form-label text-light fw-semibold mb-2">Cambiar Foto de Perfil</label> <!-- Etiqueta del selector de imagen -->
+                            <input type="file" id="perfilInputFoto" class="form-control form-control-sm input-fitboom" name="FotoArchivo" accept="image/*" /> <!-- Entrada de archivo restringida a imágenes -->
+                        </div> <!-- Cierre de dashboard-box de foto -->
+                    </div> <!-- Cierre de columna de foto -->
 
                     <!-- Columna derecha: Datos personales y restricciones -->
-                    <div class="col-md-8">
-                        <div class="dashboard-box mb-0">
-                            <div class="mb-3">
-                                <label for="perfilInputNombre" class="form-label fw-bold text-white">Nombre Completo</label>
-                                <input type="text" id="perfilInputNombre" class="form-control input-fitboom py-2" name="Nombre" required />
-                            </div>
+                    <div class="col-md-8"> <!-- Columna de campos de texto, chips y botón guardar -->
+                        <div class="dashboard-box mb-0"> <!-- Tarjeta de datos del perfil -->
+                            <div class="mb-3"> <!-- Campo editable de nombre completo -->
+                                <label for="perfilInputNombre" class="form-label fw-bold text-white">Nombre Completo</label> <!-- Etiqueta de nombre -->
+                                <input type="text" id="perfilInputNombre" class="form-control input-fitboom py-2" name="Nombre" required /> <!-- Campo obligatorio para el nombre -->
+                            </div> <!-- Cierre de bloque nombre -->
 
-                            <div class="mb-3">
-                                <label for="perfilInputCorreo" class="form-label fw-bold text-light">Correo Electrónico</label>
-                                <input type="email" id="perfilInputCorreo" class="form-control input-fitboom py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" />
-                            </div>
+                            <div class="mb-3"> <!-- Campo informativo de correo electrónico -->
+                                <label for="perfilInputCorreo" class="form-label fw-bold text-light">Correo Electrónico</label> <!-- Etiqueta de correo -->
+                                <input type="email" id="perfilInputCorreo" class="form-control input-fitboom py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" /> <!-- Campo de solo lectura con el correo de la cuenta -->
+                            </div> <!-- Cierre de bloque correo -->
 
-                            <div class="mb-3">
-                                <label for="perfilInputRol" class="form-label fw-bold text-light">Rol Asignado</label>
-                                <input type="text" id="perfilInputRol" class="form-control input-fitboom py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" />
-                            </div>
+                            <div class="mb-3"> <!-- Campo informativo del rol de usuario -->
+                                <label for="perfilInputRol" class="form-label fw-bold text-light">Rol Asignado</label> <!-- Etiqueta de rol -->
+                                <input type="text" id="perfilInputRol" class="form-control input-fitboom py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" /> <!-- Campo de solo lectura con el rol actual -->
+                            </div> <!-- Cierre de bloque rol -->
 
-                            <hr class="border-secondary my-3" />
+                            <hr class="border-secondary my-3" /> <!-- Separador visual entre datos básicos y restricciones -->
 
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-white d-block mb-2">
-                                    <i class="fa-solid fa-heart-pulse text-warning me-1"></i>Restricciones Alimenticias
-                                </label>
-                                <p class="small text-secondary mb-2">Selecciona las restricciones comunes que aplican a ti para que tu nutricionista adapte tu plan:</p>
-                                <div class="d-flex flex-wrap gap-2 mb-2" id="perfilChipsAlimenticias">
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Lácteos"> Lácteos</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Huevo"> Huevo</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label>
-                                </div>
-                                <input type="text" id="perfilInputOtrasAlimenticias" class="form-control input-fitboom py-2 mt-2" placeholder="Otras restricciones alimenticias (opcional)..." />
-                            </div>
+                            <div class="mb-3"> <!-- Bloque de restricciones alimenticias -->
+                                <label class="form-label fw-bold text-white d-block mb-2"> <!-- Encabezado de restricciones alimenticias -->
+                                    <i class="fa-solid fa-heart-pulse text-warning me-1"></i>Restricciones Alimenticias <!-- Ícono y título -->
+                                </label> <!-- Cierre de etiqueta alimenticias -->
+                                <p class="small text-secondary mb-2">Selecciona las restricciones comunes que aplican a ti para que tu nutricionista adapte tu plan:</p> <!-- Texto guía para el cliente -->
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="perfilChipsAlimenticias"> <!-- Grupo de chips seleccionables de restricciones alimenticias -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Lácteos"> Lácteos</label> <!-- Chip restricción lácteos -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label> <!-- Chip restricción gluten -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label> <!-- Chip restricción frutos secos -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label> <!-- Chip restricción azúcares -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label> <!-- Chip restricción mariscos -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Huevo"> Huevo</label> <!-- Chip restricción huevo -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label> <!-- Chip restricción soya y legumbres -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label> <!-- Chip preferencia vegetariana/vegana -->
+                                </div> <!-- Cierre de perfilChipsAlimenticias -->
+                                <input type="text" id="perfilInputOtrasAlimenticias" class="form-control input-fitboom py-2 mt-2" placeholder="Otras restricciones alimenticias (opcional)..." /> <!-- Campo libre para restricciones alimenticias adicionales -->
+                            </div> <!-- Cierre de bloque alimenticias -->
 
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-white d-block mb-2">
-                                    <i class="fa-solid fa-kit-medical text-info me-1"></i>Condiciones Médicas / Restricciones Físicas
-                                </label>
-                                <p class="small text-secondary mb-2">Indica si tienes alguna lesión o condición física para que tu entrenador adapte tus rutinas:</p>
-                                <div class="d-flex flex-wrap gap-2 mb-2" id="perfilChipsFisicas">
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Hipertensión"> Hipertensión</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label>
-                                    <label class="perfil-chip-check"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label>
-                                </div>
-                                <input type="text" id="perfilInputOtrasFisicas" class="form-control input-fitboom py-2 mt-2" placeholder="Otra condición médica o lesión (opcional)..." />
-                            </div>
+                            <div class="mb-4"> <!-- Bloque de condiciones médicas y restricciones físicas -->
+                                <label class="form-label fw-bold text-white d-block mb-2"> <!-- Encabezado de condiciones físicas -->
+                                    <i class="fa-solid fa-kit-medical text-info me-1"></i>Condiciones Médicas / Restricciones Físicas <!-- Ícono y título -->
+                                </label> <!-- Cierre de etiqueta físicas -->
+                                <p class="small text-secondary mb-2">Indica si tienes alguna lesión o condición física para que tu entrenador adapte tus rutinas:</p> <!-- Texto guía para el cliente -->
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="perfilChipsFisicas"> <!-- Grupo de chips seleccionables de restricciones físicas -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label> <!-- Chip lesión de rodilla -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label> <!-- Chip lesión de hombro -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label> <!-- Chip dolor lumbar -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Hipertensión"> Hipertensión</label> <!-- Chip hipertensión -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label> <!-- Chip asma/respiratoria -->
+                                    <label class="perfil-chip-check"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label> <!-- Chip bajo impacto articular -->
+                                </div> <!-- Cierre de perfilChipsFisicas -->
+                                <input type="text" id="perfilInputOtrasFisicas" class="form-control input-fitboom py-2 mt-2" placeholder="Otra condición médica o lesión (opcional)..." /> <!-- Campo libre para condiciones físicas adicionales -->
+                            </div> <!-- Cierre de bloque físicas -->
 
-                            <div class="mt-2">
-                                <button type="submit" id="btnGuardarPerfilCliente" class="btn fw-bold px-4 py-2" style="background-color: var(--accent-green); color: #121212; border-radius: 10px;">
-                                    <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cambios
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
+                            <div class="mt-2"> <!-- Contenedor del botón de envío -->
+                                <button type="submit" id="btnGuardarPerfilCliente" class="btn fw-bold px-4 py-2" style="background-color: var(--accent-green); color: #121212; border-radius: 10px;"> <!-- Botón principal para guardar el perfil -->
+                                    <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cambios <!-- Ícono de guardado y etiqueta -->
+                                </button> <!-- Cierre de btnGuardarPerfilCliente -->
+                            </div> <!-- Cierre de contenedor del botón -->
+                        </div> <!-- Cierre de dashboard-box de datos personales -->
+                    </div> <!-- Cierre de columna derecha -->
+                </div> <!-- Cierre de row g-4 -->
+            </form> <!-- Cierre de formPerfilCliente -->
         </section> <!-- Cierre de #panelConfiguraciones -->
 
-        </main>
+        </main> <!-- Cierre de container-content -->
 
         <!-- Pie de página -->
-        <footer>
-            <div class="container">
-                <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p>
-            </div>
-        </footer>
-        </div>
-    </div>
+        <footer> <!-- Pie institucional del área de cliente -->
+            <div class="container"> <!-- Contenedor centrado del pie -->
+                <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p> <!-- Aviso de derechos de autor -->
+            </div> <!-- Cierre de container -->
+        </footer> <!-- Cierre de footer -->
+        </div> <!-- Cierre de client-main -->
+    </div> <!-- Cierre de client-app -->
 
     <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        if (window.location.hash === "#membresiasCliente") {
-            window.location.replace("Membresias.html#membresiasCliente");
-        }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga scripts interactivos de Bootstrap 5 -->
+    <script> // Script inline de redirección de compatibilidad para el hash de membresías
+        if (window.location.hash === "#membresiasCliente") { // Detecta enlaces antiguos hacia la sección de membresías
+            window.location.replace("Membresias.html#membresiasCliente"); // Redirige a la vista dedicada de membresías
+        } // Cierre de condición de redirección
+    </script> <!-- Cierre de script de redirección -->
 
     <!-- Sincronización con el cliente que inició sesión -->
     <script type="module"> // Script módulo ES6 para perfil, sidebar, paneles de nutrición/rutinas/comunidad, encuesta y seguimiento diario
@@ -1465,9 +1467,9 @@
         import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Importa el controlador para listar rutinas según membresía
         import { encuestaController } from "../../Controllers/EncuestaController.js?v=1"; // Importa el controlador de encuestas y alertas médicas del cliente
 
-        const saludoEl = document.getElementById("clienteSaludo");
-        const avatarEl = document.getElementById("clienteAvatar");
-        inicializarNavegacionCliente(() => accountController.logout());
+        const saludoEl = document.getElementById("clienteSaludo"); // Referencia al texto de saludo en la barra lateral
+        const avatarEl = document.getElementById("clienteAvatar"); // Referencia a la imagen de avatar en la barra lateral
+        inicializarNavegacionCliente(() => accountController.logout()); // Activa apertura/cierre móvil del menú lateral y cierre de sesión
 
         // Control de paneles al lado derecho de la barra lateral principal (Nutrición, Rutinas, Comunidad, Encuesta, Configuraciones)
         const panelNutricion = document.getElementById("panelNutricion"); // Panel de nutrición y encuesta
@@ -1486,128 +1488,128 @@
             const valoresConocidos = new Set(checkboxes.map((cb) => cb.value.toLowerCase())); // Conjunto de valores predefinidos
             const sobrantes = []; // Valores personalizados fuera de los chips
 
-            partes.forEach((p) => { // Evalúa cada restricción
-                const match = checkboxes.find((cb) => cb.value.toLowerCase() === p.toLowerCase());
-                if (match) {
-                    match.checked = true;
-                } else if (!valoresConocidos.has(p.toLowerCase())) {
-                    sobrantes.push(p);
-                }
-            });
-            if (inputOtros) inputOtros.value = sobrantes.join(", "); // Carga textos adicionales
+            partes.forEach((p) => { // Evalúa cada restricción guardada en el perfil
+                const match = checkboxes.find((cb) => cb.value.toLowerCase() === p.toLowerCase()); // Busca coincidencia con un chip predefinido
+                if (match) { // Si coincide con un chip existente
+                    match.checked = true; // Marca el checkbox correspondiente
+                } else if (!valoresConocidos.has(p.toLowerCase())) { // Si es un texto personalizado
+                    sobrantes.push(p); // Lo agrega a la lista de restricciones adicionales
+                } // Cierre de clasificación de restricción
+            }); // Fin recorrido de restricciones
+            if (inputOtros) inputOtros.value = sobrantes.join(", "); // Carga textos adicionales en el campo libre
         } // Cierre de aplicarRestriccionesPerfil
 
         function recolectarRestriccionesPerfil(containerSelector, inputOtros) { // Une chips marcados y campo libre separados por coma
-            const seleccionadas = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]:checked`))
-                .map((cb) => cb.value);
-            const extras = (inputOtros?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
-            return [...seleccionadas, ...extras].join(", ");
+            const seleccionadas = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]:checked`)) // Obtiene todos los checkboxes activos
+                .map((cb) => cb.value); // Extrae el texto de cada chip marcado
+            const extras = (inputOtros?.value || "").split(",").map((s) => s.trim()).filter(Boolean); // Divide y limpia valores escritos manualmente
+            return [...seleccionadas, ...extras].join(", "); // Combina ambos arreglos en una cadena separada por comas
         } // Cierre de recolectarRestriccionesPerfil
 
         function poblarFormularioConfiguraciones(perfil) { // Rellena los campos del panel Configuraciones con el perfil cargado
-            if (!perfil) return;
-            const inputNombre = document.getElementById("perfilInputNombre");
-            const inputCorreo = document.getElementById("perfilInputCorreo");
-            const inputRol = document.getElementById("perfilInputRol");
-            const previewFoto = document.getElementById("perfilPreviewFoto");
-            const inputOtrasAlim = document.getElementById("perfilInputOtrasAlimenticias");
-            const inputOtrasFis = document.getElementById("perfilInputOtrasFisicas");
+            if (!perfil) return; // Aborta si no se recibió un objeto de perfil válido
+            const inputNombre = document.getElementById("perfilInputNombre"); // Campo de nombre completo
+            const inputCorreo = document.getElementById("perfilInputCorreo"); // Campo de correo electrónico
+            const inputRol = document.getElementById("perfilInputRol"); // Campo de rol asignado
+            const previewFoto = document.getElementById("perfilPreviewFoto"); // Imagen de vista previa de foto de perfil
+            const inputOtrasAlim = document.getElementById("perfilInputOtrasAlimenticias"); // Campo libre de otras restricciones alimenticias
+            const inputOtrasFis = document.getElementById("perfilInputOtrasFisicas"); // Campo libre de otras condiciones físicas
 
-            if (inputNombre) inputNombre.value = perfil.nombre || "";
-            if (inputCorreo) inputCorreo.value = perfil.correo || "";
-            if (inputRol) inputRol.value = perfil.rol || "Cliente";
-            if (previewFoto && perfil.fotoRuta) previewFoto.src = perfil.fotoRuta;
+            if (inputNombre) inputNombre.value = perfil.nombre || ""; // Precarga el nombre del usuario
+            if (inputCorreo) inputCorreo.value = perfil.correo || ""; // Precarga el correo del usuario
+            if (inputRol) inputRol.value = perfil.rol || "Cliente"; // Precarga el rol asignado
+            if (previewFoto && perfil.fotoRuta) previewFoto.src = perfil.fotoRuta; // Muestra la foto actual si existe
 
-            aplicarRestriccionesPerfil(perfil.restriccionesAlimenticias, "#perfilChipsAlimenticias", inputOtrasAlim);
-            aplicarRestriccionesPerfil(perfil.restriccionesFisicas, "#perfilChipsFisicas", inputOtrasFis);
+            aplicarRestriccionesPerfil(perfil.restriccionesAlimenticias, "#perfilChipsAlimenticias", inputOtrasAlim); // Sincroniza chips y texto de restricciones alimenticias
+            aplicarRestriccionesPerfil(perfil.restriccionesFisicas, "#perfilChipsFisicas", inputOtrasFis); // Sincroniza chips y texto de restricciones físicas
         } // Cierre de poblarFormularioConfiguraciones
 
         document.getElementById("perfilInputFoto")?.addEventListener("change", (event) => { // Muestra vista previa inmediata al elegir una nueva foto
-            const archivo = event.target.files?.[0];
-            if (!archivo) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const preview = document.getElementById("perfilPreviewFoto");
-                if (preview) preview.src = e.target.result;
-            };
-            reader.readAsDataURL(archivo);
-        });
+            const archivo = event.target.files?.[0]; // Obtiene el primer archivo seleccionado
+            if (!archivo) return; // Sale si el usuario canceló la selección
+            const reader = new FileReader(); // Crea un lector para convertir la imagen a Data URL
+            reader.onload = (e) => { // Al finalizar la lectura del archivo
+                const preview = document.getElementById("perfilPreviewFoto"); // Localiza la imagen de vista previa
+                if (preview) preview.src = e.target.result; // Actualiza la previsualización en pantalla
+            }; // Fin manejador onload de FileReader
+            reader.readAsDataURL(archivo); // Inicia lectura de la imagen como base64
+        }); // Fin listener de perfilInputFoto
 
         document.getElementById("formPerfilCliente")?.addEventListener("submit", async (event) => { // Guarda cambios de Configuraciones y actualiza la barra lateral en vivo
-            event.preventDefault();
-            const alertaExito = document.getElementById("perfilAlertaExito");
-            const textoExito = document.getElementById("perfilTextoExito");
-            const alertaError = document.getElementById("perfilAlertaError");
-            const textoError = document.getElementById("perfilTextoError");
-            const btnGuardar = document.getElementById("btnGuardarPerfilCliente");
+            event.preventDefault(); // Evita recarga completa del navegador
+            const alertaExito = document.getElementById("perfilAlertaExito"); // Contenedor de alerta de éxito
+            const textoExito = document.getElementById("perfilTextoExito"); // Texto interior de la alerta de éxito
+            const alertaError = document.getElementById("perfilAlertaError"); // Contenedor de alerta de error
+            const textoError = document.getElementById("perfilTextoError"); // Texto interior de la alerta de error
+            const btnGuardar = document.getElementById("btnGuardarPerfilCliente"); // Botón de envío del formulario
 
-            alertaExito?.classList.add("d-none");
-            alertaError?.classList.add("d-none");
-            if (btnGuardar) btnGuardar.disabled = true;
+            alertaExito?.classList.add("d-none"); // Oculta alertas de éxito anteriores
+            alertaError?.classList.add("d-none"); // Oculta alertas de error anteriores
+            if (btnGuardar) btnGuardar.disabled = true; // Deshabilita el botón mientras se procesa la petición
 
-            const nombreNuevo = document.getElementById("perfilInputNombre")?.value?.trim() || "";
-            const fotoArchivo = document.getElementById("perfilInputFoto")?.files?.[0] || null;
-            const restriccionesAlimenticias = recolectarRestriccionesPerfil("#perfilChipsAlimenticias", document.getElementById("perfilInputOtrasAlimenticias"));
-            const restriccionesFisicas = recolectarRestriccionesPerfil("#perfilChipsFisicas", document.getElementById("perfilInputOtrasFisicas"));
+            const nombreNuevo = document.getElementById("perfilInputNombre")?.value?.trim() || ""; // Lee y recorta el nuevo nombre
+            const fotoArchivo = document.getElementById("perfilInputFoto")?.files?.[0] || null; // Obtiene el archivo de foto si se cargó uno nuevo
+            const restriccionesAlimenticias = recolectarRestriccionesPerfil("#perfilChipsAlimenticias", document.getElementById("perfilInputOtrasAlimenticias")); // Reúne restricciones alimenticias
+            const restriccionesFisicas = recolectarRestriccionesPerfil("#perfilChipsFisicas", document.getElementById("perfilInputOtrasFisicas")); // Reúne restricciones físicas
 
-            const res = await accountController.actualizarPerfil({
-                nombre: nombreNuevo,
-                fotoArchivo,
-                restriccionesAlimenticias,
-                restriccionesFisicas,
-            });
+            const res = await accountController.actualizarPerfil({ // Envía los datos actualizados al backend
+                nombre: nombreNuevo, // Nombre actualizado del cliente
+                fotoArchivo, // Archivo de imagen opcional
+                restriccionesAlimenticias, // Restricciones alimenticias serializadas
+                restriccionesFisicas, // Condiciones médicas/físicas serializadas
+            }); // Fin llamada a actualizarPerfil
 
-            if (btnGuardar) btnGuardar.disabled = false;
+            if (btnGuardar) btnGuardar.disabled = false; // Rehabilita el botón guardar al recibir respuesta
 
-            if (!res.ok) {
-                if (textoError) textoError.textContent = res.message || "No se pudo actualizar el perfil.";
-                alertaError?.classList.remove("d-none");
-                return;
-            }
+            if (!res.ok) { // Si el backend reporta un error de validación o guardado
+                if (textoError) textoError.textContent = res.message || "No se pudo actualizar el perfil."; // Inserta el mensaje de error
+                alertaError?.classList.remove("d-none"); // Hace visible la alerta de error
+                return; // Interrumpe el flujo
+            } // Fin manejo de error
 
             if (nombreNuevo) { // Actualiza saludo en la barra lateral y sessionStorage al instante
-                if (saludoEl) saludoEl.textContent = `Hola, ${nombreNuevo}`;
-                sessionStorage.setItem("UsuarioNombre", nombreNuevo);
-            }
+                if (saludoEl) saludoEl.textContent = `Hola, ${nombreNuevo}`; // Refleja el nuevo nombre en el menú lateral
+                sessionStorage.setItem("UsuarioNombre", nombreNuevo); // Sincroniza el nombre en sesión local
+            } // Fin actualización de nombre
             if (res.fotoRuta) { // Actualiza avatar en el panel y en la barra lateral
-                const preview = document.getElementById("perfilPreviewFoto");
-                if (preview) preview.src = res.fotoRuta;
-                if (avatarEl) avatarEl.src = res.fotoRuta;
-            }
+                const preview = document.getElementById("perfilPreviewFoto"); // Vista previa en Configuraciones
+                if (preview) preview.src = res.fotoRuta; // Aplica la ruta definitiva devuelta por el servidor
+                if (avatarEl) avatarEl.src = res.fotoRuta; // Refresca el avatar visible en la barra lateral
+            } // Fin actualización de foto
             if (perfilActualCliente) { // Mantiene sincronizada la copia local del perfil
-                perfilActualCliente.nombre = nombreNuevo || perfilActualCliente.nombre;
-                perfilActualCliente.restriccionesAlimenticias = restriccionesAlimenticias;
-                perfilActualCliente.restriccionesFisicas = restriccionesFisicas;
-                if (res.fotoRuta) perfilActualCliente.fotoRuta = res.fotoRuta;
-            }
+                perfilActualCliente.nombre = nombreNuevo || perfilActualCliente.nombre; // Actualiza nombre en caché
+                perfilActualCliente.restriccionesAlimenticias = restriccionesAlimenticias; // Actualiza restricciones alimenticias en caché
+                perfilActualCliente.restriccionesFisicas = restriccionesFisicas; // Actualiza restricciones físicas en caché
+                if (res.fotoRuta) perfilActualCliente.fotoRuta = res.fotoRuta; // Actualiza ruta de foto en caché
+            } // Fin sincronización de caché local
 
-            if (textoExito) textoExito.textContent = res.message || "Perfil actualizado correctamente.";
-            alertaExito?.classList.remove("d-none");
+            if (textoExito) textoExito.textContent = res.message || "Perfil actualizado correctamente."; // Coloca mensaje de confirmación
+            alertaExito?.classList.remove("d-none"); // Muestra la alerta verde de éxito
         }); // Cierre de submit de formPerfilCliente
 
         function filtrarRutinasPanel(nivel, botonActivo = null) { // Filtra las tarjetas de rutinas por nivel autorizado
             if (!nivelesRutinasPermitidos.includes(nivel)) return; // Bloquea niveles no incluidos en la membresía
             document.querySelectorAll("#panelRutinas .filter-btn").forEach((btn) => { // Actualiza estado activo de filtros
-                btn.classList.toggle("active", botonActivo ? btn === botonActivo : btn.dataset.nivel === nivel);
-            });
+                btn.classList.toggle("active", botonActivo ? btn === botonActivo : btn.dataset.nivel === nivel); // Resalta solo el botón del nivel seleccionado
+            }); // Fin recorrido de botones de filtro
             document.querySelectorAll("#catalogoRutinas .routine-level-card").forEach((card) => { // Muestra solo el nivel seleccionado
-                card.hidden = card.dataset.nivel !== nivel;
-            });
+                card.hidden = card.dataset.nivel !== nivel; // Oculta las tarjetas que no coinciden con el nivel activo
+            }); // Fin recorrido de tarjetas
         } // Cierre de filtrarRutinasPanel
 
         document.querySelectorAll("#panelRutinas .filter-btn").forEach((btn) => { // Conecta los botones de nivel en Rutinas
-            btn.addEventListener("click", () => filtrarRutinasPanel(btn.dataset.nivel, btn));
-        });
+            btn.addEventListener("click", () => filtrarRutinasPanel(btn.dataset.nivel, btn)); // Aplica el filtro al hacer clic en cada nivel
+        }); // Fin registro de listeners de filtro
 
         async function cargarAccesoRutinasPanel() { // Carga el catálogo de rutinas y el progreso semanal dentro del panel derecho
             if (rutinasCargadas) return; // Evita peticiones repetidas
             rutinasCargadas = true; // Marca como iniciado
 
             inicializarProgresoEntrenamiento({ // Activa el contador de progreso semanal y el botón de registro diario
-                valorId: "progresoEntrenamiento",
-                estadoId: "estadoProgresoEntrenamiento",
-                botonId: "btnEntrenamientoCompletado",
-            });
+                valorId: "progresoEntrenamiento", // ID del texto de progreso semanal
+                estadoId: "estadoProgresoEntrenamiento", // ID del mensaje de estado
+                botonId: "btnEntrenamientoCompletado", // ID del botón de registro diario
+            }); // Fin inicialización de progreso de entrenamiento
 
             const estadoEl = document.getElementById("estadoAccesoRutinas"); // Alerta de estado de membresía
             const tabs = document.querySelector("#panelRutinas .filter-tabs"); // Barra de filtros de nivel
@@ -1615,19 +1617,19 @@
             const respuesta = await checkoutController.listarRutinas(); // Consulta las rutinas permitidas
 
             if (!respuesta.ok) { // Si el cliente no tiene membresía activa o hay error
-                estadoEl.className = "alert alert-danger";
-                estadoEl.textContent = respuesta.message;
-                if (String(respuesta.message || "").includes("membresía activa")) {
-                    estadoEl.className = "alert alert-warning";
-                    const enlace = document.createElement("a");
-                    enlace.href = "Membresias.html";
-                    enlace.className = "alert-link";
-                    enlace.textContent = " Ver membresías";
-                    estadoEl.appendChild(enlace);
-                }
+                estadoEl.className = "alert alert-danger"; // Estilo de error por defecto
+                estadoEl.textContent = respuesta.message; // Muestra el motivo devuelto por el servidor
+                if (String(respuesta.message || "").includes("membresía activa")) { // Si falta membresía vigente
+                    estadoEl.className = "alert alert-warning"; // Cambia a aviso preventivo amarillo
+                    const enlace = document.createElement("a"); // Crea enlace rápido hacia Membresías
+                    enlace.href = "Membresias.html"; // Ruta de la página de membresías
+                    enlace.className = "alert-link"; // Clase Bootstrap para enlaces dentro de alertas
+                    enlace.textContent = " Ver membresías"; // Texto visible del enlace
+                    estadoEl.appendChild(enlace); // Inserta el enlace al final de la alerta
+                } // Fin aviso de membresía inactiva
                 rutinasCargadas = false; // Permite reintentar si el cliente adquiere membresía
-                return;
-            }
+                return; // Finaliza la carga
+            } // Fin manejo de respuesta fallida
 
             const nivelActual = { 1: "basico", 2: "pro", 3: "elite" }[Number(respuesta.nivelActual)] || "basico"; // Traduce nivel numérico
             const niveles = Array.isArray(respuesta.nivelesPermitidos) ? respuesta.nivelesPermitidos : []; // Niveles permitidos
@@ -1636,12 +1638,13 @@
 
             if (tabs) tabs.hidden = false; // Muestra pestañas de nivel
             document.querySelectorAll("#panelRutinas .filter-btn").forEach((boton) => { // Muestra solo botones autorizados
-                boton.hidden = !niveles.includes(boton.dataset.nivel);
-            });
+                boton.hidden = !niveles.includes(boton.dataset.nivel); // Oculta pestañas fuera del plan contratado
+            }); // Fin visibilidad de pestañas
 
             estadoEl.className = "alert alert-success"; // Muestra membresía vigente y niveles
-            estadoEl.textContent = `Membresía activa: ${respuesta.membresia}. Tienes acceso a rutinas ${niveles.map((n) => n.toUpperCase()).join(", ")}.`;
+            estadoEl.textContent = `Membresía activa: ${respuesta.membresia}. Tienes acceso a rutinas ${niveles.map((n) => n.toUpperCase()).join(", ")}.`; // Detalle de membresía y niveles
 
+            // Renderiza las tarjetas HTML de cada rutina permitida con escapado seguro contra XSS
             catalogo.innerHTML = rutinas.map((rutina) => `
                 <div class="col-md-4 routine-level-card" data-nivel="${escaparHtmlCliente(rutina.nivel)}">
                     <article class="routine-card">
@@ -1659,13 +1662,13 @@
                         </div>
                     </article>
                 </div>
-            `).join("");
+            `).join(""); // Inserta todas las tarjetas de rutinas en el catálogo
 
-            const botonNivel = document.querySelector(`#panelRutinas .filter-btn[data-nivel="${nivelActual}"]`)
-                || document.querySelector("#panelRutinas .filter-btn:not([hidden])"); // Selecciona el nivel principal
-            if (botonNivel) {
+            const botonNivel = document.querySelector(`#panelRutinas .filter-btn[data-nivel="${nivelActual}"]`) // Busca el botón correspondiente al nivel principal del usuario
+                || document.querySelector("#panelRutinas .filter-btn:not([hidden])"); // Respaldo al primer botón visible
+            if (botonNivel) { // Si existe un botón de nivel habilitado
                 filtrarRutinasPanel(botonNivel.dataset.nivel, botonNivel); // Activa el filtro inicial
-            }
+            } // Fin activación de filtro inicial
         } // Cierre de cargarAccesoRutinasPanel
 
         function activarPanelCliente(tab, actualizarHash = true) { // Alterna el contenido derecho según la opción de la barra lateral
@@ -1678,66 +1681,66 @@
             panelConfiguraciones?.classList.toggle("d-none", destino !== "configuraciones"); // Muestra u oculta Configuraciones
 
             navTabsCliente.forEach((link) => { // Resalta la tarea activa en la barra lateral izquierda
-                const esActivo = link.dataset.clienteTab === destino;
-                link.classList.toggle("active", esActivo);
-                if (esActivo) {
-                    link.setAttribute("aria-current", "page");
-                } else {
-                    link.removeAttribute("aria-current");
-                }
-            });
+                const esActivo = link.dataset.clienteTab === destino; // Comprueba si el enlace corresponde al panel destino
+                link.classList.toggle("active", esActivo); // Aplica o quita clase visual activa
+                if (esActivo) { // Marca accesibilidad ARIA para la pestaña actual
+                    link.setAttribute("aria-current", "page"); // Indica página activa a lectores de pantalla
+                } else { // Si no es la pestaña activa
+                    link.removeAttribute("aria-current"); // Elimina el atributo ARIA
+                } // Fin actualización ARIA
+            }); // Fin recorrido de enlaces laterales
 
             if (destino === "rutinas") { // Carga rutinas dinámicamente y sube al inicio
-                cargarAccesoRutinasPanel();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                cargarAccesoRutinasPanel(); // Dispara carga diferida de rutinas y progreso
+                window.scrollTo({ top: 0, behavior: "smooth" }); // Desplaza al inicio de la vista
             } else if (destino === "comunidad") { // Sube al inicio al mostrar Comunidad
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: "smooth" }); // Desplaza al inicio de la vista
             } else if (destino === "configuraciones") { // Carga o refresca los datos del perfil en el panel Configuraciones
-                if (perfilActualCliente) {
-                    poblarFormularioConfiguraciones(perfilActualCliente);
-                } else {
-                    accountController.obtenerPerfil().then((res) => {
-                        if (res.ok && res.perfil) {
-                            perfilActualCliente = res.perfil;
-                            poblarFormularioConfiguraciones(res.perfil);
-                        }
-                    });
-                }
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                if (perfilActualCliente) { // Si el perfil ya está en memoria
+                    poblarFormularioConfiguraciones(perfilActualCliente); // Rellena el formulario al instante
+                } else { // Si aún no se había cargado el perfil
+                    accountController.obtenerPerfil().then((res) => { // Solicita el perfil al backend
+                        if (res.ok && res.perfil) { // Si la petición fue exitosa
+                            perfilActualCliente = res.perfil; // Almacena el perfil en memoria
+                            poblarFormularioConfiguraciones(res.perfil); // Rellena los campos de Configuraciones
+                        } // Fin verificación de respuesta
+                    }); // Fin promesa obtenerPerfil
+                } // Fin carga de perfil
+                window.scrollTo({ top: 0, behavior: "smooth" }); // Desplaza al inicio de la vista
             } else if (destino === "encuesta") { // Desplaza suavemente hasta el formulario de encuesta
-                document.getElementById("encuestaEntrenamientoCliente")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("encuestaEntrenamientoCliente")?.scrollIntoView({ behavior: "smooth", block: "start" }); // Enfoca la sección de encuesta
             } else { // Nutrición vuelve al inicio del panel
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
+                window.scrollTo({ top: 0, behavior: "smooth" }); // Desplaza al inicio de la vista
+            } // Fin acciones por panel
 
             if (actualizarHash) { // Sincroniza el hash de la URL sin recargar la página
-                const nuevoHash = destino === "encuesta" ? "#encuestaEntrenamientoCliente" : `#${destino}`;
-                if (window.location.hash !== nuevoHash) {
-                    history.replaceState(null, "", nuevoHash);
-                }
-            }
+                const nuevoHash = destino === "encuesta" ? "#encuestaEntrenamientoCliente" : `#${destino}`; // Calcula el hash correspondiente al panel
+                if (window.location.hash !== nuevoHash) { // Evita entradas duplicadas si ya coincide
+                    history.replaceState(null, "", nuevoHash); // Actualiza la URL manteniendo el historial limpio
+                } // Fin comprobación de hash actual
+            } // Fin sincronización de hash
         } // Cierre de activarPanelCliente
 
         navTabsCliente.forEach((link) => { // Conecta cada enlace de la barra lateral para cambiar de panel al instante
-            link.addEventListener("click", (event) => {
+            link.addEventListener("click", (event) => { // Intercepta el clic en cada pestaña lateral
                 event.preventDefault(); // Evita salto brusco o recarga
                 activarPanelCliente(link.dataset.clienteTab, true); // Muestra el contenido al lado derecho del menú lateral
-            });
-        });
+            }); // Fin listener de clic en pestaña
+        }); // Fin recorrido de pestañas laterales
 
         function sincronizarPanelDesdeHash() { // Abre el panel correspondiente si se llega con #rutinas, #comunidad, #configuraciones o #encuestaEntrenamientoCliente
-            const hash = window.location.hash.toLowerCase();
-            if (hash === "#rutinas") {
-                activarPanelCliente("rutinas", false);
-            } else if (hash === "#comunidad") {
-                activarPanelCliente("comunidad", false);
-            } else if (hash === "#configuraciones") {
-                activarPanelCliente("configuraciones", false);
-            } else if (hash === "#encuestaentrenamientocliente") {
-                activarPanelCliente("encuesta", false);
-            } else {
-                activarPanelCliente("nutricion", false);
-            }
+            const hash = window.location.hash.toLowerCase(); // Normaliza el hash de la URL a minúsculas
+            if (hash === "#rutinas") { // Si la URL apunta a Rutinas
+                activarPanelCliente("rutinas", false); // Activa panel Rutinas sin reescribir hash
+            } else if (hash === "#comunidad") { // Si la URL apunta a Comunidad
+                activarPanelCliente("comunidad", false); // Activa panel Comunidad
+            } else if (hash === "#configuraciones") { // Si la URL apunta a Configuraciones
+                activarPanelCliente("configuraciones", false); // Activa panel Configuraciones
+            } else if (hash === "#encuestaentrenamientocliente") { // Si la URL apunta a la Encuesta
+                activarPanelCliente("encuesta", false); // Activa Nutrición y desplaza a Encuesta
+            } else { // Para cualquier otro hash o sin hash
+                activarPanelCliente("nutricion", false); // Activa el panel principal de Nutrición
+            } // Fin evaluación del hash
         } // Cierre de sincronizarPanelDesdeHash
 
         window.addEventListener("hashchange", sincronizarPanelDesdeHash); // Reacciona si cambia el hash en el navegador

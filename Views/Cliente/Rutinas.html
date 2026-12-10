@@ -1,20 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rutinas de Entrenamiento - FITBOOM</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
+<html lang="es"> <!-- Elemento raíz configurado en idioma español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="utf-8" /> <!-- Define codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Activa diseño responsivo para dispositivos móviles -->
+    <title>Rutinas de Entrenamiento - FITBOOM</title> <!-- Título visible en la pestaña del navegador -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> <!-- Carga estilos CSS de Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga iconos de FontAwesome -->
     <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-        }
+    <style> /* Inicio de estilos CSS internos para la vista de rutinas */
+        :root { /* Variables globales de paleta oscura FITBOOM */
+            --bg-color: #121212; /* Color de fondo principal */
+            --card-bg: #181818; /* Color de fondo para tarjetas */
+            --accent-green: #ADFF2F; /* Verde neón de acento */
+            --text-main: #ffffff; /* Color de texto principal blanco */
+            --text-muted: #a0a0a0; /* Color de texto secundario gris */
+        } /* Cierre de variables :root */
 
         body { /* Estilos generales del cuerpo */
             background-color: var(--bg-color); /* Aplica el color de fondo oscuro */
@@ -24,11 +24,11 @@
             padding: 0; /* Quita relleno externo por defecto */
         } /* Cierre de body */
 
-        .user-profile-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .user-profile-info { /* Contenedor horizontal de avatar y datos del usuario */
+            display: flex; /* Dispone los elementos en fila */
+            align-items: center; /* Centra verticalmente el contenido */
+            gap: 15px; /* Separación entre imagen y texto */
+        } /* Cierre de user-profile-info */
 
         .user-avatar { /* Fotografía circular del usuario */
             width: 55px; /* Ancho del avatar */
@@ -223,71 +223,71 @@
             <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM -->
 
             <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
-            <div class="client-sidebar-profile">
+            <div class="client-sidebar-profile"> <!-- Bloque de perfil del usuario en la barra lateral -->
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" />
-                <div class="user-text">
-                    <h4 id="clienteSaludo">Hola, Cliente</h4>
-                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p>
-                </div>
-            </div>
+                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto -->
+                <div class="user-text"> <!-- Contenedor de saludo y progreso semanal -->
+                    <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo personalizado con el nombre del cliente -->
+                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p> <!-- Indicador dinámico de avance semanal -->
+                </div> <!-- Cierre de user-text -->
+            </div> <!-- Cierre de client-sidebar-profile -->
 
             <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Lista de secciones del panel cliente -->
-                <a href="Index.html#nutricion" class="client-nav-link">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
-                </a>
-                <a href="Index.html#rutinas" class="client-nav-link active" aria-current="page">
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
-                </a>
-                <a href="Index.html#comunidad" class="client-nav-link">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
-                </a>
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
-                </a>
-                <a href="Membresias.html" class="client-nav-link">
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
-                </a>
-            </nav>
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
-            </a>
-            <div class="client-sidebar-footer">
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
-                </a>
-            </div>
-        </aside>
+                <a href="Index.html#nutricion" class="client-nav-link"> <!-- Enlace a la sección Nutrición -->
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta Nutrición -->
+                </a> <!-- Cierre de enlace Nutrición -->
+                <a href="Index.html#rutinas" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a Rutinas -->
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta Rutinas -->
+                </a> <!-- Cierre de enlace Rutinas -->
+                <a href="Index.html#comunidad" class="client-nav-link"> <!-- Enlace a la sección Comunidad -->
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta Comunidad -->
+                </a> <!-- Cierre de enlace Comunidad -->
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta Encuesta -->
+                </a> <!-- Cierre de enlace Encuesta -->
+                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista de Membresías -->
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta Membresía -->
+                </a> <!-- Cierre de enlace Membresía -->
+            </nav> <!-- Cierre de navegación lateral -->
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a configuraciones del cliente -->
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta Configuraciones -->
+            </a> <!-- Cierre de enlace Configuraciones -->
+            <div class="client-sidebar-footer"> <!-- Zona inferior de la barra lateral -->
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Enlace para cerrar sesión -->
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta Salir -->
+                </a> <!-- Cierre de enlace Salir -->
+            </div> <!-- Cierre de client-sidebar-footer -->
+        </aside> <!-- Cierre de la barra lateral -->
 
         <div class="client-main"> <!-- Área principal a la derecha de la barra lateral -->
             <!-- Cabecera compacta visible únicamente en pantallas móviles para abrir la barra lateral -->
-            <header class="client-topbar">
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
-            </header>
+            <header class="client-topbar"> <!-- Barra superior compacta solo para móvil -->
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa que abre la barra lateral -->
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
+                </button> <!-- Cierre del botón toggle -->
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM en vista móvil -->
+            </header> <!-- Cierre de client-topbar -->
 
     <!-- Contenido Principal -->
-    <main class="container-content">
-        <h1 class="section-title">Rutinas de <span>Entrenamiento</span></h1>
-        <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p>
-        <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite">
-            Verificando tu membresía...
-        </div>
+    <main class="container-content"> <!-- Contenedor principal del módulo de rutinas -->
+        <h1 class="section-title">Rutinas de <span>Entrenamiento</span></h1> <!-- Encabezado principal de la vista -->
+        <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p> <!-- Subtítulo descriptivo -->
+        <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite"> <!-- Alerta dinámica del estado de membresía y acceso -->
+            Verificando tu membresía... <!-- Mensaje inicial mientras se consulta el backend -->
+        </div> <!-- Cierre de estadoAccesoRutinas -->
 
-        <section class="p-3 mb-4 rounded border border-secondary bg-dark" aria-labelledby="tituloProgresoEntrenamiento">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <div>
-                    <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento</h2>
-                    <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p>
-                </div>
-                <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success">
-                    Registrar entrenamiento de hoy
-                </button>
-            </div>
-        </section>
+        <section class="p-3 mb-4 rounded border border-secondary bg-dark" aria-labelledby="tituloProgresoEntrenamiento"> <!-- Tarjeta de registro de progreso semanal -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3"> <!-- Distribución entre texto de estado y botón de registro -->
+                <div> <!-- Bloque informativo de progreso -->
+                    <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento</h2> <!-- Título del bloque de progreso -->
+                    <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p> <!-- Detalle dinámico del avance -->
+                </div> <!-- Cierre del bloque de texto -->
+                <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success"> <!-- Botón para marcar el entrenamiento diario -->
+                    Registrar entrenamiento de hoy <!-- Etiqueta del botón -->
+                </button> <!-- Cierre del botón de registro -->
+            </div> <!-- Cierre de la fila flexible -->
+        </section> <!-- Cierre de la sección de progreso -->
 
         <!-- Pestañas de Filtro -->
         <div class="filter-tabs" hidden> <!-- Contenedor de filtros por nivel, oculto hasta validar acceso -->
@@ -296,17 +296,17 @@
             <button class="filter-btn" data-nivel="elite" onclick="filtrarRutinas('elite', event)">ÉLITE</button> <!-- Filtro para rutinas de nivel élite -->
         </div> <!-- Cierre de filter-tabs -->
 
-        <div id="catalogoRutinas" class="row g-3"></div>
-    </main>
+        <div id="catalogoRutinas" class="row g-3"></div> <!-- Cuadrícula donde se insertan dinámicamente las tarjetas de rutinas -->
+    </main> <!-- Cierre del contenido principal -->
 
     <!-- Pie de página -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p>
-        </div>
-    </footer>
-        </div>
-    </div>
+    <footer> <!-- Pie de página institucional -->
+        <div class="container"> <!-- Contenedor centrado del pie -->
+            <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p> <!-- Aviso de derechos de autor -->
+        </div> <!-- Cierre de container -->
+    </footer> <!-- Cierre de footer -->
+        </div> <!-- Cierre de client-main -->
+    </div> <!-- Cierre de client-app -->
 
     <!-- Script para alternar los contenidos de cada plan -->
     <script> // Script global para el filtrado de rutinas por nivel
@@ -321,12 +321,12 @@
             botones.forEach(btn => btn.classList.remove('active')); // Quita la clase activa de todos los botones
             event.currentTarget.classList.add('active'); // Marca como activo el botón seleccionado
 
-            document.querySelectorAll('.routine-level-card').forEach((card) => {
-                card.hidden = card.dataset.nivel !== nivel;
-            });
-        }
-    </script>
-    <script type="module">
+            document.querySelectorAll('.routine-level-card').forEach((card) => { // Recorre cada tarjeta del catálogo
+                card.hidden = card.dataset.nivel !== nivel; // Muestra únicamente las tarjetas del nivel elegido
+            }); // Cierre del recorrido de tarjetas
+        } // Cierre de filtrarRutinas
+    </script> <!-- Cierre del script global de filtrado -->
+    <script type="module"> // Módulo para perfil, progreso, barra lateral y carga de rutinas
         import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la navegación lateral unificada
         import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js"; // Gestiona el progreso semanal de entrenamiento
         import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil del cliente
@@ -354,11 +354,11 @@
         } // Cierre de sincronizarPerfilCliente
 
         sincronizarPerfilCliente(); // Ejecuta la sincronización del perfil en la barra lateral
-        inicializarProgresoEntrenamiento({
-            valorId: "progresoEntrenamiento",
-            estadoId: "estadoProgresoEntrenamiento",
-            botonId: "btnEntrenamientoCompletado",
-        });
+        inicializarProgresoEntrenamiento({ // Inicializa el seguimiento semanal de entrenamientos
+            valorId: "progresoEntrenamiento", // ID del elemento que muestra el porcentaje o conteo
+            estadoId: "estadoProgresoEntrenamiento", // ID del texto descriptivo del estado semanal
+            botonId: "btnEntrenamientoCompletado", // ID del botón para registrar el entrenamiento de hoy
+        }); // Cierre de inicializarProgresoEntrenamiento
 
         function escaparRutina(valor = "") { // Escapa caracteres HTML especiales para prevenir XSS
             return String(valor) // Convierte el valor de entrada a cadena de texto
@@ -369,24 +369,24 @@
                 .replace(/'/g, "&#039;"); // Escapa comillas simples
         } // Cierre de escaparRutina
 
-        async function cargarAccesoRutinas() {
-            const estado = document.getElementById("estadoAccesoRutinas");
-            const tabs = document.querySelector(".filter-tabs");
-            const catalogo = document.getElementById("catalogoRutinas");
-            const respuesta = await checkoutController.listarRutinas();
-            if (!respuesta.ok) {
-                estado.className = "alert alert-danger";
-                estado.textContent = respuesta.message;
-                if (respuesta.message.includes("membresía activa")) {
-                    estado.className = "alert alert-warning";
-                    const enlace = document.createElement("a");
-                    enlace.href = "Membresias.html";
-                    enlace.className = "alert-link";
-                    enlace.textContent = " Ver membresías";
-                    estado.appendChild(enlace);
-                }
-                return;
-            }
+        async function cargarAccesoRutinas() { // Consulta permisos según membresía y renderiza las rutinas habilitadas
+            const estado = document.getElementById("estadoAccesoRutinas"); // Elemento de alerta de estado de acceso
+            const tabs = document.querySelector(".filter-tabs"); // Contenedor de pestañas de filtro
+            const catalogo = document.getElementById("catalogoRutinas"); // Contenedor donde se renderizan las tarjetas
+            const respuesta = await checkoutController.listarRutinas(); // Solicita las rutinas autorizadas al backend
+            if (!respuesta.ok) { // Si el cliente no tiene acceso o hubo un error
+                estado.className = "alert alert-danger"; // Aplica estilo de alerta de error
+                estado.textContent = respuesta.message; // Muestra el mensaje devuelto por el servidor
+                if (respuesta.message.includes("membresía activa")) { // Detecta cuando el motivo es falta de membresía activa
+                    estado.className = "alert alert-warning"; // Cambia a estilo de advertencia
+                    const enlace = document.createElement("a"); // Crea enlace directo a la página de membresías
+                    enlace.href = "Membresias.html"; // Ruta de la vista de membresías
+                    enlace.className = "alert-link"; // Aplica clase de enlace dentro de alerta Bootstrap
+                    enlace.textContent = " Ver membresías"; // Texto visible del enlace
+                    estado.appendChild(enlace); // Inserta el enlace dentro de la alerta
+                } // Cierre de detección de membresía inactiva
+                return; // Detiene la carga del catálogo
+            } // Cierre de validación de respuesta fallida
 
             const nivelActual = { 1: "basico", 2: "pro", 3: "elite" }[Number(respuesta.nivelActual)]; // Traduce el código numérico de nivel al nombre de pestaña
             const niveles = Array.isArray(respuesta.nivelesPermitidos) ? respuesta.nivelesPermitidos : []; // Asegura un arreglo válido de niveles permitidos
@@ -424,7 +424,7 @@
 
         cargarAccesoRutinas(); // Ejecuta la carga inicial del catálogo al abrir la página
 
-        inicializarNavegacionCliente(() => accountController.logout());
-    </script>
-</body>
-</html>
+        inicializarNavegacionCliente(() => accountController.logout()); // Activa eventos de la barra lateral y botón Salir
+    </script> <!-- Cierre del script modular -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del documento HTML -->

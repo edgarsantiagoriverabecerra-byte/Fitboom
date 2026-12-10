@@ -11,17 +11,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Iconos FontAwesome para la barra lateral -->
     <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Estilos unificados de la barra lateral sin barra superior -->
     <style> /* Inicio de estilos CSS personalizados de NutricionU */
-        :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-        }
+        :root { /* Variables globales de paleta oscura FITBOOM */
+            --bg-color: #121212; /* Color de fondo principal */
+            --card-bg: #181818; /* Color de fondo de tarjetas */
+            --accent-green: #ADFF2F; /* Verde neón de acento */
+            --text-main: #ffffff; /* Texto principal blanco */
+            --text-muted: #a0a0a0; /* Texto secundario gris */
+        } /* Cierre de variables :root */
 
         body { /* Estilos base del cuerpo del documento */
             min-height: 100vh; /* Garantiza una altura mínima igual a la ventana */
-            background-color: var(--bg-color);
+            background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
         } /* Cierre de estilos del body */
 
         .text-neon { /* Clase utilitaria para texto verde neón */
@@ -177,53 +177,53 @@
 <body class="text-white"> <!-- Cuerpo con fondo oscuro y barra lateral unificada -->
 
     <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
-            <div class="client-sidebar-profile">
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo oscuro para cerrar la barra lateral en móvil -->
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de navegación del cliente -->
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Enlace de marca hacia el panel principal del cliente -->
+            <div class="client-sidebar-profile"> <!-- Tarjeta de perfil del usuario integrada en la barra lateral -->
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" />
-                <div class="user-text">
-                    <h4 id="clienteSaludo">Hola, Cliente</h4>
-                    <p>Registros nutricionales</p>
-                </div>
-            </div>
-            <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="Index.html#nutricion" class="client-nav-link active" aria-current="page">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
-                </a>
-                <a href="Index.html#rutinas" class="client-nav-link">
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
-                </a>
-                <a href="Index.html#comunidad" class="client-nav-link">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
-                </a>
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
-                </a>
-                <a href="Membresias.html" class="client-nav-link">
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
-                </a>
-            </nav>
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
-            </a>
-            <div class="client-sidebar-footer">
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
-                </a>
-            </div>
-        </aside>
+                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto si falla la carga -->
+                <div class="user-text"> <!-- Contenedor de saludo y subtítulo del perfil -->
+                    <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo dinámico actualizado con el nombre del cliente -->
+                    <p>Registros nutricionales</p> <!-- Descripción breve de la vista actual -->
+                </div> <!-- Cierre de user-text -->
+            </div> <!-- Cierre de client-sidebar-profile -->
+            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Menú principal de secciones del cliente -->
+                <a href="Index.html#nutricion" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a Nutrición -->
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta Nutrición -->
+                </a> <!-- Cierre de enlace Nutrición -->
+                <a href="Index.html#rutinas" class="client-nav-link"> <!-- Enlace a la sección Rutinas -->
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta Rutinas -->
+                </a> <!-- Cierre de enlace Rutinas -->
+                <a href="Index.html#comunidad" class="client-nav-link"> <!-- Enlace a la sección Comunidad -->
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta Comunidad -->
+                </a> <!-- Cierre de enlace Comunidad -->
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta Encuesta -->
+                </a> <!-- Cierre de enlace Encuesta -->
+                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista de Membresías -->
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta Membresía -->
+                </a> <!-- Cierre de enlace Membresía -->
+            </nav> <!-- Cierre de la navegación lateral -->
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a las configuraciones del perfil -->
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta Configuraciones -->
+            </a> <!-- Cierre de enlace Configuraciones -->
+            <div class="client-sidebar-footer"> <!-- Zona inferior de la barra lateral -->
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Botón para cerrar sesión y regresar al inicio -->
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta Salir -->
+                </a> <!-- Cierre de enlace Salir -->
+            </div> <!-- Cierre de client-sidebar-footer -->
+        </aside> <!-- Cierre de la barra lateral -->
 
-        <div class="client-main">
+        <div class="client-main"> <!-- Área principal de contenido a la derecha de la barra lateral -->
             <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
-            <header class="client-topbar">
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
-            </header>
+            <header class="client-topbar"> <!-- Barra superior compacta solo para dispositivos móviles -->
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa que despliega la barra lateral -->
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
+                </button> <!-- Cierre del botón toggle -->
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM visible en móvil -->
+            </header> <!-- Cierre de client-topbar -->
 
     <main class="container-content"> <!-- Contenedor principal alineado a la izquierda junto a la barra lateral -->
         <!-- Encabezado de la Sección -->
@@ -429,17 +429,17 @@
 
         const saludoEl = document.getElementById("clienteSaludo"); // Saludo en la barra lateral
         const avatarEl = document.getElementById("clienteAvatar"); // Avatar en la barra lateral
-        const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Nombre en caché
-        if (saludoEl && nombreCache) saludoEl.textContent = `Hola, ${nombreCache}`; // Saludo inmediato
+        const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Nombre guardado en caché de sesión
+        if (saludoEl && nombreCache) saludoEl.textContent = `Hola, ${nombreCache}`; // Muestra el saludo inmediato antes de consultar el backend
 
-        accountController.obtenerPerfil().then((res) => { // Sincroniza datos reales de perfil
-            if (res.ok && res.perfil) {
-                if (saludoEl) saludoEl.textContent = `Hola, ${(res.perfil.nombre || "Cliente").trim()}`;
-                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta;
-            }
-        });
+        accountController.obtenerPerfil().then((res) => { // Sincroniza datos reales de perfil desde el backend
+            if (res.ok && res.perfil) { // Verifica que el perfil se obtuvo correctamente
+                if (saludoEl) saludoEl.textContent = `Hola, ${(res.perfil.nombre || "Cliente").trim()}`; // Actualiza el saludo con el nombre real
+                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; // Actualiza la foto de perfil en la barra lateral
+            } // Cierre de validación de perfil válido
+        }); // Cierre de promesa obtenerPerfil
 
-        inicializarNavegacionCliente(() => accountController.logout()); // Conecta eventos de la barra lateral
-    </script>
+        inicializarNavegacionCliente(() => accountController.logout()); // Conecta eventos de la barra lateral y cierre de sesión
+    </script> <!-- Cierre del módulo JavaScript -->
 </body> <!-- Cierre del cuerpo del documento -->
 </html> <!-- Cierre del documento HTML -->

@@ -1,14 +1,14 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Membresías y pagos - FITBOOM</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
+<html lang="es"> <!-- Elemento raíz configurado en idioma español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="utf-8" /> <!-- Define codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Activa diseño responsivo en dispositivos móviles -->
+    <title>Membresías y pagos - FITBOOM</title> <!-- Título visible en la pestaña del navegador -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> <!-- Carga estilos CSS de Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga librería de iconos FontAwesome -->
     <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
-    <style>
-        :root {
+    <style> /* Inicio de estilos CSS internos para la vista de membresías */
+        :root { /* Variables globales de color y superficie */
             --bg-color: #121212; /* Fondo oscuro principal */
             --card-bg: #181818; /* Fondo base de tarjetas */
             --accent-green: #ADFF2F; /* Acento general FITBOOM */
@@ -20,41 +20,41 @@
             --mem-cyan: #38bdf8; /* Acento cian para precios y botones */
             --mem-emerald: #34d399; /* Acento esmeralda para estado activo */
             --mem-gold: #fbbf24; /* Acento dorado para plan destacado */
-        }
+        } /* Cierre de variables :root */
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        body { /* Estilos generales del cuerpo del documento */
+            min-height: 100vh; /* Altura mínima equivalente a la ventana */
+            margin: 0; /* Elimina el margen externo predeterminado */
+            background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
+            color: var(--text-main); /* Aplica texto blanco principal */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define la tipografía base */
+        } /* Cierre de body */
 
-        .user-profile-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .user-profile-info { /* Contenedor horizontal de foto y texto de perfil */
+            display: flex; /* Dispone elementos en línea */
+            align-items: center; /* Alinea verticalmente al centro */
+            gap: 15px; /* Espacio entre avatar y texto */
+        } /* Cierre de user-profile-info */
 
-        .user-avatar {
-            width: 55px;
-            height: 55px;
-            border: 2px solid var(--accent-green);
-            border-radius: 50%;
-            object-fit: cover;
-        }
+        .user-avatar { /* Imagen circular del avatar del cliente */
+            width: 55px; /* Ancho fijo del avatar */
+            height: 55px; /* Alto fijo del avatar */
+            border: 2px solid var(--accent-green); /* Borde verde neón */
+            border-radius: 50%; /* Recorte circular completo */
+            object-fit: cover; /* Recorta la foto manteniendo proporciones */
+        } /* Cierre de user-avatar */
 
-        .user-text h1 {
-            margin: 0;
-            font-size: 1.15rem;
-            font-weight: 700;
-        }
+        .user-text h1 { /* Título de saludo del cliente en la barra lateral */
+            margin: 0; /* Sin margen externo */
+            font-size: 1.15rem; /* Tamaño de letra destacado */
+            font-weight: 700; /* Grosor en negrita */
+        } /* Cierre de user-text h1 */
 
-        .user-text p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
+        .user-text p { /* Subtítulo descriptivo bajo el saludo */
+            margin: 0; /* Sin margen externo */
+            color: var(--text-muted); /* Color gris atenuado */
+            font-size: 0.85rem; /* Tamaño de letra compacto */
+        } /* Cierre de user-text p */
 
         .container-content { /* Contenedor principal alineado a la izquierda junto a la barra lateral */
             max-width: 1240px; /* Limita el ancho máximo */
@@ -123,170 +123,171 @@
             --bs-table-bg: #101624; /* Fondo azul noche */
             --bs-table-striped-bg: #141c2e; /* Rayado sutil */
             --bs-table-border-color: #263044; /* Borde azul acero */
-        }
-    </style>
-</head>
-<body>
+        } /* Cierre de table-historial-mem */
+    </style> <!-- Fin de estilos internos -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body> <!-- Inicio del cuerpo visible de la página -->
     <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo oscuro para cerrar el menú lateral en móvil -->
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de navegación del cliente -->
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Enlace de marca hacia el inicio del cliente -->
 
             <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
-            <div class="client-sidebar-profile">
+            <div class="client-sidebar-profile"> <!-- Contenedor de foto y saludo del usuario -->
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" />
-                <div class="user-text">
-                    <h1 id="clienteSaludo">Hola, Cliente</h1>
-                    <p>Administra tu plan y pagos</p>
-                </div>
-            </div>
+                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto si falla la carga -->
+                <div class="user-text"> <!-- Bloque de texto de bienvenida -->
+                    <h1 id="clienteSaludo">Hola, Cliente</h1> <!-- Saludo dinámico actualizado con el nombre del cliente -->
+                    <p>Administra tu plan y pagos</p> <!-- Subtítulo informativo de la sección -->
+                </div> <!-- Cierre de user-text -->
+            </div> <!-- Cierre de client-sidebar-profile -->
 
-            <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="Index.html#nutricion" class="client-nav-link">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
-                </a>
-                <a href="Index.html#rutinas" class="client-nav-link">
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
-                </a>
-                <a href="Index.html#comunidad" class="client-nav-link">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
-                </a>
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
-                </a>
-                <a href="Membresias.html" class="client-nav-link active" aria-current="page">
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
-                </a>
-            </nav>
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
-            </a>
-            <div class="client-sidebar-footer">
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
-                </a>
-            </div>
-        </aside>
+            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Menú principal de secciones del cliente -->
+                <a href="Index.html#nutricion" class="client-nav-link"> <!-- Enlace a la sección Nutrición -->
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta de Nutrición -->
+                </a> <!-- Cierre de enlace Nutrición -->
+                <a href="Index.html#rutinas" class="client-nav-link"> <!-- Enlace a la sección Rutinas -->
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta de Rutinas -->
+                </a> <!-- Cierre de enlace Rutinas -->
+                <a href="Index.html#comunidad" class="client-nav-link"> <!-- Enlace a la sección Comunidad -->
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta de Comunidad -->
+                </a> <!-- Cierre de enlace Comunidad -->
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta de Encuesta -->
+                </a> <!-- Cierre de enlace Encuesta -->
+                <a href="Membresias.html" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a la vista actual -->
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta de Membresía -->
+                </a> <!-- Cierre de enlace Membresía -->
+            </nav> <!-- Cierre de la navegación lateral -->
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a configuraciones del perfil -->
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta de Configuraciones -->
+            </a> <!-- Cierre de enlace Configuraciones -->
+            <div class="client-sidebar-footer"> <!-- Zona inferior fija de la barra lateral -->
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Botón para cerrar sesión y volver al inicio -->
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta de Salir -->
+                </a> <!-- Cierre de enlace Salir -->
+            </div> <!-- Cierre de client-sidebar-footer -->
+        </aside> <!-- Cierre de la barra lateral -->
 
-        <div class="client-main">
+        <div class="client-main"> <!-- Área principal a la derecha de la barra lateral -->
             <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
-            <header class="client-topbar">
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
-            </header>
+            <header class="client-topbar"> <!-- Barra superior compacta solo para dispositivos móviles -->
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa para desplegar la barra lateral -->
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
+                </button> <!-- Cierre del botón toggle -->
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca visible en la cabecera móvil -->
+            </header> <!-- Cierre de client-topbar -->
 
-            <main id="membresiasCliente" class="container-content">
-                <section class="membership-panel">
-                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-                        <div>
-                            <h2 class="h4 fw-bold mb-1">Membresías y pagos</h2>
-                            <p class="small text-secondary mb-0">Checkout de demostración: no se realizan cobros reales ni se solicitan datos de tarjeta.</p>
-                        </div>
-                        <div style="min-width:220px;">
-                            <label for="metodoPagoSimulado" class="form-label small text-secondary">Método de pago de prueba</label>
-                            <select id="metodoPagoSimulado" class="form-select bg-black text-white border-secondary">
-                                <option value="Targeta de Credito">Tarjeta de crédito (simulada)</option>
-                                <option value="Nequi">Nequi (simulado)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div id="checkoutFeedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div>
-                    <div id="membresiasCheckoutGrid" class="row g-3">
-                        <div class="col-12 small text-secondary">Cargando membresías...</div>
-                    </div>
-                    <div id="membresiaActivaCliente" class="small mt-3 text-secondary" aria-live="polite"></div>
-                    <div class="mt-4">
-                        <h3 class="h6 fw-bold">Historial de pagos</h3>
-                        <div id="historialPagosCliente" class="small text-secondary">Cargando historial...</div>
-                    </div>
-                </section>
-            </main>
+            <main id="membresiasCliente" class="container-content"> <!-- Contenido principal de membresías y pagos -->
+                <section class="membership-panel"> <!-- Panel principal del módulo de checkout simulado -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3"> <!-- Encabezado del panel y selector de método de pago -->
+                        <div> <!-- Bloque izquierdo de título y aviso de demostración -->
+                            <h2 class="h4 fw-bold mb-1">Membresías y pagos</h2> <!-- Título principal de la sección -->
+                            <p class="small text-secondary mb-0">Checkout de demostración: no se realizan cobros reales ni se solicitan datos de tarjeta.</p> <!-- Aviso de entorno de pruebas -->
+                        </div> <!-- Cierre del bloque de título -->
+                        <div style="min-width:220px;"> <!-- Contenedor del selector de método de pago -->
+                            <label for="metodoPagoSimulado" class="form-label small text-secondary">Método de pago de prueba</label> <!-- Etiqueta del selector -->
+                            <select id="metodoPagoSimulado" class="form-select bg-black text-white border-secondary"> <!-- Lista desplegable de métodos simulados -->
+                                <option value="Targeta de Credito">Tarjeta de crédito (simulada)</option> <!-- Opción tarjeta de crédito de prueba -->
+                                <option value="Nequi">Nequi (simulado)</option> <!-- Opción Nequi de prueba -->
+                            </select> <!-- Cierre del selector -->
+                        </div> <!-- Cierre del contenedor de método de pago -->
+                    </div> <!-- Cierre de la fila superior del panel -->
+                    <div id="checkoutFeedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div> <!-- Alerta dinámica para mensajes de éxito o error del checkout -->
+                    <div id="membresiasCheckoutGrid" class="row g-3"> <!-- Cuadrícula donde se renderizan los planes de membresía -->
+                        <div class="col-12 small text-secondary">Cargando membresías...</div> <!-- Mensaje provisional mientras cargan los planes -->
+                    </div> <!-- Cierre de membresiasCheckoutGrid -->
+                    <div id="membresiaActivaCliente" class="small mt-3 text-secondary" aria-live="polite"></div> <!-- Muestra el estado y vigencia de la membresía activa -->
+                    <div class="mt-4"> <!-- Bloque del historial de pagos -->
+                        <h3 class="h6 fw-bold">Historial de pagos</h3> <!-- Subtítulo de la tabla de historial -->
+                        <div id="historialPagosCliente" class="small text-secondary">Cargando historial...</div> <!-- Contenedor dinámico donde se dibuja el historial de pagos -->
+                    </div> <!-- Cierre del bloque de historial -->
+                </section> <!-- Cierre de membership-panel -->
+            </main> <!-- Cierre del contenido principal -->
 
-            <footer class="text-center text-secondary py-4 border-top border-secondary">
-                <p class="small mb-0">&copy; 2026 <span class="text-success fw-bold">FITBOOM</span>. Comprometidos con tu excelencia física.</p>
-            </footer>
-        </div>
-    </div>
+            <footer class="text-center text-secondary py-4 border-top border-secondary"> <!-- Pie de página institucional -->
+                <p class="small mb-0">&copy; 2026 <span class="text-success fw-bold">FITBOOM</span>. Comprometidos con tu excelencia física.</p> <!-- Aviso de derechos reservados -->
+            </footer> <!-- Cierre del pie de página -->
+        </div> <!-- Cierre de client-main -->
+    </div> <!-- Cierre de client-app -->
 
-    <script type="module">
+    <script type="module"> // Módulo principal para sincronizar sesión, barra lateral y checkout
         import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la barra lateral unificada
         import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
         import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Controlador de checkout y membresías
 
-        const saludoEl = document.getElementById("clienteSaludo");
-        const avatarEl = document.getElementById("clienteAvatar");
-        const nombreCache = sessionStorage.getItem("UsuarioNombre");
-        if (nombreCache && saludoEl) {
-            saludoEl.textContent = `Hola, ${nombreCache}`;
-        }
+        const saludoEl = document.getElementById("clienteSaludo"); // Referencia al elemento de saludo en la barra lateral
+        const avatarEl = document.getElementById("clienteAvatar"); // Referencia a la imagen de perfil en la barra lateral
+        const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Obtiene el nombre en caché para evitar parpadeo inicial
+        if (nombreCache && saludoEl) { // Comprueba si hay nombre almacenado y nodo de saludo disponible
+            saludoEl.textContent = `Hola, ${nombreCache}`; // Muestra el saludo inmediato desde caché
+        } // Cierre de actualización inicial del saludo
 
-        inicializarNavegacionCliente(() => accountController.logout());
+        inicializarNavegacionCliente(() => accountController.logout()); // Conecta eventos de la barra lateral y cierre de sesión
 
-        async function sincronizarCliente() {
-            const respuesta = await accountController.obtenerPerfil();
-            if (respuesta.ok && respuesta.perfil) {
-                const nombre = (respuesta.perfil.nombre || "Cliente").trim();
-                saludoEl.textContent = `Hola, ${nombre}`;
-                sessionStorage.setItem("UsuarioId", String(respuesta.perfil.id ?? ""));
-                sessionStorage.setItem("UsuarioNombre", nombre);
-                sessionStorage.setItem("UsuarioRol", respuesta.perfil.rol || "Cliente");
-                if (respuesta.perfil.fotoRuta) {
-                    avatarEl.src = respuesta.perfil.fotoRuta;
-                }
-            } else if (!sessionStorage.getItem("UsuarioId")) {
-                window.location.href = "../Home/Index.html";
-            }
-        }
+        async function sincronizarCliente() { // Valida la sesión activa y sincroniza los datos del cliente
+            const respuesta = await accountController.obtenerPerfil(); // Consulta el perfil autenticado en el backend
+            if (respuesta.ok && respuesta.perfil) { // Si el backend devuelve un perfil válido
+                const nombre = (respuesta.perfil.nombre || "Cliente").trim(); // Normaliza el nombre del usuario
+                saludoEl.textContent = `Hola, ${nombre}`; // Actualiza el texto de saludo con el nombre real
+                sessionStorage.setItem("UsuarioId", String(respuesta.perfil.id ?? "")); // Guarda el ID de usuario en sesión
+                sessionStorage.setItem("UsuarioNombre", nombre); // Guarda el nombre del usuario en sesión
+                sessionStorage.setItem("UsuarioRol", respuesta.perfil.rol || "Cliente"); // Guarda el rol del usuario en sesión
+                if (respuesta.perfil.fotoRuta) { // Si el usuario cuenta con foto de perfil registrada
+                    avatarEl.src = respuesta.perfil.fotoRuta; // Asigna la ruta de la foto al avatar
+                } // Cierre de actualización de avatar
+            } else if (!sessionStorage.getItem("UsuarioId")) { // Si no existe sesión válida ni identificador en caché
+                window.location.href = "../Home/Index.html"; // Redirige a la portada principal
+            } // Cierre de validación de sesión
+        } // Cierre de sincronizarCliente
 
-        function escaparHtmlCliente(valor = "") {
-            return String(valor ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
+        function escaparHtmlCliente(valor = "") { // Escapa caracteres HTML para evitar inyección XSS
+            return String(valor ?? "") // Convierte cualquier valor a cadena segura
+                .replace(/&/g, "&amp;") // Escapa ampersand
+                .replace(/</g, "&lt;") // Escapa menor que
+                .replace(/>/g, "&gt;") // Escapa mayor que
+                .replace(/"/g, "&quot;") // Escapa comillas dobles
+                .replace(/'/g, "&#039;"); // Escapa comillas simples
+        } // Cierre de escaparHtmlCliente
 
-        function formatoPesosCOP(valor) {
-            return new Intl.NumberFormat("es-CO", {
-                style: "currency",
-                currency: "COP",
-                maximumFractionDigits: 0,
-            }).format(Number(valor) || 0);
-        }
+        function formatoPesosCOP(valor) { // Formatea valores numéricos como moneda pesos colombianos
+            return new Intl.NumberFormat("es-CO", { // Configura formateador regional de Colombia
+                style: "currency", // Formato de divisa
+                currency: "COP", // Moneda peso colombiano
+                maximumFractionDigits: 0, // Sin decimales
+            }).format(Number(valor) || 0); // Aplica el formato asegurando valor numérico
+        } // Cierre de formatoPesosCOP
 
-        function mostrarCheckoutFeedback(texto, ok = false) {
-            const feedback = document.getElementById("checkoutFeedback");
-            feedback.textContent = texto;
-            feedback.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small`;
-        }
+        function mostrarCheckoutFeedback(texto, ok = false) { // Muestra mensajes de resultado en la alerta del checkout
+            const feedback = document.getElementById("checkoutFeedback"); // Obtiene el contenedor de alerta
+            feedback.textContent = texto; // Inserta el texto del mensaje
+            feedback.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small`; // Aplica estilo verde o rojo según resultado
+        } // Cierre de mostrarCheckoutFeedback
 
-        async function cargarCheckout() {
-            const [planesRes, historialRes] = await Promise.all([
-                checkoutController.listarMembresias(),
-                checkoutController.obtenerHistorial(),
-            ]);
-            const grid = document.getElementById("membresiasCheckoutGrid");
-            const activaEl = document.getElementById("membresiaActivaCliente");
-            const historial = document.getElementById("historialPagosCliente");
+        async function cargarCheckout() { // Carga planes de membresía, vigencia activa e historial de pagos
+            const [planesRes, historialRes] = await Promise.all([ // Ejecuta ambas consultas al backend en paralelo
+                checkoutController.listarMembresias(), // Solicita los planes activos y la membresía vigente
+                checkoutController.obtenerHistorial(), // Solicita el historial de pagos del cliente
+            ]); // Cierre de Promise.all
+            const grid = document.getElementById("membresiasCheckoutGrid"); // Contenedor de tarjetas de planes
+            const activaEl = document.getElementById("membresiaActivaCliente"); // Elemento que indica membresía activa
+            const historial = document.getElementById("historialPagosCliente"); // Contenedor del historial de pagos
 
-            if (!planesRes.ok) {
-                grid.innerHTML = `<div class="col-12 text-danger small">${escaparHtmlCliente(planesRes.message)}</div>`;
-                return;
-            }
+            if (!planesRes.ok) { // Si falló la consulta de planes
+                grid.innerHTML = `<div class="col-12 text-danger small">${escaparHtmlCliente(planesRes.message)}</div>`; // Muestra el error escapado
+                return; // Interrumpe la renderización
+            } // Cierre de validación de error en planes
 
-            const membresias = Array.isArray(planesRes.membresias) ? planesRes.membresias : [];
-            const tieneActiva = Boolean(planesRes.activa);
-            activaEl.textContent = tieneActiva
-                ? `Membresía activa: ${planesRes.activa.membresia} hasta ${planesRes.activa.fechaFin}.`
-                : "No tienes una membresía activa.";
-            activaEl.classList.toggle("text-success", tieneActiva);
-            activaEl.classList.toggle("text-secondary", !tieneActiva);
+            const membresias = Array.isArray(planesRes.membresias) ? planesRes.membresias : []; // Normaliza el listado de planes
+            const tieneActiva = Boolean(planesRes.activa); // Determina si el cliente ya tiene una membresía activa
+            activaEl.textContent = tieneActiva // Define el texto del indicador de vigencia
+                ? `Membresía activa: ${planesRes.activa.membresia} hasta ${planesRes.activa.fechaFin}.` // Muestra plan vigente y fecha fin
+                : "No tienes una membresía activa."; // Indica que no cuenta con membresía activa
+            activaEl.classList.toggle("text-success", tieneActiva); // Aplica color verde si tiene membresía activa
+            activaEl.classList.toggle("text-secondary", !tieneActiva); // Aplica color gris si no tiene membresía activa
 
+            // Renderiza las tarjetas de membresías disponibles escapando los valores dinámicos
             grid.innerHTML = membresias.length
                 ? membresias.map((plan, idx) => `
                     <div class="col-md-4">
@@ -303,14 +304,15 @@
                         </article>
                     </div>
                 `).join("")
-                : `<div class="col-12 small text-secondary">No hay membresías activas disponibles.</div>`;
+                : `<div class="col-12 small text-secondary">No hay membresías activas disponibles.</div>`; // Muestra aviso si no existen planes activos
 
-            if (!historialRes.ok) {
-                historial.textContent = historialRes.message || "No se pudo cargar el historial.";
-                return;
-            }
+            if (!historialRes.ok) { // Si ocurrió un error al consultar el historial
+                historial.textContent = historialRes.message || "No se pudo cargar el historial."; // Muestra mensaje de error
+                return; // Finaliza la carga
+            } // Cierre de validación de historial
 
-            const pagos = Array.isArray(historialRes.pagos) ? historialRes.pagos : [];
+            const pagos = Array.isArray(historialRes.pagos) ? historialRes.pagos : []; // Normaliza el arreglo de pagos
+            // Construye la tabla responsiva del historial de pagos o muestra mensaje vacío
             historial.innerHTML = pagos.length
                 ? `<div class="table-responsive"><table class="table table-dark table-historial-mem table-sm align-middle">
                     <thead><tr><th>Fecha</th><th>Membresía</th><th>Método</th><th class="text-end">Valor</th></tr></thead>
@@ -323,34 +325,34 @@
                         </tr>
                     `).join("")}</tbody>
                 </table></div>`
-                : "Aún no tienes pagos registrados.";
-        }
+                : "Aún no tienes pagos registrados."; // Mensaje cuando el cliente no registra pagos previos
+        } // Cierre de cargarCheckout
 
-        document.getElementById("membresiasCheckoutGrid").addEventListener("click", async (event) => {
-            const boton = event.target.closest("button[data-comprar-membresia]");
-            if (!boton || boton.disabled) return;
-            const metodoPago = document.getElementById("metodoPagoSimulado").value;
-            if (!window.confirm("Se registrará una compra de prueba en tu cuenta. No se realizará ningún cobro real. ¿Deseas continuar?")) {
-                return;
-            }
+        document.getElementById("membresiasCheckoutGrid").addEventListener("click", async (event) => { // Delegación de clic para simular pago de un plan
+            const boton = event.target.closest("button[data-comprar-membresia]"); // Busca el botón de compra clicado
+            if (!boton || boton.disabled) return; // Ignora clics fuera de botón o en botones deshabilitados
+            const metodoPago = document.getElementById("metodoPagoSimulado").value; // Lee el método de pago de prueba elegido
+            if (!window.confirm("Se registrará una compra de prueba en tu cuenta. No se realizará ningún cobro real. ¿Deseas continuar?")) { // Pide confirmación al usuario
+                return; // Cancela si el usuario rechaza
+            } // Cierre de confirmación
 
-            boton.disabled = true;
-            const resultado = await checkoutController.realizarPago(
-                Number(boton.getAttribute("data-comprar-membresia")),
-                metodoPago
-            );
-            if (!resultado.ok) {
-                mostrarCheckoutFeedback(resultado.message);
-                boton.disabled = false;
-                return;
-            }
+            boton.disabled = true; // Deshabilita el botón mientras se procesa el pago
+            const resultado = await checkoutController.realizarPago( // Envía la compra simulada al controlador
+                Number(boton.getAttribute("data-comprar-membresia")), // ID de la membresía seleccionada
+                metodoPago // Método de pago simulado
+            ); // Cierre de llamada realizarPago
+            if (!resultado.ok) { // Si el backend rechaza el pago
+                mostrarCheckoutFeedback(resultado.message); // Muestra el error en la alerta
+                boton.disabled = false; // Reactiva el botón para reintentar
+                return; // Sale del manejador
+            } // Cierre de manejo de error
 
-            sessionStorage.setItem("UsuarioPlan", resultado.pago.membresia);
-            mostrarCheckoutFeedback(resultado.message, true);
-            await cargarCheckout();
-        });
+            sessionStorage.setItem("UsuarioPlan", resultado.pago.membresia); // Actualiza el plan activo en sessionStorage
+            mostrarCheckoutFeedback(resultado.message, true); // Muestra mensaje de confirmación exitosa
+            await cargarCheckout(); // Recarga planes, vigencia e historial actualizados
+        }); // Cierre del listener de compra
 
-        sincronizarCliente().then(cargarCheckout);
-    </script>
-</body>
-</html>
+        sincronizarCliente().then(cargarCheckout); // Sincroniza sesión del cliente y luego carga el módulo de checkout
+    </script> <!-- Cierre del módulo JavaScript -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del documento HTML -->
