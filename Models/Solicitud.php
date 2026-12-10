@@ -1650,6 +1650,51 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
             ]); // Finaliza la respuesta de profesionalesControl
         } // Cierra la ruta profesionalesControl
 
+        // 16. Guardar calificación de atención del chatbot FitBot
+        if ($action === 'calificarChat' && $method === 'POST') { // Ruta POST pública para registrar la calificación al finalizar el chat de FitBot
+            $puntuacion = (int)($body['puntuacion'] ?? 0); // Lee la calificación numérica de 1 a 5 estrellas
+            $comentario = trim((string)($body['comentario'] ?? '')); // Lee y limpia el comentario opcional del usuario
+            $temas = trim((string)($body['temasConsultados'] ?? '')); // Lee los temas consultados durante la conversación
+            $transferido = !empty($body['transferidoHumano']) ? 1 : 0; // Indica si el usuario solicitó transferencia a un agente humano
+
+            if ($puntuacion < 1 || $puntuacion > 5) { // Valida que la calificación esté en el rango 1 a 5
+                $responder(400, ['ok' => false, 'message' => 'Selecciona una calificación entre 1 y 5 estrellas.']); // Devuelve error 400 si está fuera de rango
+            } // Cierra validación de rango
+
+            $dbChat = (new conexion())->conectar(); // Obtiene conexión PDO para registrar la calificación
+            // Crea la tabla calificaciones_chat automáticamente si todavía no existe en MySQL
+            $dbChat->exec("
+                CREATE TABLE IF NOT EXISTS calificaciones_chat (
+                    idCalificacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    idUsuario INT UNSIGNED NULL,
+                    puntuacion TINYINT UNSIGNED NOT NULL,
+                    comentario TEXT NULL,
+                    temasConsultados VARCHAR(255) NULL,
+                    transferidoHumano TINYINT(1) NOT NULL DEFAULT 0,
+                    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            "); // Cierra creación automática de calificaciones_chat
+
+            // Inserta la calificación registrada por el usuario al finalizar FitBot
+            $stmtCal = $dbChat->prepare("
+                INSERT INTO calificaciones_chat (idUsuario, puntuacion, comentario, temasConsultados, transferidoHumano)
+                VALUES (:idUsuario, :puntuacion, :comentario, :temas, :transferido)
+            "); // Cierra preparación del INSERT
+            $stmtCal->execute([ // Ejecuta el guardado de la calificación
+                ':idUsuario' => $idSesion > 0 ? $idSesion : null, // Asocia al usuario en sesión si está autenticado o NULL si es visitante
+                ':puntuacion' => $puntuacion, // Calificación de 1 a 5 estrellas
+                ':comentario' => $comentario !== '' ? $comentario : null, // Comentario opcional
+                ':temas' => $temas !== '' ? mb_substr($temas, 0, 255, 'UTF-8') : null, // Resumen de temas consultados
+                ':transferido' => $transferido, // Bandera de transferencia a agente humano
+            ]); // Cierra ejecución del INSERT
+
+            $responder(201, [ // Responde 201 Created confirmando el registro de la calificación
+                'ok' => true, // Indica éxito
+                'idCalificacion' => (int)$dbChat->lastInsertId(), // ID de la calificación guardada
+                'message' => '¡Gracias por calificar nuestra atención!', // Mensaje de agradecimiento
+            ]); // Finaliza la respuesta de calificarChat
+        } // Cierra la ruta calificarChat
+
         $responder(400, ['ok' => false, 'message' => 'Acción no reconocida.']); // Responde 400 Bad Request si ninguna ruta coincidió con action/method
     } catch (InvalidArgumentException $e) { // Captura errores de validación de entrada del cliente
         $responder(400, ['ok' => false, 'message' => $e->getMessage()]); // Responde 400 Bad Request con el mensaje de validación

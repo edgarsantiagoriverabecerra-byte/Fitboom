@@ -1,97 +1,339 @@
 <!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
-<html lang="es"> <!-- Elemento raíz del documento configurado en español -->
+<html lang="es" data-bs-theme="dark"> <!-- Elemento raíz configurado en español con tema oscuro de Bootstrap -->
 <head> <!-- Inicio de la cabecera del documento -->
     <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración responsiva para adaptarse a cualquier dispositivo -->
-    <title>Gestión de Membresías - FITBOOM</title> <!-- Título mostrado en la pestaña del navegador -->
-</head> <!-- Cierre de la cabecera -->
-<body style="margin: 0; padding: 0; background-color: #0f0f10;"> <!-- Cuerpo de la página sin márgenes y con fondo oscuro -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño adaptable a dispositivos móviles -->
+    <title>Gestión de Membresías - FITBOOM</title> <!-- Título de la pestaña del navegador -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> <!-- Carga íconos de Bootstrap -->
+    <style> /* Estilos personalizados de la vista de Gestión de Membresías (Paleta Obsidiana + Cian / Esmeralda / Dorado) */
+        body { /* Fondo oscuro obsidiana y tipografía base de la vista */
+            margin: 0; /* Sin margen externo */
+            padding: 0; /* Sin relleno externo */
+            background-color: #0b0e16; /* Fondo azul-obsidiana profundo */
+            color: #f8fafc; /* Texto blanco suave */
+            font-family: system-ui, -apple-system, sans-serif; /* Tipografía moderna del sistema */
+        } /* Cierre de body */
 
-    <div style="background-color: #0f0f10; color: #ffffff; padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; position: relative;"> <!-- Contenedor general de pantalla completa con tipografía del sistema -->
+        .text-neon { /* Acento cian brillante para encabezados del módulo */
+            color: #38bdf8 !important; /* Cian luminoso */
+        } /* Cierre de .text-neon */
+
+        .btn-neon { /* Botón principal + Nuevo Plan con degradado cian a esmeralda */
+            background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%); /* Degradado cian-esmeralda */
+            color: #041218; /* Texto oscuro de máximo contraste */
+            border: none; /* Sin borde */
+            font-weight: 800; /* Negrita extra */
+        } /* Cierre de .btn-neon */
+
+        .btn-neon:hover { /* Efecto hover del botón principal */
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); /* Resplandor esmeralda */
+            color: #041218; /* Mantiene texto oscuro */
+        } /* Cierre de .btn-neon:hover */
+
+        .badge-activo { /* Insignia esmeralda para planes en estado Activo */
+            background: rgba(16, 185, 129, 0.16); /* Fondo esmeralda translúcido */
+            color: #34d399; /* Texto esmeralda */
+            border: 1px solid rgba(52, 211, 153, 0.4); /* Borde esmeralda */
+            padding: 4px 10px; /* Relleno interno */
+            border-radius: 20px; /* Bordes tipo píldora */
+            font-size: 11px; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+        } /* Cierre de .badge-activo */
+
+        .badge-inactivo { /* Insignia coral para planes en estado No Activo */
+            background: rgba(244, 63, 94, 0.16); /* Fondo coral translúcido */
+            color: #fb7185; /* Texto coral */
+            border: 1px solid rgba(251, 113, 133, 0.4); /* Borde coral */
+            padding: 4px 10px; /* Relleno interno */
+            border-radius: 20px; /* Bordes tipo píldora */
+            font-size: 11px; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+        } /* Cierre de .badge-inactivo */
+    </style> <!-- Fin estilos personalizados -->
+</head> <!-- Cierre de la cabecera -->
+<body> <!-- Inicio del cuerpo visible -->
+
+    <div style="background: radial-gradient(circle at top right, #132033 0%, #0b0e16 55%); color: #ffffff; padding: 30px 20px; min-height: 100vh; position: relative;"> <!-- Contenedor principal con fondo obsidiana degradado -->
 
         <!-- BARRA SUPERIOR / HEADER -->
-        <header style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 30px auto; padding: 0 10px;"> <!-- Encabezado flexible centrado con ancho máximo de 1200px -->
-            <div style="display: flex; align-items: center; gap: 14px;"> <!-- Bloque izquierdo con avatar e identidad del panel -->
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Admin" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover;" /> <!-- Imagen circular del avatar del administrador -->
-                <div> <!-- Contenedor del título y subtítulo del panel -->
-                    <h3 style="margin: 0 0 2px 0; font-size: 16px; font-weight: 600;">Panel de Administración</h3> <!-- Nombre principal del panel -->
-                    <span style="font-size: 12px; color: #a1a1aa;">FITBOOM • Gestión General</span> <!-- Subtítulo con la marca y sección -->
-                </div> <!-- Cierre del bloque de textos del panel -->
-            </div> <!-- Cierre del bloque izquierdo del encabezado -->
+        <header style="display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto 30px auto; padding: 0 10px; gap: 12px; flex-wrap: wrap;"> <!-- Encabezado superior responsive -->
+            <div style="display: flex; align-items: center; gap: 14px;"> <!-- Identidad del panel -->
+                <span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #06b6d4, #10b981); color: #041218; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"> <!-- Ícono circular degradado -->
+                    <i class="bi bi-gem"></i> <!-- Ícono diamante FITBOOM -->
+                </span> <!-- Cierre ícono -->
+                <div> <!-- Títulos del panel -->
+                    <h3 style="margin: 0 0 2px 0; font-size: 16px; font-weight: 600;">Panel de Administración</h3> <!-- Nombre del panel -->
+                    <span style="font-size: 12px; color: #94a3b8;">FITBOOM • Módulo de Membresías</span> <!-- Subtítulo -->
+                </div> <!-- Cierre títulos -->
+            </div> <!-- Cierre bloque izquierdo -->
 
-            <nav style="background: #18181b; border: 1px solid #27272a; padding: 4px; border-radius: 30px; display: flex; gap: 6px; font-size: 13px;"> <!-- Barra de navegación en estilo píldora con enlaces principales -->
-                <a href="/Home/Index" style="background: transparent; color: #a1a1aa; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Inicio</a> <!-- Enlace hacia la página de inicio -->
-                <a href="/Membresias/Index" style="background: #bef264; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: 600; text-decoration: none;">Membresías</a> <!-- Enlace activo resaltado para la sección de membresías -->
-                <a href="/Nutricion/Index" style="background: transparent; color: #a1a1aa; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Nutrición</a> <!-- Enlace hacia la gestión de nutrición -->
-                <a href="/Rutinas/Index" style="background: transparent; color: #a1a1aa; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Rutinas</a> <!-- Enlace hacia la gestión de rutinas -->
-            </nav> <!-- Cierre de la barra de navegación -->
-
-            <div> <!-- Bloque derecho con acceso rápido a configuración -->
-                <a href="/Configuracion/Index" style="background: #18181b; border: 1px solid #27272a; color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">⚙️</a> <!-- Botón circular con icono de engranaje para configuración -->
-            </div> <!-- Cierre del bloque derecho del encabezado -->
-        </header> <!-- Cierre del encabezado superior -->
+            <nav style="background: #131826; border: 1px solid #263044; padding: 4px; border-radius: 30px; display: flex; gap: 6px; font-size: 13px;"> <!-- Navegación rápida del administrador -->
+                <a href="Index.html" style="background: transparent; color: #94a3b8; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Panel Principal</a> <!-- Regreso al dashboard completo -->
+                <a href="Membresias.html" style="background: linear-gradient(135deg, #06b6d4, #10b981); color: #041218; border: none; padding: 6px 16px; border-radius: 20px; font-weight: 700; text-decoration: none;">Membresías</a> <!-- Vista actual activa -->
+                <a href="Usuarios.html" style="background: transparent; color: #94a3b8; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Usuarios</a> <!-- Enlace a usuarios -->
+                <a href="Configuracion.html" style="background: transparent; color: #94a3b8; border: none; padding: 6px 16px; border-radius: 20px; text-decoration: none;">Configuración</a> <!-- Enlace a configuración -->
+            </nav> <!-- Cierre navegación -->
+        </header> <!-- Cierre encabezado -->
 
         <!-- CONTENEDOR PRINCIPAL: GESTIÓN DE MEMBRESÍAS -->
-        <main style="max-width: 1000px; margin: 0 auto; background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 24px;"> <!-- Tarjeta principal centrada para la tabla de membresías -->
+        <main style="max-width: 1100px; margin: 0 auto; background: linear-gradient(145deg, #141824 0%, #0f121b 100%); border: 1px solid #263044; border-radius: 20px; padding: 24px;"> <!-- Tarjeta contenedora con paleta obsidiana -->
 
             <!-- CABECERA DE LA SECCIÓN -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;"> <!-- Encabezado de la sección con título y botón de creación -->
-                <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #fff;">Gestión de Membresías</h2> <!-- Título de la sección de membresías -->
-                <!-- Redirige a la página de Crear Membresía -->
-                <a href="/Membresias/Crear" style="background: #bef264; color: #000; border: none; border-radius: 12px; padding: 10px 18px; font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 6px;"> <!-- Botón neón para registrar un nuevo plan -->
-                    + Nuevo Plan
-                </a> <!-- Cierre del botón de nuevo plan -->
-            </div> <!-- Cierre de la cabecera de sección -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;"> <!-- Encabezado con título y botón + Nuevo Plan -->
+                <div> <!-- Bloque de título -->
+                    <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #fff;">Gestión de Membresías</h2> <!-- Título de sección -->
+                    <p style="margin: 4px 0 0 0; font-size: 13px; color: #a1a1aa;">Crea nuevos planes, edita los existentes y consulta su estado, precio y usuarios inscritos.</p> <!-- Subtítulo -->
+                </div> <!-- Cierre bloque de título -->
+                <button type="button" id="btnNuevoPlan" class="btn btn-neon rounded-3 px-3 py-2" style="font-size: 13px;"> <!-- Botón que abre el formulario de creación -->
+                    + Nuevo Plan <!-- Etiqueta requerida -->
+                </button> <!-- Cierre botón + Nuevo Plan -->
+            </div> <!-- Cierre cabecera -->
+
+            <div id="alertaMembresias" class="alert d-none py-2 small mb-3"></div> <!-- Banner de mensajes de éxito, advertencia o error -->
 
             <!-- TABLA DE PLANES -->
-            <div style="overflow-x: auto;"> <!-- Contenedor con desplazamiento horizontal para pantallas pequeñas -->
-                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;"> <!-- Tabla de ancho completo con bordes colapsados -->
-                    <thead> <!-- Encabezado de columnas de la tabla -->
-                        <tr style="color: #a1a1aa; font-size: 12px; border-bottom: 1px solid #27272a;"> <!-- Fila de encabezados con borde inferior -->
-                            <th style="padding-bottom: 14px; font-weight: 600;">NOMBRE PLAN</th> <!-- Columna del nombre del plan -->
-                            <th style="padding-bottom: 14px; font-weight: 600;">PRECIO</th> <!-- Columna del precio del plan -->
-                            <th style="padding-bottom: 14px; font-weight: 600;">USUARIOS</th> <!-- Columna de cantidad de usuarios suscritos -->
-                            <th style="padding-bottom: 14px; font-weight: 600;">ESTADO</th> <!-- Columna del estado del plan -->
-                            <th style="padding-bottom: 14px; font-weight: 600; text-align: right;">ACCIÓN</th> <!-- Columna de acciones alineada a la derecha -->
-                        </tr> <!-- Cierre de la fila de encabezados -->
-                    </thead> <!-- Cierre de thead -->
-                    <tbody style="color: #fff;"> <!-- Cuerpo de la tabla con los registros de planes -->
-                        <!-- Plan Básico -->
-                        <tr style="border-bottom: 1px solid #27272a;"> <!-- Fila del Plan Básico con divisor inferior -->
-                            <td style="padding: 16px 0; font-weight: 600;">Básico</td> <!-- Nombre del plan Básico -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">$80,000</td> <!-- Precio del plan Básico -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">4,520</td> <!-- Número de usuarios en el plan Básico -->
-                            <td style="padding: 16px 0;"><span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">ACTIVO</span></td> <!-- Etiqueta verde indicando estado activo -->
-                            <td style="padding: 16px 0; text-align: right;"> <!-- Celda de acciones alineada a la derecha -->
-                                <a href="/Membresias/Editar/1" style="background: #0f0f10; border: 1px solid #27272a; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; display: inline-block;">✏️</a> <!-- Enlace con icono de lápiz para editar el plan 1 -->
-                            </td> <!-- Cierre de la celda de acción -->
-                        </tr> <!-- Cierre de la fila del Plan Básico -->
-                        <!-- Plan PRO -->
-                        <tr style="border-bottom: 1px solid #27272a;"> <!-- Fila del Plan PRO con divisor inferior -->
-                            <td style="padding: 16px 0; font-weight: 600;">PRO</td> <!-- Nombre del plan PRO -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">$230,000</td> <!-- Precio del plan PRO -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">6,120</td> <!-- Número de usuarios en el plan PRO -->
-                            <td style="padding: 16px 0;"><span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">ACTIVO</span></td> <!-- Etiqueta verde indicando estado activo -->
-                            <td style="padding: 16px 0; text-align: right;"> <!-- Celda de acciones alineada a la derecha -->
-                                <a href="/Membresias/Editar/2" style="background: #0f0f10; border: 1px solid #27272a; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; display: inline-block;">✏️</a> <!-- Enlace con icono de lápiz para editar el plan 2 -->
-                            </td> <!-- Cierre de la celda de acción -->
-                        </tr> <!-- Cierre de la fila del Plan PRO -->
-                        <!-- Plan ÉLITE -->
-                        <tr> <!-- Última fila de la tabla correspondiente al Plan ÉLITE -->
-                            <td style="padding: 16px 0; font-weight: 600;">ÉLITE</td> <!-- Nombre del plan ÉLITE -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">$900,000</td> <!-- Precio del plan ÉLITE -->
-                            <td style="padding: 16px 0; color: #d4d4d8;">2,200</td> <!-- Número de usuarios en el plan ÉLITE -->
-                            <td style="padding: 16px 0;"><span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">ACTIVO</span></td> <!-- Etiqueta verde indicando estado activo -->
-                            <td style="padding: 16px 0; text-align: right;"> <!-- Celda de acciones alineada a la derecha -->
-                                <a href="/Membresias/Editar/3" style="background: #0f0f10; border: 1px solid #27272a; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; display: inline-block;">✏️</a> <!-- Enlace con icono de lápiz para editar el plan 3 -->
-                            </td> <!-- Cierre de la celda de acción -->
-                        </tr> <!-- Cierre de la fila del Plan ÉLITE -->
-                    </tbody> <!-- Cierre del cuerpo de la tabla -->
-                </table> <!-- Cierre de la tabla de planes -->
-            </div> <!-- Cierre del contenedor desplazable -->
+            <div style="overflow-x: auto;"> <!-- Desplazamiento horizontal en móviles -->
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;"> <!-- Tabla de membresías -->
+                    <thead> <!-- Encabezados requeridos -->
+                        <tr style="color: #a1a1aa; font-size: 12px; border-bottom: 1px solid #27272a; text-transform: uppercase;"> <!-- Fila de títulos -->
+                            <th style="padding-bottom: 14px; font-weight: 600;">Nombre del Plan</th> <!-- Columna 1 -->
+                            <th style="padding-bottom: 14px; font-weight: 600;">Precio</th> <!-- Columna 2 -->
+                            <th style="padding-bottom: 14px; font-weight: 600;">Usuarios</th> <!-- Columna 3 -->
+                            <th style="padding-bottom: 14px; font-weight: 600;">Estado</th> <!-- Columna 4 -->
+                            <th style="padding-bottom: 14px; font-weight: 600; text-align: right;">Acciones</th> <!-- Columna 5 -->
+                        </tr> <!-- Cierre fila encabezados -->
+                    </thead> <!-- Cierre thead -->
+                    <tbody id="tbodyPlanes" style="color: #fff;"> <!-- Cuerpo dinámico poblado desde MySQL -->
+                        <tr> <!-- Fila provisional de carga -->
+                            <td colspan="5" style="padding: 24px 0; text-align: center; color: #a1a1aa;">Cargando planes de membresía...</td> <!-- Texto de carga -->
+                        </tr> <!-- Cierre fila de carga -->
+                    </tbody> <!-- Cierre tbody -->
+                </table> <!-- Cierre tabla -->
+            </div> <!-- Cierre contenedor tabla -->
 
-        </main> <!-- Cierre del contenedor principal -->
-    </div> <!-- Cierre del contenedor envolvente de pantalla completa -->
+        </main> <!-- Cierre contenedor principal -->
+    </div> <!-- Cierre envoltorio principal -->
 
+    <!-- Modal Crear / Editar Membresía -->
+    <div class="modal fade" id="modalPlan" tabindex="-1" aria-hidden="true"> <!-- Modal Bootstrap para registrar o editar planes -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
+            <div class="modal-content bg-dark text-white border border-secondary"> <!-- Caja oscura del modal -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal -->
+                    <h5 class="modal-title fw-bold text-neon" id="modalPlanTitulo">Nuevo Plan de Membresía</h5> <!-- Título dinámico -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X -->
+                </div> <!-- Cierre cabecera modal -->
+                <form id="formPlan"> <!-- Formulario de creación y edición -->
+                    <div class="modal-body"> <!-- Cuerpo del formulario -->
+                        <input type="hidden" id="planId" value=""> <!-- ID del plan cuando se edita -->
+                        <div id="alertaModalPlan" class="alert d-none py-2 small mb-3"></div> <!-- Alerta de advertencia por nombre duplicado o error -->
+
+                        <div class="mb-3"> <!-- Campo Nombre -->
+                            <label for="planNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre del Plan</label> <!-- Etiqueta -->
+                            <input type="text" id="planNombre" class="form-control bg-black text-white border-secondary" maxlength="50" placeholder="Ej. Básico, Pro, Élite" required> <!-- Input nombre -->
+                        </div> <!-- Cierre campo Nombre -->
+
+                        <div class="row"> <!-- Fila Precio y Duración -->
+                            <div class="col-md-6 mb-3"> <!-- Campo Precio -->
+                                <label for="planPrecio" class="form-label small text-uppercase text-secondary fw-semibold">Precio (COP)</label> <!-- Etiqueta -->
+                                <input type="number" id="planPrecio" class="form-control bg-black text-white border-secondary" min="0" step="1000" placeholder="Ej. 80000" required> <!-- Input precio -->
+                            </div> <!-- Cierre campo Precio -->
+                            <div class="col-md-6 mb-3"> <!-- Campo Duración -->
+                                <label for="planDuracion" class="form-label small text-uppercase text-secondary fw-semibold">Duración (meses)</label> <!-- Etiqueta -->
+                                <input type="number" id="planDuracion" class="form-control bg-black text-white border-secondary" min="1" max="36" value="1" required> <!-- Input duración -->
+                            </div> <!-- Cierre campo Duración -->
+                        </div> <!-- Cierre fila -->
+
+                        <div class="mb-3"> <!-- Campo Descripción -->
+                            <label for="planDescripcion" class="form-label small text-uppercase text-secondary fw-semibold">Descripción</label> <!-- Etiqueta -->
+                            <textarea id="planDescripcion" class="form-control bg-black text-white border-secondary" rows="3" maxlength="250" placeholder="Beneficios y alcance del plan..." required></textarea> <!-- Textarea descripción -->
+                        </div> <!-- Cierre campo Descripción -->
+
+                        <div class="mb-2"> <!-- Campo Estado -->
+                            <label for="planEstado" class="form-label small text-uppercase text-secondary fw-semibold">Estado</label> <!-- Etiqueta -->
+                            <select id="planEstado" class="form-select bg-black text-white border-secondary"> <!-- Select estado -->
+                                <option value="Activo">Activo</option> <!-- Estado activo -->
+                                <option value="No Activo">No Activo</option> <!-- Estado inactivo -->
+                            </select> <!-- Cierre select -->
+                        </div> <!-- Cierre campo Estado -->
+                    </div> <!-- Cierre cuerpo modal -->
+                    <div class="modal-footer border-secondary"> <!-- Pie del modal -->
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón cancelar -->
+                        <button type="submit" id="btnGuardarPlan" class="btn btn-neon btn-sm px-4">Guardar Plan</button> <!-- Botón enviar -->
+                    </div> <!-- Cierre pie modal -->
+                </form> <!-- Cierre formulario -->
+            </div> <!-- Cierre contenido modal -->
+        </div> <!-- Cierre diálogo modal -->
+    </div> <!-- Cierre modal -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga JS de Bootstrap para el modal -->
+    <script type="module"> // Script modular ES6 conectado a AccountController y MembreciasController
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa verificación de sesión
+        import { membreciasController } from "../../Controllers/MembreciasController.js?v=2"; // Importa CRUD de membresías
+
+        let planesCache = []; // Almacena en memoria los planes cargados desde MySQL
+        const modalPlan = new bootstrap.Modal(document.getElementById("modalPlan")); // Instancia el modal Bootstrap
+
+        function esc(str = "") { // Escapa caracteres HTML para renderizado seguro
+            return String(str ?? "") // Convierte a cadena segura
+                .replace(/&/g, "&amp;") // Escapa &
+                .replace(/</g, "&lt;") // Escapa <
+                .replace(/>/g, "&gt;") // Escapa >
+                .replace(/"/g, "&quot;"); // Escapa comillas
+        } // Cierre de esc
+
+        function fmtPrecio(valor) { // Formatea el precio en pesos colombianos
+            return "$" + Number(valor || 0).toLocaleString("es-CO", { maximumFractionDigits: 0 }); // Devuelve formato $80,000
+        } // Cierre de fmtPrecio
+
+        function mostrarAlerta(id, tipo, texto, autoOcultar = false) { // Muestra alerta en el banner principal o dentro del modal
+            const box = document.getElementById(id); // Obtiene el contenedor de alerta
+            if (!box) return; // Sale si no existe
+            box.className = `alert alert-${tipo} py-2 small mb-3`; // Asigna estilo Bootstrap
+            box.textContent = texto; // Coloca el mensaje
+            box.classList.remove("d-none"); // Hace visible la alerta
+            if (autoOcultar) { // Oculta automáticamente si se solicitó
+                setTimeout(() => box.classList.add("d-none"), 4500); // Oculta tras 4.5s
+            } // Fin autoOcultar
+        } // Cierre de mostrarAlerta
+
+        function renderTabla() { // Renderiza todos los planes en la tabla con sus 5 columnas
+            const tbody = document.getElementById("tbodyPlanes"); // Obtiene el cuerpo de la tabla
+            if (!planesCache.length) { // Si no hay planes registrados
+                tbody.innerHTML = `<tr><td colspan="5" style="padding: 24px 0; text-align: center; color: #a1a1aa;">No hay planes registrados. Pulsa "+ Nuevo Plan" para crear uno.</td></tr>`; // Mensaje vacío
+                return; // Termina
+            } // Fin validación vacía
+
+            tbody.innerHTML = planesCache.map((p) => { // Genera cada fila HTML
+                const activo = String(p.Estado || "Activo") === "Activo"; // Verifica estado Activo
+                const estadoHtml = activo // Elige insignia verde o roja
+                    ? `<span class="badge-activo">ACTIVO</span>` // Activo
+                    : `<span class="badge-inactivo">NO ACTIVO</span>`; // Inactivo
+                const descHtml = p.Descripcion ? `<div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">${esc(p.Descripcion)}</div>` : ""; // Descripción bajo el nombre
+                const usuarios = Number(p.usuariosInscritos ?? 0); // Cantidad de usuarios inscritos
+                const nomNorm = String(p.Nombre || "").toLowerCase(); // Normaliza nombre para asignar color de nivel
+                const accent = nomNorm.includes("élite") || nomNorm.includes("elite") // Color distintivo por nivel
+                    ? "#fbbf24" // Dorado VIP
+                    : nomNorm.includes("pro")
+                        ? "#34d399" // Esmeralda Pro
+                        : nomNorm.includes("básico") || nomNorm.includes("basico")
+                            ? "#38bdf8" // Cian Básico
+                            : "#a78bfa"; // Violeta personalizado
+
+                // Plantilla HTML de la fila de membresía con paleta cromática renovada
+                return `
+                    <tr style="border-bottom: 1px solid #1e2636;">
+                        <td style="padding: 16px 8px 16px 0; font-weight: 700;">
+                            <div style="display:flex; align-items:center; gap:8px; color:${accent};">
+                                <span style="width:9px; height:9px; border-radius:50%; background:${accent}; box-shadow:0 0 8px ${accent}88;"></span>
+                                <span>${esc(p.Nombre)}</span>
+                            </div>
+                            ${descHtml}
+                        </td>
+                        <td style="padding: 16px 8px; color: ${accent}; font-weight: 700;">${fmtPrecio(p.Precio)}</td>
+                        <td style="padding: 16px 8px;">
+                            <span style="background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">${usuarios}</span>
+                        </td>
+                        <td style="padding: 16px 8px;">${estadoHtml}</td>
+                        <td style="padding: 16px 0; text-align: right;">
+                            <button type="button" class="btn btn-outline-info btn-sm btn-editar" data-id="${p.idMembresia}">
+                                <i class="bi bi-pencil-square me-1"></i>Editar
+                            </button>
+                        </td>
+                    </tr>
+                `; // Cierre fila
+            }).join(""); // Inserta todas las filas en el tbody
+        } // Cierre de renderTabla
+
+        async function cargarPlanes() { // Consulta al backend la lista de membresías con usuarios inscritos
+            const res = await membreciasController.listar(); // Llama a Models/Membresia.php?action=listar
+            if (!res.ok) { // Si falló la consulta
+                mostrarAlerta("alertaMembresias", "danger", res.message || "No se pudieron cargar las membresías."); // Muestra error
+                return; // Termina
+            } // Fin error de carga
+            planesCache = res.membresias || []; // Actualiza el caché
+            renderTabla(); // Dibuja la tabla
+        } // Cierre de cargarPlanes
+
+        document.getElementById("btnNuevoPlan")?.addEventListener("click", () => { // Abre el modal en modo creación
+            document.getElementById("planId").value = ""; // Limpia ID de edición
+            document.getElementById("formPlan").reset(); // Limpia campos
+            document.getElementById("planDuracion").value = "1"; // Duración por defecto 1 mes
+            document.getElementById("planEstado").value = "Activo"; // Estado por defecto Activo
+            document.getElementById("alertaModalPlan").classList.add("d-none"); // Oculta alertas anteriores
+            document.getElementById("modalPlanTitulo").textContent = "Nuevo Plan de Membresía"; // Título creación
+            document.getElementById("btnGuardarPlan").textContent = "Crear Plan"; // Botón creación
+            modalPlan.show(); // Abre modal
+        }); // Fin clic + Nuevo Plan
+
+        document.getElementById("tbodyPlanes")?.addEventListener("click", (e) => { // Delega el clic en el botón Editar de cada fila
+            const btn = e.target.closest(".btn-editar"); // Busca botón editar
+            if (!btn) return; // Ignora otros clics
+            const id = Number(btn.getAttribute("data-id")); // Obtiene el ID del plan
+            const plan = planesCache.find((x) => Number(x.idMembresia) === id); // Busca el plan en caché
+            if (!plan) return; // Sale si no existe
+            document.getElementById("planId").value = String(plan.idMembresia); // Precarga ID
+            document.getElementById("planNombre").value = plan.Nombre || ""; // Precarga nombre
+            document.getElementById("planPrecio").value = Number(plan.Precio || 0); // Precarga precio
+            document.getElementById("planDuracion").value = Number(plan.Duracion || 1); // Precarga duración
+            document.getElementById("planDescripcion").value = plan.Descripcion || ""; // Precarga descripción
+            document.getElementById("planEstado").value = plan.Estado || "Activo"; // Precarga estado
+            document.getElementById("alertaModalPlan").classList.add("d-none"); // Oculta alerta previa
+            document.getElementById("modalPlanTitulo").textContent = "Editar Plan de Membresía"; // Título edición
+            document.getElementById("btnGuardarPlan").textContent = "Guardar Cambios"; // Botón edición
+            modalPlan.show(); // Abre el modal
+        }); // Fin delegación Editar
+
+        document.getElementById("formPlan")?.addEventListener("submit", async (e) => { // Procesa la creación o edición de un plan
+            e.preventDefault(); // Evita recarga
+            document.getElementById("alertaModalPlan").classList.add("d-none"); // Limpia alerta previa
+
+            const idEdit = Number(document.getElementById("planId").value || 0); // Lee ID si es edición
+            const nombre = document.getElementById("planNombre").value.trim(); // Lee nombre
+            const precio = Number(document.getElementById("planPrecio").value); // Lee precio
+            const duracion = Number(document.getElementById("planDuracion").value || 1); // Lee duración
+            const descripcion = document.getElementById("planDescripcion").value.trim(); // Lee descripción
+            const estado = document.getElementById("planEstado").value || "Activo"; // Lee estado
+
+            const duplicado = planesCache.some( // Impide registrar o renombrar con un nombre ya existente
+                (p) => String(p.Nombre || "").trim().toLowerCase() === nombre.toLowerCase() && Number(p.idMembresia) !== idEdit
+            ); // Fin comprobación duplicado
+            if (duplicado) { // Si el nombre ya existe
+                mostrarAlerta("alertaModalPlan", "warning", `Advertencia: ya existe un plan con el nombre "${nombre}". No se permiten planes duplicados.`); // Muestra advertencia
+                return; // Detiene el envío
+            } // Fin bloqueo duplicado
+
+            const payload = { nombre, precio, duracion, descripcion, estado }; // Arma payload JSON
+            const res = idEdit > 0 // Decide entre editar o crear
+                ? await membreciasController.edit(idEdit, payload) // Edita plan existente
+                : await membreciasController.create(payload); // Crea plan nuevo
+
+            if (!res.ok) { // Muestra advertencia o error devuelto por el servidor
+                mostrarAlerta("alertaModalPlan", res.duplicate ? "warning" : "danger", res.message || "No se pudo guardar el plan."); // Alerta dentro del modal
+                return; // No cierra el modal
+            } // Fin manejo error
+
+            if (res.data) { // Refleja los cambios inmediatamente en la tabla
+                const idx = planesCache.findIndex((p) => Number(p.idMembresia) === Number(res.data.idMembresia)); // Busca índice
+                if (idx !== -1) planesCache[idx] = res.data; // Reemplaza si era edición
+                else planesCache.push(res.data); // Agrega si era nuevo plan
+                renderTabla(); // Redibuja tabla inmediatamente
+            } else { // Respaldo recargando del servidor
+                await cargarPlanes(); // Consulta de nuevo
+            } // Fin actualización inmediata
+
+            modalPlan.hide(); // Cierra el modal
+            mostrarAlerta("alertaMembresias", "success", res.message || "Plan guardado correctamente.", true); // Confirma éxito
+        }); // Fin submit formPlan
+
+        // Verifica que el usuario sea Administrador antes de cargar los planes
+        accountController.obtenerPerfil().then(async (res) => { // Consulta sesión activa
+            if (!res.ok || String(res.perfil?.rol || "").toLowerCase() !== "administrador") { // Valida rol Administrador
+                window.location.href = "../Home/Index.html?login=1"; // Redirige al login si no es Admin
+                return; // Detiene carga
+            } // Fin validación rol
+            await cargarPlanes(); // Carga los planes de membresía desde MySQL
+        }); // Fin inicialización
+    </script> <!-- Fin script módulo -->
 </body> <!-- Cierre del cuerpo del documento -->
 </html> <!-- Cierre del elemento raíz HTML -->

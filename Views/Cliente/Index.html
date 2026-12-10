@@ -387,21 +387,62 @@
             font-weight: 600; /* Seminegrita */
         } /* Cierre de hydration-footer-text span */
 
-        .checkout-plan { /* Tarjeta individual de membresía en el checkout */
+        .checkout-plan { /* Tarjeta individual de membresía en el checkout (paleta obsidiana-pizarra) */
             height: 100%; /* Iguala la altura de las tarjetas en la fila */
-            background: #121212; /* Fondo oscuro contrastado */
-            border: 1px solid #2a2a2a; /* Borde sutil */
+            background: linear-gradient(155deg, #141926 0%, #0e121b 100%); /* Fondo azul-obsidiana elegante */
+            border: 1px solid #263044; /* Borde azul pizarra */
             border-radius: 14px; /* Esquinas redondeadas */
             padding: 18px; /* Espaciado interior */
+            transition: border-color 0.2s ease, transform 0.2s ease; /* Animación suave */
         } /* Cierre de checkout-plan */
 
+        .checkout-plan:hover { /* Realce cian al pasar el cursor por un plan en el checkout */
+            border-color: #38bdf8; /* Borde cian brillante */
+            transform: translateY(-2px); /* Elevación sutil */
+        } /* Cierre de hover en checkout-plan */
+
         .checkout-plan-price { /* Precio destacado del plan de membresía */
-            color: var(--accent-green); /* Color verde neón */
+            color: #38bdf8; /* Color cian corporativo de membresías */
             font-size: 1.4rem; /* Tamaño grande de precio */
             font-weight: 800; /* Negrita extra */
         } /* Cierre de checkout-plan-price */
 
         /* Sección de Planes de Nutrición */
+        .nivel-pill-btn { /* Botón selector de nivel nutricional (Principiante, Intermedio, Avanzado) */
+            background-color: #121212; /* Fondo oscuro */
+            color: var(--text-muted); /* Texto gris atenuado */
+            border: 1px solid #2e2e2e; /* Borde sutil */
+            border-radius: 999px; /* Forma píldora */
+            padding: 8px 18px; /* Relleno cómodo */
+            font-size: 0.85rem; /* Tamaño legible */
+            font-weight: 700; /* Negrita */
+            cursor: pointer; /* Cursor clicable */
+            transition: all 0.2s ease; /* Transición suave */
+        } /* Cierre .nivel-pill-btn */
+
+        .nivel-pill-btn:hover { /* Efecto hover sobre filtro de nivel */
+            border-color: var(--accent-green); /* Ilumina borde en verde neón */
+            color: #ffffff; /* Aclara el texto */
+        } /* Cierre hover .nivel-pill-btn */
+
+        .nivel-pill-btn.active { /* Estado activo del nivel seleccionado */
+            background-color: var(--accent-green); /* Fondo verde neón */
+            color: #121212; /* Texto negro de máximo contraste */
+            border-color: var(--accent-green); /* Borde igual al fondo */
+        } /* Cierre active .nivel-pill-btn */
+
+        .nivel-meal-item { /* Fila de comida diaria sugerida dentro del plan nutricional */
+            background-color: #121212; /* Fondo oscuro contrastado */
+            border: 1px solid #262626; /* Borde sutil */
+            border-radius: 12px; /* Esquinas redondeadas */
+            padding: 12px 14px; /* Espaciado interno */
+            display: flex; /* Disposición horizontal flexible */
+            justify-content: space-between; /* Separa hora/título y alimentos */
+            align-items: center; /* Centrado vertical */
+            gap: 12px; /* Separación entre columnas */
+            flex-wrap: wrap; /* Permite acomodarse en móviles */
+        } /* Cierre .nivel-meal-item */
+
         .section-title { /* Título principal del catálogo de planes */
             font-size: 2.2rem; /* Tamaño de encabezado */
             font-weight: 800; /* Negrita intensa */
@@ -527,6 +568,62 @@
             color: var(--accent-green); /* Color verde neón */
             font-weight: bold; /* Negrita */
         } /* Cierre de footer span */
+
+        /* Estilos del módulo de Encuesta para Plan Personalizado */
+        .encuesta-chip { /* Etiqueta interactiva tipo chip para condiciones médicas */
+            display: inline-flex; /* Alinea checkbox y texto en línea */
+            align-items: center; /* Centrado vertical */
+            gap: 8px; /* Separación entre cuadro y texto */
+            background-color: #121212; /* Fondo oscuro */
+            border: 1px solid #2e2e2e; /* Borde sutil */
+            border-radius: 10px; /* Esquinas redondeadas */
+            padding: 8px 12px; /* Relleno cómodo */
+            font-size: 0.84rem; /* Texto legible */
+            color: #e4e4e7; /* Texto claro */
+            cursor: pointer; /* Cursor de mano */
+            transition: border-color 0.2s ease, background-color 0.2s ease; /* Animación suave */
+        } /* Cierre de .encuesta-chip */
+
+        .encuesta-chip:hover { /* Estado hover de condición médica */
+            border-color: var(--accent-green); /* Ilumina borde en verde neón */
+        } /* Cierre de hover en .encuesta-chip */
+
+        .encuesta-chip.riesgo-activo { /* Resalta visualmente una condición médica seleccionada */
+            border-color: #f59e0b; /* Borde ámbar preventivo */
+            background-color: rgba(245, 158, 11, 0.12); /* Fondo ámbar translúcido */
+            color: #fde68a; /* Texto amarillo claro */
+        } /* Cierre de .encuesta-chip.riesgo-activo */
+
+        .encuesta-chip.sin-riesgo-activo { /* Resalta la opción "Ninguna condición médica" cuando está marcada */
+            border-color: var(--accent-green); /* Borde verde neón */
+            background-color: rgba(163, 255, 18, 0.12); /* Fondo verde translúcido */
+            color: var(--accent-green); /* Texto verde neón */
+        } /* Cierre de .encuesta-chip.sin-riesgo-activo */
+
+        .encuesta-invalid { /* Resalta campos obligatorios faltantes tras validar */
+            border-color: #ef4444 !important; /* Borde rojo de error */
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important; /* Halo rojo suave */
+        } /* Cierre de .encuesta-invalid */
+
+        .badge-borrador { /* Insignia ámbar para encuesta guardada como borrador */
+            background-color: rgba(245, 158, 11, 0.18); /* Fondo ámbar */
+            color: #fbbf24; /* Texto ámbar claro */
+            border: 1px solid rgba(245, 158, 11, 0.45); /* Borde ámbar */
+            padding: 5px 12px; /* Relleno */
+            border-radius: 999px; /* Forma píldora */
+            font-size: 0.74rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+        } /* Cierre de .badge-borrador */
+
+        .badge-vinculada { /* Insignia verde neón para encuesta enviada y vinculada al perfil */
+            background-color: rgba(163, 255, 18, 0.16); /* Fondo verde */
+            color: var(--accent-green); /* Texto verde neón */
+            border: 1px solid rgba(163, 255, 18, 0.45); /* Borde verde */
+            padding: 5px 12px; /* Relleno */
+            border-radius: 999px; /* Forma píldora */
+            font-size: 0.74rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+        } /* Cierre de .badge-vinculada */
     </style> <!-- Fin del bloque de estilos internos -->
 </head> <!-- Cierre de la cabecera del documento -->
 <body> <!-- Inicio del cuerpo visible del panel del cliente -->
@@ -555,6 +652,7 @@
             <a href="Index.html" class="nav-pill-item active">Nutrición</a> <!-- Pestaña activa del panel de nutrición -->
             <a href="Rutinas.html" class="nav-pill-item">Rutinas</a> <!-- Enlace a la sección de rutinas -->
             <a href="Comunidad.html" class="nav-pill-item">Comunidad</a> <!-- Enlace a la sección de comunidad -->
+            <a href="#encuestaEntrenamientoCliente" class="nav-pill-item">Encuesta</a> <!-- Ancla directa hacia la encuesta de entrenamiento personalizado -->
             <a href="#membresiasCliente" class="nav-pill-item">Membresía</a> <!-- Ancla hacia el módulo de membresías y pagos -->
         </div> <!-- Cierre de nav-pills-custom -->
 
@@ -605,6 +703,183 @@
                 <div id="historialPagosCliente" class="small text-secondary">Cargando historial...</div> <!-- Tabla dinámica o mensaje de pagos -->
             </div> <!-- Cierre de bloque historial -->
         </section> <!-- Cierre de sección membresiasCliente -->
+
+        <!-- Encuesta de Evaluación Física y Médica para Plan de Entrenamiento Personalizado -->
+        <section id="encuestaEntrenamientoCliente" class="dashboard-box"> <!-- Módulo donde el cliente llena, guarda borrador y vincula su encuesta al perfil -->
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3"> <!-- Cabecera de la encuesta -->
+                <div> <!-- Título y descripción -->
+                    <h2 class="h4 fw-bold mb-1"> <!-- Título principal del módulo -->
+                        <i class="fa-solid fa-clipboard-list me-2" style="color: var(--accent-green);"></i>Encuesta para Plan de Entrenamiento Personalizado <!-- Ícono y texto -->
+                    </h2> <!-- Cierre título -->
+                    <p class="small text-secondary mb-0"> <!-- Instrucciones para el cliente -->
+                        Completa tus datos físicos, disponibilidad y condiciones médicas para diseñar un plan adecuado a ti. Puedes guardar un borrador antes de enviarla definitivamente.
+                    </p> <!-- Cierre descripción -->
+                </div> <!-- Cierre bloque título -->
+                <div class="text-end"> <!-- Contenedor de insignia de estado y fecha -->
+                    <span id="encuestaEstadoBadge" class="badge bg-secondary rounded-pill px-3 py-2">SIN COMPLETAR</span> <!-- Estado actual (Sin completar / Borrador / Enviada) -->
+                    <div id="encuestaFechaInfo" class="small text-secondary mt-1"></div> <!-- Muestra fecha de último borrador o envío -->
+                </div> <!-- Cierre contenedor estado -->
+            </div> <!-- Cierre cabecera encuesta -->
+
+            <!-- Confirmación de vinculación al perfil del cliente (visible cuando la encuesta ha sido enviada) -->
+            <div id="encuestaVinculacionBox" class="d-none p-3 rounded-3 mb-3" style="background: rgba(163, 255, 18, 0.08); border: 1px solid rgba(163, 255, 18, 0.45);"> <!-- Tarjeta verde confirmando que las respuestas están vinculadas al perfil -->
+                <div class="d-flex align-items-start gap-2"> <!-- Disposición de ícono y detalles -->
+                    <i class="fa-solid fa-circle-check mt-1" style="color: var(--accent-green); font-size: 1.15rem;"></i> <!-- Ícono de confirmación -->
+                    <div> <!-- Texto de confirmación de vinculación -->
+                        <div class="fw-bold small text-white">Respuestas vinculadas correctamente a tu perfil de cliente</div> <!-- Encabezado de confirmación -->
+                        <div id="encuestaVinculacionDetalle" class="small text-secondary mt-1"></div> <!-- Datos del perfil vinculado (nombre, correo, ID y resumen) -->
+                    </div> <!-- Cierre texto -->
+                </div> <!-- Cierre fila confirmación -->
+            </div> <!-- Cierre encuestaVinculacionBox -->
+
+            <!-- Alerta médica preventiva en tiempo real y post-envío -->
+            <div id="encuestaAlertaMedica" class="alert alert-warning d-none py-2 px-3 small mb-3" role="alert" style="background-color: rgba(245, 158, 11, 0.14); border-color: #f59e0b; color: #fde68a;"> <!-- Alerta clínica visible cuando se detecta una condición médica o de riesgo -->
+                <div class="fw-bold mb-1"><i class="fa-solid fa-triangle-exclamation me-2"></i><span id="encuestaAlertaMedicaTitulo">Alerta médica detectada</span></div> <!-- Título de alerta médica -->
+                <div id="encuestaAlertaMedicaTexto"></div> <!-- Detalle de condiciones de riesgo y notificaciones generadas -->
+            </div> <!-- Cierre alerta médica -->
+
+            <!-- Mensaje de validación o confirmación general -->
+            <div id="encuestaFeedback" class="alert d-none py-2 small mb-3" role="status" aria-live="polite"></div> <!-- Alerta de campos faltantes, borrador guardado o envío exitoso -->
+
+            <form id="formEncuestaCliente" novalidate> <!-- Formulario con validación personalizada detallada -->
+                <div class="row g-3"> <!-- Cuadrícula de campos principales obligatorios -->
+                    <div class="col-md-6"> <!-- Campo obligatorio: Objetivo principal -->
+                        <label for="encObjetivo" class="form-label small fw-semibold text-white">Objetivo principal <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <select id="encObjetivo" class="form-select input-fitboom" required> <!-- Desplegable de objetivos -->
+                            <option value="">Selecciona tu objetivo...</option> <!-- Opción vacía -->
+                            <option value="Ganar masa muscular">Ganar masa muscular</option> <!-- Hipertrofia -->
+                            <option value="Perder grasa corporal">Perder grasa corporal</option> <!-- Definición -->
+                            <option value="Mejorar resistencia y cardio">Mejorar resistencia y cardio</option> <!-- Cardio -->
+                            <option value="Fuerza y acondicionamiento">Fuerza y acondicionamiento</option> <!-- Fuerza -->
+                            <option value="Rehabilitación y movilidad">Rehabilitación y movilidad</option> <!-- Movilidad -->
+                            <option value="Salud y bienestar general">Salud y bienestar general</option> <!-- Bienestar -->
+                        </select> <!-- Cierre select objetivo -->
+                    </div> <!-- Cierre columna objetivo -->
+
+                    <div class="col-md-6"> <!-- Campo obligatorio: Nivel de experiencia -->
+                        <label for="encNivel" class="form-label small fw-semibold text-white">Nivel de experiencia actual <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <select id="encNivel" class="form-select input-fitboom" required> <!-- Desplegable de nivel -->
+                            <option value="">Selecciona tu nivel...</option> <!-- Opción vacía -->
+                            <option value="Principiante">Principiante (0 - 6 meses)</option> <!-- Principiante -->
+                            <option value="Intermedio">Intermedio (6 - 18 meses)</option> <!-- Intermedio -->
+                            <option value="Avanzado">Avanzado (18+ meses)</option> <!-- Avanzado -->
+                        </select> <!-- Cierre select nivel -->
+                    </div> <!-- Cierre columna nivel -->
+
+                    <div class="col-md-4"> <!-- Campo obligatorio: Días disponibles por semana -->
+                        <label for="encDias" class="form-label small fw-semibold text-white">Días disponibles / semana <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <select id="encDias" class="form-select input-fitboom" required> <!-- Selector de 1 a 7 días -->
+                            <option value="">Selecciona...</option> <!-- Opción vacía -->
+                            <option value="2">2 días / semana</option> <!-- 2 días -->
+                            <option value="3">3 días / semana</option> <!-- 3 días -->
+                            <option value="4">4 días / semana</option> <!-- 4 días -->
+                            <option value="5">5 días / semana</option> <!-- 5 días -->
+                            <option value="6">6 días / semana</option> <!-- 6 días -->
+                            <option value="7">7 días / semana</option> <!-- 7 días -->
+                        </select> <!-- Cierre select días -->
+                    </div> <!-- Cierre columna días -->
+
+                    <div class="col-md-4"> <!-- Campo obligatorio: Duración por sesión -->
+                        <label for="encDuracion" class="form-label small fw-semibold text-white">Duración por sesión <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <select id="encDuracion" class="form-select input-fitboom" required> <!-- Selector de minutos por sesión -->
+                            <option value="">Selecciona...</option> <!-- Opción vacía -->
+                            <option value="30">30 minutos</option> <!-- 30 min -->
+                            <option value="45">45 minutos</option> <!-- 45 min -->
+                            <option value="60">60 minutos</option> <!-- 60 min -->
+                            <option value="75">75 minutos</option> <!-- 75 min -->
+                            <option value="90">90 minutos</option> <!-- 90 min -->
+                        </select> <!-- Cierre select duración -->
+                    </div> <!-- Cierre columna duración -->
+
+                    <div class="col-md-4"> <!-- Campo obligatorio: Lugar de entrenamiento -->
+                        <label for="encLugar" class="form-label small fw-semibold text-white">Lugar de entrenamiento <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <select id="encLugar" class="form-select input-fitboom" required> <!-- Selector de lugar -->
+                            <option value="">Selecciona...</option> <!-- Opción vacía -->
+                            <option value="Gimnasio FITBOOM">Gimnasio FITBOOM</option> <!-- Gimnasio -->
+                            <option value="Casa con equipo básico">Casa con equipo básico</option> <!-- Casa con equipo -->
+                            <option value="Casa sin equipo">Casa sin equipo</option> <!-- Casa peso corporal -->
+                            <option value="Mixto (Gimnasio y casa)">Mixto (Gimnasio y casa)</option> <!-- Mixto -->
+                        </select> <!-- Cierre select lugar -->
+                    </div> <!-- Cierre columna lugar -->
+
+                    <div class="col-md-6"> <!-- Campo obligatorio: Peso actual en kg -->
+                        <label for="encPeso" class="form-label small fw-semibold text-white">Peso actual (kg) <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <input type="number" id="encPeso" class="form-control input-fitboom" min="25" max="300" step="0.1" placeholder="Ej. 70.5" required> <!-- Input peso -->
+                    </div> <!-- Cierre columna peso -->
+
+                    <div class="col-md-6"> <!-- Campo obligatorio: Estatura en cm -->
+                        <label for="encEstatura" class="form-label small fw-semibold text-white">Estatura (cm) <span class="text-danger">*</span></label> <!-- Etiqueta -->
+                        <input type="number" id="encEstatura" class="form-control input-fitboom" min="100" max="250" step="1" placeholder="Ej. 172" required> <!-- Input estatura -->
+                    </div> <!-- Cierre columna estatura -->
+
+                    <!-- Sección obligatoria de declaración médica y detección de riesgo -->
+                    <div class="col-12"> <!-- Bloque de condiciones médicas o lesiones -->
+                        <label class="form-label small fw-semibold text-white d-block mb-2"> <!-- Etiqueta de salud -->
+                            Condiciones médicas, lesiones o factores de riesgo <span class="text-danger">*</span>
+                            <span class="text-secondary fw-normal">(marca las que apliquen o selecciona "Ninguna")</span>
+                        </label> <!-- Cierre etiqueta -->
+                        <div id="encCondicionesGrupo" class="d-flex flex-wrap gap-2 p-2 rounded-3" style="border: 1px solid #262626; background: #141414;"> <!-- Contenedor de chips médicos -->
+                            <label class="encuesta-chip" data-chip-ninguna> <!-- Opción excluyente: Ninguna -->
+                                <input type="checkbox" id="encSinCondiciones" class="form-check-input m-0"> <!-- Checkbox ninguna -->
+                                <span>Ninguna condición médica o lesión</span> <!-- Texto -->
+                            </label> <!-- Cierre chip ninguna -->
+                            <label class="encuesta-chip"> <!-- Condición 1 -->
+                                <input type="checkbox" name="encCondicion" value="Hipertensión arterial" class="form-check-input m-0"> <!-- Checkbox hipertensión -->
+                                <span>Hipertensión arterial</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 2 -->
+                                <input type="checkbox" name="encCondicion" value="Problemas cardíacos" class="form-check-input m-0"> <!-- Checkbox problemas cardíacos -->
+                                <span>Problemas cardíacos</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 3 -->
+                                <input type="checkbox" name="encCondicion" value="Asma o dificultad respiratoria" class="form-check-input m-0"> <!-- Checkbox asma -->
+                                <span>Asma / dificultad respiratoria</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 4 -->
+                                <input type="checkbox" name="encCondicion" value="Diabetes" class="form-check-input m-0"> <!-- Checkbox diabetes -->
+                                <span>Diabetes</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 5 -->
+                                <input type="checkbox" name="encCondicion" value="Lesión articular (rodilla/hombro/espalda)" class="form-check-input m-0"> <!-- Checkbox lesión articular -->
+                                <span>Lesión articular (rodilla/hombro/espalda)</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 6 -->
+                                <input type="checkbox" name="encCondicion" value="Hernia o lesión de columna" class="form-check-input m-0"> <!-- Checkbox hernia/columna -->
+                                <span>Hernia o lesión de columna</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 7 -->
+                                <input type="checkbox" name="encCondicion" value="Embarazo o postparto" class="form-check-input m-0"> <!-- Checkbox embarazo -->
+                                <span>Embarazo o postparto</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                            <label class="encuesta-chip"> <!-- Condición 8 -->
+                                <input type="checkbox" name="encCondicion" value="Mareos o dolor en el pecho al ejercitarse" class="form-check-input m-0"> <!-- Checkbox mareos/pecho -->
+                                <span>Mareos o dolor en el pecho al ejercitarse</span> <!-- Texto -->
+                            </label> <!-- Cierre chip -->
+                        </div> <!-- Cierre contenedor de condiciones -->
+                    </div> <!-- Cierre columna condiciones -->
+
+                    <div class="col-md-6"> <!-- Campo opcional: detalle médico o cirugías -->
+                        <label for="encDetalleMedico" class="form-label small fw-semibold text-white">Detalle de lesiones, cirugías o medicamentos <span class="text-secondary fw-normal">(opcional)</span></label> <!-- Etiqueta -->
+                        <textarea id="encDetalleMedico" class="form-control input-fitboom" rows="2" maxlength="500" placeholder="Ej. Cirugía de rodilla hace 6 meses, tomo losartán, dolor lumbar al agacharme..."></textarea> <!-- Textarea detalle médico -->
+                    </div> <!-- Cierre columna detalle médico -->
+
+                    <div class="col-md-6"> <!-- Campo opcional: alergias o restricciones alimenticias -->
+                        <label for="encRestriccionesAlim" class="form-label small fw-semibold text-white">Alergias o restricciones alimenticias <span class="text-secondary fw-normal">(opcional)</span></label> <!-- Etiqueta -->
+                        <textarea id="encRestriccionesAlim" class="form-control input-fitboom" rows="2" maxlength="400" placeholder="Ej. Intolerancia a la lactosa, alergia al maní, dieta vegetariana..."></textarea> <!-- Textarea restricciones alimenticias -->
+                    </div> <!-- Cierre columna restricciones alimenticias -->
+
+                    <!-- Botones de acción: Guardar borrador y Envío definitivo -->
+                    <div class="col-12 d-flex flex-wrap gap-2 justify-content-end pt-2"> <!-- Fila de botones de la encuesta -->
+                        <button type="button" id="btnGuardarBorradorEncuesta" class="btn btn-outline-light fw-semibold px-4 py-2" style="border-radius: 12px;"> <!-- Botón para guardar borrador sin exigir todos los campos -->
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar borrador <!-- Texto claro -->
+                        </button> <!-- Cierre botón borrador -->
+                        <button type="submit" id="btnEnviarEncuestaDefinitiva" class="btn fw-bold px-4 py-2" style="background-color: var(--accent-green); color: #121212; border-radius: 12px;"> <!-- Botón de envío definitivo y vinculación al perfil -->
+                            <i class="fa-solid fa-paper-plane me-2"></i>Enviar encuesta y vincular a mi perfil <!-- Texto claro -->
+                        </button> <!-- Cierre botón envío definitivo -->
+                    </div> <!-- Cierre fila de botones -->
+                </div> <!-- Cierre row de encuesta -->
+            </form> <!-- Cierre formulario encuesta -->
+        </section> <!-- Cierre sección encuestaEntrenamientoCliente -->
 
         <div id="planesPersonalizadosBloqueados" class="alert alert-warning d-none mb-4" role="status"> <!-- Aviso cuando la membresía no incluye planes personalizados -->
             Los planes personalizados de entrenador y nutricionista requieren una membresía Pro o Élite. <!-- Explicación de restricción -->
@@ -804,6 +1079,57 @@
             </div> <!-- Cierre de columna derecha -->
         </div> <!-- Cierre de fila superior -->
 
+        <!-- Filtro y Visualización de Planes de Nutrición por Nivel -->
+        <section id="planesNutricionNivel" class="dashboard-box mt-4"> <!-- Módulo interactivo para filtrar planes por nivel (Principiante por defecto) -->
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3"> <!-- Encabezado con título y selector de nivel -->
+                <div> <!-- Bloque de título -->
+                    <h2 class="h4 fw-bold mb-1"> <!-- Título de la sección -->
+                        <i class="fa-solid fa-utensils me-2" style="color: var(--accent-green);"></i>Planes de Nutrición por Nivel <!-- Ícono y nombre -->
+                    </h2> <!-- Cierre título -->
+                    <p class="small text-secondary mb-0"> <!-- Subtítulo explicativo -->
+                        Filtra por tu nivel de entrenamiento para consultar calorías sugeridas, comidas diarias y distribución de macronutrientes. <!-- Descripción -->
+                    </p> <!-- Cierre subtítulo -->
+                </div> <!-- Cierre bloque título -->
+                <div id="filtroNivelNutricion" class="d-flex flex-wrap gap-2" role="tablist" aria-label="Filtrar planes de nutrición por nivel"> <!-- Botones de filtro por nivel -->
+                    <button type="button" class="nivel-pill-btn active" data-nivel="Principiante" role="tab" aria-selected="true">Principiante</button> <!-- Nivel por defecto -->
+                    <button type="button" class="nivel-pill-btn" data-nivel="Intermedio" role="tab" aria-selected="false">Intermedio</button> <!-- Nivel Intermedio -->
+                    <button type="button" class="nivel-pill-btn" data-nivel="Avanzado" role="tab" aria-selected="false">Avanzado</button> <!-- Nivel Avanzado -->
+                </div> <!-- Cierre botones de filtro -->
+            </div> <!-- Cierre cabecera -->
+
+            <!-- Mensaje de estado por defecto / nivel activo -->
+            <div id="estadoNivelNutricionMsg" class="alert py-2 px-3 small mb-3" style="background: rgba(163, 255, 18, 0.08); border: 1px solid rgba(163, 255, 18, 0.35); color: #e4e4e7;" role="status" aria-live="polite"> <!-- Informa el nivel cargado por defecto (Principiante) o seleccionado -->
+                <i class="fa-solid fa-circle-info me-2" style="color: var(--accent-green);"></i>
+                <span id="estadoNivelNutricionTexto">Mostrando el plan sugerido por defecto: <strong>Nivel Principiante (0 - 6 meses)</strong>. Selecciona otro nivel para comparar calorías, comidas diarias y macros.</span>
+            </div> <!-- Cierre mensaje de estado -->
+
+            <!-- Contenido dinámico del plan nutricional según el nivel seleccionado -->
+            <div class="row g-4 align-items-start"> <!-- Fila con resumen nutricional a la izquierda y distribución de comidas a la derecha -->
+                <div class="col-lg-5"> <!-- Columna izquierda: calorías, comidas diarias y distribución de macros -->
+                    <div class="p-3 rounded-3 h-100" style="background: #121212; border: 1px solid #262626;"> <!-- Tarjeta de métricas del nivel -->
+                        <div class="d-flex justify-content-between align-items-center mb-2"> <!-- Nivel e insignia -->
+                            <span id="nivelNutriBadge" class="badge" style="background: var(--accent-green); color: #121212; font-weight: 800;">PRINCIPIANTE (0 - 6 MESES)</span> <!-- Insignia del nivel -->
+                            <span id="nivelNutriComidasCount" class="small fw-bold text-white">4 comidas / día</span> <!-- Cantidad de comidas diarias -->
+                        </div> <!-- Fin fila superior -->
+                        <h3 id="nivelNutriCalorias" class="fw-bold mb-1" style="color: var(--accent-green);">1,800 - 2,200 kcal</h3> <!-- Rango calórico sugerido -->
+                        <p id="nivelNutriEnfoque" class="small text-secondary mb-3">Enfoque: Adherencia, hidratación continua y sustitución de ultraprocesados.</p> <!-- Enfoque nutricional -->
+
+                        <div class="small fw-bold text-uppercase text-secondary mb-2">Distribución de Nutrición (Macros)</div> <!-- Subtítulo de distribución -->
+                        <div id="nivelNutriMacrosBox" class="d-flex flex-column gap-2 mb-3"></div> <!-- Barras de proteínas, carbohidratos y grasas -->
+
+                        <button type="button" id="btnAplicarNivelNutricion" class="btn btn-sm fw-bold w-100 py-2" style="background: var(--accent-green); color: #121212; border-radius: 10px;"> <!-- Aplica las metas del nivel elegido al dashboard diario -->
+                            <i class="fa-solid fa-check me-1"></i>Aplicar metas de este nivel a mi panel <!-- Etiqueta -->
+                        </button> <!-- Cierre botón aplicar -->
+                    </div> <!-- Cierre tarjeta de métricas -->
+                </div> <!-- Cierre columna izquierda -->
+
+                <div class="col-lg-7"> <!-- Columna derecha: distribución diaria de comidas -->
+                    <div class="small fw-bold text-uppercase text-secondary mb-2">Distribución de Comidas Diarias</div> <!-- Subtítulo -->
+                    <div id="nivelNutriComidasLista" class="d-flex flex-column gap-2"></div> <!-- Lista dinámica de comidas por horario -->
+                </div> <!-- Cierre columna derecha -->
+            </div> <!-- Cierre fila de contenido nutricional -->
+        </section> <!-- Cierre sección planesNutricionNivel -->
+
         <!-- Planes de Nutrición (Catálogo) -->
         <h1 class="section-title">Planes de <span>Nutrición</span></h1> <!-- Título de la sección de planes predefinidos -->
         <p class="section-subtitle">Alimentación estratégica diseñada para potenciar tus resultados y rendimiento físico.</p> <!-- Subtítulo explicativo -->
@@ -875,9 +1201,10 @@
 
     <!-- Sincronización con el cliente que inició sesión -->
     <script type="module"> // Script módulo ES6 para perfil, membresías, planes y seguimiento diario
-        import { accountController } from "../../Controllers/AccountController.js?v=4"; // Importa el controlador de cuentas y autenticación
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa el controlador de cuentas y autenticación
         import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1"; // Importa el controlador de planes recetados y notificaciones
         import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Importa el controlador de membresías y pagos
+        import { encuestaController } from "../../Controllers/EncuestaController.js?v=1"; // Importa el controlador de encuestas y alertas médicas del cliente
 
         const saludoEl = document.getElementById("clienteSaludo"); // Referencia al saludo de cabecera
         const avatarEl = document.getElementById("clienteAvatar"); // Referencia a la imagen de avatar
@@ -911,6 +1238,8 @@
             cargarEstadoDashboard(); // Carga calorías, macros e hidratación guardados en localStorage
             cargarPlanYNotificacionesCliente(); // Carga notificaciones y planes recetados por profesionales
             cargarCheckout(); // Carga catálogo de membresías, plan activo e historial de pagos
+            cargarEncuestaCliente(); // Carga borrador o encuesta vinculada al perfil del cliente
+            renderizarPlanPorNivel("Principiante", true); // Carga por defecto el plan nutricional de nivel Principiante al abrir la sección
         }); // Cierre del encadenamiento inicial
 
         let planRecetadoActual = null; // Guarda en memoria el plan nutricional recetado vigente
@@ -1124,6 +1453,371 @@
             renderizarDashboard(); // Refresca barras, círculo y gotas de agua
             mostrarFeedbackComida(`Metas actualizadas con tu plan recetado: ${planRecetadoActual.nombrePlan} (${estado.calMeta} kcal).`); // Notifica la actualización
         }); // Cierre del listener de aplicar plan recetado
+
+        // ==================== FILTRO DE PLANES DE NUTRICIÓN POR NIVEL ====================
+        const PLANES_NUTRICION_NIVEL = { // Catálogo estructurado de planes nutricionales por nivel (Principiante, Intermedio y Avanzado)
+            Principiante: { // Nivel inicial (cargado por defecto al entrar)
+                etiqueta: "PRINCIPIANTE (0 - 6 MESES)", // Etiqueta del nivel
+                caloriasRango: "1,800 - 2,200 kcal", // Rango calórico sugerido
+                caloriasMeta: 2000, // Meta calórica numérica al aplicar al panel
+                comidasDia: 4, // Cantidad de comidas diarias
+                vasosAgua: 8, // Meta de hidratación sugerida
+                enfoque: "Enfoque: Adherencia, hidratación continua, porciones balanceadas y sustitución de ultraprocesados.", // Descripción del enfoque
+                macros: [ // Distribución porcentual y en gramos de macronutrientes
+                    { nombre: "Proteínas", pct: 30, gramos: 150, color: "#a3ff12" }, // 30% proteínas
+                    { nombre: "Carbohidratos", pct: 45, gramos: 225, color: "#38bdf8" }, // 45% carbohidratos
+                    { nombre: "Grasas saludables", pct: 25, gramos: 56, color: "#fbbf24" }, // 25% grasas
+                ], // Fin macros Principiante
+                comidas: [ // Distribución de las 4 comidas diarias
+                    { hora: "08:00", titulo: "Desayuno Balanceado", detalle: "Huevos revueltos (2-3), avena cocida y 1 porción de fruta", kcal: "480 kcal" }, // Comida 1
+                    { hora: "13:00", titulo: "Almuerzo Base", detalle: "Pechuga a la plancha, arroz integral, aguacate y ensalada fresca", kcal: "650 kcal" }, // Comida 2
+                    { hora: "17:00", titulo: "Merienda Adaptada", detalle: "Yogur griego o sustituto vegetal + semillas de chía y frutos rojos", kcal: "320 kcal" }, // Comida 3
+                    { hora: "20:30", titulo: "Cena Ligera", detalle: "Pescado blanco al vapor con vegetales salteados y papa criolla", kcal: "550 kcal" }, // Comida 4
+                ], // Fin comidas Principiante
+            }, // Fin Principiante
+            Intermedio: { // Nivel intermedio
+                etiqueta: "INTERMEDIO (6 - 18 MESES)", // Etiqueta del nivel
+                caloriasRango: "2,200 - 2,800 kcal", // Rango calórico sugerido
+                caloriasMeta: 2500, // Meta calórica numérica
+                comidasDia: 5, // Cantidad de comidas diarias
+                vasosAgua: 10, // Meta de hidratación
+                enfoque: "Enfoque: Macros precisos, suplementación base (proteína/creatina) y recarga post-entrenamiento.", // Descripción
+                macros: [ // Distribución de macronutrientes
+                    { nombre: "Proteínas", pct: 32, gramos: 200, color: "#a3ff12" }, // 32% proteínas
+                    { nombre: "Carbohidratos", pct: 46, gramos: 288, color: "#38bdf8" }, // 46% carbohidratos
+                    { nombre: "Grasas saludables", pct: 22, gramos: 61, color: "#fbbf24" }, // 22% grasas
+                ], // Fin macros Intermedio
+                comidas: [ // Distribución de las 5 comidas diarias
+                    { hora: "06:00", titulo: "Pre-Entreno", detalle: "Batido de proteína whey, 1 plátano y café negro sin azúcar", kcal: "340 kcal" }, // Comida 1
+                    { hora: "09:00", titulo: "Desayuno Estructurado", detalle: "Tostadas de centeno, huevos o salmón/tofu y aguacate", kcal: "560 kcal" }, // Comida 2
+                    { hora: "12:30", titulo: "Almuerzo Performance", detalle: "Quinoa o arroz basmati, carne magra (180g) y brócoli al vapor", kcal: "680 kcal" }, // Comida 3
+                    { hora: "16:00", titulo: "Merienda Activa", detalle: "Batido recovery + puñado de almendras naturales", kcal: "390 kcal" }, // Comida 4
+                    { hora: "20:00", titulo: "Cena Reparadora", detalle: "Tilapia o legumbres al horno, batata asada y espinacas", kcal: "530 kcal" }, // Comida 5
+                ], // Fin comidas Intermedio
+            }, // Fin Intermedio
+            Avanzado: { // Nivel avanzado
+                etiqueta: "AVANZADO (18+ MESES)", // Etiqueta del nivel
+                caloriasRango: "3,000 - 3,400 kcal", // Rango calórico sugerido
+                caloriasMeta: 3200, // Meta calórica numérica
+                comidasDia: 6, // Cantidad de comidas diarias
+                vasosAgua: 12, // Meta de hidratación alta demanda
+                enfoque: "Enfoque: Periodización de carbohidratos según volumen de entrenamiento y timing estricto peri-entreno.", // Descripción
+                macros: [ // Distribución de macronutrientes
+                    { nombre: "Proteínas", pct: 30, gramos: 240, color: "#a3ff12" }, // 30% proteínas
+                    { nombre: "Carbohidratos", pct: 50, gramos: 400, color: "#38bdf8" }, // 50% carbohidratos
+                    { nombre: "Grasas saludables", pct: 20, gramos: 71, color: "#fbbf24" }, // 20% grasas
+                ], // Fin macros Avanzado
+                comidas: [ // Distribución completa de las 6 comidas diarias
+                    { hora: "06:30", titulo: "Pre-Entreno Energético", detalle: "Avena (80g) con miel, banano y 1 scoop de proteína aislada", kcal: "520 kcal" }, // Comida 1
+                    { hora: "09:30", titulo: "Post-Entreno Anabólico", detalle: "Arroz blanco (200g), claras + huevos enteros y fruta de rápida absorción", kcal: "620 kcal" }, // Comida 2
+                    { hora: "13:00", titulo: "Almuerzo Alto Rendimiento", detalle: "Pasta integral o arroz, carne magra o salmón (220g) y vegetales", kcal: "740 kcal" }, // Comida 3
+                    { hora: "16:00", titulo: "Merienda Energética", detalle: "Pan integral con mantequilla de maní, yogur griego y frutos secos", kcal: "450 kcal" }, // Comida 4
+                    { hora: "19:30", titulo: "Cena Completa", detalle: "Pechuga o pavo a la plancha, papa/batata al horno y ensalada con aceite de oliva", kcal: "570 kcal" }, // Comida 5
+                    { hora: "22:00", titulo: "Colación Nocturna", detalle: "Queso cottage o caseína micelar + almendras para recuperación nocturna", kcal: "300 kcal" }, // Comida 6
+                ], // Fin comidas Avanzado
+            }, // Fin Avanzado
+        }; // Fin catálogo PLANES_NUTRICION_NIVEL
+
+        let nivelNutricionActual = "Principiante"; // Mantiene el nivel actualmente visible (Principiante por defecto)
+
+        function renderizarPlanPorNivel(nivel = "Principiante", esPorDefecto = false) { // Actualiza tarjetas, barras de macros, comidas y mensaje de estado según el nivel
+            const plan = PLANES_NUTRICION_NIVEL[nivel] || PLANES_NUTRICION_NIVEL.Principiante; // Obtiene los datos del nivel o respalda en Principiante
+            nivelNutricionActual = PLANES_NUTRICION_NIVEL[nivel] ? nivel : "Principiante"; // Sincroniza estado activo
+
+            document.querySelectorAll("#filtroNivelNutricion .nivel-pill-btn").forEach((btn) => { // Actualiza botones activos y ARIA
+                const activo = btn.getAttribute("data-nivel") === nivelNutricionActual; // Comprueba si coincide
+                btn.classList.toggle("active", activo); // Marca botón activo
+                btn.setAttribute("aria-selected", String(activo)); // Accesibilidad tab
+            }); // Fin recorrido botones filtro
+
+            const estadoTextoEl = document.getElementById("estadoNivelNutricionTexto"); // Mensaje de estado superior
+            if (estadoTextoEl) { // Muestra estado por defecto al cargar o estado filtrado al cambiar de nivel
+                estadoTextoEl.innerHTML = esPorDefecto
+                    ? `Mostrando el plan sugerido por defecto: <strong>Nivel ${escaparHtmlCliente(nivelNutricionActual)} (${escaparHtmlCliente(plan.etiqueta.split("(")[1]?.replace(")", "") || "0 - 6 meses")})</strong>. Selecciona otro nivel para comparar calorías, comidas diarias y distribución nutricional.`
+                    : `Filtro activo: <strong>Nivel ${escaparHtmlCliente(nivelNutricionActual)}</strong> — ${plan.comidasDia} comidas diarias (${escaparHtmlCliente(plan.caloriasRango)}).`; // Texto dinámico
+            } // Fin mensaje de estado
+
+            document.getElementById("nivelNutriBadge").textContent = plan.etiqueta; // Actualiza insignia del nivel
+            document.getElementById("nivelNutriComidasCount").textContent = `${plan.comidasDia} comidas / día · ${plan.vasosAgua} vasos agua`; // Actualiza comidas y agua
+            document.getElementById("nivelNutriCalorias").textContent = plan.caloriasRango; // Actualiza calorías sugeridas
+            document.getElementById("nivelNutriEnfoque").textContent = plan.enfoque; // Actualiza enfoque
+
+            // Renderiza barras visuales de distribución de macronutrientes
+            document.getElementById("nivelNutriMacrosBox").innerHTML = plan.macros.map((m) => `
+                <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="text-white fw-semibold">${escaparHtmlCliente(m.nombre)}</span>
+                        <span style="color:${m.color}; font-weight:700;">${m.pct}% (${m.gramos}g)</span>
+                    </div>
+                    <div class="progress" style="height: 7px; background-color: #242424;">
+                        <div class="progress-bar" style="width: ${m.pct}%; background-color: ${m.color};"></div>
+                    </div>
+                </div>
+            `).join(""); // Fin renderizado de barras de macros
+
+            // Renderiza las comidas diarias sugeridas con hora, plato y aporte calórico
+            document.getElementById("nivelNutriComidasLista").innerHTML = plan.comidas.map((c) => `
+                <div class="nivel-meal-item">
+                    <div>
+                        <div class="small fw-bold text-white">
+                            <span style="color: var(--accent-green);">${escaparHtmlCliente(c.hora)}</span> · ${escaparHtmlCliente(c.titulo)}
+                        </div>
+                        <div class="small text-secondary">${escaparHtmlCliente(c.detalle)}</div>
+                    </div>
+                    <span class="badge bg-dark border border-secondary text-light">${escaparHtmlCliente(c.kcal)}</span>
+                </div>
+            `).join(""); // Fin renderizado de comidas diarias
+        } // Fin renderizarPlanPorNivel
+
+        document.getElementById("filtroNivelNutricion")?.addEventListener("click", (e) => { // Escucha clics en Principiante, Intermedio y Avanzado
+            const btn = e.target.closest("button[data-nivel]"); // Obtiene el botón pulsado
+            if (!btn) return; // Ignora clics fuera de los botones
+            renderizarPlanPorNivel(btn.getAttribute("data-nivel"), false); // Renderiza el nivel seleccionado
+        }); // Fin listener de filtro de nivel nutricional
+
+        document.getElementById("btnAplicarNivelNutricion")?.addEventListener("click", () => { // Permite aplicar las metas del nivel filtrado al seguimiento diario
+            const plan = PLANES_NUTRICION_NIVEL[nivelNutricionActual] || PLANES_NUTRICION_NIVEL.Principiante; // Obtiene datos del nivel activo
+            estado.calMeta = plan.caloriasMeta; // Actualiza calorías meta
+            estado.protMeta = plan.macros[0].gramos; // Actualiza proteínas meta
+            estado.carbMeta = plan.macros[1].gramos; // Actualiza carbohidratos meta
+            estado.grasaMeta = plan.macros[2].gramos; // Actualiza grasas meta
+            estado.vasosMeta = plan.vasosAgua; // Actualiza vasos de agua meta
+            guardarEstadoDashboard(); // Persiste en localStorage
+            renderizarDashboard(); // Refresca los indicadores del dashboard
+            mostrarFeedbackComida(`Metas aplicadas del plan Nivel ${nivelNutricionActual} (${plan.caloriasMeta} kcal · ${plan.comidasDia} comidas/día).`); // Muestra confirmación
+        }); // Fin aplicar metas por nivel
+
+        // ==================== MÓDULO ENCUESTA PERSONALIZADA DEL CLIENTE ====================
+        const formEncuesta = document.getElementById("formEncuestaCliente"); // Referencia al formulario de encuesta
+        const encSinCondiciones = document.getElementById("encSinCondiciones"); // Checkbox excluyente "Ninguna condición médica"
+        const encCondicionesChecks = () => Array.from(document.querySelectorAll('input[name="encCondicion"]')); // Obtiene todos los checkboxes de condiciones médicas
+        const encFeedback = document.getElementById("encuestaFeedback"); // Contenedor de mensajes de validación o confirmación
+        const encEstadoBadge = document.getElementById("encuestaEstadoBadge"); // Insignia superior de estado de la encuesta
+        const encFechaInfo = document.getElementById("encuestaFechaInfo"); // Texto con fecha de guardado o envío
+        const encVinculacionBox = document.getElementById("encuestaVinculacionBox"); // Tarjeta de confirmación de vinculación al perfil
+        const encVinculacionDetalle = document.getElementById("encuestaVinculacionDetalle"); // Detalle del perfil vinculado
+        const encAlertaMedica = document.getElementById("encuestaAlertaMedica"); // Banner de alerta médica preventiva
+        const encAlertaMedicaTitulo = document.getElementById("encuestaAlertaMedicaTitulo"); // Título de la alerta médica
+        const encAlertaMedicaTexto = document.getElementById("encuestaAlertaMedicaTexto"); // Mensaje descriptivo de la alerta médica
+
+        function mostrarFeedbackEncuesta(tipo, mensaje) { // Muestra mensajes de validación (danger), borrador (warning/info) o éxito (success)
+            if (!encFeedback) return; // Sale si no existe el contenedor
+            encFeedback.className = `alert alert-${tipo} py-2 small mb-3`; // Asigna estilo Bootstrap
+            encFeedback.textContent = mensaje; // Coloca el mensaje de forma segura
+            encFeedback.classList.remove("d-none"); // Hace visible el mensaje
+        } // Fin mostrarFeedbackEncuesta
+
+        function limpiarErroresEncuesta() { // Quita el resaltado rojo de validación en todos los campos obligatorios
+            ["encObjetivo", "encNivel", "encDias", "encDuracion", "encLugar", "encPeso", "encEstatura", "encCondicionesGrupo"]
+                .forEach((id) => document.getElementById(id)?.classList.remove("encuesta-invalid")); // Remueve clase de error
+        } // Fin limpiarErroresEncuesta
+
+        function actualizarEstilosChipsMedicos() { // Actualiza colores de los chips seleccionados y evalúa alerta médica preventiva en vivo
+            const chipNinguna = document.querySelector("[data-chip-ninguna]"); // Etiqueta del chip "Ninguna"
+            chipNinguna?.classList.toggle("sin-riesgo-activo", Boolean(encSinCondiciones?.checked)); // Resalta en verde si está marcado "Ninguna"
+
+            const seleccionadas = []; // Lista de condiciones marcadas actualmente
+            encCondicionesChecks().forEach((chk) => { // Recorre cada condición médica
+                const marcado = chk.checked; // Verifica si está marcada
+                chk.closest(".encuesta-chip")?.classList.toggle("riesgo-activo", marcado); // Resalta en ámbar las marcadas
+                if (marcado) seleccionadas.push(chk.value); // Acumula el nombre de la condición
+            }); // Fin recorrido de chips
+
+            const detalle = (document.getElementById("encDetalleMedico")?.value || "").trim().toLowerCase(); // Lee texto libre médico
+            const texto = `${seleccionadas.join(" ").toLowerCase()} ${detalle}`; // Combina para detección en vivo
+            const alto = /(cardiac|cardíac|coraz|hipertensi|presión alta|presion alta|pecho|mareo|desmayo|embaraz|postparto|hernia|columna|cirug)/.test(texto); // Detecta alto riesgo
+            const moderado = !alto && (seleccionadas.length > 0 || /(asma|respirator|diabet|lesi|rodilla|hombro|espalda|fractura|esguince|articular|lumbalgia)/.test(texto)); // Detecta riesgo moderado
+
+            if (alto || moderado) { // Si existe condición médica o riesgo, muestra alerta preventiva en pantalla
+                const nivel = alto ? "ALTO" : "MODERADO"; // Clasificación visual
+                if (encAlertaMedicaTitulo) { // Actualiza título del banner
+                    encAlertaMedicaTitulo.textContent = `Alerta médica preventiva detectada (Riesgo ${nivel})`; // Título claro
+                } // Fin título alerta
+                if (encAlertaMedicaTexto) { // Explica qué pasará al enviar la encuesta
+                    const lista = seleccionadas.length ? seleccionadas.join(", ") : "Condición descrita en el detalle médico"; // Condiciones detectadas
+                    encAlertaMedicaTexto.textContent = `Condición detectada: ${lista}. Al enviar tu encuesta, el sistema generará alertas automáticas para el Administrador y tu Entrenador para adaptar tu rutina de forma segura.`; // Texto preventivo
+                } // Fin texto alerta
+                encAlertaMedica?.classList.remove("d-none"); // Hace visible la alerta
+            } else { // Si no hay condiciones de riesgo
+                encAlertaMedica?.classList.add("d-none"); // Oculta la alerta preventiva
+            } // Fin visibilidad de alerta
+        } // Fin actualizarEstilosChipsMedicos
+
+        encSinCondiciones?.addEventListener("change", () => { // Si marca "Ninguna", desmarca las condiciones médicas automáticamente
+            if (encSinCondiciones.checked) { // Comprueba si se marcó "Ninguna"
+                encCondicionesChecks().forEach((chk) => { chk.checked = false; }); // Desmarca todas las condiciones médicas
+            } // Fin desmarcado
+            actualizarEstilosChipsMedicos(); // Refresca chips y alerta
+        }); // Fin listener encSinCondiciones
+
+        encCondicionesChecks().forEach((chk) => { // Si marca cualquier condición médica, desmarca "Ninguna" automáticamente
+            chk.addEventListener("change", () => { // Escucha cambios en cada checkbox médico
+                if (chk.checked && encSinCondiciones) { // Si marcó una condición
+                    encSinCondiciones.checked = false; // Quita el check de "Ninguna"
+                } // Fin desmarcado de "Ninguna"
+                actualizarEstilosChipsMedicos(); // Refresca chips y alerta en vivo
+            }); // Fin listener individual
+        }); // Fin recorrido de checkboxes
+
+        document.getElementById("encDetalleMedico")?.addEventListener("input", actualizarEstilosChipsMedicos); // Evalúa palabras clave médicas mientras el cliente escribe
+
+        function recopilarPayloadEncuesta() { // Construye el objeto con todas las respuestas actuales del formulario
+            return { // Devuelve payload listo para borrador o envío definitivo
+                objetivoPrincipal: document.getElementById("encObjetivo")?.value || "", // Objetivo principal
+                nivelExperiencia: document.getElementById("encNivel")?.value || "", // Nivel de experiencia
+                diasDisponibles: document.getElementById("encDias")?.value || "", // Días por semana
+                duracionSesionMin: document.getElementById("encDuracion")?.value || "", // Minutos por sesión
+                lugarEntrenamiento: document.getElementById("encLugar")?.value || "", // Lugar de entrenamiento
+                pesoKg: document.getElementById("encPeso")?.value || "", // Peso en kg
+                estaturaCm: document.getElementById("encEstatura")?.value || "", // Estatura en cm
+                sinCondiciones: Boolean(encSinCondiciones?.checked), // Si marcó ninguna condición
+                condicionesMedicas: encCondicionesChecks().filter((c) => c.checked).map((c) => c.value), // Lista de condiciones marcadas
+                detalleMedico: (document.getElementById("encDetalleMedico")?.value || "").trim(), // Detalle médico
+                restriccionesAlimenticias: (document.getElementById("encRestriccionesAlim")?.value || "").trim(), // Restricciones alimenticias
+            }; // Cierre payload
+        } // Fin recopilarPayloadEncuesta
+
+        function validarCamposObligatoriosEncuesta(p) { // Valida en frontend todos los campos obligatorios antes del envío definitivo
+            limpiarErroresEncuesta(); // Limpia marcas rojas previas
+            const faltantes = []; // Lista de campos faltantes o fuera de rango
+            const marcar = (id, etiqueta) => { // Marca el campo en rojo y lo agrega a la lista de errores
+                document.getElementById(id)?.classList.add("encuesta-invalid"); // Aplica borde rojo
+                faltantes.push(etiqueta); // Añade nombre legible del campo
+            }; // Fin auxiliar marcar
+
+            if (!p.objetivoPrincipal) marcar("encObjetivo", "Objetivo principal"); // Valida objetivo
+            if (!p.nivelExperiencia) marcar("encNivel", "Nivel de experiencia"); // Valida nivel
+            if (!p.diasDisponibles || Number(p.diasDisponibles) < 1 || Number(p.diasDisponibles) > 7) marcar("encDias", "Días disponibles"); // Valida días
+            if (!p.duracionSesionMin) marcar("encDuracion", "Duración por sesión"); // Valida duración
+            if (!p.lugarEntrenamiento) marcar("encLugar", "Lugar de entrenamiento"); // Valida lugar
+            const pesoNum = Number(p.pesoKg); // Convierte peso
+            if (!p.pesoKg || isNaN(pesoNum) || pesoNum < 25 || pesoNum > 300) marcar("encPeso", "Peso actual (25 - 300 kg)"); // Valida peso
+            const estNum = Number(p.estaturaCm); // Convierte estatura
+            if (!p.estaturaCm || isNaN(estNum) || estNum < 100 || estNum > 250) marcar("encEstatura", "Estatura (100 - 250 cm)"); // Valida estatura
+            if (!p.sinCondiciones && (!p.condicionesMedicas || p.condicionesMedicas.length === 0)) { // Exige confirmar sección médica
+                marcar("encCondicionesGrupo", "Declaración de condiciones médicas"); // Marca bloque médico
+            } // Fin validación médica
+            return faltantes; // Retorna el listado de campos obligatorios pendientes
+        } // Fin validarCamposObligatoriosEncuesta
+
+        function renderEstadoEncuesta(encuesta, alertaExtra = null) { // Actualiza insignias, tarjeta de vinculación al perfil y alerta médica con datos de MySQL
+            if (!encuesta) { // Si aún no tiene borrador ni encuesta enviada
+                if (encEstadoBadge) { // Muestra estado inicial
+                    encEstadoBadge.className = "badge bg-secondary rounded-pill px-3 py-2"; // Estilo neutro
+                    encEstadoBadge.textContent = "SIN COMPLETAR"; // Texto inicial
+                } // Fin estado badge
+                if (encFechaInfo) encFechaInfo.textContent = "Aún no has guardado un borrador ni enviado la encuesta."; // Texto informativo
+                encVinculacionBox?.classList.add("d-none"); // Oculta confirmación de vinculación
+                return; // Termina
+            } // Fin estado vacío
+
+            const esEnviada = encuesta.estado === "Enviada" && Boolean(encuesta.vinculadaPerfil); // Determina si está enviada y vinculada
+            if (encEstadoBadge) { // Actualiza insignia según estado
+                encEstadoBadge.className = esEnviada ? "badge-vinculada" : "badge-borrador"; // Verde si enviada, ámbar si borrador
+                encEstadoBadge.textContent = esEnviada ? "ENVIADA Y VINCULADA AL PERFIL" : "BORRADOR GUARDADO"; // Texto claro
+            } // Fin badge estado
+
+            if (encFechaInfo) { // Muestra la última fecha registrada
+                const fechaRef = esEnviada ? encuesta.fechaEnvio : encuesta.fechaActualizacion; // Elige fecha de envío o de borrador
+                encFechaInfo.textContent = esEnviada
+                    ? `Vinculada el ${fechaRef || "hoy"}` // Fecha de vinculación
+                    : `Último borrador guardado: ${fechaRef || "recientemente"}`; // Fecha de borrador
+            } // Fin fecha info
+
+            if (esEnviada && encVinculacionBox && encVinculacionDetalle) { // Muestra confirmación explícita de vinculación al perfil del cliente
+                const vp = encuesta.vinculacionPerfil || {}; // Datos del perfil vinculado
+                const peso = Number(encuesta.pesoKg || 0); // Peso
+                const estM = Number(encuesta.estaturaCm || 0) / 100; // Estatura en metros
+                const imc = (peso > 0 && estM > 0) ? (peso / (estM * estM)).toFixed(1) : null; // Calcula IMC de referencia
+                const idPerfilTxt = vp.idCliente ? `Usuario #${vp.idUsuario} · Cliente #${vp.idCliente}` : `Usuario #${vp.idUsuario || ""}`; // Identificador del perfil
+                encVinculacionDetalle.textContent = `Perfil vinculado: ${vp.nombreCliente || "Cliente"} (${vp.correoCliente || ""}) [${idPerfilTxt}] — Objetivo: ${encuesta.objetivoPrincipal} | Nivel: ${encuesta.nivelExperiencia} | ${encuesta.diasDisponibles} días/sem (${encuesta.duracionSesionMin} min)${imc ? ` | IMC aprox.: ${imc}` : ""}.`; // Resumen completo de vinculación
+                encVinculacionBox.classList.remove("d-none"); // Muestra la tarjeta verde de confirmación
+            } else { // Si es borrador, todavía no está vinculada definitivamente
+                encVinculacionBox?.classList.add("d-none"); // Oculta la tarjeta de vinculación
+            } // Fin tarjeta de vinculación
+
+            const alerta = alertaExtra || encuesta.alertaMedica; // Usa la alerta médica más reciente
+            if (alerta && alerta.detectada && encAlertaMedica) { // Si se detectó condición médica o riesgo
+                const roles = Array.isArray(alerta.notificacionesEnviadas) && alerta.notificacionesEnviadas.length > 0 // Verifica roles notificados
+                    ? ` Notificaciones enviadas a: ${alerta.notificacionesEnviadas.join(", ")}.` // Muestra destinatarios notificados
+                    : ""; // Sin roles aún si era borrador
+                if (encAlertaMedicaTitulo) { // Actualiza título con el nivel de riesgo
+                    encAlertaMedicaTitulo.textContent = `Alerta médica detectada — Riesgo ${String(alerta.nivel || "Moderado").toUpperCase()}`; // Título
+                } // Fin título
+                if (encAlertaMedicaTexto) { // Muestra el detalle de condiciones y notificación
+                    const conds = Array.isArray(alerta.condiciones) && alerta.condiciones.length ? `Condiciones: ${alerta.condiciones.join(", ")}. ` : ""; // Lista condiciones
+                    encAlertaMedicaTexto.textContent = `${conds}${alerta.mensaje || ""}${roles}`; // Detalle completo
+                } // Fin texto
+                encAlertaMedica.classList.remove("d-none"); // Muestra el banner de alerta
+            } // Fin alerta médica
+        } // Fin renderEstadoEncuesta
+
+        async function cargarEncuestaCliente() { // Carga desde MySQL el borrador o la encuesta definitiva del cliente y rellena el formulario
+            const res = await encuestaController.obtenerMiEncuesta(); // Consulta Models/Encuesta.php?action=obtener
+            if (!res.ok) return; // Aborta si falló o aún no hay sesión de cliente
+
+            const enc = res.encuesta; // Encuesta o borrador existente
+            if (enc) { // Si existe un registro guardado, precarga todos los campos
+                if (document.getElementById("encObjetivo")) document.getElementById("encObjetivo").value = enc.objetivoPrincipal || ""; // Precarga objetivo
+                if (document.getElementById("encNivel")) document.getElementById("encNivel").value = enc.nivelExperiencia || ""; // Precarga nivel
+                if (document.getElementById("encDias")) document.getElementById("encDias").value = enc.diasDisponibles ? String(enc.diasDisponibles) : ""; // Precarga días
+                if (document.getElementById("encDuracion")) document.getElementById("encDuracion").value = enc.duracionSesionMin ? String(enc.duracionSesionMin) : ""; // Precarga duración
+                if (document.getElementById("encLugar")) document.getElementById("encLugar").value = enc.lugarEntrenamiento || ""; // Precarga lugar
+                if (document.getElementById("encPeso")) document.getElementById("encPeso").value = enc.pesoKg !== "" ? String(enc.pesoKg) : ""; // Precarga peso
+                if (document.getElementById("encEstatura")) document.getElementById("encEstatura").value = enc.estaturaCm !== "" ? String(enc.estaturaCm) : ""; // Precarga estatura
+                if (encSinCondiciones) encSinCondiciones.checked = Boolean(enc.sinCondiciones); // Precarga opción "Ninguna"
+                const condSet = new Set(Array.isArray(enc.condicionesMedicas) ? enc.condicionesMedicas : []); // Conjunto de condiciones marcadas
+                encCondicionesChecks().forEach((chk) => { chk.checked = condSet.has(chk.value); }); // Marca las condiciones guardadas
+                if (document.getElementById("encDetalleMedico")) document.getElementById("encDetalleMedico").value = enc.detalleMedico || ""; // Precarga detalle médico
+                if (document.getElementById("encRestriccionesAlim")) document.getElementById("encRestriccionesAlim").value = enc.restriccionesAlimenticias || ""; // Precarga restricciones alimenticias
+                actualizarEstilosChipsMedicos(); // Sincroniza estilos visuales de chips
+            } // Fin precarga de encuesta
+            renderEstadoEncuesta(enc); // Renderiza estado, vinculación y alerta médica
+        } // Fin cargarEncuestaCliente
+
+        document.getElementById("btnGuardarBorradorEncuesta")?.addEventListener("click", async () => { // Guarda el avance actual como borrador sin exigir campos obligatorios
+            limpiarErroresEncuesta(); // Limpia marcas de error de envíos previos
+            const btn = document.getElementById("btnGuardarBorradorEncuesta"); // Referencia al botón borrador
+            if (btn) btn.disabled = true; // Evita doble clic
+
+            const payload = recopilarPayloadEncuesta(); // Obtiene los valores diligenciados hasta el momento
+            const res = await encuestaController.guardarBorrador(payload); // Envía a Models/Encuesta.php?action=guardarBorrador
+
+            if (btn) btn.disabled = false; // Rehabilita el botón
+            if (!res.ok) { // Si hubo algún fallo al guardar
+                mostrarFeedbackEncuesta("danger", res.message || "No se pudo guardar el borrador."); // Muestra error
+                return; // Finaliza
+            } // Fin error borrador
+
+            mostrarFeedbackEncuesta("info", res.message || "Borrador guardado correctamente."); // Confirma guardado del borrador
+            renderEstadoEncuesta(res.encuesta, res.alertaMedica); // Actualiza la insignia a BORRADOR GUARDADO
+        }); // Fin clic guardar borrador
+
+        formEncuesta?.addEventListener("submit", async (e) => { // Valida obligatorios y realiza el envío definitivo vinculado al perfil
+            e.preventDefault(); // Evita recarga de la página
+            const payload = recopilarPayloadEncuesta(); // Recopila todas las respuestas
+            const faltantes = validarCamposObligatoriosEncuesta(payload); // Verifica campos obligatorios
+
+            if (faltantes.length > 0) { // Si falta algún campo obligatorio, avisa claramente y detiene el envío
+                mostrarFeedbackEncuesta("danger", `Completa los siguientes campos obligatorios antes de enviar: ${faltantes.join(", ")}.`); // Lista exacta de campos pendientes
+                return; // Detiene el envío definitivo
+            } // Fin bloqueo por campos obligatorios faltantes
+
+            const btn = document.getElementById("btnEnviarEncuestaDefinitiva"); // Botón de envío definitivo
+            if (btn) btn.disabled = true; // Bloquea envíos duplicados
+
+            const res = await encuestaController.enviarEncuesta(payload); // Envía la encuesta definitiva a MySQL
+
+            if (btn) btn.disabled = false; // Rehabilita el botón
+            if (!res.ok) { // Si el servidor rechazó por validación u otro motivo
+                mostrarFeedbackEncuesta("danger", res.message || "No se pudo enviar la encuesta."); // Muestra el error
+                return; // Termina
+            } // Fin manejo de error del backend
+
+            mostrarFeedbackEncuesta(res.alertaMedica?.detectada ? "warning" : "success", res.message); // Muestra confirmación (ámbar si hubo alerta médica, verde si todo normal)
+            renderEstadoEncuesta(res.encuesta, res.alertaMedica); // Muestra tarjeta de vinculación al perfil y alerta médica
+            await cargarPlanYNotificacionesCliente(); // Recarga las notificaciones del cliente para mostrar inmediatamente cualquier aviso preventivo
+        }); // Fin submit definitivo de encuesta
 
         btnSalir?.addEventListener("click", async (e) => { // Evento para cerrar sesión desde la barra superior
             e.preventDefault(); // Evita la navegación inmediata del enlace

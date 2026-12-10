@@ -1,4 +1,4 @@
-const API_BASE = new URL("./MembresiasController.php", import.meta.url).href; // Construye la URL absoluta del endpoint PHP MembresiasController relativa a este módulo
+const API_BASE = new URL("../Models/Membresia.php", import.meta.url).href; // Construye la URL absoluta del endpoint PHP Models/Membresia.php relativa a este módulo
 const PLAN_POR_DEFECTO = "PRO"; // Define el nombre del plan predeterminado cuando no se encuentra uno asignado
 
 export class MembreciasController { // Define y exporta la clase controladora para las operaciones de membresías
@@ -201,6 +201,7 @@ export class MembreciasController { // Define y exporta la clase controladora pa
       if (!response.ok || !data.ok) { // Verifica si ocurrió un error HTTP o lógico
         return { // Retorna el resultado de fallo
           ok: false, // Indica que la membresía no se creó
+          duplicate: Boolean(data.duplicate || response.status === 409), // Señala si el fallo fue por nombre de plan duplicado
           message: data.message || "No se pudo crear la membresía.", // Usa el mensaje del servidor o uno predeterminado
         }; // Cierra el objeto de error
       } // Cierra la comprobación de fallo
@@ -234,6 +235,7 @@ export class MembreciasController { // Define y exporta la clase controladora pa
       if (!response.ok || !data.ok) { // Comprueba si la actualización falló
         return { // Retorna el resultado de error
           ok: false, // Señala que no se pudo actualizar
+          duplicate: Boolean(data.duplicate || response.status === 409), // Señala si el fallo fue por nombre duplicado
           message: data.message || "No se pudo actualizar la membresía.", // Devuelve el mensaje del servidor o uno genérico
         }; // Cierra el objeto de error
       } // Cierra la validación de error
@@ -250,6 +252,39 @@ export class MembreciasController { // Define y exporta la clase controladora pa
       }; // Cierra el objeto de error
     } // Cierra el bloque try/catch
   } // Cierra el método edit
+
+  async cambiarEstado(id, estado) { // Declara el método asíncrono para alternar el estado Activo / No Activo de una membresía
+    try { // Inicia el bloque para ejecutar la petición de cambio de estado
+      const response = await fetch( // Envía la solicitud POST al endpoint cambiarEstado
+        `${this.apiUrl}?action=cambiarEstado&id=${encodeURIComponent(id)}`, // Construye la URL con la acción y el ID
+        { // Abre las opciones de fetch
+          method: "POST", // Usa método HTTP POST
+          headers: { "Content-Type": "application/json" }, // Define el encabezado JSON
+          credentials: "include", // Incluye las cookies de sesión del administrador
+          body: JSON.stringify({ idMembresia: id, estado }), // Envía el ID y el nuevo estado
+        } // Cierra las opciones de fetch
+      ); // Cierra la llamada a fetch
+
+      const data = await response.json(); // Decodifica la respuesta JSON del servidor
+      if (!response.ok || !data.ok) { // Verifica si hubo fallo HTTP o lógico
+        return { // Retorna objeto de error
+          ok: false, // Indica fallo
+          message: data.message || "No se pudo cambiar el estado de la membresía.", // Mensaje del servidor o respaldo
+        }; // Cierra objeto de error
+      } // Cierra verificación de fallo
+
+      return { // Retorna el resultado exitoso con la membresía actualizada
+        ok: true, // Indica éxito
+        data: data.data ?? null, // Registro actualizado de la membresía
+        message: data.message || "Estado actualizado correctamente.", // Mensaje de confirmación
+      }; // Cierra objeto de éxito
+    } catch { // Captura fallos de red
+      return { // Retorna error de conexión
+        ok: false, // Indica fallo
+        message: "Error de conexión al cambiar el estado de la membresía.", // Mensaje de error de red
+      }; // Cierra objeto de error
+    } // Cierra try/catch
+  } // Cierra el método cambiarEstado
 
   async delete(id) { // Declara el método asíncrono para eliminar una membresía dado su ID
     try { // Inicia el bloque para ejecutar la petición de eliminación

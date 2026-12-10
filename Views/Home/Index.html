@@ -193,6 +193,95 @@
             background-color: #222222; /* Aclara levemente el fondo */
         } /* Cierre de .fitbot-opt-btn:hover */
 
+        .fitbot-opt-human { /* Destaca el botón de transferencia a un agente humano */
+            border-color: rgba(173, 255, 47, 0.55); /* Borde verde semitransparente llamativo */
+            background-color: rgba(173, 255, 47, 0.08); /* Fondo verde muy sutil */
+            color: #ADFF2F; /* Texto verde neón */
+            font-weight: 600; /* Texto seminegrita */
+        } /* Cierre de .fitbot-opt-human */
+
+        .fitbot-footer { /* Barra inferior fija de acciones rápidas de FitBot */
+            background-color: #181818; /* Fondo oscuro diferenciado */
+            border-top: 1px solid #333; /* Línea divisoria superior */
+            padding: 10px 12px; /* Relleno interno */
+            display: flex; /* Disposición horizontal flexible */
+            gap: 8px; /* Separación entre botones */
+        } /* Cierre de .fitbot-footer */
+
+        .fitbot-rating-card { /* Tarjeta de encuesta de satisfacción al finalizar el chat */
+            background-color: #1a1a1a; /* Fondo gris oscuro */
+            border: 1px solid #ADFF2F; /* Borde verde neón */
+            border-radius: 10px; /* Esquinas redondeadas */
+            padding: 12px; /* Relleno interno */
+            display: flex; /* Disposición flexible vertical */
+            flex-direction: column; /* Apila título, estrellas, comentario y botones */
+            gap: 8px; /* Espacio uniforme entre elementos */
+        } /* Cierre de .fitbot-rating-card */
+
+        .fitbot-stars { /* Fila de botones de estrellas (1 a 5) */
+            display: flex; /* Alinea las 5 estrellas en fila */
+            justify-content: center; /* Centra las estrellas horizontalmente */
+            gap: 6px; /* Separación entre estrellas */
+        } /* Cierre de .fitbot-stars */
+
+        .fitbot-star-btn { /* Botón individual de estrella de calificación */
+            background: transparent; /* Fondo transparente */
+            border: none; /* Sin borde */
+            color: #555555; /* Estrella apagada por defecto */
+            font-size: 1.45rem; /* Tamaño cómodo para hacer clic */
+            line-height: 1; /* Altura de línea exacta */
+            padding: 2px 4px; /* Área táctil cómoda */
+            cursor: pointer; /* Cursor de mano */
+            transition: transform 0.15s ease, color 0.15s ease; /* Animación suave al seleccionar */
+        } /* Cierre de .fitbot-star-btn */
+
+        .fitbot-star-btn.active, /* Estado estrella seleccionada */
+        .fitbot-star-btn:hover { /* Estado cursor encima */
+            color: #ADFF2F; /* Brilla en color verde neón de marca */
+            transform: scale(1.15); /* Aumenta ligeramente su tamaño */
+        } /* Cierre de .fitbot-star-btn activo/hover */
+
+        .contacto-highlight { /* Resaltado temporal del formulario de contacto al transferir desde FitBot */
+            box-shadow: 0 0 0 2px #ADFF2F, 0 0 28px rgba(173, 255, 47, 0.45) !important; /* Anillo y resplandor verde neón */
+            transition: box-shadow 0.35s ease; /* Transición suave del resplandor */
+        } /* Cierre de .contacto-highlight */
+
+        /* Paleta renovada de tarjetas de Membresías (Obsidiana + Cian / Esmeralda / Dorado) */
+        .plan-card-basico { /* Tarjeta del Plan Básico con acento Cian */
+            background: linear-gradient(155deg, #121826 0%, #0d111a 100%) !important; /* Fondo azul-obsidiana */
+            border: 1px solid rgba(56, 189, 248, 0.38) !important; /* Borde cian elegante */
+            transition: transform 0.22s ease, box-shadow 0.22s ease; /* Animación suave */
+        } /* Cierre .plan-card-basico */
+        .plan-card-basico:hover { /* Hover Plan Básico */
+            transform: translateY(-4px); /* Elevación sutil */
+            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.16); /* Brillo cian */
+        } /* Cierre hover Básico */
+        .plan-card-pro { /* Tarjeta destacada Plan Pro con acento Esmeralda */
+            background: linear-gradient(155deg, #0d261f 0%, #0b1815 100%) !important; /* Fondo esmeralda profundo */
+            border: 1.5px solid #34d399 !important; /* Borde esmeralda luminoso */
+            box-shadow: 0 14px 34px rgba(16, 185, 129, 0.22); /* Resplandor esmeralda */
+            transition: transform 0.22s ease, box-shadow 0.22s ease; /* Animación suave */
+        } /* Cierre .plan-card-pro */
+        .plan-card-pro:hover { /* Hover Plan Pro */
+            transform: translateY(-6px); /* Elevación destacada */
+            box-shadow: 0 18px 40px rgba(16, 185, 129, 0.32); /* Brillo intensificado */
+        } /* Cierre hover Pro */
+        .plan-card-elite { /* Tarjeta VIP Plan Élite con acento Dorado */
+            background: linear-gradient(155deg, #211a0e 0%, #12100b 100%) !important; /* Fondo ámbar-obsidiana VIP */
+            border: 1px solid rgba(251, 191, 36, 0.45) !important; /* Borde dorado */
+            transition: transform 0.22s ease, box-shadow 0.22s ease; /* Animación suave */
+        } /* Cierre .plan-card-elite */
+        .plan-card-elite:hover { /* Hover Plan Élite */
+            transform: translateY(-4px); /* Elevación sutil */
+            box-shadow: 0 12px 28px rgba(251, 191, 36, 0.18); /* Brillo dorado */
+        } /* Cierre hover Élite */
+        .btn-plan-basico { background-color: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid #38bdf8; } /* Botón Cian */
+        .btn-plan-basico:hover { background-color: #38bdf8; color: #05131c; } /* Hover botón Cian */
+        .btn-plan-pro { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); color: #041610; border: none; } /* Botón Esmeralda */
+        .btn-plan-pro:hover { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #041610; } /* Hover botón Esmeralda */
+        .btn-plan-elite { background-color: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid #fbbf24; } /* Botón Dorado */
+        .btn-plan-elite:hover { background-color: #fbbf24; color: #1a1204; } /* Hover botón Dorado */
+
         .trainer-card { /* Tarjeta de cada entrenador */
             overflow: hidden; /* Evita que la imagen ampliada sobresalga de la tarjeta */
         } /* Cierre de .trainer-card */
@@ -388,23 +477,29 @@
             </div> <!-- Fin encabezado de nutrición -->
 
             <!-- Pestañas (pills) de Bootstrap para alternar entre los 3 niveles de experiencia -->
-            <ul class="nav nav-pills mb-4 border-bottom border-secondary pb-3" id="nutriTabs" role="tablist">
+            <ul class="nav nav-pills mb-3 border-bottom border-secondary pb-3" id="nutriTabs" role="tablist">
                 <li class="nav-item"> <!-- Ítem pestaña 1 -->
                     <!-- Botón activo por defecto que muestra #tab-principiante -->
                     <button class="nav-link text-white text-uppercase active" data-bs-toggle="pill"
-                        data-bs-target="#tab-principiante">Principiante (0-6 meses)</button>
+                        data-bs-target="#tab-principiante" data-nivel-label="Principiante (0-6 meses)">Principiante (0-6 meses)</button>
                 </li> <!-- Fin pestaña 1 -->
                 <li class="nav-item"> <!-- Ítem pestaña 2 -->
                     <!-- Botón que activa #tab-intermedio -->
                     <button class="nav-link text-white text-uppercase" data-bs-toggle="pill"
-                        data-bs-target="#tab-intermedio">Intermedio (6-18 meses)</button>
+                        data-bs-target="#tab-intermedio" data-nivel-label="Intermedio (6-18 meses)">Intermedio (6-18 meses)</button>
                 </li> <!-- Fin pestaña 2 -->
                 <li class="nav-item"> <!-- Ítem pestaña 3 -->
                     <!-- Botón que activa #tab-avanzado -->
                     <button class="nav-link text-white text-uppercase" data-bs-toggle="pill"
-                        data-bs-target="#tab-avanzado">Avanzado (18+ meses)</button>
+                        data-bs-target="#tab-avanzado" data-nivel-label="Avanzado (18+ meses)">Avanzado (18+ meses)</button>
                 </li> <!-- Fin pestaña 3 -->
             </ul> <!-- Fin barra de pestañas -->
+
+            <!-- Mensaje de estado por defecto al cargar la sección por primera vez -->
+            <div id="homeNutriNivelEstado" class="alert py-2 px-3 small mb-4" style="background: rgba(173, 255, 47, 0.08); border: 1px solid rgba(173, 255, 47, 0.35); color: #e4e4e7;" role="status"> <!-- Indica nivel Principiante por defecto -->
+                <i class="bi bi-info-circle-fill text-brand me-2"></i>
+                <span id="homeNutriNivelEstadoTxt">Mostrando estado por defecto: <strong>Nivel Principiante (0-6 meses)</strong> — 4 comidas diarias y 1,800 - 2,200 kcal sugeridas.</span>
+            </div> <!-- Fin estado por defecto nutrición -->
 
             <div class="tab-content" id="nutriTabsContent"> <!-- Contenedor del contenido dinámico de cada pestaña -->
                 <!-- Panel 1: Principiante (visible inicialmente gracias a show active) -->
@@ -503,18 +598,41 @@
 
                 <!-- Panel 3: Avanzado -->
                 <div class="tab-pane fade" id="tab-avanzado">
-                    <div class="row g-4 align-items-center"> <!-- Fila de resumen y descripción -->
+                    <div class="row g-4 align-items-center"> <!-- Fila de resumen y comidas completas -->
                         <div class="col-lg-4 border-end border-secondary"> <!-- Columna izquierda resumen -->
                             <h2 class="display-3 text-brand fw-bold mb-0">6</h2> <!-- Número de comidas -->
                             <p class="text-uppercase text-secondary">Comidas / Día</p> <!-- Etiqueta -->
-                            <h3 class="text-brand fw-bold mb-0">3,000+ kcal</h3> <!-- Calorías objetivo -->
+                            <h3 class="text-brand fw-bold mb-0">3,000 - 3,400 kcal</h3> <!-- Calorías objetivo -->
                             <p class="text-uppercase text-secondary">Calorías Objetivo</p> <!-- Etiqueta -->
-                            <p class="small text-secondary">Enfoque: Periodización de carbohidratos según volumen de
-                                entrenamiento.</p> <!-- Enfoque del nivel avanzado -->
+                            <p class="small text-secondary mb-2">Enfoque: Periodización de carbohidratos según volumen de entrenamiento (30% Prot · 50% Carb · 20% Grasas).</p> <!-- Enfoque y distribución -->
                         </div> <!-- Fin resumen avanzado -->
-                        <div class="col-lg-8"> <!-- Columna derecha explicativa -->
-                            <p class="text-secondary">Plan de alta demanda metabólica con timing estricto intra y
-                                post-entreno.</p> <!-- Resumen del protocolo avanzado -->
+                        <div class="col-lg-8"> <!-- Columna derecha con las 6 comidas diarias -->
+                            <ul class="list-group list-group-flush bg-transparent"> <!-- Lista completa de comidas avanzado -->
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>06:30</strong> Pre-Entreno Energético</span>
+                                    <span class="text-secondary small">Avena con miel, banano y proteína aislada</span>
+                                </li>
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>09:30</strong> Post-Entreno Anabólico</span>
+                                    <span class="text-secondary small">Arroz blanco, claras + huevos enteros y fruta</span>
+                                </li>
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>13:00</strong> Almuerzo Alto Rendimiento</span>
+                                    <span class="text-secondary small">Pasta integral o arroz, carne magra/salmón y vegetales</span>
+                                </li>
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>16:00</strong> Merienda Energética</span>
+                                    <span class="text-secondary small">Pan integral, mantequilla de maní y yogur griego</span>
+                                </li>
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>19:30</strong> Cena Completa</span>
+                                    <span class="text-secondary small">Pechuga o pavo, batata al horno y ensalada</span>
+                                </li>
+                                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                                    <span><strong>22:00</strong> Colación Nocturna</span>
+                                    <span class="text-secondary small">Queso cottage o caseína + almendras</span>
+                                </li>
+                            </ul> <!-- Fin lista comidas avanzado -->
                         </div> <!-- Fin columna derecha avanzado -->
                     </div> <!-- Fin fila avanzado -->
                 </div> <!-- Fin panel Avanzado -->
@@ -614,92 +732,92 @@
         </div> <!-- Fin contenedor de testimonios -->
     </section> <!-- Fin sección Testimonios -->
 
-    <!-- Planes Disponibles: tabla comparativa de membresías y precios -->
-    <section id="membresias" class="py-5 bg-black border-top border-secondary"> <!-- Sección #membresias con fondo negro -->
+    <!-- Planes Disponibles: tabla comparativa de membresías y precios (paleta renovada Cian / Esmeralda / Dorado) -->
+    <section id="membresias" class="py-5 border-top border-secondary" style="background: radial-gradient(circle at top, #111622 0%, #090b10 65%);"> <!-- Sección #membresias con fondo obsidiana degradado -->
         <div class="container py-4"> <!-- Contenedor principal -->
-            <p class="text-brand fw-bold mb-1 text-uppercase">// Planes Disponibles</p> <!-- Etiqueta superior -->
+            <p class="fw-bold mb-1 text-uppercase" style="color: #38bdf8;">// Planes Disponibles</p> <!-- Etiqueta superior en cian -->
             <h2 class="display-4 fw-bold text-uppercase text-white mb-5 brand-title">Elige tu plan</h2> <!-- Título -->
 
             <div class="row g-4 align-items-stretch"> <!-- Fila que estira todas las tarjetas a la misma altura -->
                 <div class="col-lg-4"> <!-- Columna Plan Básico -->
-                    <!-- Tarjeta flexbox vertical para mantener el botón siempre en la base -->
+                    <!-- Tarjeta con paleta Cian-Obsidiana -->
                     <div
-                        class="card h-100 bg-dark text-white border-secondary p-4 d-flex flex-column justify-content-between">
+                        class="card h-100 plan-card-basico text-white p-4 d-flex flex-column justify-content-between">
                         <div> <!-- Bloque superior con nombre, precio y beneficios -->
-                            <p class="text-uppercase text-secondary small fw-bold">Básico</p> <!-- Nombre del plan -->
+                            <p class="text-uppercase small fw-bold" style="color: #38bdf8;">Básico</p> <!-- Nombre del plan en cian -->
                             <!-- Precio mensual en pesos colombianos -->
-                            <h3 class="display-5 fw-bold">$80,000 <span class="fs-6 text-secondary fw-normal">/
+                            <h3 class="display-5 fw-bold text-white">$80,000 <span class="fs-6 text-secondary fw-normal">/
                                     mes</span></h3>
                             <ul class="list-unstyled mt-4 text-secondary small"> <!-- Lista de beneficios sin viñetas -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Acceso ilimitado al
-                                    gimnasio</li> <!-- Beneficio 1 con ícono check -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Evaluación inicial básica
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #38bdf8;"></i> Acceso ilimitado al
+                                    gimnasio</li> <!-- Beneficio 1 con ícono check cian -->
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #38bdf8;"></i> Evaluación inicial básica
                                 </li> <!-- Beneficio 2 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> App de seguimiento estándar
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #38bdf8;"></i> App de seguimiento estándar
                                 </li> <!-- Beneficio 3 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Clases grupales x8 al mes
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #38bdf8;"></i> Clases grupales x8 al mes
                                 </li> <!-- Beneficio 4 -->
                             </ul> <!-- Fin lista de beneficios Básico -->
                         </div> <!-- Fin bloque superior Básico -->
-                        <!-- Botón que abre #modalOnboarding y envía data-plan="Básico" para preseleccionar el plan en JS -->
-                        <button type="button" class="btn btn-outline-light text-uppercase fw-bold w-100 mt-4"
-                            data-bs-toggle="modal" data-bs-target="#modalOnboarding" data-plan="Básico">Comenzar
+                        <!-- Botón controlado por JS: si no hay sesión solicita iniciar sesión o registrarse -->
+                        <button type="button" class="btn btn-plan-basico btn-comenzar-plan text-uppercase fw-bold w-100 mt-4"
+                            data-plan="Básico" data-precio="$80,000 / mes">Comenzar
                             Ahora</button>
                     </div> <!-- Fin tarjeta Plan Básico -->
                 </div> <!-- Fin columna Plan Básico -->
 
-                <div class="col-lg-4"> <!-- Columna Plan Pro (destacado visualmente) -->
-                    <!-- Tarjeta destacada con fondo verde corporativo (bg-brand) y texto negro -->
+                <div class="col-lg-4"> <!-- Columna Plan Pro (destacado visualmente en Esmeralda) -->
+                    <!-- Tarjeta destacada con paleta Esmeralda-Oscuro elegante -->
                     <div
-                        class="card h-100 bg-brand text-black p-4 d-flex flex-column justify-content-between shadow-lg">
+                        class="card h-100 plan-card-pro text-white p-4 d-flex flex-column justify-content-between">
                         <div> <!-- Bloque superior Plan Pro -->
-                            <span class="badge bg-black text-white text-uppercase mb-2">// Más Popular</span> <!-- Insignia de plan recomendado -->
-                            <p class="text-uppercase fw-bold small mb-1">Pro</p> <!-- Nombre del plan -->
+                            <span class="badge text-uppercase mb-2" style="background: rgba(52, 211, 153, 0.18); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45);">// Más Popular</span> <!-- Insignia esmeralda -->
+                            <p class="text-uppercase fw-bold small mb-1" style="color: #34d399;">Pro</p> <!-- Nombre del plan en esmeralda -->
                             <!-- Precio trimestral -->
-                            <h3 class="display-5 fw-bold">$230,000 <span class="fs-6 text-dark fw-normal">/ 3
+                            <h3 class="display-5 fw-bold text-white">$230,000 <span class="fs-6 text-secondary fw-normal">/ 3
                                     meses</span></h3>
-                            <ul class="list-unstyled mt-4 small fw-semibold"> <!-- Lista de beneficios del plan Pro -->
-                                <li class="mb-2"><i class="bi bi-check-lg me-2"></i> Todo lo de membresía Básica</li> <!-- Beneficio 1 -->
-                                <li class="mb-2"><i class="bi bi-check-lg me-2"></i> 4 sesiones personales / mes</li> <!-- Beneficio 2 -->
-                                <li class="mb-2"><i class="bi bi-check-lg me-2"></i> Plan nutricional adaptado a
+                            <ul class="list-unstyled mt-4 small text-light"> <!-- Lista de beneficios del plan Pro -->
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #34d399;"></i> Todo lo de membresía Básica</li> <!-- Beneficio 1 -->
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #34d399;"></i> 4 sesiones personales / mes</li> <!-- Beneficio 2 -->
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #34d399;"></i> Plan nutricional adaptado a
                                     restricciones</li> <!-- Beneficio 3 -->
-                                <li class="mb-2"><i class="bi bi-check-lg me-2"></i> Clases grupales ilimitadas</li> <!-- Beneficio 4 -->
-                                <li class="mb-2"><i class="bi bi-check-lg me-2"></i> Análisis antropométrico mensual
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #34d399;"></i> Clases grupales ilimitadas</li> <!-- Beneficio 4 -->
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #34d399;"></i> Análisis antropométrico mensual
                                 </li> <!-- Beneficio 5 -->
                             </ul> <!-- Fin lista de beneficios Pro -->
                         </div> <!-- Fin bloque superior Pro -->
-                        <!-- Botón negro que abre el modal de registro preseleccionando "Pro" -->
-                        <button type="button" class="btn btn-black text-uppercase fw-bold w-100 mt-4"
-                            data-bs-toggle="modal" data-bs-target="#modalOnboarding" data-plan="Pro">Comenzar
+                        <!-- Botón controlado por JS: valida si tiene sesión activa antes de adquirir el plan -->
+                        <button type="button" class="btn btn-plan-pro btn-comenzar-plan text-uppercase fw-bold w-100 mt-4"
+                            data-plan="Pro" data-precio="$230,000 / 3 meses">Comenzar
                             Ahora</button>
                     </div> <!-- Fin tarjeta Plan Pro -->
                 </div> <!-- Fin columna Plan Pro -->
 
                 <div class="col-lg-4"> <!-- Columna Plan Élite -->
-                    <!-- Tarjeta oscura para el plan anual premium -->
+                    <!-- Tarjeta VIP con paleta Dorado-Obsidiana -->
                     <div
-                        class="card h-100 bg-dark text-white border-secondary p-4 d-flex flex-column justify-content-between">
+                        class="card h-100 plan-card-elite text-white p-4 d-flex flex-column justify-content-between">
                         <div> <!-- Bloque superior Plan Élite -->
-                            <p class="text-uppercase text-secondary small fw-bold">Élite</p> <!-- Nombre del plan -->
+                            <p class="text-uppercase small fw-bold" style="color: #fbbf24;">Élite VIP</p> <!-- Nombre del plan en dorado -->
                             <!-- Precio anual -->
-                            <h3 class="display-5 fw-bold">$900,000 <span class="fs-6 text-secondary fw-normal">/
+                            <h3 class="display-5 fw-bold text-white">$900,000 <span class="fs-6 text-secondary fw-normal">/
                                     anual</span></h3>
                             <ul class="list-unstyled mt-4 text-secondary small"> <!-- Lista de beneficios Élite -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Todo en plan Pro incluido
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #fbbf24;"></i> Todo en plan Pro incluido
                                 </li> <!-- Beneficio 1 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Sesiones personales
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #fbbf24;"></i> Sesiones personales
                                     ilimitadas</li> <!-- Beneficio 2 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Coaching 24/7 por WhatsApp
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #fbbf24;"></i> Coaching 24/7 por WhatsApp
                                 </li> <!-- Beneficio 3 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Plan integral de
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #fbbf24;"></i> Plan integral de
                                     suplementación</li> <!-- Beneficio 4 -->
-                                <li class="mb-2"><i class="bi bi-check text-brand me-2"></i> Acceso prioritario VIP y
+                                <li class="mb-2"><i class="bi bi-check-lg me-2" style="color: #fbbf24;"></i> Acceso prioritario VIP y
                                     locker</li> <!-- Beneficio 5 -->
                             </ul> <!-- Fin lista de beneficios Élite -->
                         </div> <!-- Fin bloque superior Élite -->
-                        <!-- Botón que abre el modal de registro preseleccionando "Élite" -->
-                        <button type="button" class="btn btn-outline-light text-uppercase fw-bold w-100 mt-4"
-                            data-bs-toggle="modal" data-bs-target="#modalOnboarding" data-plan="Élite">Comenzar
+                        <!-- Botón controlado por JS: valida sesión activa antes de adquirir Élite -->
+                        <button type="button" class="btn btn-plan-elite btn-comenzar-plan text-uppercase fw-bold w-100 mt-4"
+                            data-plan="Élite" data-precio="$900,000 / anual">Comenzar
                             Ahora</button>
                     </div> <!-- Fin tarjeta Plan Élite -->
                 </div> <!-- Fin columna Plan Élite -->
@@ -994,8 +1112,50 @@
                 <span>Ya tengo cuenta</span> <!-- Texto visible -->
                 <i class="bi bi-chevron-right"></i> <!-- Flecha -->
             </button> <!-- Fin opción login -->
+            <button type="button" class="fitbot-opt-btn fitbot-opt-human" data-opt="agente_humano"> <!-- Opción rápida para transferir la conversación a un agente humano en el formulario de contacto -->
+                <span>Transferir a un agente humano</span> <!-- Texto visible de transferencia -->
+                <i class="bi bi-headset"></i> <!-- Ícono de soporte humano -->
+            </button> <!-- Fin opción agente humano -->
         </div> <!-- Fin cuerpo del chat FitBot -->
+        <div class="fitbot-footer"> <!-- Barra fija inferior con transferencia humana y finalización/calificación del chat -->
+            <button type="button" id="fitbotTransferBtn" class="btn btn-outline-light btn-sm flex-fill fw-semibold" style="font-size: 0.74rem;"> <!-- Botón directo para pasar con un agente humano -->
+                <i class="bi bi-headset me-1 text-brand"></i>Agente humano <!-- Ícono y etiqueta -->
+            </button> <!-- Fin botón agente humano -->
+            <button type="button" id="fitbotEndBtn" class="btn btn-brand btn-sm flex-fill fw-bold" style="font-size: 0.74rem;"> <!-- Botón para finalizar el chat y calificar la atención -->
+                <i class="bi bi-star-fill me-1"></i>Finalizar y calificar <!-- Ícono estrella y etiqueta -->
+            </button> <!-- Fin botón finalizar chat -->
+        </div> <!-- Fin barra inferior de FitBot -->
     </div> <!-- Fin ventana flotante FitBot -->
+
+    <!-- Modal Acceso Requerido para Adquirir Membresía (cuando el usuario no ha iniciado sesión) -->
+    <div class="modal fade" id="modalAccesoMembresia" tabindex="-1" aria-labelledby="modalAccesoMembresiaLabel" aria-hidden="true"> <!-- Modal que solicita iniciar sesión o registrarse al presionar "Comenzar Ahora" sin sesión -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado -->
+            <div class="modal-content text-white" style="background: #121722; border: 1px solid #2b364d;"> <!-- Paleta obsidiana de membresías -->
+                <div class="modal-header" style="border-color: #263044;"> <!-- Cabecera -->
+                    <h5 class="modal-title brand-title text-uppercase" style="color: #38bdf8;" id="modalAccesoMembresiaLabel"> <!-- Título -->
+                        <i class="bi bi-lock-fill me-2"></i>Inicia sesión o regístrate <!-- Ícono y texto -->
+                    </h5> <!-- Fin título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X -->
+                </div> <!-- Fin cabecera -->
+                <div class="modal-body text-center py-4"> <!-- Cuerpo explicativo -->
+                    <div class="mb-2"> <!-- Insignia del plan elegido -->
+                        <span id="accesoPlanBadge" class="badge px-3 py-2 text-uppercase" style="background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);">Plan Seleccionado</span> <!-- Plan dinámico -->
+                    </div> <!-- Fin insignia -->
+                    <p id="accesoPlanMensaje" class="text-light small mb-4"> <!-- Mensaje claro solicitando acceso -->
+                        Para adquirir esta membresía debes iniciar sesión con tu cuenta o registrarte en FITBOOM.
+                    </p> <!-- Fin mensaje -->
+                    <div class="d-grid gap-2"> <!-- Botones de acción -->
+                        <button type="button" id="btnAccesoIrLogin" class="btn btn-plan-pro fw-bold text-uppercase py-2"> <!-- Opción 1: Iniciar sesión -->
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión <!-- Etiqueta -->
+                        </button> <!-- Fin botón Iniciar Sesión -->
+                        <button type="button" id="btnAccesoIrRegistro" class="btn btn-plan-basico fw-bold text-uppercase py-2"> <!-- Opción 2: Registrarse -->
+                            <i class="bi bi-person-plus-fill me-2"></i>Registrarse Ahora <!-- Etiqueta -->
+                        </button> <!-- Fin botón Registrarse -->
+                    </div> <!-- Fin botones -->
+                </div> <!-- Fin cuerpo -->
+            </div> <!-- Fin contenido -->
+        </div> <!-- Fin diálogo -->
+    </div> <!-- Fin modalAccesoMembresia -->
 
     <!-- Modal Iniciar Sesión: ventana emergente para autenticación de usuarios -->
     <div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true"> <!-- Contenedor del modal Bootstrap con animación fade -->
@@ -1025,11 +1185,72 @@
                         </div> <!-- Fin campo Contraseña -->
                         <div id="loginErrorMsg" class="alert alert-danger d-none py-2 small"></div> <!-- Alerta roja oculta que muestra errores de login -->
                         <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100">Ingresar</button> <!-- Botón de envío del login -->
+                        <div class="text-center mt-3"> <!-- Contenedor del enlace/botón para restablecer contraseña -->
+                            <button type="button" id="btnAbrirResetPassword" class="btn btn-link btn-sm text-brand text-decoration-none p-0"> <!-- Botón que abre el flujo de restablecimiento de contraseña -->
+                                <i class="bi bi-key-fill me-1"></i>¿Olvidaste tu contraseña? Restablecer contraseña <!-- Texto claro para el usuario -->
+                            </button> <!-- Fin botón restablecer contraseña -->
+                        </div> <!-- Fin contenedor botón restablecer -->
                     </form> <!-- Fin formulario login -->
                 </div> <!-- Fin cuerpo modal login -->
             </div> <!-- Fin contenido modal login -->
         </div> <!-- Fin diálogo modal login -->
     </div> <!-- Fin modal Iniciar Sesión -->
+
+    <!-- Modal Restablecer Contraseña: flujo útil en 2 pasos (código de verificación + nueva clave) -->
+    <div class="modal fade" id="modalResetPassword" tabindex="-1" aria-labelledby="modalResetPasswordLabel" aria-hidden="true"> <!-- Modal Bootstrap para recuperar acceso a la cuenta -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
+            <div class="modal-content bg-dark text-white border-secondary"> <!-- Contenido oscuro del modal -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal de restablecimiento -->
+                    <h5 class="modal-title brand-title text-uppercase text-brand" id="modalResetPasswordLabel">Restablecer Contraseña — FITBOOM</h5> <!-- Título del modal -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X de cierre -->
+                </div> <!-- Fin cabecera modal reset -->
+                <div class="modal-body"> <!-- Cuerpo del modal con los 2 pasos -->
+                    <p class="small text-secondary mb-3"> <!-- Instrucciones breves del flujo de recuperación -->
+                        Ingresa el correo registrado en tu cuenta para generar un código de verificación y definir tu nueva contraseña.
+                    </p> <!-- Fin instrucciones -->
+
+                    <div id="resetFeedback" class="alert d-none py-2 small"></div> <!-- Alerta para errores o confirmaciones del restablecimiento -->
+                    <div id="resetCodigoDemoBox" class="alert alert-info bg-black text-white border-info d-none py-2 small"></div> <!-- Muestra el código de verificación temporal generado en entorno local -->
+
+                    <!-- Paso 1: Solicitar código de verificación -->
+                    <form id="formSolicitarReset" class="mb-3"> <!-- Formulario para pedir el código al backend -->
+                        <div class="mb-3"> <!-- Campo Correo registrado -->
+                            <label for="resetCorreo" class="form-label small text-uppercase">Correo electrónico registrado</label> <!-- Etiqueta -->
+                            <input type="email" class="form-control bg-black text-white border-secondary" id="resetCorreo" name="correo" placeholder="tu@email.com" required> <!-- Correo obligatorio -->
+                        </div> <!-- Fin campo Correo -->
+                        <button type="submit" id="btnSolicitarCodigoReset" class="btn btn-outline-light fw-bold text-uppercase w-100 btn-sm py-2"> <!-- Botón para generar código -->
+                            Enviar código de verificación
+                        </button> <!-- Fin botón solicitar código -->
+                    </form> <!-- Fin formulario Paso 1 -->
+
+                    <!-- Paso 2: Ingresar código y nueva contraseña (visible tras generar el código) -->
+                    <form id="formConfirmarReset" class="d-none border-top border-secondary pt-3"> <!-- Formulario del paso 2 para actualizar la clave -->
+                        <div class="mb-3"> <!-- Campo Código de 6 dígitos -->
+                            <label for="resetCodigo" class="form-label small text-uppercase">Código de verificación (6 dígitos)</label> <!-- Etiqueta -->
+                            <input type="text" class="form-control bg-black text-white border-secondary" id="resetCodigo" name="codigo" maxlength="6" placeholder="Ej. 123456" required> <!-- Entrada del código -->
+                        </div> <!-- Fin campo Código -->
+                        <div class="mb-3"> <!-- Campo Nueva contraseña -->
+                            <label for="resetNuevaPassword" class="form-label small text-uppercase">Nueva contraseña</label> <!-- Etiqueta -->
+                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetNuevaPassword" name="nuevaContrasena" minlength="6" placeholder="Mínimo 6 caracteres" required> <!-- Entrada de nueva contraseña -->
+                        </div> <!-- Fin campo Nueva contraseña -->
+                        <div class="mb-3"> <!-- Campo Confirmar nueva contraseña -->
+                            <label for="resetConfirmarPassword" class="form-label small text-uppercase">Confirmar nueva contraseña</label> <!-- Etiqueta -->
+                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetConfirmarPassword" name="confirmarContrasena" minlength="6" placeholder="Repite tu nueva contraseña" required> <!-- Entrada de confirmación -->
+                        </div> <!-- Fin campo Confirmar contraseña -->
+                        <button type="submit" id="btnConfirmarReset" class="btn btn-brand fw-bold text-uppercase w-100 py-2"> <!-- Botón para guardar la nueva contraseña -->
+                            Restablecer Contraseña
+                        </button> <!-- Fin botón confirmar reset -->
+                    </form> <!-- Fin formulario Paso 2 -->
+
+                    <div class="text-center mt-3"> <!-- Enlace para volver al modal de inicio de sesión -->
+                        <button type="button" id="btnVolverLoginDesdeReset" class="btn btn-link btn-sm text-secondary text-decoration-none p-0"> <!-- Botón de regreso a Login -->
+                            <i class="bi bi-arrow-left me-1"></i>Volver a Iniciar Sesión <!-- Texto del botón -->
+                        </button> <!-- Fin botón regresar -->
+                    </div> <!-- Fin contenedor volver -->
+                </div> <!-- Fin cuerpo modal reset -->
+            </div> <!-- Fin contenido modal reset -->
+        </div> <!-- Fin diálogo modal reset -->
+    </div> <!-- Fin modal Restablecer Contraseña -->
 
     <!-- Modal Onboarding / Registro: ventana emergente para crear cuenta nueva -->
     <div class="modal fade" id="modalOnboarding" tabindex="-1" aria-labelledby="modalOnboardingLabel"
@@ -1213,14 +1434,204 @@
         const fitbotWindow = document.getElementById("fitbotWindow"); // Referencia a la ventana principal del chat FitBot
         const fitbotClose = document.getElementById("fitbotClose"); // Referencia al botón X para cerrar el chat
         const fitbotBody = document.getElementById("fitbotBody"); // Referencia al área donde se agregan los mensajes
+        const fitbotTransferBtn = document.getElementById("fitbotTransferBtn"); // Referencia al botón inferior para transferir a agente humano
+        const fitbotEndBtn = document.getElementById("fitbotEndBtn"); // Referencia al botón inferior para finalizar y calificar el chat
+
+        const fitbotEstado = { // Almacena el estado de la conversación actual de FitBot
+            temas: [], // Lista de temas consultados por el usuario durante la sesión de chat
+            transferidoHumano: false, // Indica si el usuario solicitó transferencia a un agente humano
+            calificado: false, // Indica si el usuario ya calificó la atención recibida
+            encuestaMostrada: false, // Evita duplicar la tarjeta de calificación en el chat
+        }; // Fin estado de FitBot
+
+        const etiquetasEstrellas = { // Descripciones legibles para cada calificación de 1 a 5 estrellas
+            1: "1/5 — Muy mala", // Etiqueta 1 estrella
+            2: "2/5 — Mala", // Etiqueta 2 estrellas
+            3: "3/5 — Regular", // Etiqueta 3 estrellas
+            4: "4/5 — Buena", // Etiqueta 4 estrellas
+            5: "5/5 — ¡Excelente!", // Etiqueta 5 estrellas
+        }; // Fin etiquetas de estrellas
+
+        function agregarBurbujaFitBot(tipo, texto) { // Agrega una burbuja de mensaje ("user" o "bot") y desplaza el chat hacia abajo
+            const msg = document.createElement("div"); // Crea el elemento contenedor del mensaje
+            msg.className = `fitbot-msg ${tipo}`; // Aplica la clase de usuario o bot
+            msg.textContent = texto; // Inserta el texto de forma segura
+            fitbotBody.appendChild(msg); // Añade la burbuja al final de la conversación
+            fitbotBody.scrollTop = fitbotBody.scrollHeight; // Hace scroll automático hasta el último mensaje
+        } // Fin agregarBurbujaFitBot
+
+        function transferirAAgenteHumano() { // Transfiere la conversación de FitBot al formulario de contacto con resumen prellenado
+            fitbotEstado.transferidoHumano = true; // Marca que se solicitó atención humana
+            agregarBurbujaFitBot("user", "Transferir a un agente humano"); // Registra la solicitud del usuario en el chat
+            agregarBurbujaFitBot("bot", "Con gusto te transfiero con un agente humano. Te llevo al formulario de contacto y ya dejé el resumen de tu consulta prellenado para que te atiendan de inmediato."); // Informa al usuario
+
+            const resumenTemas = fitbotEstado.temas.length > 0 // Construye el resumen según los temas consultados
+                ? `Temas consultados en FitBot: ${fitbotEstado.temas.join(", ")}.` // Lista los temas tocados en el chat
+                : "Solicitud de atención personalizada desde FitBot."; // Texto base si fue directo a agente humano
+            const notaTransferencia = `[Transferido desde FitBot a agente humano] ${resumenTemas} Solicito contacto directo con un asesor.`; // Mensaje listo para el agente humano
+
+            setTimeout(() => { // Espera un breve instante para que el usuario lea la confirmación en FitBot
+                const seccionContacto = document.getElementById("contacto"); // Obtiene la sección de contacto
+                const tarjetaContacto = document.querySelector("#contacto .card"); // Obtiene la tarjeta del formulario de contacto
+                const campoMensaje = document.getElementById("contactoMensaje"); // Obtiene el campo de mensaje/necesidades
+                const campoNombre = document.getElementById("contactoNombre"); // Obtiene el campo de nombre para enfocarlo
+
+                if (campoMensaje) { // Prellena el resumen de la conversación en el formulario de contacto
+                    const textoActual = campoMensaje.value.trim(); // Lee si el usuario ya había escrito algo
+                    if (!textoActual.includes("[Transferido desde FitBot")) { // Evita duplicar el encabezado si pulsa más de una vez
+                        campoMensaje.value = textoActual ? `${textoActual}\n${notaTransferencia}` : notaTransferencia; // Conserva texto previo o inserta el resumen
+                    } // Fin comprobación de duplicado
+                } // Fin prellenado de mensaje
+
+                seccionContacto?.scrollIntoView({ behavior: "smooth" }); // Desplaza suavemente hasta el formulario de contacto
+                if (tarjetaContacto) { // Aplica un resplandor visual temporal para guiar la vista del usuario
+                    tarjetaContacto.classList.add("contacto-highlight"); // Activa el borde verde neón
+                    setTimeout(() => tarjetaContacto.classList.remove("contacto-highlight"), 3000); // Quita el resaltado tras 3 segundos
+                } // Fin resplandor de contacto
+                setTimeout(() => campoNombre?.focus(), 600); // Enfoca el primer campo del formulario para escribir de inmediato
+            }, 900); // Retardo de 900ms
+        } // Fin transferirAAgenteHumano
+
+        function mostrarEncuestaCalificacion() { // Muestra la tarjeta interactiva de calificación de 1 a 5 estrellas al finalizar el chat
+            if (fitbotEstado.encuestaMostrada || fitbotEstado.calificado) { // Evita mostrar varias encuestas seguidas
+                fitbotBody.scrollTop = fitbotBody.scrollHeight; // Desplaza hacia abajo si ya existe
+                return; // Sale sin duplicar
+            } // Fin verificación de duplicado
+            fitbotEstado.encuestaMostrada = true; // Marca que la encuesta ya está en pantalla
+
+            agregarBurbujaFitBot("bot", "Antes de finalizar, ¿cómo calificarías la atención recibida en FitBot?"); // Mensaje introductorio de calificación
+
+            const card = document.createElement("div"); // Crea la tarjeta de encuesta dentro del cuerpo del chat
+            card.className = "fitbot-rating-card"; // Aplica estilos de tarjeta de calificación
+            // Inserta la estructura interactiva de estrellas, etiqueta, comentario y botones
+            card.innerHTML = `
+                <div class="small fw-semibold text-white text-center">Califica nuestra atención</div>
+                <div class="fitbot-stars" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+                    <button type="button" class="fitbot-star-btn" data-star="1" aria-label="1 estrella">&#9733;</button>
+                    <button type="button" class="fitbot-star-btn" data-star="2" aria-label="2 estrellas">&#9733;</button>
+                    <button type="button" class="fitbot-star-btn" data-star="3" aria-label="3 estrellas">&#9733;</button>
+                    <button type="button" class="fitbot-star-btn" data-star="4" aria-label="4 estrellas">&#9733;</button>
+                    <button type="button" class="fitbot-star-btn" data-star="5" aria-label="5 estrellas">&#9733;</button>
+                </div>
+                <div class="small text-brand text-center fw-semibold" data-rating-label>Selecciona de 1 a 5 estrellas</div>
+                <textarea class="form-control form-control-sm bg-black text-white border-secondary" rows="2" maxlength="300" data-rating-comment placeholder="¿Algún comentario adicional? (opcional)"></textarea>
+                <div class="small text-danger d-none text-center" data-rating-error></div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-brand btn-sm fw-bold flex-fill" data-rating-submit>Enviar calificación</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-rating-skip>Omitir</button>
+                </div>
+            `; // Cierre de plantilla HTML de calificación
+
+            fitbotBody.appendChild(card); // Agrega la tarjeta al chat
+            fitbotBody.scrollTop = fitbotBody.scrollHeight; // Desplaza el scroll hasta la encuesta
+
+            let estrellasSeleccionadas = 0; // Guarda la puntuación elegida por el usuario
+            const starButtons = card.querySelectorAll(".fitbot-star-btn"); // Obtiene los 5 botones de estrella
+            const labelEl = card.querySelector("[data-rating-label]"); // Etiqueta descriptiva de la calificación
+            const commentEl = card.querySelector("[data-rating-comment]"); // Campo de comentario opcional
+            const errorEl = card.querySelector("[data-rating-error]"); // Mensaje de validación si no eligió estrellas
+            const submitBtn = card.querySelector("[data-rating-submit]"); // Botón de envío de calificación
+            const skipBtn = card.querySelector("[data-rating-skip]"); // Botón para omitir y cerrar
+
+            function pintarEstrellas(cantidad) { // Ilumina las estrellas desde 1 hasta la cantidad indicada
+                starButtons.forEach((b) => { // Recorre cada botón de estrella
+                    const val = Number(b.getAttribute("data-star")); // Lee el valor numérico de la estrella
+                    b.classList.toggle("active", val <= cantidad); // Activa las estrellas menores o iguales al valor
+                }); // Fin recorrido estrellas
+            } // Fin pintarEstrellas
+
+            starButtons.forEach((b) => { // Configura eventos hover y clic en cada estrella
+                b.addEventListener("mouseenter", () => pintarEstrellas(Number(b.getAttribute("data-star")))); // Vista previa al pasar el cursor
+                b.addEventListener("mouseleave", () => pintarEstrellas(estrellasSeleccionadas)); // Restaura la selección real al salir el cursor
+                b.addEventListener("click", () => { // Fija la calificación al hacer clic
+                    estrellasSeleccionadas = Number(b.getAttribute("data-star")); // Almacena las estrellas seleccionadas
+                    pintarEstrellas(estrellasSeleccionadas); // Mantiene encendidas las estrellas elegidas
+                    if (labelEl) labelEl.textContent = etiquetasEstrellas[estrellasSeleccionadas] || `${estrellasSeleccionadas}/5`; // Muestra la etiqueta descriptiva
+                    errorEl?.classList.add("d-none"); // Oculta cualquier error previo
+                }); // Fin clic estrella
+            }); // Fin configuración de estrellas
+
+            skipBtn?.addEventListener("click", () => { // Permite cerrar el chat sin calificar si el usuario lo prefiere
+                fitbotEstado.encuestaMostrada = false; // Permite volver a calificar en una futura conversación
+                card.remove(); // Retira la tarjeta de encuesta
+                fitbotWindow?.classList.remove("open"); // Cierra la ventana de FitBot
+            }); // Fin botón omitir
+
+            submitBtn?.addEventListener("click", async () => { // Envía la calificación al backend y agradece al usuario
+                if (estrellasSeleccionadas < 1 || estrellasSeleccionadas > 5) { // Valida que haya seleccionado al menos 1 estrella
+                    if (errorEl) { // Muestra el aviso de validación
+                        errorEl.textContent = "Por favor selecciona entre 1 y 5 estrellas."; // Texto de error
+                        errorEl.classList.remove("d-none"); // Hace visible el error
+                    } // Fin aviso
+                    return; // Detiene el envío
+                } // Fin validación estrellas
+
+                const comentario = commentEl ? commentEl.value.trim() : ""; // Lee el comentario opcional
+                submitBtn.disabled = true; // Desactiva el botón durante el envío
+                submitBtn.textContent = "Enviando..."; // Muestra estado de carga
+
+                try { // Envía la calificación al endpoint PHP para guardarla en MySQL
+                    await fetch("../../Models/Solicitud.php?action=calificarChat", { // Petición POST a calificarChat
+                        method: "POST", // Método HTTP POST
+                        headers: { "Content-Type": "application/json" }, // Encabezado JSON
+                        credentials: "include", // Incluye sesión si existe
+                        body: JSON.stringify({ // Serializa los datos de la calificación
+                            puntuacion: estrellasSeleccionadas, // Estrellas elegidas (1 a 5)
+                            comentario, // Comentario opcional
+                            temasConsultados: fitbotEstado.temas.join(", "), // Temas consultados
+                            transferidoHumano: fitbotEstado.transferidoHumano, // Si pidió agente humano
+                        }), // Cierra JSON.stringify
+                    }); // Cierra fetch
+                } catch (ignored) { // Si falla la red, igual guarda respaldo local para no bloquear al usuario
+                } // Fin try/catch de red
+
+                try { // Guarda también un respaldo local en localStorage
+                    const historial = JSON.parse(localStorage.getItem("fitbotCalificaciones") || "[]"); // Lee historial previo
+                    historial.push({ puntuacion: estrellasSeleccionadas, comentario, fecha: new Date().toISOString() }); // Agrega la nueva calificación
+                    localStorage.setItem("fitbotCalificaciones", JSON.stringify(historial)); // Guarda en localStorage
+                } catch (ignored) { // Ignora si localStorage está bloqueado
+                } // Fin respaldo local
+
+                fitbotEstado.calificado = true; // Marca la conversación como calificada
+                card.remove(); // Reemplaza la encuesta por el mensaje de agradecimiento
+                agregarBurbujaFitBot("bot", `¡Muchas gracias! Registramos tu calificación de ${estrellasSeleccionadas}/5 estrellas. Tu opinión nos ayuda a mejorar.`); // Confirma el registro
+
+                const cierreAcciones = document.createElement("div"); // Crea botones finales tras calificar
+                cierreAcciones.className = "d-flex gap-2"; // Disposición horizontal
+                // Botones para cerrar el chat o iniciar una nueva conversación
+                cierreAcciones.innerHTML = `
+                    <button type="button" class="btn btn-outline-light btn-sm flex-fill" data-fitbot-cerrar-ahora>Cerrar chat</button>
+                    <button type="button" class="btn btn-brand btn-sm fw-bold flex-fill" data-fitbot-nueva-sesion>Nueva consulta</button>
+                `; // Cierre de botones finales
+                fitbotBody.appendChild(cierreAcciones); // Inserta los botones finales
+                fitbotBody.scrollTop = fitbotBody.scrollHeight; // Baja el scroll
+
+                cierreAcciones.querySelector("[data-fitbot-cerrar-ahora]")?.addEventListener("click", () => { // Cierra la ventana inmediatamente
+                    fitbotWindow?.classList.remove("open"); // Oculta FitBot
+                }); // Fin botón cerrar ahora
+                cierreAcciones.querySelector("[data-fitbot-nueva-sesion]")?.addEventListener("click", () => { // Permite iniciar otra consulta reiniciando el estado de calificación
+                    fitbotEstado.calificado = false; // Permite volver a calificar al final
+                    fitbotEstado.encuestaMostrada = false; // Resetea indicador de encuesta
+                    cierreAcciones.remove(); // Quita los botones de cierre
+                    agregarBurbujaFitBot("bot", "¡Listo! Selecciona cualquiera de las opciones superiores o pulsa 'Agente humano' si necesitas ayuda personalizada."); // Invita a continuar
+                }); // Fin botón nueva consulta
+            }); // Fin clic enviar calificación
+        } // Fin mostrarEncuestaCalificacion
 
         fitbotToggle?.addEventListener("click", () => { // Escucha clics en el botón flotante (si existe)
             fitbotWindow?.classList.toggle("open"); // Alterna la clase "open" para mostrar u ocultar la ventana del chat
         }); // Fin del evento click de apertura/cierre
 
         fitbotClose?.addEventListener("click", () => { // Escucha clics en el botón de cerrar (X)
+            if (fitbotEstado.temas.length > 0 && !fitbotEstado.calificado && !fitbotEstado.encuestaMostrada) { // Si el usuario interactuó y aún no calificó, le ofrece la encuesta antes de cerrar
+                mostrarEncuestaCalificacion(); // Muestra la tarjeta de calificación con opción de omitir
+                return; // Mantiene abierta la ventana para que pueda calificar u omitir
+            } // Fin invitación a calificar al cerrar
             fitbotWindow?.classList.remove("open"); // Quita la clase "open" para ocultar la ventana
         }); // Fin del evento click de cierre
+
+        fitbotTransferBtn?.addEventListener("click", transferirAAgenteHumano); // Conecta el botón inferior "Agente humano"
+        fitbotEndBtn?.addEventListener("click", mostrarEncuestaCalificacion); // Conecta el botón inferior "Finalizar y calificar"
 
         const respuestasFitBot = { // Diccionario con las respuestas automáticas del bot según la opción elegida
             programas: "Tenemos Entrenamiento Personal, Fuerza & Acondicionamiento, Nutrición y HIIT. Revisa la sección #programas.", // Respuesta para opción programas
@@ -1249,17 +1660,18 @@
             if (!btn) return; // Si no fue en un botón de opción, detiene la ejecución
 
             const opt = btn.getAttribute("data-opt"); // Obtiene la clave de la opción (ej. "programas", "login")
-            const userMsg = document.createElement("div"); // Crea un nuevo elemento div para la burbuja del usuario
-            userMsg.className = "fitbot-msg user"; // Le asigna los estilos de mensaje enviado por el usuario
-            userMsg.textContent = btn.querySelector("span")?.textContent || opt; // Coloca el texto del botón (o la clave como respaldo)
-            fitbotBody.appendChild(userMsg); // Inserta la burbuja del usuario al final del chat
+            if (opt === "agente_humano") { // Si seleccionó la opción de transferir a un agente humano
+                transferirAAgenteHumano(); // Ejecuta la transferencia al formulario de contacto
+                return; // Finaliza el manejador
+            } // Fin manejo de agente humano
 
-            const botMsg = document.createElement("div"); // Crea un nuevo div para la respuesta del bot
-            botMsg.className = "fitbot-msg bot"; // Le asigna los estilos de burbuja del bot
-            botMsg.textContent = respuestasFitBot[opt] || "¿En qué más te puedo ayudar?"; // Coloca la respuesta correspondiente o una genérica
-            fitbotBody.appendChild(botMsg); // Inserta la respuesta del bot al final del chat
+            const etiqueta = btn.querySelector("span")?.textContent || opt; // Obtiene el texto visible de la opción elegida
+            if (!fitbotEstado.temas.includes(etiqueta)) { // Registra el tema consultado sin duplicados
+                fitbotEstado.temas.push(etiqueta); // Añade el tema al resumen de la conversación
+            } // Fin registro de tema
 
-            fitbotBody.scrollTop = fitbotBody.scrollHeight; // Desplaza el scroll del chat hacia abajo para ver los últimos mensajes
+            agregarBurbujaFitBot("user", etiqueta); // Inserta la burbuja del usuario en el chat
+            agregarBurbujaFitBot("bot", respuestasFitBot[opt] || "¿En qué más te puedo ayudar?"); // Inserta la respuesta del bot
 
             const destino = destinosFitBot[opt]; // Consulta si la opción tiene un destino (sección o modal)
             if (destino) { // Verifica que exista un destino configurado
@@ -1277,7 +1689,7 @@
 
     <!-- Conexión con AccountController.js y SolicitudesController.js -->
     <script type="module"> // Script tipo módulo ES6 para poder usar importaciones (import)
-        import { accountController } from "../../Controllers/AccountController.js?v=7"; // Importa el controlador que maneja registro e inicio de sesión
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa el controlador que maneja registro, inicio de sesión y restablecimiento de contraseña
 
         function actualizarMensajeDestino(selectEl, infoEl, mensajeEl) { // Actualiza el aviso de a quién se notificará y el placeholder del textarea
             if (!selectEl || !infoEl) return; // Evita errores si alguno de los elementos no existe en el DOM
@@ -1407,10 +1819,200 @@
                 } // Fin manejo de error en login
 
                 if (resultado.redirectUrl) { // Si el login fue exitoso y trae una ruta de destino según el rol
+                    const planPendiente = sessionStorage.getItem("PlanPendienteCompra"); // Verifica si venía de pulsar "Comenzar Ahora" en una membresía
+                    if (planPendiente && String(resultado.usuario?.rol || "").toLowerCase() === "cliente") { // Si es cliente y eligió un plan antes de iniciar sesión
+                        sessionStorage.removeItem("PlanPendienteCompra"); // Limpia el indicador temporal
+                        window.location.href = `${resultado.redirectUrl}#membresiasCliente`; // Lleva directo a la adquisición de membresías en su panel
+                        return; // Finaliza redirección
+                    } // Fin redirección a compra de membresía
                     window.location.href = resultado.redirectUrl; // Redirige al panel correspondiente (Cliente, Admin, Entrenador o Nutricionista)
                 } // Fin redirección
             }); // Fin evento submit de formLogin
         } // Fin validación existencia formLogin
+
+        // Actualiza el mensaje de estado del filtro de Nutrición en Home al cambiar entre Principiante, Intermedio y Avanzado
+        document.querySelectorAll('#nutriTabs button[data-bs-toggle="pill"]').forEach((tabBtn) => { // Escucha cambios en las pestañas de nutrición
+            tabBtn.addEventListener("shown.bs.tab", () => { // Se dispara al mostrar un nuevo nivel
+                const label = tabBtn.getAttribute("data-nivel-label") || tabBtn.textContent.trim(); // Lee el nombre del nivel activo
+                const txt = document.getElementById("homeNutriNivelEstadoTxt"); // Elemento de texto de estado
+                if (txt) { // Actualiza el indicador del nivel filtrado
+                    txt.innerHTML = `Nivel seleccionado: <strong>${label}</strong> — revisa las calorías sugeridas y distribución diaria de comidas.`; // Texto actualizado
+                } // Fin actualización
+            }); // Fin shown.bs.tab
+        }); // Fin listener pestañas nutrición
+
+        // Validación de sesión al presionar "Comenzar Ahora" en la sección de Membresías
+        let planSeleccionadoAcceso = "Pro"; // Guarda temporalmente el plan elegido al pulsar "Comenzar Ahora"
+        const modalAccesoEl = document.getElementById("modalAccesoMembresia"); // Elemento del modal de solicitud de acceso
+
+        document.querySelectorAll(".btn-comenzar-plan").forEach((btnPlan) => { // Conecta los botones "Comenzar Ahora" de Básico, Pro y Élite
+            btnPlan.addEventListener("click", () => { // Se ejecuta al pulsar "Comenzar Ahora"
+                const plan = btnPlan.getAttribute("data-plan") || "Pro"; // Lee el nombre del plan elegido
+                const precio = btnPlan.getAttribute("data-precio") || ""; // Lee el precio del plan elegido
+                planSeleccionadoAcceso = plan; // Almacena el plan para el siguiente paso
+
+                if (sessionStorage.getItem("UsuarioId")) { // Si el usuario YA tiene sesión iniciada
+                    sessionStorage.setItem("PlanPendienteCompra", plan); // Guarda el plan seleccionado
+                    window.location.href = "../Cliente/Index.html#membresiasCliente"; // Redirige directo a adquirir el plan en su panel
+                    return; // Sale sin pedir login/registro
+                } // Fin usuario autenticado
+
+                // Si NO ha iniciado sesión, solicita explícitamente iniciar sesión o registrarse
+                const badgeEl = document.getElementById("accesoPlanBadge"); // Insignia del plan en el modal
+                const msgEl = document.getElementById("accesoPlanMensaje"); // Mensaje explicativo en el modal
+                if (badgeEl) badgeEl.textContent = `Plan ${plan}${precio ? ` — ${precio}` : ""}`; // Muestra plan y precio
+                if (msgEl) { // Informa al visitante que necesita iniciar sesión o registrarse
+                    msgEl.innerHTML = `Para adquirir el plan <strong>${plan}</strong>${precio ? ` (${precio})` : ""}, primero debes <strong>iniciar sesión</strong> o <strong>registrarte</strong> en FITBOOM.`; // Mensaje claro
+                } // Fin mensaje
+                if (modalAccesoEl && window.bootstrap) { // Abre el modal solicitando iniciar sesión o registrarse
+                    window.bootstrap.Modal.getOrCreateInstance(modalAccesoEl).show(); // Muestra modalAccesoMembresia
+                } // Fin apertura modal
+            }); // Fin clic en Comenzar Ahora
+        }); // Fin recorrido botones Comenzar Ahora
+
+        document.getElementById("btnAccesoIrLogin")?.addEventListener("click", () => { // Desde el aviso de membresía, lleva al modal de Iniciar Sesión
+            sessionStorage.setItem("PlanPendienteCompra", planSeleccionadoAcceso); // Conserva el plan elegido para post-login
+            if (modalAccesoEl && window.bootstrap) { // Cierra modal de acceso
+                window.bootstrap.Modal.getOrCreateInstance(modalAccesoEl).hide(); // Oculta aviso
+            } // Fin cierre
+            setTimeout(() => { // Abre el modal de Login suavemente
+                const loginEl = document.getElementById("modalLogin"); // Modal de login
+                if (loginEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(loginEl).show(); // Muestra login
+            }, 220); // Retardo de transición
+        }); // Fin botón ir a login
+
+        document.getElementById("btnAccesoIrRegistro")?.addEventListener("click", () => { // Desde el aviso de membresía, lleva al modal de Registro con el plan preseleccionado
+            if (modalAccesoEl && window.bootstrap) { // Cierra modal de acceso
+                window.bootstrap.Modal.getOrCreateInstance(modalAccesoEl).hide(); // Oculta aviso
+            } // Fin cierre
+            const selectPlanEl = document.getElementById("onboardingPlan"); // Desplegable de plan en el registro
+            if (selectPlanEl && planSeleccionadoAcceso) { // Preselecciona el plan elegido
+                selectPlanEl.value = planSeleccionadoAcceso; // Asigna plan en el formulario de registro
+            } // Fin preselección
+            setTimeout(() => { // Abre el modal de Registro suavemente
+                const regEl = document.getElementById("modalOnboarding"); // Modal de registro
+                if (regEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(regEl).show(); // Muestra registro
+            }, 220); // Retardo de transición
+        }); // Fin botón ir a registro
+
+        // Lógica del flujo de Restablecimiento de Contraseña desde el modal de Login
+        const modalLoginEl = document.getElementById("modalLogin"); // Elemento del modal de inicio de sesión
+        const modalResetEl = document.getElementById("modalResetPassword"); // Elemento del modal de restablecimiento
+        const btnAbrirResetPassword = document.getElementById("btnAbrirResetPassword"); // Botón "¿Olvidaste tu contraseña?"
+        const btnVolverLoginDesdeReset = document.getElementById("btnVolverLoginDesdeReset"); // Botón "Volver a Iniciar Sesión"
+        const formSolicitarReset = document.getElementById("formSolicitarReset"); // Formulario Paso 1 (solicitar código)
+        const formConfirmarReset = document.getElementById("formConfirmarReset"); // Formulario Paso 2 (confirmar código y nueva clave)
+        const resetCorreoInput = document.getElementById("resetCorreo"); // Campo correo en el modal de restablecimiento
+        const resetFeedback = document.getElementById("resetFeedback"); // Caja de alertas de error/éxito del restablecimiento
+        const resetCodigoDemoBox = document.getElementById("resetCodigoDemoBox"); // Caja que muestra el código temporal en entorno local
+        const btnSolicitarCodigoReset = document.getElementById("btnSolicitarCodigoReset"); // Botón submit del Paso 1
+        const btnConfirmarReset = document.getElementById("btnConfirmarReset"); // Botón submit del Paso 2
+
+        function mostrarAlertaReset(tipo, texto) { // Muestra un mensaje de estado (success, danger o warning) en el modal de reset
+            if (!resetFeedback) return; // Sale si no existe la alerta
+            resetFeedback.className = `alert alert-${tipo} py-2 small`; // Aplica el estilo Bootstrap indicado
+            resetFeedback.textContent = texto; // Inserta el texto de forma segura
+            resetFeedback.classList.remove("d-none"); // Hace visible la alerta
+        } // Fin mostrarAlertaReset
+
+        btnAbrirResetPassword?.addEventListener("click", () => { // Al pulsar "Restablecer contraseña" en Login, cambia al modal de recuperación
+            const correoEscrito = document.getElementById("loginCorreo")?.value.trim() || ""; // Recupera el correo si el usuario ya lo escribió
+            if (resetCorreoInput && correoEscrito) { // Si había escrito su correo en Login
+                resetCorreoInput.value = correoEscrito; // Lo precarga automáticamente en el modal de restablecimiento
+            } // Fin precarga de correo
+            resetFeedback?.classList.add("d-none"); // Limpia alertas anteriores
+            resetCodigoDemoBox?.classList.add("d-none"); // Oculta códigos anteriores
+            formConfirmarReset?.classList.add("d-none"); // Inicia siempre en el Paso 1
+            formConfirmarReset?.reset(); // Limpia campos de contraseña previos
+
+            const instLogin = modalLoginEl ? window.bootstrap?.Modal.getOrCreateInstance(modalLoginEl) : null; // Obtiene la instancia del modal de login
+            const instReset = modalResetEl ? window.bootstrap?.Modal.getOrCreateInstance(modalResetEl) : null; // Obtiene la instancia del modal de reset
+            instLogin?.hide(); // Cierra el modal de login
+            setTimeout(() => instReset?.show(), 220); // Abre el modal de restablecimiento suavemente
+        }); // Fin apertura del modal de restablecimiento
+
+        btnVolverLoginDesdeReset?.addEventListener("click", () => { // Permite regresar desde Restablecer Contraseña hacia Iniciar Sesión
+            const correoReset = resetCorreoInput?.value.trim() || ""; // Lee el correo ingresado en reset
+            if (correoReset && document.getElementById("loginCorreo")) { // Si tiene correo
+                document.getElementById("loginCorreo").value = correoReset; // Lo deja listo en el formulario de login
+            } // Fin sincronización de correo
+            const instReset = modalResetEl ? window.bootstrap?.Modal.getOrCreateInstance(modalResetEl) : null; // Instancia modal reset
+            const instLogin = modalLoginEl ? window.bootstrap?.Modal.getOrCreateInstance(modalLoginEl) : null; // Instancia modal login
+            instReset?.hide(); // Oculta el modal de restablecimiento
+            setTimeout(() => instLogin?.show(), 220); // Vuelve a mostrar el modal de login
+        }); // Fin regreso a login
+
+        formSolicitarReset?.addEventListener("submit", async (e) => { // Procesa el Paso 1: solicita un código temporal al backend
+            e.preventDefault(); // Evita recarga de la página
+            resetFeedback?.classList.add("d-none"); // Oculta alertas previas
+            resetCodigoDemoBox?.classList.add("d-none"); // Oculta código anterior
+
+            const correo = resetCorreoInput?.value.trim() || ""; // Obtiene el correo ingresado
+            if (btnSolicitarCodigoReset) { // Muestra estado de carga en el botón
+                btnSolicitarCodigoReset.disabled = true; // Bloquea envíos duplicados
+                btnSolicitarCodigoReset.textContent = "GENERANDO CÓDIGO..."; // Texto de espera
+            } // Fin estado de carga
+
+            const res = await accountController.solicitarRestablecimiento({ correo }); // Llama al endpoint PHP solicitarRestablecimiento
+
+            if (btnSolicitarCodigoReset) { // Restaura el botón al terminar
+                btnSolicitarCodigoReset.disabled = false; // Habilita el botón
+                btnSolicitarCodigoReset.textContent = "REENVIAR CÓDIGO DE VERIFICACIÓN"; // Permite pedir otro código si hiciera falta
+            } // Fin restauración de botón
+
+            if (!res.ok) { // Si el correo no existe o es inválido
+                mostrarAlertaReset("danger", res.message || "No se pudo generar el código."); // Muestra el error
+                return; // Detiene el flujo
+            } // Fin manejo de error
+
+            mostrarAlertaReset("success", res.message || "Código generado correctamente."); // Muestra confirmación
+            if (resetCodigoDemoBox && res.codigoVerificacion) { // Muestra el código generado en entorno local para completar el restablecimiento
+                resetCodigoDemoBox.innerHTML = `<i class="bi bi-shield-lock-fill text-info me-1"></i>Tu código de verificación es <strong class="text-brand fs-6">${res.codigoVerificacion}</strong> <span class="text-secondary">(válido por ${res.expiraMinutos} min)</span>.`; // Presenta el código de 6 dígitos
+                resetCodigoDemoBox.classList.remove("d-none"); // Hace visible la caja del código
+            } // Fin caja de código
+            formConfirmarReset?.classList.remove("d-none"); // Despliega el Paso 2 para definir la nueva contraseña
+            document.getElementById("resetCodigo")?.focus(); // Enfoca el campo de código
+        }); // Fin submit Paso 1
+
+        formConfirmarReset?.addEventListener("submit", async (e) => { // Procesa el Paso 2: valida el código y guarda la nueva contraseña en MySQL
+            e.preventDefault(); // Evita recarga de la página
+            resetFeedback?.classList.add("d-none"); // Oculta alertas previas
+
+            const correo = resetCorreoInput?.value.trim() || ""; // Lee el correo verificado
+            const codigo = document.getElementById("resetCodigo")?.value.trim() || ""; // Lee el código de 6 dígitos
+            const nuevaContrasena = document.getElementById("resetNuevaPassword")?.value || ""; // Lee la nueva contraseña
+            const confirmarContrasena = document.getElementById("resetConfirmarPassword")?.value || ""; // Lee la confirmación
+
+            if (btnConfirmarReset) { // Activa estado de carga del botón
+                btnConfirmarReset.disabled = true; // Bloquea doble clic
+                btnConfirmarReset.textContent = "ACTUALIZANDO CONTRASEÑA..."; // Texto de estado
+            } // Fin estado de carga
+
+            const res = await accountController.restablecerContrasena({ // Envía la confirmación al controlador
+                correo, // Correo electrónico
+                codigo, // Código temporal
+                nuevaContrasena, // Nueva contraseña
+                confirmarContrasena, // Confirmación
+            }); // Fin llamada a restablecerContrasena
+
+            if (btnConfirmarReset) { // Restaura el botón
+                btnConfirmarReset.disabled = false; // Habilita el botón
+                btnConfirmarReset.textContent = "RESTABLECER CONTRASEÑA"; // Texto original
+            } // Fin restauración de botón
+
+            if (!res.ok) { // Si el código expiró, es incorrecto o las claves no coinciden
+                mostrarAlertaReset("danger", res.message || "No se pudo restablecer la contraseña."); // Muestra el error
+                return; // Detiene el flujo
+            } // Fin manejo de error
+
+            resetCodigoDemoBox?.classList.add("d-none"); // Oculta la caja del código ya consumido
+            formConfirmarReset.reset(); // Limpia las contraseñas escritas
+            formConfirmarReset.classList.add("d-none"); // Oculta el paso 2 completado
+            mostrarAlertaReset("success", res.message || "Contraseña restablecida correctamente."); // Muestra confirmación exitosa
+            if (document.getElementById("loginCorreo")) { // Prellena el correo en el modal de login
+                document.getElementById("loginCorreo").value = correo; // Facilita el ingreso inmediato
+            } // Fin prellenado de login
+        }); // Fin submit Paso 2
 
         const modalOnboarding = document.getElementById("modalOnboarding"); // Referencia al modal de registro
         const selectPlan = document.getElementById("onboardingPlan"); // Referencia al desplegable de plan dentro del modal

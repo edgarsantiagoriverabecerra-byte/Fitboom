@@ -383,6 +383,103 @@ export class AccountController { // Exporta la clase controladora para registro,
     } // Cierra bloque try/catch
   } // Cierra el método cambiarContrasena
 
+  // SOLICITAR RESTABLECIMIENTO DE CONTRASEÑA (POST)
+  async solicitarRestablecimiento({ correo } = {}) { // Solicita al backend un código temporal de 6 dígitos para restablecer la contraseña
+    const correoFinal = String(correo ?? "").trim(); // Limpia espacios externos del correo
+    if (!correoFinal) { // Valida que el correo no esté vacío
+      return { // Retorna error de validación local
+        ok: false, // Solicitud rechazada
+        message: "Por favor ingresa tu correo electrónico registrado.", // Mensaje al usuario
+      }; // Cierra objeto de error
+    } // Cierra validación de correo vacío
+
+    try { // Inicia petición al backend
+      const response = await fetch(`${this.apiUrl}?action=solicitarRestablecimiento`, { // Envía POST a la acción solicitarRestablecimiento
+        method: "POST", // Método HTTP POST
+        headers: { "Content-Type": "application/json" }, // Encabezado JSON
+        credentials: "include", // Incluye cookies de sesión
+        body: JSON.stringify({ correo: correoFinal }), // Envía el correo en JSON
+      }); // Cierra llamada fetch
+
+      const data = await response.json(); // Decodifica la respuesta JSON del servidor
+      if (!response.ok || !data.ok) { // Comprueba si ocurrió error en el backend
+        return { // Retorna objeto de fallo
+          ok: false, // Operación fallida
+          message: data.message || "No se pudo generar el código de restablecimiento.", // Mensaje del servidor o respaldo
+        }; // Cierra objeto de error
+      } // Cierra validación de respuesta
+
+      return { // Retorna éxito junto con el código generado para el entorno local
+        ok: true, // Código generado correctamente
+        correo: data.correo || correoFinal, // Correo verificado
+        codigoVerificacion: data.codigoVerificacion || "", // Código de 6 dígitos para verificación
+        expiraMinutos: data.expiraMinutos || 15, // Minutos de vigencia del código
+        message: data.message || "Código de verificación generado.", // Mensaje informativo
+      }; // Cierra objeto de retorno
+    } catch (error) { // Captura errores de conexión
+      return { // Retorna error de red
+        ok: false, // Operación fallida
+        message: "Error de conexión al solicitar el restablecimiento de contraseña.", // Mensaje de fallo de red
+      }; // Cierra objeto de error
+    } // Cierra try/catch
+  } // Cierra solicitarRestablecimiento
+
+  // CONFIRMAR RESTABLECIMIENTO DE CONTRASEÑA (POST)
+  async restablecerContrasena({ correo, codigo, nuevaContrasena, confirmarContrasena } = {}) { // Valida el código y actualiza la contraseña en la base de datos
+    const correoFinal = String(correo ?? "").trim(); // Limpia el correo
+    const codigoFinal = String(codigo ?? "").trim(); // Limpia el código de verificación
+    if (!correoFinal || !codigoFinal || !nuevaContrasena) { // Valida campos obligatorios
+      return { // Retorna error de validación
+        ok: false, // Operación rechazada
+        message: "Completa el correo, el código de verificación y tu nueva contraseña.", // Mensaje explicativo
+      }; // Cierra objeto de error
+    } // Cierra validación de campos obligatorios
+    if (String(nuevaContrasena).length < 6) { // Verifica longitud mínima de 6 caracteres
+      return { // Retorna error por longitud insuficiente
+        ok: false, // Operación rechazada
+        message: "La nueva contraseña debe tener al menos 6 caracteres.", // Mensaje al usuario
+      }; // Cierra objeto de error
+    } // Cierra validación de longitud
+    if (nuevaContrasena !== confirmarContrasena) { // Comprueba coincidencia con la confirmación
+      return { // Retorna error por falta de coincidencia
+        ok: false, // Operación rechazada
+        message: "La nueva contraseña y su confirmación no coinciden.", // Mensaje al usuario
+      }; // Cierra objeto de error
+    } // Cierra validación de coincidencia
+
+    try { // Envía la confirmación de restablecimiento al backend
+      const response = await fetch(`${this.apiUrl}?action=restablecerContrasena`, { // Petición POST a restablecerContrasena
+        method: "POST", // Método HTTP POST
+        headers: { "Content-Type": "application/json" }, // Encabezado JSON
+        credentials: "include", // Incluye cookies
+        body: JSON.stringify({ // Serializa datos del restablecimiento
+          correo: correoFinal, // Correo de la cuenta
+          codigo: codigoFinal, // Código de 6 dígitos
+          nuevaContrasena, // Nueva contraseña
+          confirmarContrasena, // Confirmación de nueva contraseña
+        }), // Cierra JSON.stringify
+      }); // Cierra llamada fetch
+
+      const data = await response.json(); // Convierte la respuesta a JSON
+      if (!response.ok || !data.ok) { // Evalúa si el servidor rechazó el código o los datos
+        return { // Retorna el mensaje de error del backend
+          ok: false, // Restablecimiento fallido
+          message: data.message || "No se pudo restablecer la contraseña.", // Mensaje devuelto por el servidor
+        }; // Cierra objeto de error
+      } // Cierra verificación de error
+
+      return { // Retorna confirmación exitosa
+        ok: true, // Contraseña restablecida con éxito
+        message: data.message || "Contraseña restablecida correctamente.", // Mensaje de confirmación
+      }; // Cierra objeto de retorno
+    } catch (error) { // Captura fallos de red
+      return { // Retorna error de conexión
+        ok: false, // Operación fallida
+        message: "Error de conexión al restablecer la contraseña.", // Mensaje de fallo de red
+      }; // Cierra objeto de error
+    } // Cierra try/catch
+  } // Cierra restablecerContrasena
+
   // CERRAR SESIÓN
   async logout() { // Cierra la sesión tanto en el servidor como en sessionStorage del navegador
     try { // Inicia bloque try para notificar el cierre al backend

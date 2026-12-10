@@ -245,6 +245,79 @@
         } /* Cierre de .table-dark-custom td */
         .table-dark-custom tr { background-color: transparent !important; } /* Garantiza filas sin fondo por defecto */
 
+        /* Paleta renovada del módulo de Membresías (Obsidiana + Cian / Esmeralda / Dorado / Violeta) */
+        .card-membresias-theme { /* Contenedor oscuro elegante con matiz azul-obsidiana para Membresías */
+            background: linear-gradient(145deg, #141824 0%, #0f121b 100%); /* Fondo degradado obsidiana-pizarra */
+            border: 1px solid #263044; /* Borde azul pizarra sutil */
+            border-radius: 16px; /* Esquinas redondeadas */
+            padding: 1.5rem; /* Espaciado interior amplio */
+        } /* Cierre de .card-membresias-theme */
+        .table-membresias th { /* Encabezados estilizados de la tabla de planes */
+            color: #94a3b8 !important; /* Gris azulado legible */
+            border-bottom: 2px solid #263044 !important; /* Divisor azul pizarra */
+        } /* Cierre de .table-membresias th */
+        .table-membresias td { /* Celdas de la tabla de planes */
+            border-bottom: 1px solid #1e2636 !important; /* Divisor sutil entre filas */
+        } /* Cierre de .table-membresias td */
+        .table-membresias tbody tr:hover td { /* Realce suave al pasar el cursor por un plan */
+            background-color: rgba(56, 189, 248, 0.06) !important; /* Brillo cian muy sutil */
+        } /* Cierre de hover en .table-membresias */
+        .btn-plan-primary { /* Botón destacado + Nuevo Plan con degradado cian-esmeralda */
+            background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%); /* Degradado cian a esmeralda */
+            color: #041218; /* Texto oscuro de máximo contraste */
+            border: none; /* Sin borde */
+            font-weight: 800; /* Negrita extra */
+            border-radius: 10px; /* Esquinas modernas */
+            transition: transform 0.15s ease, box-shadow 0.2s ease; /* Animación suave */
+        } /* Cierre de .btn-plan-primary */
+        .btn-plan-primary:hover { /* Efecto hover del botón + Nuevo Plan */
+            transform: translateY(-1px); /* Elevación ligera */
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); /* Resplandor esmeralda */
+            color: #041218; /* Mantiene contraste */
+        } /* Cierre de hover .btn-plan-primary */
+        .plan-dot { /* Indicador circular del nivel de plan */
+            width: 10px; /* Ancho */
+            height: 10px; /* Alto */
+            border-radius: 50%; /* Círculo */
+            display: inline-block; /* En línea con el nombre */
+            flex-shrink: 0; /* No se deforma */
+        } /* Cierre de .plan-dot */
+        .plan-tier-basico { color: #38bdf8; } /* Acento Cian para Básico */
+        .plan-tier-pro { color: #34d399; } /* Acento Esmeralda para Pro */
+        .plan-tier-elite { color: #fbbf24; } /* Acento Dorado VIP para Élite */
+        .plan-tier-custom { color: #a78bfa; } /* Acento Violeta para planes personalizados */
+        .badge-plan-usuarios { /* Insignia de cantidad de usuarios inscritos */
+            background: rgba(56, 189, 248, 0.12); /* Fondo cian translúcido */
+            color: #7dd3fc; /* Texto celeste claro */
+            border: 1px solid rgba(56, 189, 248, 0.32); /* Borde cian */
+            border-radius: 999px; /* Píldora */
+            padding: 4px 10px; /* Relleno */
+            font-size: 0.78rem; /* Tamaño legible */
+            font-weight: 700; /* Negrita */
+        } /* Cierre de .badge-plan-usuarios */
+        .badge-plan-activo { /* Insignia esmeralda para estado Activo */
+            background: rgba(16, 185, 129, 0.16); /* Fondo esmeralda */
+            color: #34d399; /* Texto esmeralda brillante */
+            border: 1px solid rgba(52, 211, 153, 0.4); /* Borde esmeralda */
+            font-size: 0.72rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+            padding: 0.32rem 0.7rem; /* Relleno */
+            border-radius: 999px; /* Píldora */
+        } /* Cierre de .badge-plan-activo */
+        .badge-plan-inactivo { /* Insignia coral para estado No Activo */
+            background: rgba(244, 63, 94, 0.16); /* Fondo coral translúcido */
+            color: #fb7185; /* Texto coral */
+            border: 1px solid rgba(251, 113, 133, 0.4); /* Borde coral */
+            font-size: 0.72rem; /* Tamaño compacto */
+            font-weight: 700; /* Negrita */
+            padding: 0.32rem 0.7rem; /* Relleno */
+            border-radius: 999px; /* Píldora */
+        } /* Cierre de .badge-plan-inactivo */
+        .modal-membresia-dark { /* Estilo del modal de membresía acorde a la paleta obsidiana */
+            background: #121722 !important; /* Fondo pizarra profundo */
+            border: 1px solid #2b364d !important; /* Borde azul acero */
+        } /* Cierre de .modal-membresia-dark */
+
         .badge-aceptada { background-color: #14532d; color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; } /* Insignia verde para solicitudes aceptadas */
         .badge-pendiente { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; } /* Insignia amarilla para solicitudes pendientes */
         .badge-rechazada { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 0.72rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 6px; } /* Insignia roja para solicitudes rechazadas */
@@ -338,6 +411,10 @@
                     <i class="bi bi-person-badge-fill"></i> <!-- Ícono de credencial profesional -->
                     <span>Profesionales</span> <!-- Etiqueta de la sección Profesionales -->
                 </button> <!-- Cierre del botón Profesionales -->
+                <button type="button" class="sidebar-link" data-view="membresias"> <!-- Botón para gestionar planes de membresía -->
+                    <i class="bi bi-credit-card-2-front-fill"></i> <!-- Ícono de tarjeta de membresía -->
+                    <span>Membresías</span> <!-- Etiqueta de la sección Membresías -->
+                </button> <!-- Cierre del botón Membresías -->
                 <button type="button" class="sidebar-link" data-view="datos"> <!-- Botón para ver y editar los datos personales del admin -->
                     <i class="bi bi-person-vcard"></i> <!-- Ícono de tarjeta personal -->
                     <span>Mis Datos Personales</span> <!-- Etiqueta de la sección Mis Datos Personales -->
@@ -546,32 +623,37 @@
                     </div> <!-- Cierre de la tarjeta de solicitudes -->
                 </section> <!-- Cierre de la sección Solicitudes -->
 
-                <!-- ==================== 3. USUARIOS (DATOS BÁSICOS) ==================== -->
-                <section id="view-usuarios" class="view-section"> <!-- Sección del directorio general de usuarios -->
+                <!-- ==================== 3. USUARIOS (CRUD COMPLETO) ==================== -->
+                <section id="view-usuarios" class="view-section"> <!-- Sección CRUD del directorio general de usuarios -->
                     <div class="card-dashboard"> <!-- Tarjeta contenedora de la tabla de usuarios -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"> <!-- Encabezado con buscador y filtro de rol -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"> <!-- Encabezado con buscador, filtro y botón + Nuevo Usuario -->
                             <div> <!-- Bloque izquierdo con título y descripción -->
                                 <h5 class="fw-bold mb-1"> <!-- Título del directorio de usuarios -->
                                     <i class="bi bi-people-fill text-neon me-2"></i>Directorio de Usuarios <!-- Ícono y título -->
                                 </h5> <!-- Cierre del título -->
-                                <p class="text-secondary small mb-0">Datos básicos de todos los usuarios registrados en FITBOOM.</p> <!-- Descripción de la vista -->
+                                <p class="text-secondary small mb-0">Crea, consulta, edita y elimina usuarios registrados en FITBOOM.</p> <!-- Descripción CRUD -->
                             </div> <!-- Cierre del bloque de título -->
-                            <div class="d-flex flex-wrap gap-2"> <!-- Controles de búsqueda y filtrado -->
+                            <div class="d-flex flex-wrap align-items-center gap-2"> <!-- Controles de búsqueda, filtrado y creación -->
                                 <!-- Campo de búsqueda por nombre, correo o documento del usuario -->
                                 <input type="text" id="buscarUsuarioAdmin" class="form-control form-control-sm bg-black text-white border-secondary"
-                                    placeholder="Buscar nombre, correo o documento..." style="min-width: 220px;">
-                                <select id="filtroRolUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary"> <!-- Desplegable para filtrar usuarios por rol -->
+                                    placeholder="Buscar nombre, correo o documento..." style="min-width: 210px;">
+                                <select id="filtroRolUsuarioAdmin" class="form-select form-select-sm bg-black text-white border-secondary" style="width: auto;"> <!-- Desplegable para filtrar usuarios por rol -->
                                     <option value="Todos">Todos los roles</option> <!-- Muestra usuarios de todos los roles -->
                                     <option value="Cliente">Clientes</option> <!-- Filtra usuarios con rol Cliente -->
                                     <option value="Entrenador">Entrenadores</option> <!-- Filtra usuarios con rol Entrenador -->
                                     <option value="Nutricionista">Nutricionistas</option> <!-- Filtra usuarios con rol Nutricionista -->
                                     <option value="Administrador">Administradores</option> <!-- Filtra usuarios con rol Administrador -->
                                 </select> <!-- Cierre del selector de rol -->
+                                <button type="button" id="btnNuevoUsuarioAdmin" class="btn btn-neon btn-sm px-3 text-nowrap"> <!-- Botón para abrir el modal de creación de usuario -->
+                                    <i class="bi bi-person-plus-fill me-1"></i>+ Nuevo Usuario <!-- Etiqueta del botón -->
+                                </button> <!-- Cierre del botón crear usuario -->
                             </div> <!-- Cierre del bloque de controles -->
                         </div> <!-- Cierre del encabezado de usuarios -->
 
+                        <div id="feedbackUsuariosAdmin" class="alert d-none py-2 small mb-3"></div> <!-- Alerta local para resultados del CRUD de usuarios -->
+
                         <div class="table-responsive"> <!-- Contenedor responsivo para la tabla de usuarios -->
-                            <table class="table table-dark-custom align-middle mb-0"> <!-- Tabla con el listado de usuarios -->
+                            <table class="table table-dark-custom align-middle mb-0"> <!-- Tabla con el listado y acciones CRUD de usuarios -->
                                 <thead> <!-- Encabezado de columnas de usuarios -->
                                     <tr> <!-- Fila de títulos -->
                                         <th>ID</th> <!-- Identificador único del usuario -->
@@ -582,10 +664,11 @@
                                         <th>Documento</th> <!-- Documento de identidad -->
                                         <th>Género / Dirección</th> <!-- Género y dirección registrada -->
                                         <th>Restricciones (Clientes)</th> <!-- Restricciones alimenticias y físicas si aplica -->
+                                        <th class="text-end">Acciones</th> <!-- Botones Ver, Editar y Eliminar -->
                                     </tr> <!-- Cierre de la fila de títulos -->
                                 </thead> <!-- Cierre del thead -->
                                 <tbody id="tbodyUsuariosAdmin"> <!-- Cuerpo dinámico donde se renderizan los usuarios -->
-                                    <tr><td colspan="8" class="text-center text-secondary py-4">Cargando usuarios...</td></tr> <!-- Mensaje provisional de carga -->
+                                    <tr><td colspan="9" class="text-center text-secondary py-4">Cargando usuarios...</td></tr> <!-- Mensaje provisional de carga -->
                                 </tbody> <!-- Cierre del tbody -->
                             </table> <!-- Cierre de la tabla de usuarios -->
                         </div> <!-- Cierre del contenedor responsivo -->
@@ -617,7 +700,47 @@
                     </div> <!-- Cierre de la tarjeta de profesionales -->
                 </section> <!-- Cierre de la sección Profesionales -->
 
-                <!-- ==================== 5. MIS DATOS PERSONALES ==================== -->
+                <!-- ==================== 5. GESTIÓN DE MEMBRESÍAS ==================== -->
+                <section id="view-membresias" class="view-section"> <!-- Sección del Administrador para crear, editar y controlar planes de membresía -->
+                    <div class="card-membresias-theme mb-4"> <!-- Tarjeta con la nueva paleta obsidiana-pizarra -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"> <!-- Cabecera con título y botón + Nuevo Plan -->
+                            <div> <!-- Bloque izquierdo con título y descripción -->
+                                <h5 class="fw-bold mb-1 text-white"> <!-- Título de la sección -->
+                                    <i class="bi bi-gem me-2" style="color: #38bdf8;"></i>Gestión de Membresías <!-- Ícono diamante cian y nombre del módulo -->
+                                </h5> <!-- Cierre del título -->
+                                <p class="text-secondary small mb-0"> <!-- Subtítulo explicativo -->
+                                    Crea nuevos planes, edita los existentes y visualiza su estado, precio y cantidad de usuarios inscritos. <!-- Descripción -->
+                                </p> <!-- Cierre del subtítulo -->
+                            </div> <!-- Cierre del bloque izquierdo -->
+                            <button type="button" id="btnNuevoPlanAdmin" class="btn btn-plan-primary btn-sm px-3 py-2"> <!-- Botón principal degradado cian-esmeralda -->
+                                + Nuevo Plan <!-- Texto exacto del botón -->
+                            </button> <!-- Cierre del botón + Nuevo Plan -->
+                        </div> <!-- Cierre de la cabecera de membresías -->
+
+                        <div id="feedbackMembresiasAdmin" class="alert d-none py-2 small mb-3"></div> <!-- Alerta local para mensajes de éxito o advertencia en el módulo -->
+
+                        <div class="table-responsive"> <!-- Contenedor desplazable horizontalmente en pantallas pequeñas -->
+                            <table class="table table-dark-custom table-membresias align-middle mb-0"> <!-- Tabla oscura con paleta obsidiana y las 5 columnas requeridas -->
+                                <thead> <!-- Encabezados de la tabla de planes -->
+                                    <tr> <!-- Fila de títulos de columna -->
+                                        <th>Nombre del Plan</th> <!-- Columna 1: Nombre y descripción del plan -->
+                                        <th>Precio</th> <!-- Columna 2: Precio formateado en pesos -->
+                                        <th>Usuarios</th> <!-- Columna 3: Cantidad de usuarios inscritos -->
+                                        <th>Estado</th> <!-- Columna 4: Estado Activo o No Activo -->
+                                        <th class="text-end">Acciones</th> <!-- Columna 5: Botones de edición y estado -->
+                                    </tr> <!-- Cierre fila encabezados -->
+                                </thead> <!-- Cierre thead -->
+                                <tbody id="tbodyMembresiasAdmin"> <!-- Cuerpo donde JavaScript renderiza cada plan registrado -->
+                                    <tr> <!-- Fila provisional mientras se consultan los planes en MySQL -->
+                                        <td colspan="5" class="text-center text-secondary py-4">Cargando planes de membresía...</td> <!-- Mensaje de carga -->
+                                    </tr> <!-- Cierre fila de carga -->
+                                </tbody> <!-- Cierre tbody -->
+                            </table> <!-- Cierre tabla de membresías -->
+                        </div> <!-- Cierre contenedor table-responsive -->
+                    </div> <!-- Cierre tarjeta de membresías -->
+                </section> <!-- Cierre sección Gestión de Membresías -->
+
+                <!-- ==================== 6. MIS DATOS PERSONALES ==================== -->
                 <section id="view-datos" class="view-section"> <!-- Sección para gestionar el perfil del administrador -->
                     <div id="contenedorDatosPersonales"></div> <!-- Contenedor donde se monta dinámicamente el widget de datos personales -->
                 </section> <!-- Cierre de la sección Mis Datos Personales -->
@@ -681,10 +804,194 @@
         </div> <!-- Cierre del diálogo del modal -->
     </div> <!-- Cierre del modal de gestión -->
 
+    <!-- Modal Crear / Editar Plan de Membresía -->
+    <div class="modal fade" id="modalMembresiaAdmin" tabindex="-1" aria-hidden="true"> <!-- Modal Bootstrap reutilizado para crear (+ Nuevo Plan) y editar planes existentes -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
+            <div class="modal-content modal-membresia-dark text-white"> <!-- Caja con paleta obsidiana-pizarra -->
+                <div class="modal-header" style="border-color: #263044;"> <!-- Cabecera del modal de membresía -->
+                    <h5 class="modal-title fw-bold" style="color: #38bdf8;" id="tituloModalMembresiaAdmin"> <!-- Título dinámico en cian -->
+                        <i class="bi bi-gem me-2"></i>Nuevo Plan de Membresía <!-- Título por defecto -->
+                    </h5> <!-- Cierre del título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X para cerrar -->
+                </div> <!-- Cierre de cabecera -->
+                <form id="formMembresiaAdmin"> <!-- Formulario controlado por MembreciasController.js -->
+                    <div class="modal-body"> <!-- Cuerpo con los campos del plan -->
+                        <input type="hidden" id="membresiaIdEdit" value=""> <!-- Guarda el ID del plan cuando se está editando (vacío al crear) -->
+                        <div id="membresiaModalAlerta" class="alert d-none py-2 small mb-3"></div> <!-- Alerta de advertencia (por ejemplo, si el nombre ya existe) -->
+
+                        <div class="mb-3"> <!-- Campo Nombre del Plan -->
+                            <label for="membresiaNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre del Plan</label> <!-- Etiqueta -->
+                            <input type="text" id="membresiaNombre" class="form-control bg-black text-white border-secondary" maxlength="50" placeholder="Ej. Básico, Pro, Élite, VIP..." required> <!-- Entrada obligatoria de nombre -->
+                        </div> <!-- Fin campo Nombre -->
+
+                        <div class="row"> <!-- Fila para Precio y Duración -->
+                            <div class="col-md-6 mb-3"> <!-- Campo Precio -->
+                                <label for="membresiaPrecio" class="form-label small text-uppercase text-secondary fw-semibold">Precio (COP)</label> <!-- Etiqueta -->
+                                <input type="number" id="membresiaPrecio" class="form-control bg-black text-white border-secondary" min="0" step="1000" placeholder="Ej. 120000" required> <!-- Entrada numérica de precio -->
+                            </div> <!-- Fin campo Precio -->
+                            <div class="col-md-6 mb-3"> <!-- Campo Duración -->
+                                <label for="membresiaDuracion" class="form-label small text-uppercase text-secondary fw-semibold">Duración (meses)</label> <!-- Etiqueta -->
+                                <input type="number" id="membresiaDuracion" class="form-control bg-black text-white border-secondary" min="1" max="36" value="1" required> <!-- Duración en meses -->
+                            </div> <!-- Fin campo Duración -->
+                        </div> <!-- Fin fila Precio/Duración -->
+
+                        <div class="mb-3"> <!-- Campo Descripción -->
+                            <label for="membresiaDescripcion" class="form-label small text-uppercase text-secondary fw-semibold">Descripción</label> <!-- Etiqueta -->
+                            <textarea id="membresiaDescripcion" class="form-control bg-black text-white border-secondary" rows="3" maxlength="250" placeholder="Describe los beneficios incluidos en este plan..." required></textarea> <!-- Descripción obligatoria -->
+                        </div> <!-- Fin campo Descripción -->
+
+                        <div class="mb-2"> <!-- Campo Estado -->
+                            <label for="membresiaEstado" class="form-label small text-uppercase text-secondary fw-semibold">Estado</label> <!-- Etiqueta -->
+                            <select id="membresiaEstado" class="form-select bg-black text-white border-secondary"> <!-- Selector de estado Activo / No Activo -->
+                                <option value="Activo">Activo</option> <!-- Plan habilitado -->
+                                <option value="No Activo">No Activo</option> <!-- Plan inactivo -->
+                            </select> <!-- Fin selector de estado -->
+                        </div> <!-- Fin campo Estado -->
+                    </div> <!-- Fin cuerpo modal membresía -->
+                    <div class="modal-footer" style="border-color: #263044;"> <!-- Pie del modal con botones -->
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón cancelar -->
+                        <button type="submit" id="btnGuardarMembresiaAdmin" class="btn btn-plan-primary btn-sm px-4">Guardar Plan</button> <!-- Botón guardar con degradado -->
+                    </div> <!-- Fin pie modal membresía -->
+                </form> <!-- Fin formulario membresía -->
+            </div> <!-- Fin contenido modal membresía -->
+        </div> <!-- Fin diálogo modal membresía -->
+    </div> <!-- Fin modal Membresía -->
+
+    <!-- Modal Crear / Editar Usuario (CRUD Administrador) -->
+    <div class="modal fade" id="modalUsuarioAdmin" tabindex="-1" aria-hidden="true"> <!-- Modal compartido para crear y editar usuarios desde el directorio -->
+        <div class="modal-dialog modal-lg modal-dialog-centered"> <!-- Diálogo amplio centrado -->
+            <div class="modal-content bg-dark text-white border border-secondary"> <!-- Caja oscura del modal -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal de usuario -->
+                    <h5 class="modal-title fw-bold text-neon" id="tituloModalUsuarioAdmin"> <!-- Título dinámico -->
+                        <i class="bi bi-person-plus-fill me-2"></i>Nuevo Usuario <!-- Título por defecto -->
+                    </h5> <!-- Cierre título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X -->
+                </div> <!-- Cierre cabecera -->
+                <form id="formUsuarioAdmin"> <!-- Formulario CRUD de usuarios -->
+                    <div class="modal-body"> <!-- Cuerpo con todos los campos del usuario -->
+                        <input type="hidden" id="usrIdEdit" value=""> <!-- Guarda el ID cuando se edita -->
+                        <div id="usrModalAlerta" class="alert d-none py-2 small mb-3"></div> <!-- Alerta de validación o correo duplicado -->
+
+                        <div class="row g-3"> <!-- Grilla de campos del usuario -->
+                            <div class="col-md-6"> <!-- Campo Nombre -->
+                                <label for="usrNombre" class="form-label small text-uppercase text-secondary fw-semibold">Nombre *</label> <!-- Etiqueta -->
+                                <input type="text" id="usrNombre" class="form-control bg-black text-white border-secondary" maxlength="50" required> <!-- Input nombre -->
+                            </div> <!-- Fin Nombre -->
+                            <div class="col-md-6"> <!-- Campo Apellido -->
+                                <label for="usrApellido" class="form-label small text-uppercase text-secondary fw-semibold">Apellido *</label> <!-- Etiqueta -->
+                                <input type="text" id="usrApellido" class="form-control bg-black text-white border-secondary" maxlength="50" required> <!-- Input apellido -->
+                            </div> <!-- Fin Apellido -->
+                            <div class="col-md-6"> <!-- Campo Correo -->
+                                <label for="usrCorreo" class="form-label small text-uppercase text-secondary fw-semibold">Correo electrónico *</label> <!-- Etiqueta -->
+                                <input type="email" id="usrCorreo" class="form-control bg-black text-white border-secondary" maxlength="100" required> <!-- Input correo -->
+                            </div> <!-- Fin Correo -->
+                            <div class="col-md-6"> <!-- Campo Rol -->
+                                <label for="usrRol" class="form-label small text-uppercase text-secondary fw-semibold">Rol *</label> <!-- Etiqueta -->
+                                <select id="usrRol" class="form-select bg-black text-white border-secondary" required> <!-- Selector de rol -->
+                                    <option value="Cliente">Cliente</option> <!-- Rol Cliente -->
+                                    <option value="Entrenador">Entrenador</option> <!-- Rol Entrenador -->
+                                    <option value="Nutricionista">Nutricionista</option> <!-- Rol Nutricionista -->
+                                    <option value="Administrador">Administrador</option> <!-- Rol Administrador -->
+                                </select> <!-- Fin select rol -->
+                            </div> <!-- Fin Rol -->
+                            <div class="col-md-6"> <!-- Campo Contraseña -->
+                                <label for="usrPassword" class="form-label small text-uppercase text-secondary fw-semibold" id="usrPasswordLabel">Contraseña *</label> <!-- Etiqueta dinámica -->
+                                <input type="password" id="usrPassword" class="form-control bg-black text-white border-secondary" minlength="6" placeholder="Mínimo 6 caracteres"> <!-- Input contraseña -->
+                            </div> <!-- Fin Contraseña -->
+                            <div class="col-md-6"> <!-- Campo Teléfono -->
+                                <label for="usrTelefono" class="form-label small text-uppercase text-secondary fw-semibold">Teléfono</label> <!-- Etiqueta -->
+                                <input type="tel" id="usrTelefono" class="form-control bg-black text-white border-secondary" maxlength="30" placeholder="+57 300 000 0000"> <!-- Input teléfono -->
+                            </div> <!-- Fin Teléfono -->
+                            <div class="col-md-4"> <!-- Campo Documento -->
+                                <label for="usrDocumento" class="form-label small text-uppercase text-secondary fw-semibold">Documento</label> <!-- Etiqueta -->
+                                <input type="text" id="usrDocumento" class="form-control bg-black text-white border-secondary" maxlength="30" placeholder="Cédula / ID"> <!-- Input documento -->
+                            </div> <!-- Fin Documento -->
+                            <div class="col-md-4"> <!-- Campo Género -->
+                                <label for="usrGenero" class="form-label small text-uppercase text-secondary fw-semibold">Género</label> <!-- Etiqueta -->
+                                <select id="usrGenero" class="form-select bg-black text-white border-secondary"> <!-- Select género -->
+                                    <option value="">Sin especificar</option> <!-- Opción vacía -->
+                                    <option value="Masculino">Masculino</option> <!-- Masculino -->
+                                    <option value="Femenino">Femenino</option> <!-- Femenino -->
+                                    <option value="Otro">Otro</option> <!-- Otro -->
+                                </select> <!-- Fin select género -->
+                            </div> <!-- Fin Género -->
+                            <div class="col-md-4"> <!-- Campo Fecha de Nacimiento -->
+                                <label for="usrFechaNacimiento" class="form-label small text-uppercase text-secondary fw-semibold">Fecha Nacimiento</label> <!-- Etiqueta -->
+                                <input type="date" id="usrFechaNacimiento" class="form-control bg-black text-white border-secondary"> <!-- Input fecha -->
+                            </div> <!-- Fin Fecha -->
+                            <div class="col-md-6"> <!-- Campo Ciudad -->
+                                <label for="usrCiudad" class="form-label small text-uppercase text-secondary fw-semibold">Ciudad</label> <!-- Etiqueta -->
+                                <input type="text" id="usrCiudad" class="form-control bg-black text-white border-secondary" maxlength="80" placeholder="Ej. Bogotá"> <!-- Input ciudad -->
+                            </div> <!-- Fin Ciudad -->
+                            <div class="col-md-6"> <!-- Campo Dirección -->
+                                <label for="usrDireccion" class="form-label small text-uppercase text-secondary fw-semibold">Dirección</label> <!-- Etiqueta -->
+                                <input type="text" id="usrDireccion" class="form-control bg-black text-white border-secondary" maxlength="150" placeholder="Dirección de residencia"> <!-- Input dirección -->
+                            </div> <!-- Fin Dirección -->
+                            <div class="col-12 d-none" id="usrBloqueEspecialidad"> <!-- Campo Especialidad visible para Entrenador / Nutricionista -->
+                                <label for="usrEspecialidad" class="form-label small text-uppercase text-secondary fw-semibold">Especialidad profesional</label> <!-- Etiqueta -->
+                                <input type="text" id="usrEspecialidad" class="form-control bg-black text-white border-secondary" maxlength="50" placeholder="Ej. Fuerza & Biomecánica / Nutrición Deportiva"> <!-- Input especialidad -->
+                            </div> <!-- Fin bloque Especialidad -->
+                            <div class="col-md-6" id="usrBloqueRestAlim"> <!-- Restricciones alimenticias (solo Cliente) -->
+                                <label for="usrRestAlim" class="form-label small text-uppercase text-secondary fw-semibold">Restricciones alimenticias</label> <!-- Etiqueta -->
+                                <input type="text" id="usrRestAlim" class="form-control bg-black text-white border-secondary" placeholder="Opcional (ej. Sin lactosa)"> <!-- Input restricciones alimenticias -->
+                            </div> <!-- Fin Restricciones alimenticias -->
+                            <div class="col-md-6" id="usrBloqueRestFis"> <!-- Restricciones físicas (solo Cliente) -->
+                                <label for="usrRestFis" class="form-label small text-uppercase text-secondary fw-semibold">Restricciones físicas / médicas</label> <!-- Etiqueta -->
+                                <input type="text" id="usrRestFis" class="form-control bg-black text-white border-secondary" placeholder="Opcional (ej. Lesión de rodilla)"> <!-- Input restricciones físicas -->
+                            </div> <!-- Fin Restricciones físicas -->
+                        </div> <!-- Fin grilla de campos -->
+                    </div> <!-- Fin cuerpo modal usuario -->
+                    <div class="modal-footer border-secondary"> <!-- Pie del modal -->
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Cancelar -->
+                        <button type="submit" id="btnGuardarUsuarioAdmin" class="btn btn-neon btn-sm px-4">Guardar Usuario</button> <!-- Guardar -->
+                    </div> <!-- Fin pie -->
+                </form> <!-- Fin formulario usuario -->
+            </div> <!-- Fin contenido modal usuario -->
+        </div> <!-- Fin diálogo modal usuario -->
+    </div> <!-- Fin modal Crear/Editar Usuario -->
+
+    <!-- Modal Ver Detalle de Usuario -->
+    <div class="modal fade" id="modalVerUsuarioAdmin" tabindex="-1" aria-hidden="true"> <!-- Modal de solo lectura con la ficha completa del usuario -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado -->
+            <div class="modal-content bg-dark text-white border border-secondary"> <!-- Caja oscura -->
+                <div class="modal-header border-secondary"> <!-- Cabecera -->
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-person-vcard me-2"></i>Detalle de Usuario</h5> <!-- Título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X -->
+                </div> <!-- Fin cabecera -->
+                <div class="modal-body small" id="verUsuarioContenido"></div> <!-- Cuerpo poblado dinámicamente con el detalle del usuario -->
+                <div class="modal-footer border-secondary"> <!-- Pie -->
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button> <!-- Cerrar -->
+                </div> <!-- Fin pie -->
+            </div> <!-- Fin contenido -->
+        </div> <!-- Fin diálogo -->
+    </div> <!-- Fin modal Ver Usuario -->
+
+    <!-- Modal Confirmar Eliminación de Usuario -->
+    <div class="modal fade" id="modalEliminarUsuarioAdmin" tabindex="-1" aria-hidden="true"> <!-- Confirmación segura antes de borrar un usuario -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado -->
+            <div class="modal-content bg-dark text-white border border-danger"> <!-- Borde rojo de advertencia -->
+                <div class="modal-header border-secondary"> <!-- Cabecera -->
+                    <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Eliminar Usuario</h5> <!-- Título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X -->
+                </div> <!-- Fin cabecera -->
+                <div class="modal-body"> <!-- Cuerpo de confirmación -->
+                    <input type="hidden" id="usrIdEliminar" value=""> <!-- ID del usuario a borrar -->
+                    <p class="mb-2">¿Seguro que deseas eliminar al usuario <strong id="usrNombreEliminar" class="text-white"></strong>?</p> <!-- Pregunta explícita -->
+                    <p class="small text-secondary mb-0">Esta acción eliminará su cuenta y sus registros asociados de forma permanente.</p> <!-- Advertencia -->
+                </div> <!-- Fin cuerpo -->
+                <div class="modal-footer border-secondary"> <!-- Pie -->
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Cancelar -->
+                    <button type="button" id="btnConfirmarEliminarUsuario" class="btn btn-danger btn-sm px-4 fw-bold">Eliminar definitivamente</button> <!-- Confirmar borrado -->
+                </div> <!-- Fin pie -->
+            </div> <!-- Fin contenido -->
+        </div> <!-- Fin diálogo -->
+    </div> <!-- Fin modal Eliminar Usuario -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el paquete JS de Bootstrap para dropdowns y modales -->
     <script type="module"> // Inicio del script modular ES6 del panel administrador
-        import { accountController } from "../../Controllers/AccountController.js?v=6"; // Importa el controlador de sesión, perfil y rutas por rol
-        import { adminController } from "../../Controllers/AdminController.js?v=5"; // Importa el controlador con las llamadas API del administrador
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Importa el controlador de sesión, perfil y rutas por rol
+        import { adminController } from "../../Controllers/AdminController.js?v=6"; // Importa el controlador con las llamadas API del administrador (incluye CRUD usuarios)
+        import { membreciasController } from "../../Controllers/MembreciasController.js?v=2"; // Importa el controlador CRUD de planes de membresía
         import { montarDatosPersonales } from "../../Controllers/DatosPersonalesWidget.js?v=1"; // Importa el widget reutilizable de datos personales
 
         let vistaActual = "dashboard"; // Almacena el identificador de la sección actualmente visible
@@ -695,14 +1002,20 @@
         let usuariosCache = []; // Caché en memoria del listado de usuarios
         let profesionalesCache = []; // Caché en memoria del control de profesionales
         let entrenadoresCache = []; // Caché en memoria de los entrenadores disponibles para asignación
+        let membresiasCache = []; // Caché en memoria de los planes de membresía registrados en la BD
 
         const modalGestion = new bootstrap.Modal(document.getElementById("modalGestionAdmin")); // Instancia el modal Bootstrap para gestionar solicitudes
+        const modalMembresia = new bootstrap.Modal(document.getElementById("modalMembresiaAdmin")); // Instancia el modal Bootstrap para crear/editar membresías
+        const modalUsuario = new bootstrap.Modal(document.getElementById("modalUsuarioAdmin")); // Instancia el modal Bootstrap para crear/editar usuarios
+        const modalVerUsuario = new bootstrap.Modal(document.getElementById("modalVerUsuarioAdmin")); // Instancia el modal de detalle de usuario
+        const modalEliminarUsuario = new bootstrap.Modal(document.getElementById("modalEliminarUsuarioAdmin")); // Instancia el modal de confirmación de borrado
 
         const TITULOS_VISTA = { // Mapa de título y subtítulo del topbar por cada sección del panel
             dashboard: ["Panel Principal", "Resumen general de FITBOOM"], // Textos del topbar para el dashboard
             solicitudes: ["Solicitudes", "Listado y filtro de solicitudes para Entrenador y Nutricionista"], // Textos del topbar para solicitudes
             usuarios: ["Usuarios", "Datos básicos de los usuarios registrados"], // Textos del topbar para usuarios
             profesionales: ["Profesionales", "Control de planes y trabajos recetados por cada profesional"], // Textos del topbar para profesionales
+            membresias: ["Membresías", "Crea, edita y visualiza los planes de membresía, precios y usuarios inscritos"], // Textos del topbar para membresías
             datos: ["Mis Datos Personales", "Consulta y actualiza tu información personal y foto de perfil"], // Textos del topbar para datos personales
         }; // Cierre del mapa de títulos de vista
 
@@ -985,12 +1298,15 @@
 
             const tbody = document.getElementById("tbodyUsuariosAdmin"); // Referencia al cuerpo de la tabla de usuarios
             if (filtrados.length === 0) { // Si no hay coincidencias
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-4">No se encontraron usuarios.</td></tr>`; // Muestra fila vacía
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">No se encontraron usuarios.</td></tr>`; // Muestra fila vacía
                 return; // Finaliza el renderizado
             } // Cierre de condición sin usuarios
 
-            tbody.innerHTML = filtrados.map((u) => { // Transforma cada usuario filtrado en una fila de tabla HTML
+            const idAdminActual = Number(sessionStorage.getItem("UsuarioId") || 0); // Lee el ID del admin actual para proteger su propia cuenta
+
+            tbody.innerHTML = filtrados.map((u) => { // Transforma cada usuario filtrado en una fila de tabla HTML con acciones CRUD
                 const esCli = String(u.Rol || "").toLowerCase() === "cliente"; // Verifica si el usuario tiene rol Cliente
+                const esPropio = Number(u.idUsuario) === idAdminActual; // Verifica si corresponde a la sesión actual del admin
                 const nombre = `${u.Nombre || ""} ${u.Apellido || ""}`.trim(); // Construye el nombre completo
                 const restAlim = esCli && u.restriccionesAlimenticias ? `<div class="small text-warning">Alim: ${esc(u.restriccionesAlimenticias)}</div>` : ""; // Bloque de restricciones alimenticias del cliente
                 const restFis = esCli && u.restriccionesFisicas ? `<div class="small text-info">Fís: ${esc(u.restriccionesFisicas)}</div>` : ""; // Bloque de restricciones físicas del cliente
@@ -998,7 +1314,7 @@
                     ? ((restAlim || restFis) ? `${restAlim}${restFis}` : '<span class="text-secondary small">Ninguna</span>') // Muestra restricciones o "Ninguna"
                     : '<span class="text-secondary small">N/A</span>'; // Muestra N/A para roles no clientes
 
-                // Plantilla HTML de la fila del usuario con sus datos básicos y restricciones
+                // Plantilla HTML de la fila del usuario con botones Ver, Editar y Eliminar
                 return `
                     <tr>
                         <td class="text-secondary small">#${u.idUsuario}</td>
@@ -1009,6 +1325,19 @@
                         <td class="small text-light">${esc(u.Documento || "—")}</td>
                         <td class="small text-secondary">${esc(u.Genero || "—")}${u.Direccion ? ` · ${esc(u.Direccion)}` : ""}</td>
                         <td>${restCell}</td>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex gap-1">
+                                <button type="button" class="btn btn-outline-info btn-sm btn-ver-usuario" data-id="${u.idUsuario}" title="Ver detalle">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-light btn-sm btn-editar-usuario" data-id="${u.idUsuario}" title="Editar usuario">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar-usuario" data-id="${u.idUsuario}" ${esPropio ? 'disabled title="No puedes eliminar tu propia cuenta"' : 'title="Eliminar usuario"'}>
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
                     </tr>
                 `; // Cierre del retorno de la fila de usuario
             }).join(""); // Une todas las filas y las inserta en tbody
@@ -1132,6 +1461,122 @@
             renderProfesionales(); // Renderiza las vistas de profesionales
         } // Cierre de cargarProfesionales
 
+        function fmtPrecioCOP(valor) { // Formatea un número como moneda en pesos colombianos sin decimales
+            const num = Number(valor || 0); // Convierte el valor a número seguro
+            return "$" + num.toLocaleString("es-CO", { maximumFractionDigits: 0 }); // Formatea con separadores de miles
+        } // Cierre de fmtPrecioCOP
+
+        function mostrarFeedbackMembresias(tipo, texto) { // Muestra una alerta temporal en la sección de membresías
+            const box = document.getElementById("feedbackMembresiasAdmin"); // Obtiene el contenedor de alerta local
+            if (!box) return; // Sale si no existe
+            box.className = `alert alert-${tipo} py-2 small mb-3`; // Aplica estilo Bootstrap (success, warning o danger)
+            box.textContent = texto; // Inserta el mensaje de forma segura
+            box.classList.remove("d-none"); // Hace visible la alerta
+            setTimeout(() => box.classList.add("d-none"), 4500); // Oculta tras 4.5 segundos
+        } // Cierre de mostrarFeedbackMembresias
+
+        function mostrarAlertaModalMembresia(tipo, texto) { // Muestra una alerta dentro del modal de crear/editar plan
+            const box = document.getElementById("membresiaModalAlerta"); // Obtiene la alerta del modal
+            if (!box) return; // Sale si no existe
+            box.className = `alert alert-${tipo} py-2 small mb-3`; // Aplica clase de advertencia o error
+            box.textContent = texto; // Inserta el texto de advertencia
+            box.classList.remove("d-none"); // Hace visible la alerta
+        } // Cierre de mostrarAlertaModalMembresia
+
+        function renderMembresias() { // Dibuja en la tabla todas las membresías con columnas Nombre del Plan, Precio, Usuarios, Estado y Acciones
+            const tbody = document.getElementById("tbodyMembresiasAdmin"); // Obtiene el cuerpo de la tabla de membresías
+            if (!tbody) return; // Aborta si no existe la tabla
+
+            if (!membresiasCache.length) { // Si no existen planes registrados
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-4">No hay planes de membresía registrados. Pulsa "+ Nuevo Plan" para crear uno.</td></tr>`; // Muestra estado vacío
+                return; // Finaliza renderizado
+            } // Fin validación tabla vacía
+
+            tbody.innerHTML = membresiasCache.map((m) => { // Genera una fila HTML por cada plan registrado con la paleta renovada
+                const activo = String(m.Estado || "Activo") === "Activo"; // Determina si el plan está activo
+                const badgeEst = activo // Selecciona insignia visual esmeralda o coral según estado
+                    ? `<span class="badge-plan-activo">ACTIVO</span>` // Insignia esmeralda para Activo
+                    : `<span class="badge-plan-inactivo">NO ACTIVO</span>`; // Insignia coral para No Activo
+                const descripcion = m.Descripcion ? `<div class="small text-secondary">${esc(m.Descripcion)}</div>` : ""; // Muestra descripción bajo el nombre
+                const duracionTxt = Number(m.Duracion || 1) === 1 ? "1 mes" : `${Number(m.Duracion || 1)} meses`; // Formatea duración legible
+                const usuariosCount = Number(m.usuariosInscritos ?? 0); // Lee el total de usuarios inscritos en este plan
+                const nomNorm = String(m.Nombre || "").toLowerCase(); // Normaliza el nombre para asignar acento de color por nivel
+                const tierColor = nomNorm.includes("élite") || nomNorm.includes("elite") // Asigna color distintivo según el plan
+                    ? { cls: "plan-tier-elite", hex: "#fbbf24" } // Dorado VIP
+                    : nomNorm.includes("pro")
+                        ? { cls: "plan-tier-pro", hex: "#34d399" } // Esmeralda Pro
+                        : nomNorm.includes("básico") || nomNorm.includes("basico")
+                            ? { cls: "plan-tier-basico", hex: "#38bdf8" } // Cian Básico
+                            : { cls: "plan-tier-custom", hex: "#a78bfa" }; // Violeta personalizado
+
+                // Plantilla HTML de la fila con las 5 columnas exactas y la nueva paleta cromática
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="plan-dot" style="background:${tierColor.hex}; box-shadow: 0 0 8px ${tierColor.hex}88;"></span>
+                                <span class="fw-bold ${tierColor.cls}">${esc(m.Nombre)}</span>
+                            </div>
+                            ${descripcion}
+                        </td>
+                        <td>
+                            <div class="fw-bold ${tierColor.cls}">${fmtPrecioCOP(m.Precio)}</div>
+                            <div class="small text-secondary">${duracionTxt}</div>
+                        </td>
+                        <td>
+                            <span class="badge-plan-usuarios">
+                                <i class="bi bi-people-fill me-1"></i>${usuariosCount}
+                            </span>
+                        </td>
+                        <td>${badgeEst}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <button type="button" class="btn btn-outline-info btn-sm btn-editar-plan" data-id="${m.idMembresia}" title="Editar plan">
+                                    <i class="bi bi-pencil-square me-1"></i>Editar
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm btn-estado-plan" data-id="${m.idMembresia}" data-estado="${activo ? "No Activo" : "Activo"}" title="${activo ? "Desactivar plan" : "Activar plan"}">
+                                    <i class="bi ${activo ? "bi-pause-circle" : "bi-play-circle"}"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `; // Cierre de plantilla de fila de membresía
+            }).join(""); // Une todas las filas e inserta en el tbody
+        } // Cierre de renderMembresias
+
+        async function cargarMembresias() { // Consulta al backend el catálogo actualizado de membresías y usuarios inscritos
+            const res = await membreciasController.listar(); // Ejecuta GET a Models/Membresia.php?action=listar
+            if (!res.ok) return; // Aborta si falló la consulta
+            membresiasCache = res.membresias || []; // Actualiza el caché en memoria
+            renderMembresias(); // Dibuja inmediatamente la tabla
+        } // Cierre de cargarMembresias
+
+        function abrirModalNuevoPlan() { // Prepara y abre el modal para crear una nueva membresía
+            document.getElementById("membresiaIdEdit").value = ""; // Limpia el ID para modo creación
+            document.getElementById("formMembresiaAdmin").reset(); // Restablece los campos del formulario
+            document.getElementById("membresiaDuracion").value = "1"; // Establece 1 mes por defecto
+            document.getElementById("membresiaEstado").value = "Activo"; // Establece Activo por defecto
+            document.getElementById("membresiaModalAlerta").classList.add("d-none"); // Oculta alertas anteriores
+            document.getElementById("tituloModalMembresiaAdmin").innerHTML = `<i class="bi bi-plus-circle me-2"></i>Nuevo Plan de Membresía`; // Ajusta el título para crear
+            document.getElementById("btnGuardarMembresiaAdmin").textContent = "Crear Plan"; // Ajusta texto del botón submit
+            modalMembresia.show(); // Muestra el modal en pantalla
+        } // Cierre de abrirModalNuevoPlan
+
+        function abrirModalEditarPlan(id) { // Carga los datos del plan seleccionado y abre el modal en modo edición
+            const plan = membresiasCache.find((p) => Number(p.idMembresia) === Number(id)); // Busca el plan en caché
+            if (!plan) return; // Sale si no se encontró
+            document.getElementById("membresiaIdEdit").value = String(plan.idMembresia); // Guarda el ID en edición
+            document.getElementById("membresiaNombre").value = plan.Nombre || ""; // Precarga el nombre
+            document.getElementById("membresiaPrecio").value = Number(plan.Precio || 0); // Precarga el precio
+            document.getElementById("membresiaDuracion").value = Number(plan.Duracion || 1); // Precarga la duración
+            document.getElementById("membresiaDescripcion").value = plan.Descripcion || ""; // Precarga la descripción
+            document.getElementById("membresiaEstado").value = plan.Estado || "Activo"; // Precarga el estado
+            document.getElementById("membresiaModalAlerta").classList.add("d-none"); // Limpia alertas anteriores
+            document.getElementById("tituloModalMembresiaAdmin").innerHTML = `<i class="bi bi-pencil-square me-2"></i>Editar Plan de Membresía`; // Ajusta título para editar
+            document.getElementById("btnGuardarMembresiaAdmin").textContent = "Guardar Cambios"; // Ajusta texto del botón
+            modalMembresia.show(); // Muestra el modal en pantalla
+        } // Cierre de abrirModalEditarPlan
+
         async function refrescarTodo() { // Actualiza en paralelo todos los bloques de datos del panel administrativo
             await Promise.all([ // Ejecuta todas las cargas simultáneamente
                 cargarResumen(), // Recarga indicadores KPI
@@ -1139,6 +1584,7 @@
                 cargarSolicitudes(), // Recarga tabla y preview de solicitudes
                 cargarUsuarios(), // Recarga directorio de usuarios
                 cargarProfesionales(), // Recarga control de profesionales
+                cargarMembresias(), // Recarga tabla de planes de membresía y conteo de inscritos
             ]); // Cierre de Promise.all
         } // Cierre de refrescarTodo
 
@@ -1157,9 +1603,172 @@
         }); // Cierre del listener de filtro de estado
         document.getElementById("buscarSolicitudAdmin")?.addEventListener("input", renderSolicitudes); // Filtra en vivo la tabla de solicitudes al escribir
 
-        // Eventos filtros Usuarios
+        // Eventos filtros Usuarios + CRUD Usuarios (Crear, Ver, Editar, Eliminar)
         document.getElementById("buscarUsuarioAdmin")?.addEventListener("input", renderUsuarios); // Filtra en vivo el directorio de usuarios al escribir
         document.getElementById("filtroRolUsuarioAdmin")?.addEventListener("change", renderUsuarios); // Filtra usuarios al cambiar el rol seleccionado
+
+        function mostrarFeedbackUsuarios(tipo, texto) { // Muestra alerta temporal en el directorio de usuarios
+            const box = document.getElementById("feedbackUsuariosAdmin"); // Contenedor de alerta
+            if (!box) return; // Sale si no existe
+            box.className = `alert alert-${tipo} py-2 small mb-3`; // Estilo Bootstrap
+            box.textContent = texto; // Texto del mensaje
+            box.classList.remove("d-none"); // Muestra la alerta
+            setTimeout(() => box.classList.add("d-none"), 4500); // Oculta tras 4.5s
+        } // Fin mostrarFeedbackUsuarios
+
+        function actualizarCamposSegunRolUsuario() { // Muestra especialidad para staff y restricciones solo para clientes
+            const rol = document.getElementById("usrRol")?.value || "Cliente"; // Lee el rol seleccionado
+            const esCli = rol === "Cliente"; // Verdadero si es Cliente
+            const esStaff = rol === "Entrenador" || rol === "Nutricionista"; // Verdadero si es profesional
+            document.getElementById("usrBloqueRestAlim")?.classList.toggle("d-none", !esCli); // Restricciones alimenticias solo Cliente
+            document.getElementById("usrBloqueRestFis")?.classList.toggle("d-none", !esCli); // Restricciones físicas solo Cliente
+            document.getElementById("usrBloqueEspecialidad")?.classList.toggle("d-none", !esStaff); // Especialidad solo Staff
+        } // Fin actualizarCamposSegunRolUsuario
+
+        document.getElementById("usrRol")?.addEventListener("change", actualizarCamposSegunRolUsuario); // Adapta campos dinámicos al cambiar rol
+
+        document.getElementById("btnNuevoUsuarioAdmin")?.addEventListener("click", () => { // Abre el modal de creación de usuario
+            document.getElementById("usrIdEdit").value = ""; // Modo creación
+            document.getElementById("formUsuarioAdmin").reset(); // Limpia campos
+            document.getElementById("usrRol").value = "Cliente"; // Rol inicial Cliente
+            document.getElementById("usrPassword").required = true; // Contraseña obligatoria al crear
+            document.getElementById("usrPassword").placeholder = "Mínimo 6 caracteres"; // Placeholder creación
+            document.getElementById("usrPasswordLabel").textContent = "Contraseña *"; // Etiqueta obligatoria
+            document.getElementById("usrModalAlerta").classList.add("d-none"); // Limpia alertas
+            document.getElementById("tituloModalUsuarioAdmin").innerHTML = `<i class="bi bi-person-plus-fill me-2"></i>Nuevo Usuario`; // Título
+            document.getElementById("btnGuardarUsuarioAdmin").textContent = "Crear Usuario"; // Botón
+            actualizarCamposSegunRolUsuario(); // Ajusta campos por rol
+            modalUsuario.show(); // Muestra el modal
+        }); // Fin clic + Nuevo Usuario
+
+        document.getElementById("tbodyUsuariosAdmin")?.addEventListener("click", (e) => { // Delega botones Ver, Editar y Eliminar de la tabla de usuarios
+            const btnVer = e.target.closest(".btn-ver-usuario"); // Botón Ver detalle
+            if (btnVer) { // Muestra la ficha completa del usuario
+                const u = usuariosCache.find((x) => Number(x.idUsuario) === Number(btnVer.getAttribute("data-id"))); // Busca usuario en caché
+                if (!u) return; // Sale si no existe
+                const nombre = `${u.Nombre || ""} ${u.Apellido || ""}`.trim(); // Nombre completo
+                // Plantilla HTML de la ficha informativa de solo lectura
+                document.getElementById("verUsuarioContenido").innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+                        <div>
+                            <div class="fs-5 fw-bold text-white">${esc(nombre)}</div>
+                            <div class="text-secondary">${esc(u.Correo || "")}</div>
+                        </div>
+                        ${badgeRol(u.Rol)}
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6"><span class="text-secondary">ID:</span> <strong class="text-white">#${u.idUsuario}</strong></div>
+                        <div class="col-6"><span class="text-secondary">Documento:</span> <strong class="text-white">${esc(u.Documento || "—")}</strong></div>
+                        <div class="col-6"><span class="text-secondary">Teléfono:</span> <strong class="text-white">${esc(u.Telefono || "—")}</strong></div>
+                        <div class="col-6"><span class="text-secondary">Género:</span> <strong class="text-white">${esc(u.Genero || "—")}</strong></div>
+                        <div class="col-12"><span class="text-secondary">Dirección:</span> <strong class="text-white">${esc(u.Direccion || "—")}</strong></div>
+                        <div class="col-12"><span class="text-secondary">Restricciones alimenticias:</span> <span class="text-warning">${esc(u.restriccionesAlimenticias || "Ninguna")}</span></div>
+                        <div class="col-12"><span class="text-secondary">Restricciones físicas:</span> <span class="text-info">${esc(u.restriccionesFisicas || "Ninguna")}</span></div>
+                    </div>
+                `; // Fin ficha detalle
+                modalVerUsuario.show(); // Abre modal de detalle
+                return; // Finaliza
+            } // Fin botón Ver
+
+            const btnEditar = e.target.closest(".btn-editar-usuario"); // Botón Editar usuario
+            if (btnEditar) { // Carga datos actuales en el modal para editar
+                const u = usuariosCache.find((x) => Number(x.idUsuario) === Number(btnEditar.getAttribute("data-id"))); // Busca usuario
+                if (!u) return; // Sale si no existe
+                document.getElementById("usrIdEdit").value = String(u.idUsuario); // Fija ID en edición
+                document.getElementById("usrNombre").value = u.Nombre || ""; // Precarga nombre
+                document.getElementById("usrApellido").value = u.Apellido || ""; // Precarga apellido
+                document.getElementById("usrCorreo").value = u.Correo || ""; // Precarga correo
+                document.getElementById("usrRol").value = u.Rol || "Cliente"; // Precarga rol
+                document.getElementById("usrPassword").value = ""; // Contraseña vacía (opcional al editar)
+                document.getElementById("usrPassword").required = false; // No obligatoria al editar
+                document.getElementById("usrPassword").placeholder = "Déjala vacía para conservar la actual"; // Ayuda visual
+                document.getElementById("usrPasswordLabel").textContent = "Nueva contraseña (opcional)"; // Etiqueta
+                document.getElementById("usrTelefono").value = u.Telefono || ""; // Precarga teléfono
+                document.getElementById("usrDocumento").value = u.Documento || ""; // Precarga documento
+                document.getElementById("usrGenero").value = u.Genero || ""; // Precarga género
+                document.getElementById("usrFechaNacimiento").value = u.fechaNacimiento || ""; // Precarga fecha
+                document.getElementById("usrCiudad").value = u.Ciudad || ""; // Precarga ciudad
+                document.getElementById("usrDireccion").value = u.Direccion || ""; // Precarga dirección
+                document.getElementById("usrRestAlim").value = u.restriccionesAlimenticias || ""; // Precarga restricciones alimenticias
+                document.getElementById("usrRestFis").value = u.restriccionesFisicas || ""; // Precarga restricciones físicas
+                document.getElementById("usrModalAlerta").classList.add("d-none"); // Limpia alertas
+                document.getElementById("tituloModalUsuarioAdmin").innerHTML = `<i class="bi bi-pencil-square me-2"></i>Editar Usuario #${u.idUsuario}`; // Título
+                document.getElementById("btnGuardarUsuarioAdmin").textContent = "Guardar Cambios"; // Botón
+                actualizarCamposSegunRolUsuario(); // Ajusta visibilidad por rol
+                modalUsuario.show(); // Abre el modal
+                return; // Finaliza
+            } // Fin botón Editar
+
+            const btnEliminar = e.target.closest(".btn-eliminar-usuario"); // Botón Eliminar usuario
+            if (btnEliminar && !btnEliminar.disabled) { // Abre modal de confirmación de borrado
+                const u = usuariosCache.find((x) => Number(x.idUsuario) === Number(btnEliminar.getAttribute("data-id"))); // Busca usuario
+                if (!u) return; // Sale si no existe
+                document.getElementById("usrIdEliminar").value = String(u.idUsuario); // Guarda ID a eliminar
+                document.getElementById("usrNombreEliminar").textContent = `${u.Nombre || ""} ${u.Apellido || ""}`.trim() + ` (${u.Correo})`; // Muestra nombre y correo
+                modalEliminarUsuario.show(); // Muestra confirmación
+            } // Fin botón Eliminar
+        }); // Fin delegación CRUD usuarios
+
+        document.getElementById("formUsuarioAdmin")?.addEventListener("submit", async (e) => { // Procesa Creación o Edición de Usuario
+            e.preventDefault(); // Evita recarga
+            const alerta = document.getElementById("usrModalAlerta"); // Alerta dentro del modal
+            alerta?.classList.add("d-none"); // Limpia alerta previa
+
+            const idEdit = Number(document.getElementById("usrIdEdit").value || 0); // 0 = Crear, >0 = Editar
+            const payload = { // Recopila todos los campos del formulario
+                nombre: document.getElementById("usrNombre").value.trim(), // Nombre
+                apellido: document.getElementById("usrApellido").value.trim(), // Apellido
+                correo: document.getElementById("usrCorreo").value.trim(), // Correo
+                rol: document.getElementById("usrRol").value, // Rol
+                password: document.getElementById("usrPassword").value, // Contraseña (obligatoria al crear, opcional al editar)
+                telefono: document.getElementById("usrTelefono").value.trim(), // Teléfono
+                documento: document.getElementById("usrDocumento").value.trim(), // Documento
+                genero: document.getElementById("usrGenero").value, // Género
+                fechaNacimiento: document.getElementById("usrFechaNacimiento").value, // Fecha nacimiento
+                ciudad: document.getElementById("usrCiudad").value.trim(), // Ciudad
+                direccion: document.getElementById("usrDireccion").value.trim(), // Dirección
+                especialidad: document.getElementById("usrEspecialidad").value.trim(), // Especialidad
+                restriccionesAlimenticias: document.getElementById("usrRestAlim").value.trim(), // Restricciones alimenticias
+                restriccionesFisicas: document.getElementById("usrRestFis").value.trim(), // Restricciones físicas
+            }; // Fin payload usuario
+
+            const btn = document.getElementById("btnGuardarUsuarioAdmin"); // Botón submit
+            if (btn) btn.disabled = true; // Evita doble envío
+
+            const res = idEdit > 0 // Ejecuta edición o creación en Models/Usuario.php
+                ? await adminController.editarUsuarioAdmin(idEdit, payload) // Actualiza usuario
+                : await adminController.crearUsuarioAdmin(payload); // Crea usuario
+
+            if (btn) btn.disabled = false; // Rehabilita botón
+            if (!res.ok) { // Muestra error dentro del modal si falló validación o duplicado
+                if (alerta) { // Muestra alerta roja
+                    alerta.className = "alert alert-danger py-2 small mb-3"; // Estilo error
+                    alerta.textContent = res.message || "No se pudo guardar el usuario."; // Texto del error
+                    alerta.classList.remove("d-none"); // Visible
+                } // Fin alerta
+                return; // Mantiene el modal abierto
+            } // Fin manejo de error
+
+            modalUsuario.hide(); // Cierra el modal tras guardar
+            mostrarFeedbackUsuarios("success", res.message); // Muestra confirmación
+            await Promise.all([cargarUsuarios(), cargarResumen(), cargarProfesionales(), cargarEntrenadores()]); // Refresca inmediatamente tabla, métricas y staff
+        }); // Fin submit CRUD usuarios
+
+        document.getElementById("btnConfirmarEliminarUsuario")?.addEventListener("click", async () => { // Ejecuta el borrado definitivo al confirmar
+            const idDel = Number(document.getElementById("usrIdEliminar").value || 0); // Lee el ID a borrar
+            if (!idDel) return; // Sale si no hay ID
+            const btn = document.getElementById("btnConfirmarEliminarUsuario"); // Referencia al botón
+            if (btn) btn.disabled = true; // Bloquea doble clic
+
+            const res = await adminController.eliminarUsuarioAdmin(idDel); // Llama al endpoint eliminarUsuarioAdmin
+
+            if (btn) btn.disabled = false; // Rehabilita el botón
+            modalEliminarUsuario.hide(); // Cierra modal de confirmación
+            mostrarFeedbackUsuarios(res.ok ? "success" : "danger", res.message); // Muestra resultado
+            if (res.ok) { // Si se eliminó correctamente, recarga vistas
+                await Promise.all([cargarUsuarios(), cargarResumen(), cargarProfesionales(), cargarEntrenadores(), cargarMembresias()]); // Refresca todo
+            } // Fin recarga post-borrado
+        }); // Fin confirmación eliminar usuario
 
         // Eventos filtros Profesionales
         document.getElementById("filtrosProRol")?.addEventListener("click", (e) => { // Maneja clics en las píldoras de rol de profesionales
@@ -1243,6 +1852,85 @@
         }); // Cierre del listener submit del formulario de gestión
 
         document.getElementById("btnRefrescarAdmin")?.addEventListener("click", refrescarTodo); // Refresca todos los datos al pulsar el botón Actualizar
+
+        // Eventos del módulo de Membresías (+ Nuevo Plan, Editar y cambiar estado)
+        document.getElementById("btnNuevoPlanAdmin")?.addEventListener("click", abrirModalNuevoPlan); // Abre el modal de creación al pulsar "+ Nuevo Plan"
+
+        document.getElementById("tbodyMembresiasAdmin")?.addEventListener("click", async (e) => { // Delega clics en los botones Editar y Cambiar Estado de cada fila
+            const btnEditar = e.target.closest(".btn-editar-plan"); // Detecta clic en el botón Editar
+            if (btnEditar) { // Si se pulsó Editar
+                abrirModalEditarPlan(Number(btnEditar.getAttribute("data-id"))); // Abre el modal con los datos actuales del plan
+                return; // Finaliza el manejador
+            } // Fin botón Editar
+
+            const btnEstado = e.target.closest(".btn-estado-plan"); // Detecta clic en el botón de cambiar estado
+            if (btnEstado) { // Si se pulsó cambiar estado
+                const id = Number(btnEstado.getAttribute("data-id")); // Lee ID del plan
+                const nuevoEstado = btnEstado.getAttribute("data-estado"); // Lee el nuevo estado objetivo
+                const res = await membreciasController.cambiarEstado(id, nuevoEstado); // Actualiza el estado en la BD
+                if (res.ok && res.data) { // Refleja el cambio inmediatamente en caché y tabla
+                    const idx = membresiasCache.findIndex((p) => Number(p.idMembresia) === id); // Busca el índice en caché
+                    if (idx !== -1) membresiasCache[idx] = res.data; // Actualiza la fila en memoria
+                    renderMembresias(); // Redibuja la tabla al instante
+                    mostrarFeedbackMembresias("success", res.message); // Muestra confirmación
+                } else { // Si hubo error
+                    mostrarFeedbackMembresias("danger", res.message || "No se pudo cambiar el estado."); // Muestra error
+                } // Fin manejo de respuesta de cambio de estado
+            } // Fin botón estado
+        }); // Fin delegación de eventos en tabla de membresías
+
+        document.getElementById("formMembresiaAdmin")?.addEventListener("submit", async (e) => { // Guarda un nuevo plan o la edición de un plan existente
+            e.preventDefault(); // Evita recarga de la página
+            const alertaModal = document.getElementById("membresiaModalAlerta"); // Referencia a la alerta del modal
+            alertaModal?.classList.add("d-none"); // Oculta alertas anteriores
+
+            const idEdit = Number(document.getElementById("membresiaIdEdit").value || 0); // Determina si es edición (>0) o creación (0)
+            const nombre = document.getElementById("membresiaNombre").value.trim(); // Lee y limpia el nombre del plan
+            const precio = Number(document.getElementById("membresiaPrecio").value); // Lee el precio numérico
+            const duracion = Number(document.getElementById("membresiaDuracion").value || 1); // Lee la duración en meses
+            const descripcion = document.getElementById("membresiaDescripcion").value.trim(); // Lee y limpia la descripción
+            const estado = document.getElementById("membresiaEstado").value || "Activo"; // Lee el estado seleccionado
+
+            // Validación inmediata en cliente para impedir nombres duplicados y mostrar advertencia clara
+            const nombreNorm = nombre.toLowerCase(); // Normaliza a minúsculas para comparar
+            const duplicadoLocal = membresiasCache.some( // Verifica si otro plan ya usa exactamente ese nombre
+                (p) => String(p.Nombre || "").trim().toLowerCase() === nombreNorm && Number(p.idMembresia) !== idEdit
+            ); // Fin búsqueda de duplicado local
+            if (duplicadoLocal) { // Si existe otro plan con el mismo nombre
+                mostrarAlertaModalMembresia("warning", `Advertencia: ya existe un plan con el nombre "${nombre}". No se permiten planes duplicados.`); // Muestra advertencia sin cerrar el modal
+                return; // Detiene el envío
+            } // Fin validación de duplicado local
+
+            const btnGuardar = document.getElementById("btnGuardarMembresiaAdmin"); // Referencia al botón submit
+            if (btnGuardar) btnGuardar.disabled = true; // Bloquea envíos múltiples
+
+            const payload = { nombre, precio, duracion, descripcion, estado }; // Construye el objeto de datos a enviar
+            const res = idEdit > 0 // Ejecuta edición o creación según corresponda
+                ? await membreciasController.edit(idEdit, payload) // Llama a editar plan existente
+                : await membreciasController.create(payload); // Llama a crear nuevo plan
+
+            if (btnGuardar) btnGuardar.disabled = false; // Rehabilita el botón submit
+
+            if (!res.ok) { // Si el backend devolvió error o advertencia de duplicado (HTTP 409)
+                mostrarAlertaModalMembresia(res.duplicate ? "warning" : "danger", res.message || "No se pudo guardar el plan."); // Muestra advertencia amarilla para duplicados o roja para otro error
+                return; // Mantiene el modal abierto para corregir
+            } // Fin manejo de error del servidor
+
+            if (res.data) { // Actualiza inmediatamente la tabla en pantalla sin esperar al próximo refresco
+                const idx = membresiasCache.findIndex((p) => Number(p.idMembresia) === Number(res.data.idMembresia)); // Busca si ya existía en caché
+                if (idx !== -1) { // Si era edición
+                    membresiasCache[idx] = res.data; // Reemplaza los datos del plan editado
+                } else { // Si era creación
+                    membresiasCache.push(res.data); // Agrega el nuevo plan a la tabla
+                } // Fin actualización de caché
+                renderMembresias(); // Refleja los cambios inmediatamente en la tabla
+            } else { // Respaldo en caso de no venir data
+                await cargarMembresias(); // Recarga desde la BD
+            } // Fin actualización inmediata
+
+            modalMembresia.hide(); // Cierra el modal tras guardar con éxito
+            mostrarFeedbackMembresias("success", res.message || "Plan guardado correctamente."); // Muestra mensaje de confirmación
+        }); // Fin submit de formMembresiaAdmin
 
         document.getElementById("btnSalirAdmin")?.addEventListener("click", async () => { // Gestiona el cierre de sesión desde el sidebar
             await accountController.logout(); // Cierra la sesión en el servidor

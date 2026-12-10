@@ -684,6 +684,126 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             $responder(200, ['ok' => true, 'message' => 'Contraseña actualizada correctamente.']); // Responde HTTP 200 confirmando el cambio
         } // Cierra la acción cambiarContrasena
 
+        if ($action === 'solicitarRestablecimiento' && $method === 'POST') { // Genera un código temporal de 6 dígitos para restablecer la contraseña olvidada
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? '')); // Extrae y limpia el correo electrónico ingresado
+            if ($correo === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) { // Valida que el correo tenga formato válido
+                $responder(400, ['ok' => false, 'message' => 'Ingresa un correo electrónico válido.']); // Responde error 400 si el correo es inválido
+            } // Cierra validación de correo
+
+            $usuario = $modelo->obtenerPorCorreo($correo); // Busca la cuenta asociada al correo en la tabla usuarios
+            if (!$usuario) { // Si no existe ninguna cuenta registrada con ese correo
+                $responder(404, ['ok' => false, 'message' => 'No encontramos ninguna cuenta registrada con ese correo electrónico.']); // Responde error 404
+            } // Cierra validación de existencia del usuario
+
+            // Crea la tabla password_resets automáticamente si aún no existe en la base de datos
+            $db->exec("
+                CREATE TABLE IF NOT EXISTS password_resets (
+                    idReset INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    idUsuario INT UNSIGNED NOT NULL,
+                    correo VARCHAR(120) NOT NULL,
+                    codigo VARCHAR(10) NOT NULL,
+                    expiraEn DATETIME NOT NULL,
+                    usado TINYINT(1) NOT NULL DEFAULT 0,
+                    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    INDEX idx_reset_correo (correo),
+                    INDEX idx_reset_codigo (codigo)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            "); // Cierra creación automática de password_resets
+
+            $idUsuarioReset = (int)($usuario[$colId] ?? 0); // Obtiene el ID del usuario encontrado
+            $db->prepare('UPDATE password_resets SET usado = 1 WHERE correo = :correo AND usado = 0') // Invalida códigos anteriores pendientes del mismo correo
+                ->execute([':correo' => $correo]); // Ejecuta la invalidación previa
+
+            $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT); // Genera un código numérico aleatorio de 6 dígitos
+            $expiraEn = date('Y-m-d H:i:s', time() + 900); // Define expiración de 15 minutos (900 segundos)
+
+            // Inserta el nuevo código de restablecimiento en la tabla password_resets
+            $db->prepare("
+                INSERT INTO password_resets (idUsuario, correo, codigo, expiraEn, usado)
+                VALUES (:idUsuario, :correo, :codigo, :expiraEn, 0)
+            ")->execute([ // Ejecuta el INSERT con los datos del token
+                ':idUsuario' => $idUsuarioReset, // ID del usuario solicitante
+                ':correo' => $correo, // Correo electrónico verificado
+                ':codigo' => $codigo, // Código temporal de 6 dígitos
+                ':expiraEn' => $expiraEn, // Fecha y hora límite de validez
+            ]); // Cierra inserción del código
+
+            $responder(200, [ // Responde HTTP 200 entregando el código para validación en entorno local
+                'ok' => true, // Indica que el código se generó correctamente
+                'correo' => $correo, // Devuelve el correo normalizado
+                'codigoVerificacion' => $codigo, // Expone el código en entorno local sin SMTP para que el restablecimiento sea 100% funcional
+                'expiraMinutos' => 15, // Informa la vigencia en minutos
+                'message' => 'Código de verificación generado. Ingrésalo junto con tu nueva contraseña.', // Mensaje guía al usuario
+            ]); // Cierra respuesta HTTP 200
+        } // Cierra la acción solicitarRestablecimiento
+
+        if ($action === 'restablecerContrasena' && $method === 'POST') { // Verifica el código temporal y actualiza la contraseña en la base de datos
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? '')); // Lee y limpia el correo electrónico
+            $codigo = trim((string)($body['codigo'] ?? '')); // Lee y limpia el código de 6 dígitos
+            $nueva = (string)($body['nuevaContrasena'] ?? $body['password'] ?? ''); // Lee la nueva contraseña
+            $confirmar = (string)($body['confirmarContrasena'] ?? $body['password_confirmation'] ?? ''); // Lee la confirmación de la nueva contraseña
+
+            if ($correo === '' || $codigo === '' || $nueva === '') { // Valida que todos los campos obligatorios estén completos
+                $responder(400, ['ok' => false, 'message' => 'Completa el correo, el código de verificación y tu nueva contraseña.']); // Devuelve error 400
+            } // Cierra validación de campos obligatorios
+            if (strlen($nueva) < 6) { // Verifica longitud mínima de 6 caracteres
+                $responder(400, ['ok' => false, 'message' => 'La nueva contraseña debe tener al menos 6 caracteres.']); // Devuelve error 400
+            } // Cierra validación de longitud
+            if ($nueva !== $confirmar) { // Comprueba que la nueva contraseña y su confirmación coincidan
+                $responder(400, ['ok' => false, 'message' => 'La nueva contraseña y su confirmación no coinciden.']); // Devuelve error 400
+            } // Cierra validación de coincidencia
+
+            // Busca un código válido, sin usar y vigente para ese correo
+            $stmtReset = $db->prepare("
+                SELECT idReset, idUsuario, expiraEn
+                FROM password_resets
+                WHERE LOWER(TRIM(correo)) = LOWER(TRIM(:correo))
+                  AND codigo = :codigo
+                  AND usado = 0
+                ORDER BY idReset DESC
+                LIMIT 1
+            "); // Cierra preparación de búsqueda del código
+            $stmtReset->execute([':correo' => $correo, ':codigo' => $codigo]); // Ejecuta la consulta del código
+            $registroReset = $stmtReset->fetch(); // Obtiene el registro coincidente
+
+            if (!$registroReset) { // Si el código no existe o ya fue utilizado
+                $responder(400, ['ok' => false, 'message' => 'El código de verificación es incorrecto o ya fue utilizado.']); // Responde error 400
+            } // Cierra verificación de código existente
+            if (strtotime((string)$registroReset['expiraEn']) < time()) { // Comprueba si el código ya expiró
+                $db->prepare('UPDATE password_resets SET usado = 1 WHERE idReset = :id')->execute([':id' => (int)$registroReset['idReset']]); // Marca el código vencido como usado
+                $responder(400, ['ok' => false, 'message' => 'El código de verificación expiró. Solicita uno nuevo.']); // Responde error 400
+            } // Cierra verificación de vigencia
+
+            $usuario = $modelo->obtenerPorCorreo($correo); // Obtiene el usuario en la tabla usuarios
+            if (!$usuario || !$colPassword) { // Verifica que el usuario y la columna de contraseña existan
+                $responder(404, ['ok' => false, 'message' => 'No se pudo localizar la cuenta del usuario.']); // Responde error 404
+            } // Cierra validación de cuenta
+
+            $colPassInfo = $db->query("SHOW COLUMNS FROM usuarios LIKE " . $db->quote($colPassword))->fetch(); // Verifica el tipo de la columna contraseña
+            $tipoColPass = (string)($colPassInfo['Type'] ?? ''); // Lee la definición SQL del tipo
+            if (preg_match('/\((\d+)\)/', $tipoColPass, $m) && (int)$m[1] < 60) { // Si la columna es muy corta para bcrypt
+                try { // Intenta ampliarla a VARCHAR(255)
+                    $db->exec("ALTER TABLE usuarios MODIFY COLUMN `{$colPassword}` VARCHAR(255) NOT NULL"); // Amplía la columna de contraseña
+                } catch (Throwable $ignored) { // Continúa si no se pudo alterar
+                } // Cierra catch silencioso
+            } // Cierra verificación de tamaño de columna
+
+            $db->beginTransaction(); // Inicia transacción para actualizar contraseña e invalidar el código atómicamente
+            $db->prepare("UPDATE usuarios SET `{$colPassword}` = :pass WHERE `{$colId}` = :id") // Prepara el UPDATE de contraseña
+                ->execute([ // Ejecuta la actualización de contraseña
+                    ':pass' => password_hash($nueva, PASSWORD_DEFAULT), // Guarda la nueva contraseña hasheada con bcrypt
+                    ':id' => (int)$usuario[$colId], // ID del usuario actualizado
+                ]); // Cierra ejecución del UPDATE
+            $db->prepare('UPDATE password_resets SET usado = 1 WHERE idReset = :idReset') // Marca el código como consumido
+                ->execute([':idReset' => (int)$registroReset['idReset']]); // Ejecuta el marcado de código usado
+            $db->commit(); // Confirma ambos cambios en la base de datos
+
+            $responder(200, [ // Responde HTTP 200 confirmando el restablecimiento exitoso
+                'ok' => true, // Indica éxito
+                'message' => 'Contraseña restablecida correctamente. Ya puedes iniciar sesión con tu nueva clave.', // Mensaje de éxito al usuario
+            ]); // Cierra respuesta HTTP 200
+        } // Cierra la acción restablecerContrasena
+
         if ($action === 'logout') { // Procesa el cierre de sesión del usuario
             $_SESSION = []; // Vacía todas las variables de la sesión actual
             if (ini_get('session.use_cookies')) { // Verifica si PHP usa cookies para almacenar el ID de sesión
@@ -701,6 +821,327 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             session_destroy(); // Destruye los datos de la sesión en el servidor
             $responder(200, ['ok' => true, 'message' => 'Sesión cerrada.']); // Responde HTTP 200 confirmando el cierre de sesión
         } // Cierra la acción logout
+
+        // ==================== CRUD ADMINISTRATIVO DE USUARIOS ====================
+        if (($action === 'crearUsuarioAdmin' || $action === 'editarUsuarioAdmin' || $action === 'eliminarUsuarioAdmin') && $method === 'POST') { // Valida sesión y rol Administrador para el CRUD
+            $idAdminSesion = (int)($_SESSION['usuario_id'] ?? 0); // ID del administrador autenticado
+            $rolAdminSesion = mb_strtolower(trim((string)($_SESSION['usuario_rol'] ?? '')), 'UTF-8'); // Rol actual normalizado
+            if ($idAdminSesion <= 0 || $rolAdminSesion !== 'administrador') { // Bloquea si no es Administrador
+                $responder(403, ['ok' => false, 'message' => 'Acceso restringido: solo el Administrador puede gestionar usuarios.']); // Error 403
+            } // Cierra validación de rol Administrador
+
+            $rolesPermitidos = ['Administrador', 'Cliente', 'Entrenador', 'Nutricionista']; // Catálogo oficial de roles permitidos
+
+            if ($action === 'crearUsuarioAdmin') { // CREATE: crea un nuevo usuario desde el panel de Administración
+                $nombre = trim((string)($body['nombre'] ?? '')); // Nombre obligatorio
+                $apellido = trim((string)($body['apellido'] ?? '')); // Apellido obligatorio
+                $correo = trim((string)($body['correo'] ?? '')); // Correo obligatorio
+                $rol = trim((string)($body['rol'] ?? 'Cliente')); // Rol seleccionado
+                $password = (string)($body['password'] ?? ''); // Contraseña obligatoria al crear
+                $telefono = trim((string)($body['telefono'] ?? '')); // Teléfono opcional
+                $documento = trim((string)($body['documento'] ?? '')); // Documento opcional
+                $fechaNac = trim((string)($body['fechaNacimiento'] ?? '')); // Fecha de nacimiento opcional
+                $genero = trim((string)($body['genero'] ?? '')); // Género opcional
+                $ciudad = trim((string)($body['ciudad'] ?? '')); // Ciudad opcional
+                $direccion = trim((string)($body['direccion'] ?? '')); // Dirección opcional
+                $especialidad = trim((string)($body['especialidad'] ?? '')); // Especialidad si es Entrenador o Nutricionista
+                $restAlim = trim((string)($body['restriccionesAlimenticias'] ?? '')); // Restricciones alimenticias si es Cliente
+                $restFis = trim((string)($body['restriccionesFisicas'] ?? '')); // Restricciones físicas si es Cliente
+
+                if ($nombre === '' || $apellido === '' || $correo === '' || $password === '') { // Valida campos obligatorios
+                    $responder(400, ['ok' => false, 'message' => 'Nombre, apellido, correo y contraseña son obligatorios.']); // Error 400
+                } // Cierra validación obligatorios
+                if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) { // Valida formato de correo
+                    $responder(400, ['ok' => false, 'message' => 'El correo electrónico no tiene un formato válido.']); // Error 400
+                } // Cierra validación de correo
+                if (strlen($password) < 6) { // Valida longitud mínima de contraseña
+                    $responder(400, ['ok' => false, 'message' => 'La contraseña debe tener al menos 6 caracteres.']); // Error 400
+                } // Cierra validación de contraseña
+                if (!in_array($rol, $rolesPermitidos, true)) { // Valida que el rol sea oficial
+                    $responder(400, ['ok' => false, 'message' => 'El rol seleccionado no es válido.']); // Error 400
+                } // Cierra validación de rol
+                if ($modelo->obtenerPorCorreo($correo)) { // Impide correos duplicados
+                    $responder(409, ['ok' => false, 'message' => "Ya existe un usuario registrado con el correo \"{$correo}\"."]); // Error 409 conflicto
+                } // Cierra validación de duplicado
+
+                $db->beginTransaction(); // Inicia transacción para insertar en usuarios y su tabla de rol
+                $camposIns = ["`{$colNombre}`", "`{$colApellido}`", "`{$colCorreo}`", "`{$colPassword}`", "`{$colRol}`"]; // Columnas base
+                $valsIns = [ // Parámetros base
+                    ':nombre' => $nombre, // Nombre
+                    ':apellido' => $apellido, // Apellido
+                    ':correo' => $correo, // Correo
+                    ':password' => password_hash($password, PASSWORD_DEFAULT), // Contraseña hasheada
+                    ':rol' => $rol, // Rol
+                ]; // Cierra parámetros base
+
+                if ($colTelefono && $telefono !== '') { $camposIns[] = "`{$colTelefono}`"; $valsIns[':telefono'] = $telefono; } // Teléfono
+                if ($colDocumento && $documento !== '') { $camposIns[] = "`{$colDocumento}`"; $valsIns[':documento'] = $documento; } // Documento
+                if ($colFechaNac && $fechaNac !== '') { $camposIns[] = "`{$colFechaNac}`"; $valsIns[':fechaNac'] = $fechaNac; } // Fecha de nacimiento
+                if ($colGenero && $genero !== '') { $camposIns[] = "`{$colGenero}`"; $valsIns[':genero'] = $genero; } // Género
+                if ($colCiudad && $ciudad !== '') { $camposIns[] = "`{$colCiudad}`"; $valsIns[':ciudad'] = $ciudad; } // Ciudad
+                if ($colDireccion && $direccion !== '') { $camposIns[] = "`{$colDireccion}`"; $valsIns[':direccion'] = $direccion; } // Dirección
+                if ($colRestricciones && $rol === 'Cliente' && $restAlim !== '') { $camposIns[] = "`{$colRestricciones}`"; $valsIns[':restAlim'] = $restAlim; } // Restricciones alimenticias
+                if ($colRestriccionesFisicas && $rol === 'Cliente' && $restFis !== '') { $camposIns[] = "`{$colRestriccionesFisicas}`"; $valsIns[':restFis'] = $restFis; } // Restricciones físicas
+
+                $sqlIns = 'INSERT INTO usuarios (' . implode(', ', $camposIns) . ') VALUES (' . implode(', ', array_keys($valsIns)) . ')'; // Construye INSERT dinámico
+                $db->prepare($sqlIns)->execute($valsIns); // Ejecuta inserción en usuarios
+                $nuevoId = (int)$db->lastInsertId(); // Obtiene el ID del usuario creado
+
+                if ($rol === 'Cliente') { // Crea perfil asociado en la tabla clientes
+                    $generoVal = in_array($genero, ['Masculino', 'Femenino', 'Otro'], true) ? $genero : 'Otro'; // Normaliza ENUM de género
+                    $fechaVal = $fechaNac !== '' ? $fechaNac : '2000-01-01'; // Fecha segura para columna NOT NULL
+                    // Inserta el registro correspondiente en la tabla clientes
+                    $db->prepare("
+                        INSERT INTO clientes (idUsuario, Documento, Telefono, fechaNacimiento, Genero, Direccion)
+                        VALUES (:idUsuario, :doc, :tel, :fn, :gen, :dir)
+                    ")->execute([ // Ejecuta inserción en clientes
+                        ':idUsuario' => $nuevoId, // FK a usuarios
+                        ':doc' => mb_substr($documento !== '' ? $documento : ('DOC-' . $nuevoId), 0, 20, 'UTF-8'), // Documento truncado a 20 chars
+                        ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 30, 'UTF-8'), // Teléfono
+                        ':fn' => $fechaVal, // Fecha de nacimiento
+                        ':gen' => $generoVal, // Género ENUM
+                        ':dir' => mb_substr($direccion !== '' ? $direccion : 'Sin dirección', 0, 150, 'UTF-8'), // Dirección
+                    ]); // Cierra inserción en clientes
+                } elseif ($rol === 'Entrenador' || $rol === 'Nutricionista') { // Crea ficha en entrenadores o nutricionistas
+                    $tablaProf = $rol === 'Entrenador' ? 'entrenadores' : 'nutricionistas'; // Determina la tabla profesional
+                    $espDef = $rol === 'Entrenador' ? 'Fuerza y Acondicionamiento' : 'Nutrición Deportiva'; // Especialidad predeterminada
+                    // Inserta la ficha profesional asociada al correo del usuario
+                    $db->prepare("
+                        INSERT INTO `{$tablaProf}` (Nombre, Apellido, Documento, Telefono, Especialidad, Correo)
+                        VALUES (:nom, :ape, :doc, :tel, :esp, :cor)
+                    ")->execute([ // Ejecuta inserción profesional
+                        ':nom' => mb_substr($nombre, 0, 50, 'UTF-8'), // Nombre
+                        ':ape' => mb_substr($apellido, 0, 50, 'UTF-8'), // Apellido
+                        ':doc' => mb_substr($documento !== '' ? $documento : ('PRO-' . $nuevoId), 0, 20, 'UTF-8'), // Documento
+                        ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 20, 'UTF-8'), // Teléfono
+                        ':esp' => mb_substr($especialidad !== '' ? $especialidad : $espDef, 0, 50, 'UTF-8'), // Especialidad
+                        ':cor' => mb_substr($correo, 0, 50, 'UTF-8'), // Correo
+                    ]); // Cierra inserción profesional
+                } // Cierra inserción en tabla secundaria
+
+                $db->commit(); // Confirma la transacción completa
+                $responder(201, [ // Responde 201 Created
+                    'ok' => true, // Éxito
+                    'idUsuario' => $nuevoId, // ID creado
+                    'message' => "Usuario \"{$nombre} {$apellido}\" ({$rol}) creado correctamente.", // Confirmación
+                ]); // Cierra respuesta de creación
+            } // Cierra acción crearUsuarioAdmin
+
+            if ($action === 'editarUsuarioAdmin') { // UPDATE: actualiza un usuario existente desde Administración
+                $idEdit = (int)($body['idUsuario'] ?? $_GET['id'] ?? 0); // ID del usuario a editar
+                if ($idEdit <= 0) { // Valida ID positivo
+                    $responder(400, ['ok' => false, 'message' => 'ID de usuario inválido.']); // Error 400
+                } // Cierra validación de ID
+                $actual = $modelo->obtenerPorId($idEdit); // Busca el registro actual en usuarios
+                if (!$actual) { // Verifica existencia
+                    $responder(404, ['ok' => false, 'message' => 'El usuario que intentas editar no existe.']); // Error 404
+                } // Cierra validación de existencia
+
+                $nombre = trim((string)($body['nombre'] ?? $actual[$colNombre] ?? '')); // Nuevo nombre
+                $apellido = trim((string)($body['apellido'] ?? $actual[$colApellido] ?? '')); // Nuevo apellido
+                $correo = trim((string)($body['correo'] ?? $actual[$colCorreo] ?? '')); // Nuevo correo
+                $rol = trim((string)($body['rol'] ?? $actual[$colRol] ?? 'Cliente')); // Nuevo rol
+                $password = (string)($body['password'] ?? ''); // Nueva contraseña opcional
+                $telefono = trim((string)($body['telefono'] ?? '')); // Nuevo teléfono
+                $documento = trim((string)($body['documento'] ?? '')); // Nuevo documento
+                $fechaNac = trim((string)($body['fechaNacimiento'] ?? '')); // Nueva fecha nacimiento
+                $genero = trim((string)($body['genero'] ?? '')); // Nuevo género
+                $ciudad = trim((string)($body['ciudad'] ?? '')); // Nueva ciudad
+                $direccion = trim((string)($body['direccion'] ?? '')); // Nueva dirección
+                $restAlim = trim((string)($body['restriccionesAlimenticias'] ?? '')); // Nuevas restricciones alimenticias
+                $restFis = trim((string)($body['restriccionesFisicas'] ?? '')); // Nuevas restricciones físicas
+
+                if ($nombre === '' || $apellido === '' || $correo === '') { // Valida campos obligatorios
+                    $responder(400, ['ok' => false, 'message' => 'Nombre, apellido y correo son obligatorios.']); // Error 400
+                } // Cierra validación obligatorios
+                if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) { // Valida correo válido
+                    $responder(400, ['ok' => false, 'message' => 'El correo electrónico no es válido.']); // Error 400
+                } // Cierra validación de correo
+                if (!in_array($rol, $rolesPermitidos, true)) { // Valida rol
+                    $responder(400, ['ok' => false, 'message' => 'El rol seleccionado no es válido.']); // Error 400
+                } // Cierra validación de rol
+                if ($password !== '' && strlen($password) < 6) { // Si indicó nueva contraseña, exige mínimo 6 caracteres
+                    $responder(400, ['ok' => false, 'message' => 'La nueva contraseña debe tener al menos 6 caracteres.']); // Error 400
+                } // Cierra validación de nueva contraseña
+
+                $otroCorreo = $modelo->obtenerPorCorreo($correo); // Comprueba que el correo no pertenezca a otro usuario
+                if ($otroCorreo && (int)($otroCorreo[$colId] ?? 0) !== $idEdit) { // Detecta colisión de correo
+                    $responder(409, ['ok' => false, 'message' => "El correo \"{$correo}\" ya está siendo usado por otro usuario."]); // Error 409
+                } // Cierra validación de correo duplicado
+
+                $correoAnterior = (string)($actual[$colCorreo] ?? ''); // Guarda correo previo para sincronizar tablas profesionales
+                $db->beginTransaction(); // Inicia transacción de actualización
+
+                $sets = ["`{$colNombre}` = :nombre", "`{$colApellido}` = :apellido", "`{$colCorreo}` = :correo", "`{$colRol}` = :rol"]; // Asignaciones base
+                $params = [':nombre' => $nombre, ':apellido' => $apellido, ':correo' => $correo, ':rol' => $rol, ':id' => $idEdit]; // Parámetros base
+                if ($password !== '') { // Actualiza la contraseña solo si el admin escribió una nueva
+                    $sets[] = "`{$colPassword}` = :password"; // Columna contraseña
+                    $params[':password'] = password_hash($password, PASSWORD_DEFAULT); // Nuevo hash seguro
+                } // Cierra actualización opcional de contraseña
+                if ($colTelefono) { $sets[] = "`{$colTelefono}` = :telefono"; $params[':telefono'] = $telefono !== '' ? $telefono : null; } // Teléfono
+                if ($colDocumento) { $sets[] = "`{$colDocumento}` = :documento"; $params[':documento'] = $documento !== '' ? $documento : null; } // Documento
+                if ($colFechaNac) { $sets[] = "`{$colFechaNac}` = :fechaNac"; $params[':fechaNac'] = $fechaNac !== '' ? $fechaNac : null; } // Fecha nacimiento
+                if ($colGenero) { $sets[] = "`{$colGenero}` = :genero"; $params[':genero'] = $genero !== '' ? $genero : null; } // Género
+                if ($colCiudad) { $sets[] = "`{$colCiudad}` = :ciudad"; $params[':ciudad'] = $ciudad !== '' ? $ciudad : null; } // Ciudad
+                if ($colDireccion) { $sets[] = "`{$colDireccion}` = :direccion"; $params[':direccion'] = $direccion !== '' ? $direccion : null; } // Dirección
+                if ($colRestricciones) { $sets[] = "`{$colRestricciones}` = :restAlim"; $params[':restAlim'] = $rol === 'Cliente' ? $restAlim : null; } // Restricciones alimenticias
+                if ($colRestriccionesFisicas) { $sets[] = "`{$colRestriccionesFisicas}` = :restFis"; $params[':restFis'] = $rol === 'Cliente' ? $restFis : null; } // Restricciones físicas
+
+                $db->prepare('UPDATE usuarios SET ' . implode(', ', $sets) . " WHERE `{$colId}` = :id")->execute($params); // Actualiza tabla usuarios
+
+                // Sincroniza la tabla clientes si el rol es Cliente
+                if ($rol === 'Cliente') { // Verifica si tiene registro en clientes
+                    $stmtCli = $db->prepare('SELECT idCliente FROM clientes WHERE idUsuario = :id LIMIT 1'); // Busca cliente existente
+                    $stmtCli->execute([':id' => $idEdit]); // Ejecuta búsqueda
+                    $idCli = $stmtCli->fetchColumn(); // Obtiene idCliente o false
+                    $generoVal = in_array($genero, ['Masculino', 'Femenino', 'Otro'], true) ? $genero : 'Otro'; // Género válido ENUM
+                    if ($idCli) { // Actualiza fila existente en clientes
+                        $db->prepare('UPDATE clientes SET Documento = :doc, Telefono = :tel, fechaNacimiento = COALESCE(:fn, fechaNacimiento), Genero = :gen, Direccion = :dir WHERE idCliente = :idCli')
+                            ->execute([ // Ejecuta UPDATE en clientes
+                                ':doc' => mb_substr($documento !== '' ? $documento : ('DOC-' . $idEdit), 0, 20, 'UTF-8'), // Documento
+                                ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 30, 'UTF-8'), // Teléfono
+                                ':fn' => $fechaNac !== '' ? $fechaNac : null, // Fecha nacimiento
+                                ':gen' => $generoVal, // Género
+                                ':dir' => mb_substr($direccion !== '' ? $direccion : 'Sin dirección', 0, 150, 'UTF-8'), // Dirección
+                                ':idCli' => (int)$idCli, // ID cliente
+                            ]); // Cierra UPDATE clientes
+                    } else { // Crea fila en clientes si cambió de rol a Cliente
+                        $db->prepare('INSERT INTO clientes (idUsuario, Documento, Telefono, fechaNacimiento, Genero, Direccion) VALUES (:id, :doc, :tel, :fn, :gen, :dir)')
+                            ->execute([ // Ejecuta INSERT clientes
+                                ':id' => $idEdit, // ID usuario
+                                ':doc' => mb_substr($documento !== '' ? $documento : ('DOC-' . $idEdit), 0, 20, 'UTF-8'), // Documento
+                                ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 30, 'UTF-8'), // Teléfono
+                                ':fn' => $fechaNac !== '' ? $fechaNac : '2000-01-01', // Fecha
+                                ':gen' => $generoVal, // Género
+                                ':dir' => mb_substr($direccion !== '' ? $direccion : 'Sin dirección', 0, 150, 'UTF-8'), // Dirección
+                            ]); // Cierra INSERT clientes
+                    } // Cierra condición existe cliente
+                } elseif ($rol === 'Entrenador' || $rol === 'Nutricionista') { // Sincroniza entrenadores o nutricionistas
+                    $tablaProf = $rol === 'Entrenador' ? 'entrenadores' : 'nutricionistas'; // Tabla profesional objetivo
+                    $colPkProf = $rol === 'Entrenador' ? 'idEntrenador' : 'idNutricionista'; // Llave primaria correspondiente
+                    $stmtP = $db->prepare("SELECT `{$colPkProf}` FROM `{$tablaProf}` WHERE LOWER(TRIM(Correo)) = LOWER(TRIM(:cOld)) OR LOWER(TRIM(Correo)) = LOWER(TRIM(:cNew)) LIMIT 1"); // Busca ficha profesional
+                    $stmtP->execute([':cOld' => $correoAnterior, ':cNew' => $correo]); // Ejecuta búsqueda
+                    $idProf = $stmtP->fetchColumn(); // Obtiene ID profesional o false
+                    if ($idProf) { // Actualiza ficha profesional existente
+                        $db->prepare("UPDATE `{$tablaProf}` SET Nombre = :nom, Apellido = :ape, Documento = :doc, Telefono = :tel, Correo = :cor WHERE `{$colPkProf}` = :idP")
+                            ->execute([ // Ejecuta UPDATE profesional
+                                ':nom' => mb_substr($nombre, 0, 50, 'UTF-8'), // Nombre
+                                ':ape' => mb_substr($apellido, 0, 50, 'UTF-8'), // Apellido
+                                ':doc' => mb_substr($documento !== '' ? $documento : ('PRO-' . $idEdit), 0, 20, 'UTF-8'), // Documento
+                                ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 20, 'UTF-8'), // Teléfono
+                                ':cor' => mb_substr($correo, 0, 50, 'UTF-8'), // Correo
+                                ':idP' => (int)$idProf, // ID profesional
+                            ]); // Cierra UPDATE profesional
+                    } else { // Inserta ficha profesional si el usuario cambió a este rol
+                        $espDef = $rol === 'Entrenador' ? 'Fuerza y Acondicionamiento' : 'Nutrición Deportiva'; // Especialidad base
+                        $db->prepare("INSERT INTO `{$tablaProf}` (Nombre, Apellido, Documento, Telefono, Especialidad, Correo) VALUES (:nom, :ape, :doc, :tel, :esp, :cor)")
+                            ->execute([ // Ejecuta INSERT profesional
+                                ':nom' => mb_substr($nombre, 0, 50, 'UTF-8'), // Nombre
+                                ':ape' => mb_substr($apellido, 0, 50, 'UTF-8'), // Apellido
+                                ':doc' => mb_substr($documento !== '' ? $documento : ('PRO-' . $idEdit), 0, 20, 'UTF-8'), // Documento
+                                ':tel' => mb_substr($telefono !== '' ? $telefono : 'Sin teléfono', 0, 20, 'UTF-8'), // Teléfono
+                                ':esp' => $espDef, // Especialidad
+                                ':cor' => mb_substr($correo, 0, 50, 'UTF-8'), // Correo
+                            ]); // Cierra INSERT profesional
+                    } // Cierra condición ficha profesional
+                } // Cierra sincronización secundaria
+
+                $db->commit(); // Confirma los cambios en MySQL
+                $responder(200, [ // Responde 200 OK
+                    'ok' => true, // Éxito
+                    'message' => "Usuario \"{$nombre} {$apellido}\" actualizado correctamente.", // Confirmación
+                ]); // Cierra respuesta de edición
+            } // Cierra acción editarUsuarioAdmin
+
+            if ($action === 'eliminarUsuarioAdmin') { // DELETE: elimina un usuario y sus registros dependientes de forma segura
+                $idDel = (int)($body['idUsuario'] ?? $_GET['id'] ?? 0); // ID del usuario a eliminar
+                if ($idDel <= 0) { // Valida ID positivo
+                    $responder(400, ['ok' => false, 'message' => 'ID de usuario inválido para eliminar.']); // Error 400
+                } // Cierra validación de ID
+                if ($idDel === $idAdminSesion) { // Impide que el administrador elimine su propia cuenta activa
+                    $responder(400, ['ok' => false, 'message' => 'No puedes eliminar tu propia cuenta de Administrador mientras tienes la sesión iniciada.']); // Protección de cuenta propia
+                } // Cierra protección de cuenta propia
+
+                $actual = $modelo->obtenerPorId($idDel); // Verifica que el usuario exista
+                if (!$actual) { // Si no existe
+                    $responder(404, ['ok' => false, 'message' => 'El usuario que intentas eliminar no existe.']); // Error 404
+                } // Cierra verificación de existencia
+
+                $nombreDel = trim((string)($actual[$colNombre] ?? '') . ' ' . (string)($actual[$colApellido] ?? '')); // Nombre legible para confirmación
+                $correoDel = (string)($actual[$colCorreo] ?? ''); // Correo para limpiar fichas profesionales
+
+                $db->beginTransaction(); // Inicia transacción de borrado en cascada ordenado
+
+                // 1. Limpia tablas relacionadas con el cliente (si el usuario tiene registro en clientes)
+                $stmtCli = $db->prepare('SELECT idCliente FROM clientes WHERE idUsuario = :id'); // Obtiene todos los idCliente asociados
+                $stmtCli->execute([':id' => $idDel]); // Ejecuta búsqueda
+                $idsClientes = $stmtCli->fetchAll(PDO::FETCH_COLUMN); // Lista de idCliente
+                foreach ($idsClientes as $idCliRaw) { // Elimina dependencias de cada idCliente respetando llaves foráneas
+                    $idCli = (int)$idCliRaw; // Convierte a entero
+                    $db->prepare('DELETE FROM pagos WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra pagos del cliente
+                    $db->prepare('DELETE FROM inscripciones WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra inscripciones del cliente
+                    $db->prepare('DELETE FROM plan_entrenamiento WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra planes de entrenamiento
+                    $db->prepare('DELETE FROM rutinas_ejercicios WHERE idRutina IN (SELECT idRutina FROM rutinas WHERE idCliente = :idCli)')->execute([':idCli' => $idCli]); // Borra ejercicios de rutinas
+                    $db->prepare('DELETE FROM rutinas WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra rutinas
+                    try { // Limpia tabla plan_alimentos (con posible espacio inicial en esquema actual)
+                        $db->prepare('DELETE FROM ` plan_alimentos` WHERE idPlan IN (SELECT idPlan FROM planes_alimenticios WHERE idCliente = :idCli)')->execute([':idCli' => $idCli]); // Borra alimentos de planes
+                    } catch (Throwable $ignored) { // Ignora si no existe la tabla con espacio
+                    } // Cierra catch
+                    $db->prepare('DELETE FROM planes_alimenticios WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra planes alimenticios
+                    $db->prepare('DELETE FROM clientes WHERE idCliente = :idCli')->execute([':idCli' => $idCli]); // Borra el registro en clientes
+                } // Cierra limpieza de clientes
+
+                // 2. Limpia registros auxiliares opcionales (encuestas, tokens de reset, notificaciones y fichas de staff)
+                foreach ([ // Tablas auxiliares que pueden referenciar al usuario por ID o correo
+                    ['encuestas_entrenamiento', 'DELETE FROM encuestas_entrenamiento WHERE idUsuario = :id', [':id' => $idDel]], // Encuestas
+                    ['password_resets', 'DELETE FROM password_resets WHERE idUsuario = :id', [':id' => $idDel]], // Resets
+                    ['notificaciones', 'DELETE FROM notificaciones WHERE idUsuarioDestino = :id', [':id' => $idDel]], // Notificaciones directas
+                ] as [, $sqlAux, $pAux]) { // Recorre cada limpieza auxiliar
+                    try { // Ejecuta de forma tolerante si alguna tabla aún no fue creada
+                        $db->prepare($sqlAux)->execute($pAux); // Ejecuta DELETE auxiliar
+                    } catch (Throwable $ignored) { // Continúa si la tabla no existe aún
+                    } // Cierra catch
+                } // Cierra limpieza auxiliar
+
+                if ($correoDel !== '') { // Elimina ficha en entrenadores o nutricionistas si existía por correo
+                    try { // Limpia rutinas del entrenador antes de borrar ficha de entrenadores
+                        $stmtEnt = $db->prepare('SELECT idEntrenador FROM entrenadores WHERE LOWER(TRIM(Correo)) = LOWER(TRIM(:c))'); // Busca entrenador por correo
+                        $stmtEnt->execute([':c' => $correoDel]); // Ejecuta búsqueda
+                        foreach ($stmtEnt->fetchAll(PDO::FETCH_COLUMN) as $idEntRaw) { // Recorre coincidencias
+                            $idEnt = (int)$idEntRaw; // Convierte a entero
+                            $db->prepare('DELETE FROM rutinas_ejercicios WHERE idRutina IN (SELECT idRutina FROM rutinas WHERE idEntrenador = :idEnt)')->execute([':idEnt' => $idEnt]); // Borra ejercicios de sus rutinas
+                            $db->prepare('DELETE FROM rutinas WHERE idEntrenador = :idEnt')->execute([':idEnt' => $idEnt]); // Borra sus rutinas
+                            $db->prepare('DELETE FROM entrenadores WHERE idEntrenador = :idEnt')->execute([':idEnt' => $idEnt]); // Borra ficha de entrenador
+                        } // Cierra limpieza entrenador
+                    } catch (Throwable $ignored) { // Continúa si no había dependencias
+                    } // Cierra catch entrenador
+
+                    try { // Limpia planes alimenticios del nutricionista antes de borrar ficha de nutricionistas
+                        $stmtNut = $db->prepare('SELECT idNutricionista FROM nutricionistas WHERE LOWER(TRIM(Correo)) = LOWER(TRIM(:c))'); // Busca nutricionista por correo
+                        $stmtNut->execute([':c' => $correoDel]); // Ejecuta búsqueda
+                        foreach ($stmtNut->fetchAll(PDO::FETCH_COLUMN) as $idNutRaw) { // Recorre coincidencias
+                            $idNut = (int)$idNutRaw; // Convierte a entero
+                            try { // Limpia tabla plan_alimentos asociada
+                                $db->prepare('DELETE FROM ` plan_alimentos` WHERE idPlan IN (SELECT idPlan FROM planes_alimenticios WHERE idNutricionista = :idNut)')->execute([':idNut' => $idNut]); // Borra detalles de plan
+                            } catch (Throwable $ignored2) { // Ignora si no existe
+                            } // Cierra catch interno
+                            $db->prepare('DELETE FROM planes_alimenticios WHERE idNutricionista = :idNut')->execute([':idNut' => $idNut]); // Borra planes del nutricionista
+                            $db->prepare('DELETE FROM nutricionistas WHERE idNutricionista = :idNut')->execute([':idNut' => $idNut]); // Borra ficha de nutricionista
+                        } // Cierra limpieza nutricionista
+                    } catch (Throwable $ignored) { // Continúa si no había dependencias
+                    } // Cierra catch nutricionista
+                } // Cierra limpieza de fichas staff
+
+                // 3. Finalmente elimina la fila principal en la tabla usuarios
+                $db->prepare("DELETE FROM usuarios WHERE `{$colId}` = :id")->execute([':id' => $idDel]); // Ejecuta borrado en usuarios
+                $db->commit(); // Confirma toda la transacción de eliminación
+
+                $responder(200, [ // Responde 200 OK
+                    'ok' => true, // Éxito
+                    'message' => "Usuario \"{$nombreDel}\" eliminado correctamente.", // Confirmación
+                ]); // Cierra respuesta de eliminación
+            } // Cierra acción eliminarUsuarioAdmin
+        } // Cierra bloque CRUD administrativo de usuarios
 
         $responder(400, ['ok' => false, 'message' => 'Acción no reconocida.']); // Responde error 400 si ninguna acción coincidió
     } catch (Throwable $e) { // Captura cualquier excepción o error no controlado en el endpoint
