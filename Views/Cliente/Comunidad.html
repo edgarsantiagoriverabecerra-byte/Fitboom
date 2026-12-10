@@ -6,7 +6,7 @@
     <title>Comunidad - FITBOOM</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="cliente-sidebar.css" />
+    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
     <style>
         :root {
             --bg-color: #121212;
@@ -55,10 +55,9 @@
             font-weight: 700; /* Peso tipográfico en negrita */
         } /* Cierre de user-text p span */
 
-        .container-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 60px;
+        .container-content { /* Contenedor principal alineado a la izquierda junto a la barra lateral */
+            max-width: 1240px; /* Ancho máximo cómodo */
+            margin: 0; /* Alineación izquierda */
         }
 
         .section-eyebrow { /* Etiqueta superior pequeña de la sección */
@@ -125,25 +124,41 @@
     </style>
 </head>
 <body>
-    <div class="client-app">
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
+    <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo para cerrar el menú en móvil -->
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de tareas del cliente -->
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM -->
+
+            <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
+            <div class="client-sidebar-profile">
+                <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
+                    onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                    alt="Avatar" class="user-avatar" />
+                <div class="user-text">
+                    <h2 id="clienteSaludo">Hola, Cliente</h2>
+                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p>
+                    <span id="estadoProgresoEntrenamiento" class="small text-secondary d-block mt-1" role="status" aria-live="polite" style="font-size:0.72rem;"></span>
+                </div>
+            </div>
+
             <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="Index.html" class="client-nav-link">
+                <a href="Index.html#nutricion" class="client-nav-link">
                     <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
                 </a>
-                <a href="Rutinas.html" class="client-nav-link">
+                <a href="Index.html#rutinas" class="client-nav-link">
                     <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
                 </a>
-                <a href="Comunidad.html" class="client-nav-link active" aria-current="page">
+                <a href="Index.html#comunidad" class="client-nav-link active" aria-current="page">
                     <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
+                </a>
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
                 </a>
                 <a href="Membresias.html" class="client-nav-link">
                     <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
                 </a>
             </nav>
-            <a href="../Account/Perfil.html" class="client-nav-link settings-link">
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
                 <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
             </a>
             <div class="client-sidebar-footer">
@@ -154,20 +169,12 @@
         </aside>
 
         <div class="client-main">
+            <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
             <header class="client-topbar">
                 <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
-                <div class="user-profile-info">
-                    <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
-                        onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                        alt="Avatar" class="user-avatar" />
-                    <div class="user-text">
-                        <h2 id="clienteSaludo">Hola, Cliente</h2>
-                        <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p>
-                        <span id="estadoProgresoEntrenamiento" class="small text-secondary" role="status" aria-live="polite"></span>
-                    </div>
-                </div>
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
             </header>
 
     <main class="container-content"> <!-- Contenedor principal de testimonios de la comunidad -->
@@ -206,15 +213,32 @@
     </div>
 
     <script type="module">
-        import { inicializarNavegacionCliente } from "./cliente-sidebar.js";
-        import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js";
-        import { accountController } from "../../Controllers/AccountController.js?v=4";
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la barra lateral unificada
+        import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js"; // Muestra el progreso semanal en la barra lateral
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
 
-        const saludoEl = document.getElementById("clienteSaludo"); // Obtiene el elemento del saludo en cabecera
+        const saludoEl = document.getElementById("clienteSaludo"); // Obtiene el elemento del saludo en la barra lateral
+        const avatarEl = document.getElementById("clienteAvatar"); // Obtiene la imagen del avatar en la barra lateral
         const nombre = sessionStorage.getItem("UsuarioNombre"); // Lee el nombre del usuario guardado en sessionStorage
         if (saludoEl && nombre) { // Verifica que existan el elemento y el nombre en sesión
             saludoEl.textContent = `Hola, ${nombre}`; // Personaliza el saludo con el nombre del usuario
         } // Cierre de condición de saludo
+
+        async function sincronizarPerfilCliente() { // Sincroniza nombre real y foto de perfil desde el backend
+            const res = await accountController.obtenerPerfil(); // Consulta la sesión autenticada
+            if (res.ok && res.perfil) { // Si existe perfil válido
+                const nombrePerfil = (res.perfil.nombre || "Cliente").trim(); // Normaliza el nombre
+                if (saludoEl) saludoEl.textContent = `Hola, ${nombrePerfil}`; // Actualiza el saludo
+                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; // Actualiza la foto de perfil
+                sessionStorage.setItem("UsuarioId", String(res.perfil.id ?? "")); // Guarda ID en sesión
+                sessionStorage.setItem("UsuarioNombre", nombrePerfil); // Guarda nombre en sesión
+                sessionStorage.setItem("UsuarioRol", res.perfil.rol || "Cliente"); // Guarda rol en sesión
+            } else if (!sessionStorage.getItem("UsuarioId")) { // Si no hay sesión válida
+                window.location.href = "../Home/Index.html"; // Redirige a la portada
+            } // Cierre de validación de sesión
+        } // Cierre de sincronizarPerfilCliente
+
+        sincronizarPerfilCliente(); // Ejecuta la sincronización del perfil
 
         inicializarProgresoEntrenamiento({
             valorId: "progresoEntrenamiento",

@@ -6,14 +6,20 @@
     <title>Membresías y pagos - FITBOOM</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="cliente-sidebar.css" />
+    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
     <style>
         :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
+            --bg-color: #121212; /* Fondo oscuro principal */
+            --card-bg: #181818; /* Fondo base de tarjetas */
+            --accent-green: #ADFF2F; /* Acento general FITBOOM */
+            --text-main: #ffffff; /* Texto principal blanco */
+            --text-muted: #a0a0a0; /* Texto secundario gris */
+            --mem-surface: #141926; /* Superficie obsidiana de membresías */
+            --mem-surface-deep: #0e121b; /* Fondo profundo obsidiana */
+            --mem-border: #263044; /* Borde azul acero de membresías */
+            --mem-cyan: #38bdf8; /* Acento cian para precios y botones */
+            --mem-emerald: #34d399; /* Acento esmeralda para estado activo */
+            --mem-gold: #fbbf24; /* Acento dorado para plan destacado */
         }
 
         body {
@@ -50,54 +56,111 @@
             font-size: 0.85rem;
         }
 
-        .container-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 60px;
+        .container-content { /* Contenedor principal alineado a la izquierda junto a la barra lateral */
+            max-width: 1240px; /* Limita el ancho máximo */
+            margin: 0; /* Alineado limpiamente a la izquierda */
         }
 
-        .membership-panel {
-            padding: 24px;
-            border: 1px solid #262626;
-            border-radius: 20px;
-            background-color: var(--card-bg);
+        .membership-panel { /* Panel principal de membresías con paleta obsidiana */
+            padding: 26px; /* Relleno interno */
+            border: 1px solid var(--mem-border); /* Borde azul acero */
+            border-radius: 20px; /* Esquinas redondeadas */
+            background: linear-gradient(180deg, var(--mem-surface) 0%, var(--mem-surface-deep) 100%); /* Degradado obsidiana */
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38); /* Sombra sutil */
         }
 
-        .checkout-plan {
-            height: 100%;
-            padding: 18px;
-            border: 1px solid #2a2a2a;
-            border-radius: 14px;
-            background: #121212;
+        .checkout-plan { /* Tarjeta individual de cada plan de membresía */
+            display: flex; /* Disposición vertical flexible */
+            flex-direction: column; /* Apila título, precio, descripción y botón */
+            height: 100%; /* Iguala altura entre tarjetas */
+            padding: 22px; /* Relleno interno */
+            border: 1px solid var(--mem-border); /* Borde azul acero */
+            border-radius: 16px; /* Esquinas redondeadas */
+            background: linear-gradient(165deg, rgba(24, 32, 50, 0.92) 0%, rgba(14, 18, 27, 0.96) 100%); /* Fondo obsidiana elevado */
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; /* Animación suave */
         }
 
-        .checkout-plan-price {
-            color: var(--accent-green);
-            font-size: 1.4rem;
-            font-weight: 800;
+        .checkout-plan:hover { /* Efecto visual al pasar el cursor sobre un plan */
+            transform: translateY(-4px); /* Eleva la tarjeta */
+            border-color: var(--mem-cyan); /* Resalta borde en cian */
+            box-shadow: 0 12px 26px rgba(56, 189, 248, 0.14); /* Halo cian sutil */
+        }
+
+        .checkout-plan.plan-destacado { /* Estilo especial para el plan Pro/Intermedio destacado */
+            border-color: rgba(251, 191, 36, 0.55); /* Borde dorado sutil */
+        }
+
+        .checkout-plan-price { /* Precio destacado de cada plan */
+            color: var(--mem-cyan); /* Precio en cian brillante */
+            font-size: 1.55rem; /* Tamaño grande y legible */
+            font-weight: 800; /* Negrita extra */
+            margin: 6px 0 10px; /* Espaciado vertical */
+        }
+
+        .btn-plan-checkout { /* Botón de acción principal en paleta cian/obsidiana */
+            margin-top: auto; /* Empuja el botón al fondo de la tarjeta */
+            background: linear-gradient(90deg, #38bdf8, #34d399); /* Degradado cian a esmeralda */
+            color: #0b1120; /* Texto oscuro de alto contraste */
+            border: none; /* Sin borde nativo */
+            font-weight: 800; /* Negrita */
+            border-radius: 10px; /* Bordes suaves */
+            padding: 10px 14px; /* Relleno cómodo */
+        }
+
+        .btn-plan-checkout:hover:not(:disabled) { /* Hover del botón de pago */
+            filter: brightness(1.08); /* Brillo sutil */
+            color: #0b1120; /* Mantiene contraste */
+        }
+
+        .btn-plan-checkout:disabled { /* Estado deshabilitado cuando ya existe membresía activa */
+            background: rgba(52, 211, 153, 0.14); /* Fondo esmeralda suave */
+            color: var(--mem-emerald); /* Texto esmeralda */
+            border: 1px solid rgba(52, 211, 153, 0.35); /* Borde esmeralda */
+            opacity: 1; /* Mantiene legibilidad */
+        }
+
+        .table-historial-mem { /* Tabla de historial de pagos en paleta obsidiana */
+            --bs-table-bg: #101624; /* Fondo azul noche */
+            --bs-table-striped-bg: #141c2e; /* Rayado sutil */
+            --bs-table-border-color: #263044; /* Borde azul acero */
         }
     </style>
 </head>
 <body>
-    <div class="client-app">
+    <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
         <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
         <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
             <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
+
+            <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
+            <div class="client-sidebar-profile">
+                <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
+                    onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                    alt="Avatar" class="user-avatar" />
+                <div class="user-text">
+                    <h1 id="clienteSaludo">Hola, Cliente</h1>
+                    <p>Administra tu plan y pagos</p>
+                </div>
+            </div>
+
             <nav class="client-nav" aria-label="Navegación del cliente">
-                <a href="Index.html" class="client-nav-link">
+                <a href="Index.html#nutricion" class="client-nav-link">
                     <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
                 </a>
-                <a href="Rutinas.html" class="client-nav-link">
+                <a href="Index.html#rutinas" class="client-nav-link">
                     <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
                 </a>
-                <a href="Comunidad.html" class="client-nav-link">
+                <a href="Index.html#comunidad" class="client-nav-link">
                     <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
+                </a>
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
                 </a>
                 <a href="Membresias.html" class="client-nav-link active" aria-current="page">
                     <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
                 </a>
             </nav>
-            <a href="../Account/Perfil.html" class="client-nav-link settings-link">
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
                 <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
             </a>
             <div class="client-sidebar-footer">
@@ -108,19 +171,12 @@
         </aside>
 
         <div class="client-main">
+            <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
             <header class="client-topbar">
                 <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
-                <div class="user-profile-info">
-                    <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
-                        onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                        alt="Avatar" class="user-avatar" />
-                    <div class="user-text">
-                        <h1 id="clienteSaludo">Hola, Cliente</h1>
-                        <p>Administra tu plan y tus pagos</p>
-                    </div>
-                </div>
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
             </header>
 
             <main id="membresiasCliente" class="container-content">
@@ -157,9 +213,9 @@
     </div>
 
     <script type="module">
-        import { inicializarNavegacionCliente } from "./cliente-sidebar.js";
-        import { accountController } from "../../Controllers/AccountController.js?v=4";
-        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1";
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la barra lateral unificada
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
+        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Controlador de checkout y membresías
 
         const saludoEl = document.getElementById("clienteSaludo");
         const avatarEl = document.getElementById("clienteAvatar");
@@ -232,14 +288,16 @@
             activaEl.classList.toggle("text-secondary", !tieneActiva);
 
             grid.innerHTML = membresias.length
-                ? membresias.map((plan) => `
+                ? membresias.map((plan, idx) => `
                     <div class="col-md-4">
-                        <article class="checkout-plan">
-                            <h3 class="h5 fw-bold">${escaparHtmlCliente(plan.Nombre)}</h3>
+                        <article class="checkout-plan ${idx === 1 ? "plan-destacado" : ""}">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h3 class="h5 fw-bold mb-0 text-white">${escaparHtmlCliente(plan.Nombre)}</h3>
+                                <span class="badge rounded-pill" style="background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);">${Number(plan.Duracion)} mes(es)</span>
+                            </div>
                             <div class="checkout-plan-price">${formatoPesosCOP(plan.Precio)}</div>
-                            <p class="small text-secondary">${escaparHtmlCliente(plan.Descripcion || "Membresía FITBOOM")}</p>
-                            <p class="small text-secondary">${Number(plan.Duracion)} mes(es)</p>
-                            <button type="button" class="btn btn-success w-100" data-comprar-membresia="${Number(plan.idMembresia)}" ${tieneActiva ? "disabled" : ""}>
+                            <p class="small mb-3" style="color:#b6c2d6;">${escaparHtmlCliente(plan.Descripcion || "Membresía FITBOOM")}</p>
+                            <button type="button" class="btn btn-plan-checkout w-100" data-comprar-membresia="${Number(plan.idMembresia)}" ${tieneActiva ? "disabled" : ""}>
                                 ${tieneActiva ? "Membresía activa" : "Simular pago"}
                             </button>
                         </article>
@@ -254,14 +312,14 @@
 
             const pagos = Array.isArray(historialRes.pagos) ? historialRes.pagos : [];
             historial.innerHTML = pagos.length
-                ? `<div class="table-responsive"><table class="table table-dark table-sm align-middle">
+                ? `<div class="table-responsive"><table class="table table-dark table-historial-mem table-sm align-middle">
                     <thead><tr><th>Fecha</th><th>Membresía</th><th>Método</th><th class="text-end">Valor</th></tr></thead>
                     <tbody>${pagos.map((pago) => `
                         <tr>
                             <td>${escaparHtmlCliente(pago.fechaPago)}</td>
                             <td>${escaparHtmlCliente(pago.membresia || pago.Concepto)}</td>
                             <td>${pago.MetodoPago === "Targeta de Credito" ? "Tarjeta de crédito (simulada)" : "Nequi (simulado)"}</td>
-                            <td class="text-end">${formatoPesosCOP(pago.Valor)}</td>
+                            <td class="text-end" style="color:#38bdf8; font-weight:700;">${formatoPesosCOP(pago.Valor)}</td>
                         </tr>
                     `).join("")}</tbody>
                 </table></div>`

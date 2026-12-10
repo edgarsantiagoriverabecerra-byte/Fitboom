@@ -1,179 +1,240 @@
+/* Contenedor general de la aplicación de cliente */
 .client-app {
-    min-height: 100vh;
+    min-height: 100vh; /* Ocupa al menos toda la altura de la pantalla */
 }
 
+/* Barra lateral fija de navegación del cliente */
 .client-sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: 1040;
-    display: flex;
-    flex-direction: column;
-    width: 260px;
-    padding: 24px 16px;
-    background: #101010;
-    border-right: 1px solid #262626;
-    transition: transform 0.25s ease;
+    position: fixed; /* Fija el menú en el borde izquierdo */
+    inset: 0 auto 0 0; /* Extiende desde arriba hasta abajo a la izquierda */
+    z-index: 1040; /* Se mantiene sobre el contenido principal */
+    display: flex; /* Disposición vertical de sus bloques */
+    flex-direction: column; /* Apila marca, perfil, enlaces y cierre de sesión */
+    width: 260px; /* Ancho constante de la barra lateral */
+    padding: 20px 16px; /* Relleno interior del menú lateral */
+    background: #101010; /* Fondo oscuro sólido */
+    border-right: 1px solid #262626; /* Línea divisoria a la derecha */
+    overflow-y: auto; /* Permite scroll interno si la pantalla es muy baja */
+    transition: transform 0.25s ease; /* Animación suave al abrir/cerrar en móvil */
 }
 
+/* Logotipo de marca FITBOOM dentro de la barra lateral */
 .client-brand {
-    padding: 8px 12px 28px;
-    color: var(--text-main);
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-decoration: none;
+    padding: 6px 10px 18px; /* Espaciado alrededor del logotipo */
+    color: var(--text-main); /* Color de texto principal blanco */
+    font-size: 1.35rem; /* Tamaño destacado del nombre de marca */
+    font-weight: 800; /* Negrita intensa */
+    letter-spacing: 1px; /* Separación entre letras */
+    text-decoration: none; /* Sin subrayado de enlace */
 }
 
 .client-brand span {
-    color: var(--accent-green);
+    color: var(--accent-green); /* Resalta FIT en verde neón */
 }
 
+/* Tarjeta compacta de perfil integrada en la barra lateral (reemplaza la barra superior) */
+.client-sidebar-profile {
+    display: flex; /* Alinea avatar y datos en fila */
+    align-items: center; /* Centra verticalmente */
+    gap: 12px; /* Separación entre avatar y texto */
+    padding: 12px; /* Relleno interno de la tarjeta de perfil */
+    margin-bottom: 18px; /* Espacio inferior antes de la navegación */
+    border-radius: 14px; /* Esquinas redondeadas */
+    background: #171717; /* Fondo ligeramente elevado */
+    border: 1px solid #262626; /* Borde sutil oscuro */
+}
+
+.client-sidebar-profile .user-avatar {
+    width: 44px; /* Tamaño compacto de avatar en la barra lateral */
+    height: 44px; /* Altura igual al ancho para círculo perfecto */
+    flex-shrink: 0; /* Evita que el avatar se encoja */
+    border-radius: 50%; /* Recorte circular */
+    border: 2px solid var(--accent-green); /* Borde de acento verde neón */
+    object-fit: cover; /* Recorta la foto manteniendo proporción */
+}
+
+.client-sidebar-profile .user-text {
+    min-width: 0; /* Permite truncar textos largos sin desbordar */
+}
+
+.client-sidebar-profile .user-text h1,
+.client-sidebar-profile .user-text h2,
+.client-sidebar-profile .user-text h4 {
+    margin: 0; /* Quita márgenes externos */
+    font-size: 0.95rem; /* Tamaño legible y compacto */
+    font-weight: 700; /* Negrita */
+    line-height: 1.25; /* Interlineado compacto */
+    color: var(--text-main); /* Color blanco principal */
+    overflow: hidden; /* Oculta desbordamiento */
+    text-overflow: ellipsis; /* Muestra puntos suspensivos si es muy largo */
+    white-space: nowrap; /* Mantiene el saludo en una sola línea */
+}
+
+.client-sidebar-profile .user-text p {
+    margin: 3px 0 0; /* Separación mínima bajo el saludo */
+    font-size: 0.78rem; /* Tamaño discreto para el progreso */
+    line-height: 1.3; /* Interlineado cómodo */
+    color: var(--text-muted); /* Color gris secundario */
+}
+
+.client-sidebar-profile .user-text p span {
+    color: var(--accent-green); /* Valor de progreso resaltado en verde neón */
+    font-weight: 700; /* Negrita */
+}
+
+/* Lista de enlaces de navegación lateral */
 .client-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    display: flex; /* Disposición vertical de tareas */
+    flex-direction: column; /* Apila un enlace por fila */
+    gap: 6px; /* Separación uniforme entre opciones */
 }
 
+/* Enlace individual de tarea en la barra lateral */
 .client-nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex; /* Alinea icono y texto en fila */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Espacio entre icono y etiqueta */
+    padding: 11px 14px; /* Área cómoda de clic */
+    border-radius: 10px; /* Bordes suavizados */
+    color: var(--text-muted); /* Color gris inactivo */
+    font-size: 0.94rem; /* Tamaño de texto */
+    font-weight: 600; /* Seminegrita */
+    text-decoration: none; /* Sin subrayado */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Transición suave */
 }
 
 .client-nav-link i {
-    width: 20px;
-    text-align: center;
+    width: 20px; /* Ancho fijo para alinear los textos verticalmente */
+    text-align: center; /* Centra el icono dentro de su espacio */
 }
 
 .client-nav-link:hover,
 .client-nav-link.active {
-    background: rgba(173, 255, 47, 0.12);
-    color: var(--accent-green);
+    background: rgba(173, 255, 47, 0.12); /* Fondo verdoso translúcido para el elemento activo */
+    color: var(--accent-green); /* Texto e icono en verde neón */
 }
 
+/* Enlace de configuraciones anclado en la parte inferior del menú */
 .client-nav-link.settings-link {
-    margin-top: auto;
-    border-top: 1px solid #262626;
-    border-radius: 0;
-    padding-top: 20px;
+    margin-top: auto; /* Empuja configuraciones hacia el fondo del sidebar */
+    border-top: 1px solid #262626; /* Separador visual superior */
+    border-radius: 0; /* Sin radio superior para respetar el borde divisor */
+    padding-top: 18px; /* Espacio sobre la línea divisoria */
 }
 
+/* Pie de la barra lateral con el botón Salir */
 .client-sidebar-footer {
-    padding-top: 12px;
-    border-top: 1px solid #262626;
+    padding-top: 10px; /* Espacio respecto a Configuraciones */
+    border-top: 1px solid #262626; /* Línea divisoria */
 }
 
 .client-sidebar-footer .client-nav-link {
-    color: #fca5a5;
+    color: #fca5a5; /* Tono rojizo suave para cerrar sesión */
 }
 
 .client-sidebar-footer .client-nav-link:hover {
-    background: rgba(239, 68, 68, 0.12);
-    color: #fecaca;
+    background: rgba(239, 68, 68, 0.12); /* Fondo rojo translúcido al pasar el cursor */
+    color: #fecaca; /* Rojo más claro en hover */
 }
 
+/* Área principal a la derecha de la barra lateral (sin barra superior en escritorio) */
 .client-main {
-    min-height: 100vh;
-    margin-left: 260px;
+    display: flex; /* Permite anclar el pie de página abajo */
+    flex-direction: column; /* Apila contenido principal y footer */
+    min-height: 100vh; /* Altura mínima de pantalla completa */
+    margin-left: 260px; /* Reserva exacta del ancho de la barra lateral izquierda */
 }
 
+/* Barra superior eliminada en escritorio; solo visible en pantallas móviles para desplegar el menú */
 .client-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 88px;
-    padding: 14px 28px;
-    background: rgba(18, 18, 18, 0.94);
-    border-bottom: 1px solid #262626;
-    backdrop-filter: blur(8px);
+    display: none; /* Oculta completamente la barra superior en escritorio */
 }
 
+.client-mobile-brand {
+    padding: 0; /* Quita relleno lateral en la cabecera móvil */
+    font-size: 1.15rem; /* Tamaño compacto para móvil */
+}
+
+/* Botón hamburguesa para abrir el menú en móvil */
 .client-menu-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: #181818;
-    border: 1px solid #2e2e2e;
-    color: var(--text-main);
+    display: inline-flex; /* Centra el icono de barras */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    background: #181818; /* Fondo oscuro del botón */
+    border: 1px solid #2e2e2e; /* Borde oscuro */
+    color: var(--text-main); /* Icono blanco */
 }
 
+/* Fondo semitransparente al abrir la barra lateral en móvil */
 .sidebar-backdrop {
-    display: none;
+    display: none; /* Oculto en escritorio */
 }
 
+/* Contenedor principal alineado a la izquierda junto a la barra lateral */
 .client-main > .container-content {
-    padding-top: 20px;
+    width: 100%; /* Ocupa todo el ancho disponible hasta el límite máximo */
+    max-width: 1240px; /* Limita el ancho en monitores ultraanchos */
+    margin: 0; /* Alinea el contenido limpiamente a la izquierda junto al sidebar */
+    padding: 28px 32px 60px; /* Espaciado superior y lateral limpio */
+    flex: 1 0 auto; /* Empuja el footer al fondo de la pantalla */
 }
 
-#membresiasCliente {
-    scroll-margin-top: 105px;
+#membresiasCliente,
+#encuestaEntrenamientoCliente {
+    scroll-margin-top: 24px; /* Margen superior limpio al navegar por ancla */
 }
 
+/* Adaptación para tabletas y móviles */
 @media (max-width: 991.98px) {
     .client-sidebar {
-        transform: translateX(-100%);
+        transform: translateX(-100%); /* Oculta la barra lateral fuera de pantalla por defecto */
     }
 
     .client-sidebar.open {
-        transform: translateX(0);
+        transform: translateX(0); /* Desliza la barra lateral a la vista al abrirla */
     }
 
     .client-main {
-        margin-left: 0;
+        margin-left: 0; /* El contenido ocupa todo el ancho en móvil */
     }
 
     .client-topbar {
-        min-height: 76px;
-        padding: 12px 18px;
-    }
-
-    .client-menu-toggle {
-        display: inline-flex;
-    }
-
-    .sidebar-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 1035;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        background: rgba(0, 0, 0, 0.65);
-        border: 0;
-    }
-
-    .sidebar-backdrop.show {
-        display: block;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .client-topbar {
-        padding: 12px;
-    }
-
-    .user-avatar {
-        width: 44px;
-        height: 44px;
-    }
-
-    .user-text h4,
-    .user-text h2 {
-        font-size: 1rem;
+        position: sticky; /* Mantiene el botón de menú accesible al hacer scroll en móvil */
+        top: 0; /* Pegado arriba */
+        z-index: 1020; /* Sobre las tarjetas */
+        display: flex; /* Muestra solo la barra compacta de menú en móvil */
+        align-items: center; /* Centra botón y marca verticalmente */
+        gap: 14px; /* Espacio entre botón y marca */
+        min-height: 60px; /* Altura compacta */
+        padding: 10px 16px; /* Relleno interno */
+        background: rgba(18, 18, 18, 0.94); /* Fondo translúcido */
+        border-bottom: 1px solid #262626; /* Separador inferior */
+        backdrop-filter: blur(8px); /* Efecto de desenfoque */
     }
 
     .client-main > .container-content {
-        padding-right: 14px;
-        padding-left: 14px;
+        padding: 20px 18px 50px; /* Relleno adaptado para tabletas */
+    }
+
+    .sidebar-backdrop {
+        position: fixed; /* Cubre toda la pantalla bajo el menú */
+        inset: 0; /* Abarca los 4 bordes */
+        z-index: 1035; /* Justo debajo de la barra lateral */
+        width: 100%; /* Ancho completo */
+        height: 100%; /* Alto completo */
+        padding: 0; /* Sin relleno */
+        background: rgba(0, 0, 0, 0.65); /* Oscurece el fondo */
+        border: 0; /* Sin borde de botón */
+    }
+
+    .sidebar-backdrop.show {
+        display: block; /* Visible cuando el menú móvil está abierto */
+    }
+}
+
+/* Ajustes para teléfonos pequeños */
+@media (max-width: 575.98px) {
+    .client-main > .container-content {
+        padding: 16px 14px 44px; /* Relleno lateral compacto */
     }
 }

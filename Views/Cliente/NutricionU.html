@@ -8,9 +8,20 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga hoja de estilos de Bootstrap 5 -->
     <!-- Bootstrap Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> <!-- Carga fuente de iconos de Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Iconos FontAwesome para la barra lateral -->
+    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Estilos unificados de la barra lateral sin barra superior -->
     <style> /* Inicio de estilos CSS personalizados de NutricionU */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #181818;
+            --accent-green: #ADFF2F;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
         body { /* Estilos base del cuerpo del documento */
             min-height: 100vh; /* Garantiza una altura mínima igual a la ventana */
+            background-color: var(--bg-color);
         } /* Cierre de estilos del body */
 
         .text-neon { /* Clase utilitaria para texto verde neón */
@@ -163,11 +174,60 @@
         } /* Cierre de media query móvil */
     </style> <!-- Fin de estilos internos -->
 </head> <!-- Cierre de la cabecera del documento -->
-<body class="bg-black text-white"> <!-- Cuerpo con fondo negro y texto blanco de Bootstrap -->
+<body class="text-white"> <!-- Cuerpo con fondo oscuro y barra lateral unificada -->
 
-    <div class="container py-4"> <!-- Contenedor principal con relleno vertical -->
+    <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal">
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a>
+            <div class="client-sidebar-profile">
+                <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
+                    onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                    alt="Avatar" class="user-avatar" />
+                <div class="user-text">
+                    <h4 id="clienteSaludo">Hola, Cliente</h4>
+                    <p>Registros nutricionales</p>
+                </div>
+            </div>
+            <nav class="client-nav" aria-label="Navegación del cliente">
+                <a href="Index.html#nutricion" class="client-nav-link active" aria-current="page">
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span>
+                </a>
+                <a href="Index.html#rutinas" class="client-nav-link">
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span>
+                </a>
+                <a href="Index.html#comunidad" class="client-nav-link">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span>
+                </a>
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span>
+                </a>
+                <a href="Membresias.html" class="client-nav-link">
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span>
+                </a>
+            </nav>
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span>
+            </a>
+            <div class="client-sidebar-footer">
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="client-main">
+            <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
+            <header class="client-topbar">
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a>
+            </header>
+
+    <main class="container-content"> <!-- Contenedor principal alineado a la izquierda junto a la barra lateral -->
         <!-- Encabezado de la Sección -->
-        <div class="page-header d-flex justify-content-between align-items-center mb-4"> <!-- Fila superior con título, botón y navegación -->
+        <div class="page-header d-flex justify-content-between align-items-center mb-4"> <!-- Fila superior con título y botón -->
             <div> <!-- Bloque izquierdo con título y descripción -->
                 <h1 class="page-title fw-bold text-white mb-1"> <!-- Título principal de la vista -->
                     <i class="bi bi-egg-fried text-neon me-2"></i>Gestión de Nutrición (Alimentos de Usuarios) <!-- Icono y texto del encabezado -->
@@ -177,12 +237,6 @@
             <button class="btn btn-neon fw-bold text-dark btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalNuevoAlimento"> <!-- Botón que abre el modal de nuevo registro -->
                 <i class="bi bi-plus-lg me-1"></i> Nuevo Registro <!-- Icono de suma y texto del botón -->
             </button> <!-- Cierre del botón Nuevo Registro -->
-            <nav class="nav-pills-custom" aria-label="Navegación principal"> <!-- Menú de navegación entre vistas del cliente -->
-                <a href="Index.html" class="nav-pill-item">Pagina Principal</a> <!-- Enlace a la vista principal de nutrición -->
-                <a href="NutricionU.html" class="nav-pill-item active" aria-current="page">NutricionU</a> <!-- Pestaña activa de la vista actual -->
-                <a href="Rutinas.html" class="nav-pill-item">Rutinas</a> <!-- Enlace a la vista de rutinas -->
-                <a href="Comunidad.html" class="nav-pill-item">Comunidad</a> <!-- Enlace a la vista de comunidad -->
-            </nav> <!-- Cierre de la barra de navegación -->
         </div> <!-- Cierre del encabezado de sección -->
 
         <!-- Alerta de éxito (Oculta por defecto, activable mediante JS) -->
@@ -266,7 +320,9 @@
                 </div> <!-- Cierre del contenedor table-responsive -->
             </div> <!-- Cierre de card-body -->
         </div> <!-- Cierre de la tarjeta de registros -->
-    </div> <!-- Cierre del contenedor principal -->
+    </main> <!-- Cierre del contenedor principal -->
+        </div> <!-- Cierre de client-main -->
+    </div> <!-- Cierre de client-app -->
 
     <!-- Modal Funcional para Modificar Alimento -->
     <div class="modal fade" id="modalEditarNutricion" tabindex="-1" aria-hidden="true"> <!-- Contenedor modal Bootstrap para editar alimento -->
@@ -367,5 +423,23 @@
 
     <!-- Bootstrap 5 JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga scripts JS de Bootstrap 5 (modales y alertas) -->
+    <script type="module"> // Inicializa la barra lateral unificada y sincroniza perfil
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Controla menú lateral y botón Salir
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
+
+        const saludoEl = document.getElementById("clienteSaludo"); // Saludo en la barra lateral
+        const avatarEl = document.getElementById("clienteAvatar"); // Avatar en la barra lateral
+        const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Nombre en caché
+        if (saludoEl && nombreCache) saludoEl.textContent = `Hola, ${nombreCache}`; // Saludo inmediato
+
+        accountController.obtenerPerfil().then((res) => { // Sincroniza datos reales de perfil
+            if (res.ok && res.perfil) {
+                if (saludoEl) saludoEl.textContent = `Hola, ${(res.perfil.nombre || "Cliente").trim()}`;
+                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta;
+            }
+        });
+
+        inicializarNavegacionCliente(() => accountController.logout()); // Conecta eventos de la barra lateral
+    </script>
 </body> <!-- Cierre del cuerpo del documento -->
 </html> <!-- Cierre del documento HTML -->
