@@ -1,309 +1,310 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Comunidad - FITBOOM</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #181818;
-            --accent-green: #ADFF2F;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-        }
+<!DOCTYPE html> <!-- Declara el tipo de documento como HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento en idioma español -->
+<head> <!-- Inicio de la cabecera del documento -->
+    <meta charset="utf-8" /> <!-- Define la codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura el viewport para diseño responsivo -->
+    <title>Comunidad - FITBOOM</title> <!-- Título mostrado en la pestaña del navegador -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> <!-- Carga la hoja de estilos de Bootstrap 5 desde CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga los iconos de Font Awesome desde CDN -->
+    <style> /* Inicio de estilos CSS internos de la vista Comunidad */
+        :root { /* Define variables CSS globales en la raíz del documento */
+            --bg-color: #121212; /* Color de fondo principal oscuro */
+            --card-bg: #181818; /* Color de fondo para tarjetas y contenedores */
+            --accent-green: #ADFF2F; /* Color de acento verde neón de la marca */
+            --text-main: #ffffff; /* Color de texto principal blanco */
+            --text-muted: #a0a0a0; /* Color de texto secundario atenuado */
+        } /* Cierre de variables globales */
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        body { /* Estilos generales del cuerpo del documento */
+            min-height: 100vh; /* Altura mínima equivalente a toda la pantalla */
+            margin: 0; /* Elimina el margen exterior predeterminado */
+            background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
+            color: var(--text-main); /* Aplica el color de texto blanco */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define la familia tipográfica principal */
+        } /* Cierre de estilos del body */
 
-        .navbar-fitboom {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 20px 40px;
-        }
+        .navbar-fitboom { /* Barra de navegación superior con botón salir */
+            display: flex; /* Usa contenedor flexible para alinear elementos */
+            justify-content: flex-end; /* Alinea el contenido al extremo derecho */
+            align-items: center; /* Centra verticalmente los elementos hijos */
+            padding: 20px 40px; /* Espaciado interno superior/inferior y lateral */
+        } /* Cierre de navbar-fitboom */
 
-        .btn-salir {
-            padding: 6px 18px;
-            border: 1px solid #2e2e2e;
-            border-radius: 20px;
-            color: var(--text-main);
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
+        .btn-salir { /* Estilos del botón de cerrar sesión */
+            padding: 6px 18px; /* Relleno interno del botón */
+            border: 1px solid #2e2e2e; /* Borde gris oscuro sutil */
+            border-radius: 20px; /* Esquinas redondeadas en forma de píldora */
+            color: var(--text-main); /* Color de texto principal */
+            font-size: 0.9rem; /* Tamaño de fuente del enlace */
+            text-decoration: none; /* Quita el subrayado predeterminado del enlace */
+            transition: all 0.3s ease; /* Transición suave para cambios visuales */
+        } /* Cierre de btn-salir */
 
-        .btn-salir:hover {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
-        }
+        .btn-salir:hover { /* Estado hover del botón salir */
+            border-color: var(--accent-green); /* Cambia el borde a verde neón */
+            color: var(--accent-green); /* Cambia el color del texto a verde neón */
+        } /* Cierre de hover en btn-salir */
 
-        .user-header-container {
-            display: flex;
-            max-width: 1200px;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin: 10px auto 40px;
-            padding: 0 20px;
-        }
+        .user-header-container { /* Contenedor de cabecera con perfil y navegación */
+            display: flex; /* Activa diseño flexbox horizontal */
+            max-width: 1200px; /* Ancho máximo centrado del encabezado */
+            align-items: center; /* Alinea verticalmente todos los bloques */
+            justify-content: space-between; /* Distribuye los bloques entre extremos */
+            flex-wrap: wrap; /* Permite salto de línea en pantallas pequeñas */
+            gap: 20px; /* Espacio uniforme entre los elementos */
+            margin: 10px auto 40px; /* Margen superior, centrado horizontal e inferior */
+            padding: 0 20px; /* Relleno lateral interno */
+        } /* Cierre de user-header-container */
 
-        .user-profile-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .user-profile-info { /* Contenedor del avatar y saludo del usuario */
+            display: flex; /* Dispone imagen y texto en línea */
+            align-items: center; /* Centra verticalmente avatar y texto */
+            gap: 15px; /* Separación entre avatar y bloque de texto */
+        } /* Cierre de user-profile-info */
 
-        .user-avatar {
-            width: 55px;
-            height: 55px;
-            border: 2px solid var(--accent-green);
-            border-radius: 50%;
-            object-fit: cover;
-        }
+        .user-avatar { /* Imagen circular de perfil del cliente */
+            width: 55px; /* Ancho fijo del avatar */
+            height: 55px; /* Alto fijo del avatar */
+            border: 2px solid var(--accent-green); /* Borde verde neón resaltado */
+            border-radius: 50%; /* Recorte totalmente circular */
+            object-fit: cover; /* Ajusta la imagen sin deformarla */
+        } /* Cierre de user-avatar */
 
-        .user-text h2 {
-            margin: 0;
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
+        .user-text h2 { /* Encabezado del saludo al cliente */
+            margin: 0; /* Sin margen exterior */
+            font-size: 1.2rem; /* Tamaño de letra del saludo */
+            font-weight: 700; /* Peso tipográfico en negrita */
+        } /* Cierre de user-text h2 */
 
-        .user-text p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
+        .user-text p { /* Texto secundario debajo del saludo */
+            margin: 0; /* Sin margen exterior */
+            color: var(--text-muted); /* Color de texto secundario */
+            font-size: 0.85rem; /* Tamaño de letra reducido */
+        } /* Cierre de user-text p */
 
-        .user-text p span {
-            color: var(--accent-green);
-            font-weight: 700;
-        }
+        .user-text p span { /* Resaltado dentro del párrafo de perfil */
+            color: var(--accent-green); /* Color verde neón destacado */
+            font-weight: 700; /* Peso tipográfico en negrita */
+        } /* Cierre de user-text p span */
 
-        .nav-pills-custom {
-            display: flex;
-            gap: 5px;
-            padding: 6px;
-            border: 1px solid #2e2e2e;
-            border-radius: 30px;
-            background-color: var(--card-bg);
-        }
+        .nav-pills-custom { /* Barra de navegación tipo píldoras personalizadas */
+            display: flex; /* Acomoda las pestañas horizontalmente */
+            gap: 5px; /* Separación entre cada pestaña */
+            padding: 6px; /* Relleno interior del contenedor */
+            border: 1px solid #2e2e2e; /* Borde oscuro del contenedor */
+            border-radius: 30px; /* Bordes completamente redondeados */
+            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
+        } /* Cierre de nav-pills-custom */
 
-        .nav-pill-item {
-            padding: 8px 18px;
-            border-radius: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
+        .nav-pill-item { /* Cada enlace individual dentro de las píldoras */
+            padding: 8px 18px; /* Espaciado interno del enlace */
+            border-radius: 20px; /* Bordes redondeados de cada pestaña */
+            color: var(--text-muted); /* Color de texto inactivo */
+            font-size: 0.9rem; /* Tamaño de texto */
+            font-weight: 600; /* Peso tipográfico seminegrita */
+            text-decoration: none; /* Sin subrayado de enlace */
+            transition: all 0.3s ease; /* Animación suave al cambiar de estado */
+        } /* Cierre de nav-pill-item */
 
-        .nav-pill-item:hover {
-            color: var(--text-main);
-        }
+        .nav-pill-item:hover { /* Estado hover de una pestaña de navegación */
+            color: var(--text-main); /* Ilumina el texto a blanco */
+        } /* Cierre de hover en nav-pill-item */
 
-        .nav-pill-item.active {
-            background-color: var(--accent-green);
-            color: #121212;
-        }
+        .nav-pill-item.active { /* Estilo para la pestaña actualmente seleccionada */
+            background-color: var(--accent-green); /* Fondo verde neón activo */
+            color: #121212; /* Texto oscuro para alto contraste */
+        } /* Cierre de nav-pill-item.active */
 
-        .settings-btn {
-            display: flex;
-            width: 45px;
-            height: 45px;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #2e2e2e;
-            border-radius: 50%;
-            background-color: var(--card-bg);
-            color: #d1b3ff;
-            text-decoration: none;
-            transition: border-color 0.3s;
-        }
+        .settings-btn { /* Botón circular para ir a configuración del perfil */
+            display: flex; /* Flexbox para centrar el icono */
+            width: 45px; /* Ancho fijo del botón */
+            height: 45px; /* Alto fijo del botón */
+            align-items: center; /* Centrado vertical del icono */
+            justify-content: center; /* Centrado horizontal del icono */
+            border: 1px solid #2e2e2e; /* Borde oscuro del botón */
+            border-radius: 50%; /* Forma circular */
+            background-color: var(--card-bg); /* Fondo igual a las tarjetas */
+            color: #d1b3ff; /* Color lavanda del icono de engranaje */
+            text-decoration: none; /* Elimina subrayado por ser enlace */
+            transition: border-color 0.3s; /* Transición suave para el borde */
+        } /* Cierre de settings-btn */
 
-        .settings-btn:hover {
-            border-color: var(--accent-green);
-            color: #d1b3ff;
-        }
+        .settings-btn:hover { /* Estado hover del botón de perfil */
+            border-color: var(--accent-green); /* Resalta el borde en verde neón */
+            color: #d1b3ff; /* Mantiene el color lavanda del icono */
+        } /* Cierre de hover en settings-btn */
 
-        .container-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 60px;
-        }
+        .container-content { /* Contenedor principal centrado para los testimonios */
+            max-width: 1200px; /* Limita el ancho máximo de lectura */
+            margin: 0 auto; /* Centra el contenedor horizontalmente */
+            padding: 0 20px 60px; /* Relleno lateral e inferior */
+        } /* Cierre de container-content */
 
-        .section-eyebrow {
-            margin-bottom: 4px;
-            color: var(--accent-green);
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
+        .section-eyebrow { /* Etiqueta superior pequeña de la sección */
+            margin-bottom: 4px; /* Separación mínima hacia el título */
+            color: var(--accent-green); /* Color verde neón */
+            font-size: 0.85rem; /* Tamaño pequeño de etiqueta */
+            font-weight: 700; /* Negrita para énfasis */
+            letter-spacing: 0.08em; /* Espaciado entre letras */
+            text-transform: uppercase; /* Convierte el texto a mayúsculas */
+        } /* Cierre de section-eyebrow */
 
-        .section-title {
-            margin-bottom: 8px;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 800;
-        }
+        .section-title { /* Título principal de la página Comunidad */
+            margin-bottom: 8px; /* Separación inferior */
+            font-size: clamp(2rem, 4vw, 2.8rem); /* Tamaño adaptable según el ancho de pantalla */
+            font-weight: 800; /* Negrita extra */
+        } /* Cierre de section-title */
 
-        .section-title span {
-            color: var(--accent-green);
-        }
+        .section-title span { /* Palabra destacada dentro del título */
+            color: var(--accent-green); /* Color verde neón de acento */
+        } /* Cierre de section-title span */
 
-        .section-subtitle {
-            margin-bottom: 32px;
-            color: var(--text-muted);
-        }
+        .section-subtitle { /* Subtítulo descriptivo bajo el título */
+            margin-bottom: 32px; /* Margen inferior antes de las tarjetas */
+            color: var(--text-muted); /* Color de texto atenuado */
+        } /* Cierre de section-subtitle */
 
-        .testimonial-card {
-            display: flex;
-            height: 100%;
-            min-height: 245px;
-            flex-direction: column;
-            padding: 28px;
-            border: 1px solid #2e2e2e;
-            border-radius: 14px;
-            background-color: var(--card-bg);
-        }
+        .testimonial-card { /* Tarjeta individual de testimonio */
+            display: flex; /* Flexbox para distribuir contenido en columna */
+            height: 100%; /* Ocupa toda la altura disponible de la columna */
+            min-height: 245px; /* Altura mínima uniforme para todas las tarjetas */
+            flex-direction: column; /* Apila los elementos verticalmente */
+            padding: 28px; /* Relleno interior amplio */
+            border: 1px solid #2e2e2e; /* Borde oscuro sutil */
+            border-radius: 14px; /* Esquinas redondeadas */
+            background-color: var(--card-bg); /* Color de fondo de tarjeta */
+        } /* Cierre de testimonial-card */
 
-        .testimonial-quote {
-            margin-bottom: 14px;
-            color: var(--accent-green);
-            font-size: 3.5rem;
-            line-height: 0.8;
-        }
+        .testimonial-quote { /* Comilla decorativa grande al inicio del testimonio */
+            margin-bottom: 14px; /* Espaciado inferior */
+            color: var(--accent-green); /* Color verde neón */
+            font-size: 3.5rem; /* Tamaño grande de la comilla */
+            line-height: 0.8; /* Altura de línea compacta */
+        } /* Cierre de testimonial-quote */
 
-        .testimonial-copy {
-            flex-grow: 1;
-            color: #d0d0d0;
-            line-height: 1.7;
-        }
+        .testimonial-copy { /* Texto principal de la cita del miembro */
+            flex-grow: 1; /* Ocupa el espacio sobrante para alinear nombres abajo */
+            color: #d0d0d0; /* Color gris claro legible */
+            line-height: 1.7; /* Interlineado cómodo para lectura */
+        } /* Cierre de testimonial-copy */
 
-        .testimonial-name {
-            margin: 18px 0 2px;
-            color: var(--accent-green);
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
+        .testimonial-name { /* Nombre del autor del testimonio */
+            margin: 18px 0 2px; /* Margen superior y pequeño inferior */
+            color: var(--accent-green); /* Color verde neón */
+            font-size: 0.95rem; /* Tamaño de letra del nombre */
+            font-weight: 700; /* Negrita */
+            text-transform: uppercase; /* Texto en mayúsculas */
+        } /* Cierre de testimonial-name */
 
-        .testimonial-membership {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
+        .testimonial-membership { /* Etiqueta del tipo de membresía del autor */
+            color: var(--text-muted); /* Color gris secundario */
+            font-size: 0.85rem; /* Tamaño de letra pequeño */
+        } /* Cierre de testimonial-membership */
 
-        @media (max-width: 767.98px) {
-            .navbar-fitboom {
-                padding: 16px 20px;
-            }
+        @media (max-width: 767.98px) { /* Reglas responsivas para dispositivos móviles */
+            .navbar-fitboom { /* Ajuste de la barra superior en móvil */
+                padding: 16px 20px; /* Reduce el relleno interno */
+            } /* Cierre de ajuste navbar-fitboom */
 
-            .user-header-container {
-                justify-content: center;
-                margin-bottom: 32px;
-            }
+            .user-header-container { /* Ajuste de la cabecera en móvil */
+                justify-content: center; /* Centra los elementos horizontalmente */
+                margin-bottom: 32px; /* Reduce margen inferior */
+            } /* Cierre de ajuste user-header-container */
 
-            .nav-pills-custom {
-                order: 3;
-                max-width: 100%;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+            .nav-pills-custom { /* Ajuste de barra de pestañas en móvil */
+                order: 3; /* Coloca la barra de navegación al final de la cabecera */
+                max-width: 100%; /* Evita desbordamiento horizontal */
+                flex-wrap: wrap; /* Permite envolver pestañas en varias líneas */
+                justify-content: center; /* Centra las pestañas */
+            } /* Cierre de ajuste nav-pills-custom */
 
-            .nav-pill-item {
-                padding: 8px 12px;
-                font-size: 0.85rem;
-            }
+            .nav-pill-item { /* Ajuste de cada pestaña en móvil */
+                padding: 8px 12px; /* Reduce el relleno horizontal */
+                font-size: 0.85rem; /* Reduce ligeramente el tamaño de letra */
+            } /* Cierre de ajuste nav-pill-item */
 
-            .settings-btn {
-                margin-left: auto;
-            }
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar-fitboom">
-        <a href="../Home/Index.html" id="btnSalirCliente" class="btn-salir">
-            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Salir
-        </a>
-    </nav>
+            .settings-btn { /* Ajuste del botón de configuración en móvil */
+                margin-left: auto; /* Empuja el botón hacia la derecha */
+            } /* Cierre de ajuste settings-btn */
+        } /* Cierre de media query móvil */
+    </style> <!-- Cierre del bloque de estilos internos -->
+</head> <!-- Cierre de la cabecera HTML -->
+<body> <!-- Inicio del cuerpo visible de la página -->
+    <nav class="navbar-fitboom"> <!-- Barra superior que contiene el acceso para cerrar sesión -->
+        <a href="../Home/Index.html" id="btnSalirCliente" class="btn-salir"> <!-- Enlace para cerrar sesión y regresar al inicio -->
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Salir <!-- Icono decorativo y texto del botón salir -->
+        </a> <!-- Cierre del enlace salir -->
+    </nav> <!-- Cierre de la barra superior -->
 
-    <header class="user-header-container">
-        <div class="user-profile-info">
+    <header class="user-header-container"> <!-- Cabecera con avatar, saludo, menú y acceso al perfil -->
+        <div class="user-profile-info"> <!-- Bloque con foto de perfil y saludo -->
+            <!-- Imagen de avatar del cliente con respaldo por defecto en caso de error -->
             <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                 onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
                 alt="Avatar" class="user-avatar" />
-            <div class="user-text">
-                <h2 id="clienteSaludo">Hola, Cliente</h2>
-            </div>
-        </div>
+            <div class="user-text"> <!-- Contenedor del texto de bienvenida -->
+                <h2 id="clienteSaludo">Hola, Cliente</h2> <!-- Saludo dinámico actualizado con el nombre de sesión -->
+            </div> <!-- Cierre del contenedor de texto -->
+        </div> <!-- Cierre de user-profile-info -->
 
-        <nav class="nav-pills-custom" aria-label="Navegación principal">
-            <a href="Index.html" class="nav-pill-item">Nutrición</a>
-            <a href="Rutinas.html" class="nav-pill-item">Rutinas</a>
-            <a href="Comunidad.html" class="nav-pill-item active" aria-current="page">Comunidad</a>
-        </nav>
+        <nav class="nav-pills-custom" aria-label="Navegación principal"> <!-- Menú de navegación principal del cliente -->
+            <a href="Index.html" class="nav-pill-item">Nutrición</a> <!-- Enlace al panel de nutrición -->
+            <a href="Rutinas.html" class="nav-pill-item">Rutinas</a> <!-- Enlace a la sección de rutinas -->
+            <a href="Comunidad.html" class="nav-pill-item active" aria-current="page">Comunidad</a> <!-- Pestaña activa de la página actual -->
+        </nav> <!-- Cierre de nav-pills-custom -->
 
-        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil" aria-label="Mi Perfil">
-            <i class="fa-solid fa-gear" aria-hidden="true"></i>
-        </a>
-    </header>
+        <a href="../Account/Perfil.html" class="settings-btn" title="Mi Perfil" aria-label="Mi Perfil"> <!-- Botón hacia el perfil del usuario -->
+            <i class="fa-solid fa-gear" aria-hidden="true"></i> <!-- Icono de engranaje decorativo -->
+        </a> <!-- Cierre del enlace al perfil -->
+    </header> <!-- Cierre de la cabecera del usuario -->
 
-    <main class="container-content">
-        <p class="section-eyebrow">// Testimonios</p>
-        <h1 class="section-title">Lo que dice nuestra <span>comunidad</span></h1>
-        <p class="section-subtitle">Historias de personas que avanzan hacia sus metas con FITBOOM.</p>
+    <main class="container-content"> <!-- Contenedor principal de testimonios de la comunidad -->
+        <p class="section-eyebrow">// Testimonios</p> <!-- Sobretítulo de la sección -->
+        <h1 class="section-title">Lo que dice nuestra <span>comunidad</span></h1> <!-- Título principal con palabra destacada -->
+        <p class="section-subtitle">Historias de personas que avanzan hacia sus metas con FITBOOM.</p> <!-- Subtítulo explicativo -->
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p>
-                    <h2 class="testimonial-name">Sebastián R.</h2>
-                    <span class="testimonial-membership">Miembro Pro</span>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p>
-                    <h2 class="testimonial-name">Mariana G.</h2>
-                    <span class="testimonial-membership">Miembro Élite</span>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="testimonial-card">
-                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span>
-                    <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p>
-                    <h2 class="testimonial-name">David P.</h2>
-                    <span class="testimonial-membership">Miembro Pro</span>
-                </article>
-            </div>
-        </div>
-    </main>
+        <div class="row g-4"> <!-- Fila Bootstrap con separación entre tarjetas -->
+            <div class="col-md-4"> <!-- Columna para el primer testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del testimonio de Sebastián R. -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla de apertura decorativa -->
+                    <p class="testimonial-copy">En 6 meses perdí 18 kg y encontré una versión de mí que no sabía que existía. El plan nutricional adaptado lo cambió todo.</p> <!-- Relato del cliente -->
+                    <h2 class="testimonial-name">Sebastián R.</h2> <!-- Nombre del autor del testimonio -->
+                    <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del autor -->
+                </article> <!-- Cierre de tarjeta de testimonio -->
+            </div> <!-- Cierre de columna 1 -->
+            <div class="col-md-4"> <!-- Columna para el segundo testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del testimonio de Mariana G. -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla de apertura decorativa -->
+                    <p class="testimonial-copy">Carlos diseñó un plan de fuerza que cuidó mi lesión de hombro y duplicó mis marcas en 4 meses. Exigente, meticuloso y real.</p> <!-- Relato de la cliente -->
+                    <h2 class="testimonial-name">Mariana G.</h2> <!-- Nombre de la autora del testimonio -->
+                    <span class="testimonial-membership">Miembro Élite</span> <!-- Nivel de membresía de la autora -->
+                </article> <!-- Cierre de tarjeta de testimonio -->
+            </div> <!-- Cierre de columna 2 -->
+            <div class="col-md-4"> <!-- Columna para el tercer testimonio -->
+                <article class="testimonial-card"> <!-- Tarjeta del testimonio de David P. -->
+                    <span class="testimonial-quote" aria-hidden="true">&ldquo;</span> <!-- Comilla de apertura decorativa -->
+                    <p class="testimonial-copy">Vine buscando bajar de peso y encontré una disciplina de vida. Ahora entreno para mi primera carrera de triatlón.</p> <!-- Relato del cliente -->
+                    <h2 class="testimonial-name">David P.</h2> <!-- Nombre del autor del testimonio -->
+                    <span class="testimonial-membership">Miembro Pro</span> <!-- Nivel de membresía del autor -->
+                </article> <!-- Cierre de tarjeta de testimonio -->
+            </div> <!-- Cierre de columna 3 -->
+        </div> <!-- Cierre de la fila de testimonios -->
+    </main> <!-- Cierre del contenido principal -->
 
-    <script type="module">
-        import { accountController } from "../../Controllers/AccountController.js?v=4";
+    <script type="module"> // Script módulo ES6 para saludo y cierre de sesión
+        import { accountController } from "../../Controllers/AccountController.js?v=4"; // Importa el controlador de cuentas para gestionar el logout
 
-        const saludoEl = document.getElementById("clienteSaludo");
-        const nombre = sessionStorage.getItem("UsuarioNombre");
-        if (saludoEl && nombre) {
-            saludoEl.textContent = `Hola, ${nombre}`;
-        }
+        const saludoEl = document.getElementById("clienteSaludo"); // Obtiene el elemento del saludo en cabecera
+        const nombre = sessionStorage.getItem("UsuarioNombre"); // Lee el nombre del usuario guardado en sessionStorage
+        if (saludoEl && nombre) { // Verifica que existan el elemento y el nombre en sesión
+            saludoEl.textContent = `Hola, ${nombre}`; // Personaliza el saludo con el nombre del usuario
+        } // Cierre de condición de saludo
 
-        document.getElementById("btnSalirCliente")?.addEventListener("click", async (event) => {
-            event.preventDefault();
-            await accountController.logout();
-            window.location.href = "../Home/Index.html";
-        });
-    </script>
-</body>
-</html>
+        document.getElementById("btnSalirCliente")?.addEventListener("click", async (event) => { // Escucha el clic en el botón Salir
+            event.preventDefault(); // Evita la navegación inmediata del enlace
+            await accountController.logout(); // Cierra la sesión en el backend y limpia datos locales
+            window.location.href = "../Home/Index.html"; // Redirige a la página principal pública
+        }); // Cierre del listener de salida
+    </script> <!-- Cierre del script módulo -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del documento HTML -->

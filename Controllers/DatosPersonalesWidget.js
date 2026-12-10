@@ -1,41 +1,42 @@
-import { accountController } from "./AccountController.js?v=6";
+import { accountController } from "./AccountController.js?v=6"; // Importa la instancia del controlador de cuentas para guardar cambios de perfil
 
-const FOTO_DEFAULT = new URL("../Models/Usuario.php?action=fotoDefault", import.meta.url).href;
+const FOTO_DEFAULT = new URL("../Models/Usuario.php?action=fotoDefault", import.meta.url).href; // Define la ruta de la foto de perfil predeterminada
 
-const CIUDADES_COLOMBIA = [
-  "Bogotá",
-  "Medellín",
-  "Cali",
-  "Barranquilla",
-  "Bucaramanga",
-  "Cartagena",
-  "Cúcuta",
-  "Pereira",
-  "Manizales",
-  "Santa Marta",
-  "Ibagué",
-  "Villavicencio",
-  "Armenia",
-  "Neiva",
-  "Pasto",
-  "Montería",
-  "Valledupar",
-  "Popayán",
-  "Otra",
-];
+const CIUDADES_COLOMBIA = [ // Lista predefinida de ciudades disponibles para el selector de residencia
+  "Bogotá", // Opción de ciudad Bogotá
+  "Medellín", // Opción de ciudad Medellín
+  "Cali", // Opción de ciudad Cali
+  "Barranquilla", // Opción de ciudad Barranquilla
+  "Bucaramanga", // Opción de ciudad Bucaramanga
+  "Cartagena", // Opción de ciudad Cartagena
+  "Cúcuta", // Opción de ciudad Cúcuta
+  "Pereira", // Opción de ciudad Pereira
+  "Manizales", // Opción de ciudad Manizales
+  "Santa Marta", // Opción de ciudad Santa Marta
+  "Ibagué", // Opción de ciudad Ibagué
+  "Villavicencio", // Opción de ciudad Villavicencio
+  "Armenia", // Opción de ciudad Armenia
+  "Neiva", // Opción de ciudad Neiva
+  "Pasto", // Opción de ciudad Pasto
+  "Montería", // Opción de ciudad Montería
+  "Valledupar", // Opción de ciudad Valledupar
+  "Popayán", // Opción de ciudad Popayán
+  "Otra", // Opción genérica para cualquier otra ciudad
+]; // Cierra el arreglo de ciudades
 
-function esc(str = "") {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+function esc(str = "") { // Escapa caracteres HTML especiales para prevenir inyección XSS en plantillas
+  return String(str ?? "") // Convierte el valor recibido a cadena segura
+    .replace(/&/g, "&amp;") // Reemplaza el símbolo ampersand por su entidad HTML
+    .replace(/</g, "&lt;") // Reemplaza el signo menor que por su entidad HTML
+    .replace(/>/g, "&gt;") // Reemplaza el signo mayor que por su entidad HTML
+    .replace(/"/g, "&quot;"); // Reemplaza comillas dobles por su entidad HTML
+} // Cierra la función esc
 
-function inyectarEstilosFicha() {
-  if (document.getElementById("fitboom-ficha-styles")) return;
-  const style = document.createElement("style");
-  style.id = "fitboom-ficha-styles";
+function inyectarEstilosFicha() { // Inyecta dinámicamente en el head los estilos CSS del componente Ficha Personal
+  if (document.getElementById("fitboom-ficha-styles")) return; // Evita duplicar la etiqueta style si ya fue inyectada
+  const style = document.createElement("style"); // Crea una nueva etiqueta <style>
+  style.id = "fitboom-ficha-styles"; // Asigna un ID único para identificar los estilos de la ficha
+  // Define las reglas CSS del diseño de la tarjeta, cabecera, avatar, botones e inputs de la ficha personal
   style.textContent = `
     .ficha-card {
       background-color: #18181b;
@@ -183,41 +184,42 @@ function inyectarEstilosFicha() {
     .ficha-input::placeholder {
       color: #71717a;
     }
-  `;
-  document.head.appendChild(style);
-}
+  `; // Finaliza la cadena de estilos CSS de la ficha personal
+  document.head.appendChild(style); // Inserta la etiqueta <style> en el <head> del documento
+} // Cierra la función inyectarEstilosFicha
 
 /**
  * Monta la tarjeta de "Datos Personales" (estilo Ficha Personal) dentro del contenedor indicado.
  * @param {string|HTMLElement} containerTarget
  * @param {object} perfilInicial
  */
-export function montarDatosPersonales(containerTarget, perfilInicial = {}) {
-  inyectarEstilosFicha();
+export function montarDatosPersonales(containerTarget, perfilInicial = {}) { // Exporta la función que renderiza e inicializa el widget de datos personales
+  inyectarEstilosFicha(); // Garantiza que los estilos CSS de la ficha estén cargados en el documento
 
-  const container =
-    typeof containerTarget === "string"
-      ? document.getElementById(containerTarget)
-      : containerTarget;
-  if (!container) return;
+  const container = // Resuelve el elemento contenedor en el DOM
+    typeof containerTarget === "string" // Comprueba si se pasó un ID en texto
+      ? document.getElementById(containerTarget) // Busca el elemento por ID
+      : containerTarget; // O usa directamente la referencia HTMLElement recibida
+  if (!container) return; // Finaliza si el contenedor no existe en el DOM
 
-  const rolTexto = perfilInicial.rol || "Profesional";
-  const tituloFicha = `Ficha del ${rolTexto}`;
-  const nombresIni =
-    perfilInicial.nombres ||
-    String(perfilInicial.nombre || "").split(/\s+/)[0] ||
-    "";
-  const apellidosIni =
-    perfilInicial.apellidos ||
-    String(perfilInicial.nombre || "").split(/\s+/).slice(1).join(" ") ||
-    "";
-  const nombreCompletoIni = `${nombresIni} ${apellidosIni}`.trim() || "Usuario";
-  const fotoIni = perfilInicial.fotoRuta || FOTO_DEFAULT;
+  const rolTexto = perfilInicial.rol || "Profesional"; // Obtiene el rol a mostrar o usa "Profesional" por defecto
+  const tituloFicha = `Ficha del ${rolTexto}`; // Construye el título principal de la tarjeta según el rol
+  const nombresIni = // Determina los nombres iniciales del usuario
+    perfilInicial.nombres || // Usa el campo nombres si viene separado
+    String(perfilInicial.nombre || "").split(/\s+/)[0] || // Si no, extrae la primera palabra del nombre completo
+    ""; // O cadena vacía si no hay nombre
+  const apellidosIni = // Determina los apellidos iniciales del usuario
+    perfilInicial.apellidos || // Usa el campo apellidos si viene separado
+    String(perfilInicial.nombre || "").split(/\s+/).slice(1).join(" ") || // Si no, toma el resto de palabras del nombre completo
+    ""; // O cadena vacía
+  const nombreCompletoIni = `${nombresIni} ${apellidosIni}`.trim() || "Usuario"; // Compone el nombre completo visible en la cabecera
+  const fotoIni = perfilInicial.fotoRuta || FOTO_DEFAULT; // Define la URL inicial de la foto de perfil
 
-  const opcionesCiudades = CIUDADES_COLOMBIA.map(
-    (c) => `<option value="${esc(c)}">${esc(c)}</option>`
-  ).join("");
+  const opcionesCiudades = CIUDADES_COLOMBIA.map( // Genera el HTML de las opciones <option> para el select de ciudades
+    (c) => `<option value="${esc(c)}">${esc(c)}</option>` // Escapa y formatea cada ciudad como una etiqueta option
+  ).join(""); // Une todas las opciones en una sola cadena HTML
 
+  // Renderiza la estructura HTML completa de la ficha personal (cabecera, avatar, controles de foto y formulario de datos)
   container.innerHTML = `
     <div class="ficha-card">
       <div class="ficha-header">
@@ -321,119 +323,119 @@ export function montarDatosPersonales(containerTarget, perfilInicial = {}) {
         </form>
       </div>
     </div>
-  `;
+  `; // Finaliza el renderizado HTML dentro del contenedor
 
   // Setear selects iniciales
-  const selGenero = container.querySelector("#dpGenero");
-  if (selGenero && perfilInicial.genero) {
-    selGenero.value = perfilInicial.genero;
-  }
+  const selGenero = container.querySelector("#dpGenero"); // Obtiene el selector de género del formulario
+  if (selGenero && perfilInicial.genero) { // Si existe el selector y el perfil tiene género guardado
+    selGenero.value = perfilInicial.genero; // Preselecciona el valor de género del usuario
+  } // Cierra inicialización de género
 
-  const selCiudad = container.querySelector("#dpCiudad");
-  if (selCiudad && perfilInicial.ciudad) {
-    if (!Array.from(selCiudad.options).some((o) => o.value === perfilInicial.ciudad)) {
-      const opt = document.createElement("option");
-      opt.value = perfilInicial.ciudad;
-      opt.textContent = perfilInicial.ciudad;
-      selCiudad.appendChild(opt);
-    }
-    selCiudad.value = perfilInicial.ciudad;
-  }
+  const selCiudad = container.querySelector("#dpCiudad"); // Obtiene el selector de ciudad de residencia
+  if (selCiudad && perfilInicial.ciudad) { // Si existe el selector y el perfil trae una ciudad registrada
+    if (!Array.from(selCiudad.options).some((o) => o.value === perfilInicial.ciudad)) { // Verifica si la ciudad del usuario no está en la lista predefinida
+      const opt = document.createElement("option"); // Crea dinámicamente una opción adicional
+      opt.value = perfilInicial.ciudad; // Asigna el valor de la ciudad personalizada
+      opt.textContent = perfilInicial.ciudad; // Asigna el texto visible de la opción
+      selCiudad.appendChild(opt); // Agrega la opción personalizada al selector
+    } // Cierra la inserción de ciudad personalizada
+    selCiudad.value = perfilInicial.ciudad; // Selecciona la ciudad correspondiente al usuario
+  } // Cierra inicialización de ciudad
 
-  const avatarImg = container.querySelector("#dpAvatarImg");
-  const inputFoto = container.querySelector("#dpInputFoto");
-  const btnSubir = container.querySelector("#dpBtnSubirFoto");
-  const btnQuitar = container.querySelector("#dpBtnQuitarFoto");
-  const formDatos = container.querySelector("#dpFormDatos");
-  const feedbackBox = container.querySelector("#dpFeedback");
-  const nombreDisplay = container.querySelector("#dpNombreDisplay");
-  const docDisplay = container.querySelector("#dpDocumentoDisplay");
+  const avatarImg = container.querySelector("#dpAvatarImg"); // Referencia a la imagen del avatar
+  const inputFoto = container.querySelector("#dpInputFoto"); // Referencia al input file oculto para subir foto
+  const btnSubir = container.querySelector("#dpBtnSubirFoto"); // Referencia al botón de subir foto
+  const btnQuitar = container.querySelector("#dpBtnQuitarFoto"); // Referencia al botón de quitar foto
+  const formDatos = container.querySelector("#dpFormDatos"); // Referencia al formulario de datos personales
+  const feedbackBox = container.querySelector("#dpFeedback"); // Referencia al cuadro de alertas de estado
+  const nombreDisplay = container.querySelector("#dpNombreDisplay"); // Referencia al encabezado del nombre completo
+  const docDisplay = container.querySelector("#dpDocumentoDisplay"); // Referencia al texto del documento en cabecera
 
-  function mostrarMsg(ok, texto) {
-    feedbackBox.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-3`;
-    feedbackBox.textContent = texto;
-    feedbackBox.classList.remove("d-none");
-    setTimeout(() => feedbackBox.classList.add("d-none"), 4500);
-  }
+  function mostrarMsg(ok, texto) { // Muestra un mensaje temporal de éxito o error en la tarjeta
+    feedbackBox.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-3`; // Aplica clase Bootstrap verde o roja según resultado
+    feedbackBox.textContent = texto; // Inserta el texto del mensaje
+    feedbackBox.classList.remove("d-none"); // Hace visible el contenedor de alerta
+    setTimeout(() => feedbackBox.classList.add("d-none"), 4500); // Oculta automáticamente la alerta tras 4.5 segundos
+  } // Cierra la función mostrarMsg
 
   // Live preview nombre y documento al escribir
-  const inpNom = container.querySelector("#dpNombres");
-  const inpApe = container.querySelector("#dpApellidos");
-  const inpDoc = container.querySelector("#dpDocumento");
+  const inpNom = container.querySelector("#dpNombres"); // Referencia al campo de nombres
+  const inpApe = container.querySelector("#dpApellidos"); // Referencia al campo de apellidos
+  const inpDoc = container.querySelector("#dpDocumento"); // Referencia al campo de documento
 
-  const actualizarCabeceraLive = () => {
-    const full = `${inpNom.value.trim()} ${inpApe.value.trim()}`.trim();
-    nombreDisplay.textContent = full || "Usuario";
-    docDisplay.textContent = inpDoc.value.trim() || "Sin registrar";
-  };
-  inpNom?.addEventListener("input", actualizarCabeceraLive);
-  inpApe?.addEventListener("input", actualizarCabeceraLive);
-  inpDoc?.addEventListener("input", actualizarCabeceraLive);
+  const actualizarCabeceraLive = () => { // Sincroniza en tiempo real el nombre y documento visibles en la cabecera
+    const full = `${inpNom.value.trim()} ${inpApe.value.trim()}`.trim(); // Une los valores actuales de nombres y apellidos
+    nombreDisplay.textContent = full || "Usuario"; // Actualiza el nombre mostrado o usa "Usuario" si está vacío
+    docDisplay.textContent = inpDoc.value.trim() || "Sin registrar"; // Actualiza el documento mostrado o muestra "Sin registrar"
+  }; // Cierra la función actualizarCabeceraLive
+  inpNom?.addEventListener("input", actualizarCabeceraLive); // Escucha cambios en el campo de nombres
+  inpApe?.addEventListener("input", actualizarCabeceraLive); // Escucha cambios en el campo de apellidos
+  inpDoc?.addEventListener("input", actualizarCabeceraLive); // Escucha cambios en el campo de documento
 
   // Botón "Subir foto de perfil"
-  btnSubir?.addEventListener("click", () => inputFoto?.click());
+  btnSubir?.addEventListener("click", () => inputFoto?.click()); // Abre el selector de archivos del sistema al pulsar el botón
 
-  inputFoto?.addEventListener("change", async () => {
-    const archivo = inputFoto.files?.[0];
-    if (!archivo) return;
+  inputFoto?.addEventListener("change", async () => { // Maneja la selección de una nueva foto de perfil
+    const archivo = inputFoto.files?.[0]; // Obtiene el primer archivo seleccionado por el usuario
+    if (!archivo) return; // Sale si el usuario canceló la selección
 
     // Vista previa instantánea
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      avatarImg.src = ev.target.result;
-    };
-    reader.readAsDataURL(archivo);
+    const reader = new FileReader(); // Crea un lector de archivos local para previsualizar la imagen
+    reader.onload = (ev) => { // Define qué hacer cuando el archivo termine de leerse
+      avatarImg.src = ev.target.result; // Muestra la imagen seleccionada inmediatamente en el avatar
+    }; // Cierra el manejador onload
+    reader.readAsDataURL(archivo); // Lee el archivo como Data URL en base64
 
     // Subir inmediatamente al servidor
-    const res = await accountController.actualizarPerfil({
-      nombres: inpNom.value.trim(),
-      apellidos: inpApe.value.trim(),
-      fotoArchivo: archivo,
-    });
-    if (res.ok) {
-      if (res.fotoRuta) avatarImg.src = res.fotoRuta;
-      mostrarMsg(true, "Foto de perfil actualizada correctamente.");
-    } else {
-      mostrarMsg(false, res.message || "No se pudo subir la foto de perfil.");
-    }
-  });
+    const res = await accountController.actualizarPerfil({ // Envía la nueva foto junto con los nombres actuales al backend
+      nombres: inpNom.value.trim(), // Envía el valor actual de nombres
+      apellidos: inpApe.value.trim(), // Envía el valor actual de apellidos
+      fotoArchivo: archivo, // Adjunta el archivo de imagen seleccionado
+    }); // Cierra la llamada a actualizarPerfil
+    if (res.ok) { // Si la subida fue exitosa
+      if (res.fotoRuta) avatarImg.src = res.fotoRuta; // Actualiza la imagen con la ruta definitiva devuelta por el servidor
+      mostrarMsg(true, "Foto de perfil actualizada correctamente."); // Muestra confirmación de éxito
+    } else { // Si ocurrió un error al subir
+      mostrarMsg(false, res.message || "No se pudo subir la foto de perfil."); // Muestra el mensaje de error
+    } // Cierra validación de subida
+  }); // Cierra el listener change del inputFoto
 
   // Botón "Quitar foto"
-  btnQuitar?.addEventListener("click", async () => {
-    const res = await accountController.actualizarPerfil({
-      nombres: inpNom.value.trim(),
-      apellidos: inpApe.value.trim(),
-      quitarFoto: true,
-    });
-    if (res.ok) {
-      avatarImg.src = FOTO_DEFAULT;
-      inputFoto.value = "";
-      mostrarMsg(true, "Foto de perfil eliminada.");
-    } else {
-      mostrarMsg(false, res.message || "No se pudo quitar la foto.");
-    }
-  });
+  btnQuitar?.addEventListener("click", async () => { // Maneja la eliminación de la foto de perfil actual
+    const res = await accountController.actualizarPerfil({ // Solicita al backend quitar la foto del usuario
+      nombres: inpNom.value.trim(), // Mantiene los nombres actuales
+      apellidos: inpApe.value.trim(), // Mantiene los apellidos actuales
+      quitarFoto: true, // Indica al backend que debe eliminar la foto personalizada
+    }); // Cierra la llamada a actualizarPerfil
+    if (res.ok) { // Si se eliminó correctamente
+      avatarImg.src = FOTO_DEFAULT; // Restaura visualmente el avatar a la imagen por defecto
+      inputFoto.value = ""; // Limpia el valor del input de archivo
+      mostrarMsg(true, "Foto de perfil eliminada."); // Informa al usuario que la foto fue eliminada
+    } else { // Si hubo un problema al eliminar
+      mostrarMsg(false, res.message || "No se pudo quitar la foto."); // Muestra mensaje de error
+    } // Cierra validación de borrado
+  }); // Cierra el listener click de btnQuitar
 
   // Guardar todos los datos personales
-  formDatos?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btnGuardar = container.querySelector("#dpBtnGuardar");
-    btnGuardar.disabled = true;
+  formDatos?.addEventListener("submit", async (e) => { // Maneja el envío del formulario para guardar todos los datos personales
+    e.preventDefault(); // Evita la recarga de la página al enviar el formulario
+    const btnGuardar = container.querySelector("#dpBtnGuardar"); // Obtiene referencia al botón de guardar cambios
+    btnGuardar.disabled = true; // Deshabilita el botón mientras se procesa la petición para evitar envíos duplicados
 
-    const res = await accountController.actualizarPerfil({
-      nombres: inpNom.value.trim(),
-      apellidos: inpApe.value.trim(),
-      documento: inpDoc.value.trim(),
-      fechaNacimiento: container.querySelector("#dpFechaNac").value,
-      genero: selGenero.value,
-      ciudad: selCiudad.value,
-      direccion: container.querySelector("#dpDireccion").value.trim(),
-      telefono: container.querySelector("#dpTelefono").value.trim(),
-      correo: container.querySelector("#dpCorreo").value.trim(),
-    });
+    const res = await accountController.actualizarPerfil({ // Envía todos los campos del formulario al controlador de cuentas
+      nombres: inpNom.value.trim(), // Nombres ingresados
+      apellidos: inpApe.value.trim(), // Apellidos ingresados
+      documento: inpDoc.value.trim(), // Documento de identidad ingresado
+      fechaNacimiento: container.querySelector("#dpFechaNac").value, // Fecha de nacimiento seleccionada
+      genero: selGenero.value, // Género seleccionado
+      ciudad: selCiudad.value, // Ciudad de residencia seleccionada
+      direccion: container.querySelector("#dpDireccion").value.trim(), // Dirección recortada
+      telefono: container.querySelector("#dpTelefono").value.trim(), // Teléfono recortado
+      correo: container.querySelector("#dpCorreo").value.trim(), // Correo electrónico recortado
+    }); // Cierra la llamada a actualizarPerfil
 
-    btnGuardar.disabled = false;
-    actualizarCabeceraLive();
-    mostrarMsg(res.ok, res.message || (res.ok ? "Datos personales guardados." : "Error al guardar."));
-  });
-}
+    btnGuardar.disabled = false; // Vuelve a habilitar el botón una vez recibida la respuesta
+    actualizarCabeceraLive(); // Asegura que la cabecera refleje exactamente los datos guardados
+    mostrarMsg(res.ok, res.message || (res.ok ? "Datos personales guardados." : "Error al guardar.")); // Muestra la alerta con el resultado final
+  }); // Cierra el listener submit del formulario
+} // Cierra la función montarDatosPersonales

@@ -1,276 +1,277 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - FITBOOM</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #09090b;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .chip-check {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background-color: #12151c;
-            border: 1px solid #3a4252;
-            color: #e4e4e7;
-            border-radius: 20px;
-            padding: 6px 12px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            user-select: none;
-        }
-        .chip-check input {
-            accent-color: #ADFF2F;
-            cursor: pointer;
-        }
-        .chip-check:has(input:checked) {
-            background-color: rgba(173, 255, 47, 0.15);
-            border-color: #ADFF2F;
-            color: #ADFF2F;
-            font-weight: 600;
-        }
-    </style>
-</head>
-<body class="bg-black">
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento configurado en español -->
+<head> <!-- Inicio de la cabecera con metadatos, estilos y recursos -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración adaptable a distintos tamaños de pantalla -->
+    <title>Mi Perfil - FITBOOM</title> <!-- Título que aparece en la pestaña del navegador -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga de estilos CSS de Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"> <!-- Carga de iconos de Bootstrap Icons 1.11.3 -->
+    <style> /* Inicio del bloque de estilos CSS internos */
+        body { /* Estilos generales aplicados al cuerpo de la página */
+            background-color: #09090b; /* Define el color de fondo oscuro principal */
+            color: #ffffff; /* Define el color de texto blanco por defecto */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Configura la familia tipográfica principal */
+        } /* Cierre de los estilos de body */
+        .chip-check { /* Estilos para las etiquetas tipo chip con casilla de verificación */
+            display: inline-flex; /* Muestra cada chip como contenedor flexible en línea */
+            align-items: center; /* Centra verticalmente el checkbox y su texto */
+            gap: 6px; /* Espacio horizontal entre la casilla y la etiqueta */
+            background-color: #12151c; /* Fondo gris azulado oscuro para el chip */
+            border: 1px solid #3a4252; /* Borde sutil en estado no seleccionado */
+            color: #e4e4e7; /* Color de texto gris muy claro */
+            border-radius: 20px; /* Bordes redondeados en forma de píldora */
+            padding: 6px 12px; /* Relleno interno vertical y horizontal */
+            font-size: 0.82rem; /* Tamaño de fuente compacto para los chips */
+            cursor: pointer; /* Muestra cursor de puntero al pasar encima */
+            transition: all 0.15s ease; /* Transición suave para cambios de estado visual */
+            user-select: none; /* Evita la selección accidental de texto al hacer clic */
+        } /* Cierre de la regla .chip-check */
+        .chip-check input { /* Estilos para el checkbox dentro de cada chip */
+            accent-color: #ADFF2F; /* Define color verde neón al marcar la casilla */
+            cursor: pointer; /* Muestra cursor de puntero sobre la casilla */
+        } /* Cierre de la regla .chip-check input */
+        .chip-check:has(input:checked) { /* Estilos cuando la casilla interna está marcada */
+            background-color: rgba(173, 255, 47, 0.15); /* Fondo verde neón translúcido */
+            border-color: #ADFF2F; /* Resalta el borde en color verde neón */
+            color: #ADFF2F; /* Cambia el texto del chip a verde neón */
+            font-weight: 600; /* Incrementa el grosor del texto seleccionado */
+        } /* Cierre de la regla para chip seleccionado */
+    </style> <!-- Cierre del bloque de estilos internos -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body class="bg-black"> <!-- Cuerpo del documento con fondo negro -->
 
-    <div class="container py-4" style="color: #ffffff; max-width: 940px;">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0" style="color: #ADFF2F; font-weight: bold;">Mi Perfil</h2>
-            <a href="../Cliente/Index.html" id="btnVolverPanel" class="btn btn-outline-light btn-sm">
-                <i class="bi bi-arrow-left me-1"></i>Volver al Panel
-            </a>
-        </div>
+    <div class="container py-4" style="color: #ffffff; max-width: 940px;"> <!-- Contenedor principal centrado con ancho máximo de 940px -->
+        <div class="d-flex justify-content-between align-items-center mb-4"> <!-- Barra superior flexible con título y botón de regreso -->
+            <h2 class="mb-0" style="color: #ADFF2F; font-weight: bold;">Mi Perfil</h2> <!-- Título principal de la vista en verde neón -->
+            <a href="../Cliente/Index.html" id="btnVolverPanel" class="btn btn-outline-light btn-sm"> <!-- Botón para volver al panel correspondiente según el rol -->
+                <i class="bi bi-arrow-left me-1"></i>Volver al Panel <!-- Icono de flecha izquierda y texto del botón -->
+            </a> <!-- Cierre del enlace de retorno -->
+        </div> <!-- Cierre de la barra superior -->
 
         <!-- Alerta de Éxito -->
-        <div class="alert alert-success alert-dismissible fade show" role="alert" style="background-color: #1e3a1e; border-color: #2e5a2e; color: #ADFF2F; display: none;" id="alertaExito">
-            <span id="textoMensajeExito"></span>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="background-color: #1e3a1e; border-color: #2e5a2e; color: #ADFF2F; display: none;" id="alertaExito"> <!-- Alerta verde oscura inicialmente oculta para mensajes exitosos -->
+            <span id="textoMensajeExito"></span> <!-- Contenedor del texto dinámico de éxito -->
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botón blanco para cerrar la alerta -->
+        </div> <!-- Cierre de la alerta de éxito -->
 
         <!-- Alerta de Error -->
-        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;" id="alertaError">
-            <span id="textoMensajeError"></span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;" id="alertaError"> <!-- Alerta de error inicialmente oculta -->
+            <span id="textoMensajeError"></span> <!-- Contenedor del texto dinámico de error -->
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botón para cerrar la alerta de error -->
+        </div> <!-- Cierre de la alerta de error -->
 
-        <form id="formPerfil" enctype="multipart/form-data">
-            <div class="row g-4">
+        <form id="formPerfil" enctype="multipart/form-data"> <!-- Formulario de actualización de perfil con soporte para subida de archivos -->
+            <div class="row g-4"> <!-- Cuadrícula con separación de 4 unidades entre columnas -->
                 <!-- Columna Izquierda: Foto de Perfil -->
-                <div class="col-md-4">
-                    <div class="card p-3 text-center text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;">
-                        <div class="mb-3 d-flex justify-content-center">
+                <div class="col-md-4"> <!-- Columna izquierda de 4 unidades para la fotografía -->
+                    <div class="card p-3 text-center text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;"> <!-- Tarjeta oscura para la vista previa de foto -->
+                        <div class="mb-3 d-flex justify-content-center"> <!-- Contenedor centrado para la imagen circular -->
+                            <!-- Imagen circular de previsualización de la foto de perfil con respaldo automático a la foto por defecto -->
                             <img id="previewFoto" src="../../Models/Usuario.php?action=fotoDefault"
                                  onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
                                  alt="Foto de Perfil"
                                  class="rounded-circle border"
                                  style="width: 160px; height: 160px; object-fit: cover; border-color: #ADFF2F !important;" />
-                        </div>
-                        <label class="form-label text-light mb-2">Cambiar Foto de Perfil</label>
-                        <input type="file" id="inputFoto" class="form-control form-control-sm bg-secondary text-white border-0" name="FotoArchivo" accept="image/*" onchange="mostrarVistaPrevia(this)" />
-                    </div>
-                </div>
+                        </div> <!-- Cierre del contenedor de la imagen -->
+                        <label class="form-label text-light mb-2">Cambiar Foto de Perfil</label> <!-- Etiqueta del selector de archivo de imagen -->
+                        <input type="file" id="inputFoto" class="form-control form-control-sm bg-secondary text-white border-0" name="FotoArchivo" accept="image/*" onchange="mostrarVistaPrevia(this)" /> <!-- Input de archivo que acepta imágenes y dispara la vista previa -->
+                    </div> <!-- Cierre de la tarjeta de foto de perfil -->
+                </div> <!-- Cierre de la columna izquierda -->
 
                 <!-- Columna Derecha: Información de Perfil -->
-                <div class="col-md-8">
-                    <div class="card p-4 text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold text-white">Nombre Completo</label>
-                            <input type="text" id="inputNombre" class="form-control bg-secondary text-white border-0 py-2" name="Nombre" required />
-                        </div>
+                <div class="col-md-8"> <!-- Columna derecha de 8 unidades para los datos personales -->
+                    <div class="card p-4 text-white" style="background-color: #1f242d; border: 1px solid #2e3542; border-radius: 12px;"> <!-- Tarjeta oscura con los campos del formulario -->
+                        <div class="mb-3"> <!-- Grupo de entrada para el nombre completo -->
+                            <label class="form-label fw-bold text-white">Nombre Completo</label> <!-- Etiqueta del campo nombre completo -->
+                            <input type="text" id="inputNombre" class="form-control bg-secondary text-white border-0 py-2" name="Nombre" required /> <!-- Campo obligatorio editable para el nombre completo -->
+                        </div> <!-- Cierre del grupo de nombre completo -->
 
-                        <div class="mb-3">
-                            <label class="form-label fw-bold text-light">Correo Electrónico</label>
-                            <input type="email" id="inputCorreo" class="form-control bg-secondary text-white border-0 py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" />
-                        </div>
+                        <div class="mb-3"> <!-- Grupo de visualización para el correo electrónico -->
+                            <label class="form-label fw-bold text-light">Correo Electrónico</label> <!-- Etiqueta del campo correo -->
+                            <input type="email" id="inputCorreo" class="form-control bg-secondary text-white border-0 py-2" name="Correo" readonly style="opacity: 0.7; cursor: not-allowed;" /> <!-- Campo de solo lectura que muestra el correo del usuario -->
+                        </div> <!-- Cierre del grupo de correo -->
 
-                        <div class="mb-3">
-                            <label class="form-label fw-bold text-light">Rol Asignado</label>
-                            <input type="text" id="inputRol" class="form-control bg-secondary text-white border-0 py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" />
-                        </div>
+                        <div class="mb-3"> <!-- Grupo de visualización para el rol asignado -->
+                            <label class="form-label fw-bold text-light">Rol Asignado</label> <!-- Etiqueta del campo rol -->
+                            <input type="text" id="inputRol" class="form-control bg-secondary text-white border-0 py-2" name="Rol" readonly style="opacity: 0.7; cursor: not-allowed;" /> <!-- Campo de solo lectura que muestra el rol en la plataforma -->
+                        </div> <!-- Cierre del grupo de rol -->
 
                         <!-- EXCLUSIVO PARA CLIENTES / USUARIOS (oculto para Entrenador, Nutricionista y Administrador) -->
-                        <div id="bloqueRestriccionesCliente" class="d-none">
-                            <hr class="border-secondary my-3">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-white d-block mb-2">
-                                    <i class="bi bi-heart-pulse text-warning me-1"></i>Restricciones Alimenticias
-                                </label>
-                                <p class="small text-secondary mb-2">Selecciona las restricciones comunes que aplican a ti para que tu nutricionista adapte tu plan:</p>
-                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsAlimenticias">
-                                    <label class="chip-check"><input type="checkbox" value="Lácteos"> Lácteos</label>
-                                    <label class="chip-check"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label>
-                                    <label class="chip-check"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label>
-                                    <label class="chip-check"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label>
-                                    <label class="chip-check"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label>
-                                    <label class="chip-check"><input type="checkbox" value="Huevo"> Huevo</label>
-                                    <label class="chip-check"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label>
-                                    <label class="chip-check"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label>
-                                </div>
-                                <input type="text" id="inputOtrasAlimenticias" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otras restricciones alimenticias (opcional)..." />
-                            </div>
+                        <div id="bloqueRestriccionesCliente" class="d-none"> <!-- Bloque inicialmente oculto que se muestra solo a clientes -->
+                            <hr class="border-secondary my-3"> <!-- Línea divisoria entre datos básicos y restricciones -->
+                            <div class="mb-3"> <!-- Sección de restricciones alimenticias -->
+                                <label class="form-label fw-bold text-white d-block mb-2"> <!-- Etiqueta principal de restricciones alimenticias -->
+                                    <i class="bi bi-heart-pulse text-warning me-1"></i>Restricciones Alimenticias <!-- Icono de salud amarillo y título -->
+                                </label> <!-- Cierre de la etiqueta -->
+                                <p class="small text-secondary mb-2">Selecciona las restricciones comunes que aplican a ti para que tu nutricionista adapte tu plan:</p> <!-- Texto instructivo para el usuario -->
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsAlimenticias"> <!-- Contenedor flexible para los chips de restricciones alimenticias -->
+                                    <label class="chip-check"><input type="checkbox" value="Lácteos"> Lácteos</label> <!-- Chip seleccionable para intolerancia a lácteos -->
+                                    <label class="chip-check"><input type="checkbox" value="Harinas / Gluten"> Harinas / Gluten</label> <!-- Chip seleccionable para restricción de gluten -->
+                                    <label class="chip-check"><input type="checkbox" value="Granos / Frutos secos"> Granos / Frutos secos</label> <!-- Chip seleccionable para alergia a frutos secos -->
+                                    <label class="chip-check"><input type="checkbox" value="Azúcares / Diabetes"> Azúcares / Diabetes</label> <!-- Chip seleccionable para control de azúcares -->
+                                    <label class="chip-check"><input type="checkbox" value="Pescados y Mariscos"> Pescados y Mariscos</label> <!-- Chip seleccionable para restricción de mariscos -->
+                                    <label class="chip-check"><input type="checkbox" value="Huevo"> Huevo</label> <!-- Chip seleccionable para alergia o restricción al huevo -->
+                                    <label class="chip-check"><input type="checkbox" value="Soya y Legumbres"> Soya y Legumbres</label> <!-- Chip seleccionable para soya y legumbres -->
+                                    <label class="chip-check"><input type="checkbox" value="Vegetariano / Vegano"> Vegetariano / Vegano</label> <!-- Chip seleccionable para preferencia vegetariana o vegana -->
+                                </div> <!-- Cierre del contenedor de chips alimenticios -->
+                                <input type="text" id="inputOtrasAlimenticias" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otras restricciones alimenticias (opcional)..." /> <!-- Campo de texto libre para añadir otras restricciones alimenticias -->
+                            </div> <!-- Cierre de la sección alimenticia -->
 
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-white d-block mb-2">
-                                    <i class="bi bi-bandaid text-info me-1"></i>Condiciones Médicas / Restricciones Físicas
-                                </label>
-                                <p class="small text-secondary mb-2">Indica si tienes alguna lesión o condición física para que tu entrenador adapte tus rutinas:</p>
-                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsFisicas">
-                                    <label class="chip-check"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label>
-                                    <label class="chip-check"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label>
-                                    <label class="chip-check"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label>
-                                    <label class="chip-check"><input type="checkbox" value="Hipertensión"> Hipertensión</label>
-                                    <label class="chip-check"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label>
-                                    <label class="chip-check"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label>
-                                </div>
-                                <input type="text" id="inputOtrasFisicas" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otra condición médica o lesión (opcional)..." />
-                            </div>
-                        </div>
+                            <div class="mb-4"> <!-- Sección de condiciones médicas y restricciones físicas -->
+                                <label class="form-label fw-bold text-white d-block mb-2"> <!-- Etiqueta principal de condiciones físicas -->
+                                    <i class="bi bi-bandaid text-info me-1"></i>Condiciones Médicas / Restricciones Físicas <!-- Icono médico azul y título -->
+                                </label> <!-- Cierre de la etiqueta -->
+                                <p class="small text-secondary mb-2">Indica si tienes alguna lesión o condición física para que tu entrenador adapte tus rutinas:</p> <!-- Texto instructivo para el usuario -->
+                                <div class="d-flex flex-wrap gap-2 mb-2" id="chipsFisicas"> <!-- Contenedor flexible para los chips de restricciones físicas -->
+                                    <label class="chip-check"><input type="checkbox" value="Lesión de rodilla"> Lesión de rodilla</label> <!-- Chip seleccionable para lesión de rodilla -->
+                                    <label class="chip-check"><input type="checkbox" value="Lesión de hombro"> Lesión de hombro</label> <!-- Chip seleccionable para lesión de hombro -->
+                                    <label class="chip-check"><input type="checkbox" value="Dolor lumbar / espalda"> Dolor lumbar / espalda</label> <!-- Chip seleccionable para dolor lumbar o de espalda -->
+                                    <label class="chip-check"><input type="checkbox" value="Hipertensión"> Hipertensión</label> <!-- Chip seleccionable para hipertensión -->
+                                    <label class="chip-check"><input type="checkbox" value="Asma / respiratoria"> Asma / respiratoria</label> <!-- Chip seleccionable para condición respiratoria -->
+                                    <label class="chip-check"><input type="checkbox" value="Bajo impacto articular"> Bajo impacto articular</label> <!-- Chip seleccionable para entrenamiento de bajo impacto -->
+                                </div> <!-- Cierre del contenedor de chips físicos -->
+                                <input type="text" id="inputOtrasFisicas" class="form-control bg-secondary text-white border-0 py-2 mt-2" placeholder="Otra condición médica o lesión (opcional)..." /> <!-- Campo de texto libre para añadir otras condiciones físicas -->
+                            </div> <!-- Cierre de la sección física -->
+                        </div> <!-- Cierre del bloque exclusivo de restricciones para clientes -->
 
-                        <div class="mt-2">
-                            <button type="submit" id="btnGuardarPerfil" class="btn font-weight-bold px-4 py-2" style="background-color: #ADFF2F; color: #000; font-weight: bold;">
+                        <div class="mt-2"> <!-- Contenedor del botón de envío -->
+                            <button type="submit" id="btnGuardarPerfil" class="btn font-weight-bold px-4 py-2" style="background-color: #ADFF2F; color: #000; font-weight: bold;"> <!-- Botón verde neón para guardar cambios del perfil -->
                                 Guardar Cambios
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
+                            </button> <!-- Cierre del botón de guardar -->
+                        </div> <!-- Cierre del contenedor del botón -->
+                    </div> <!-- Cierre de la tarjeta de datos personales -->
+                </div> <!-- Cierre de la columna derecha -->
+            </div> <!-- Cierre de la fila principal -->
+        </form> <!-- Cierre del formulario de perfil -->
+    </div> <!-- Cierre del contenedor principal -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function mostrarVistaPrevia(input) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    document.getElementById('previewFoto').src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Script compilado de Bootstrap 5.3.3 -->
+    <script> // Inicio del script global para previsualizar la foto seleccionada
+        function mostrarVistaPrevia(input) { // Recibe el input de archivo para mostrar la imagen antes de subirla
+            if (input.files && input.files[0]) { // Verifica que el usuario haya seleccionado al menos un archivo
+                var reader = new FileReader(); // Crea una instancia de FileReader para leer el archivo localmente
+                reader.onload = function (e) { // Define el callback cuando finaliza la lectura de la imagen
+                    document.getElementById('previewFoto').src = e.target.result; // Asigna la URL de datos base64 a la imagen de vista previa
+                }; // Cierre del evento onload de FileReader
+                reader.readAsDataURL(input.files[0]); // Inicia la lectura del archivo seleccionado como Data URL
+            } // Cierre de la validación de archivo seleccionado
+        } // Cierre de la función mostrarVistaPrevia
+    </script> <!-- Cierre del script de vista previa -->
 
-    <script type="module">
-        import { accountController } from "../../Controllers/AccountController.js?v=5";
+    <script type="module"> // Inicio del módulo ES6 encargado de cargar y actualizar el perfil
+        import { accountController } from "../../Controllers/AccountController.js?v=5"; // Importa el controlador de cuenta para consumir el backend
 
-        const inputNombre = document.getElementById("inputNombre");
-        const inputCorreo = document.getElementById("inputCorreo");
-        const inputRol = document.getElementById("inputRol");
-        const inputFoto = document.getElementById("inputFoto");
-        const previewFoto = document.getElementById("previewFoto");
-        const btnVolver = document.getElementById("btnVolverPanel");
-        const alertaExito = document.getElementById("alertaExito");
-        const textoExito = document.getElementById("textoMensajeExito");
-        const alertaError = document.getElementById("alertaError");
-        const textoError = document.getElementById("textoMensajeError");
-        const bloqueRestricciones = document.getElementById("bloqueRestriccionesCliente");
-        const inputOtrasAlimenticias = document.getElementById("inputOtrasAlimenticias");
-        const inputOtrasFisicas = document.getElementById("inputOtrasFisicas");
+        const inputNombre = document.getElementById("inputNombre"); // Referencia al campo de nombre completo
+        const inputCorreo = document.getElementById("inputCorreo"); // Referencia al campo de correo electrónico
+        const inputRol = document.getElementById("inputRol"); // Referencia al campo de rol asignado
+        const inputFoto = document.getElementById("inputFoto"); // Referencia al selector de archivo de foto
+        const previewFoto = document.getElementById("previewFoto"); // Referencia a la imagen circular de vista previa
+        const btnVolver = document.getElementById("btnVolverPanel"); // Referencia al botón para regresar al panel según rol
+        const alertaExito = document.getElementById("alertaExito"); // Referencia al contenedor de alerta de éxito
+        const textoExito = document.getElementById("textoMensajeExito"); // Referencia al span del mensaje de éxito
+        const alertaError = document.getElementById("alertaError"); // Referencia al contenedor de alerta de error
+        const textoError = document.getElementById("textoMensajeError"); // Referencia al span del mensaje de error
+        const bloqueRestricciones = document.getElementById("bloqueRestriccionesCliente"); // Referencia al bloque exclusivo de restricciones de clientes
+        const inputOtrasAlimenticias = document.getElementById("inputOtrasAlimenticias"); // Referencia al campo libre de otras restricciones alimenticias
+        const inputOtrasFisicas = document.getElementById("inputOtrasFisicas"); // Referencia al campo libre de otras condiciones físicas
 
-        let esClienteActual = false;
+        let esClienteActual = false; // Bandera que indica si el usuario autenticado tiene rol cliente
 
-        function aplicarRestriccionesGuardadas(texto, containerSelector, inputOtros) {
-            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean);
-            const checkboxes = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]`));
-            const valoresConocidos = new Set(checkboxes.map((cb) => cb.value.toLowerCase()));
-            const sobrantes = [];
+        function aplicarRestriccionesGuardadas(texto, containerSelector, inputOtros) { // Marca chips coincidentes y coloca textos adicionales en el input libre
+            const partes = String(texto || "").split(",").map((s) => s.trim()).filter(Boolean); // Divide el texto guardado por comas y limpia elementos vacíos
+            const checkboxes = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]`)); // Obtiene todos los checkboxes dentro del contenedor indicado
+            const valoresConocidos = new Set(checkboxes.map((cb) => cb.value.toLowerCase())); // Crea un conjunto en minúsculas con las opciones predefinidas
+            const sobrantes = []; // Arreglo para almacenar las restricciones personalizadas que no son chips
 
-            partes.forEach((p) => {
-                const match = checkboxes.find((cb) => cb.value.toLowerCase() === p.toLowerCase());
-                if (match) {
-                    match.checked = true;
-                } else if (!valoresConocidos.has(p.toLowerCase())) {
-                    sobrantes.push(p);
-                }
-            });
-            if (inputOtros) {
-                inputOtros.value = sobrantes.join(", ");
-            }
-        }
+            partes.forEach((p) => { // Recorre cada restricción guardada del usuario
+                const match = checkboxes.find((cb) => cb.value.toLowerCase() === p.toLowerCase()); // Busca si existe un chip que coincida con la restricción
+                if (match) { // Si existe una coincidencia exacta en los chips
+                    match.checked = true; // Marca la casilla correspondiente
+                } else if (!valoresConocidos.has(p.toLowerCase())) { // Si es un valor personalizado no presente en los chips
+                    sobrantes.push(p); // Agrega el texto al listado de restricciones adicionales
+                } // Cierre de la evaluación de coincidencia
+            }); // Cierre del recorrido de restricciones
+            if (inputOtros) { // Verifica que el campo de texto adicional exista en el DOM
+                inputOtros.value = sobrantes.join(", "); // Une las restricciones sobrantes separadas por coma en el input
+            } // Cierre de la asignación al input de otras restricciones
+        } // Cierre de la función aplicarRestriccionesGuardadas
 
-        function recolectarRestricciones(containerSelector, inputOtros) {
-            const seleccionadas = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]:checked`))
-                .map((cb) => cb.value);
-            const extras = (inputOtros?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
-            return [...seleccionadas, ...extras].join(", ");
-        }
+        function recolectarRestricciones(containerSelector, inputOtros) { // Combina los chips marcados y el texto libre en una sola cadena
+            const seleccionadas = Array.from(document.querySelectorAll(`${containerSelector} input[type="checkbox"]:checked`)) // Obtiene todos los checkboxes seleccionados
+                .map((cb) => cb.value); // Extrae el valor textual de cada checkbox marcado
+            const extras = (inputOtros?.value || "").split(",").map((s) => s.trim()).filter(Boolean); // Separa y limpia los textos escritos manualmente
+            return [...seleccionadas, ...extras].join(", "); // Devuelve todos los valores combinados separados por coma
+        } // Cierre de la función recolectarRestricciones
 
-        async function cargarPerfil() {
-            const res = await accountController.obtenerPerfil();
-            if (!res.ok || !res.perfil) {
-                window.location.href = "../Home/Index.html?login=1";
-                return;
-            }
+        async function cargarPerfil() { // Función asíncrona que obtiene los datos actuales del perfil desde el servidor
+            const res = await accountController.obtenerPerfil(); // Solicita la información del perfil autenticado
+            if (!res.ok || !res.perfil) { // Si no hay sesión válida o falla la respuesta
+                window.location.href = "../Home/Index.html?login=1"; // Redirige al inicio solicitando iniciar sesión
+                return; // Detiene la ejecución de la función
+            } // Cierre de la validación de sesión
 
-            inputNombre.value = res.perfil.nombre || "";
-            inputCorreo.value = res.perfil.correo || "";
-            inputRol.value = res.perfil.rol || "Cliente";
+            inputNombre.value = res.perfil.nombre || ""; // Carga el nombre del usuario en el campo correspondiente
+            inputCorreo.value = res.perfil.correo || ""; // Carga el correo electrónico en el campo de solo lectura
+            inputRol.value = res.perfil.rol || "Cliente"; // Carga el rol del usuario o Cliente por defecto
 
-            const rolLower = String(res.perfil.rol || "").toLowerCase().trim();
-            esClienteActual = rolLower === "cliente" || rolLower === "usuario" || rolLower === "";
+            const rolLower = String(res.perfil.rol || "").toLowerCase().trim(); // Normaliza el rol en minúsculas y sin espacios extremos
+            esClienteActual = rolLower === "cliente" || rolLower === "usuario" || rolLower === ""; // Determina si corresponde mostrar opciones de cliente
 
-            if (esClienteActual) {
-                bloqueRestricciones?.classList.remove("d-none");
-                aplicarRestriccionesGuardadas(res.perfil.restriccionesAlimenticias, "#chipsAlimenticias", inputOtrasAlimenticias);
-                aplicarRestriccionesGuardadas(res.perfil.restriccionesFisicas, "#chipsFisicas", inputOtrasFisicas);
-            } else {
-                bloqueRestricciones?.classList.add("d-none");
-            }
+            if (esClienteActual) { // Si el usuario autenticado es cliente
+                bloqueRestricciones?.classList.remove("d-none"); // Hace visible el bloque de restricciones alimenticias y físicas
+                aplicarRestriccionesGuardadas(res.perfil.restriccionesAlimenticias, "#chipsAlimenticias", inputOtrasAlimenticias); // Precarga las restricciones alimenticias guardadas
+                aplicarRestriccionesGuardadas(res.perfil.restriccionesFisicas, "#chipsFisicas", inputOtrasFisicas); // Precarga las condiciones físicas guardadas
+            } else { // Si el usuario es administrador, entrenador o nutricionista
+                bloqueRestricciones?.classList.add("d-none"); // Mantiene oculto el bloque exclusivo de clientes
+            } // Cierre de la lógica condicional por rol de cliente
 
-            if (res.perfil.fotoRuta) {
-                previewFoto.src = res.perfil.fotoRuta;
-            }
-            if (btnVolver) {
-                if (rolLower.includes("admin")) {
-                    btnVolver.href = "../Admin/Index.html";
-                } else if (rolLower.includes("entrenador")) {
-                    btnVolver.href = "../Entrenador/Index.html";
-                } else if (rolLower.includes("nutricion")) {
-                    btnVolver.href = "../Nutricionista/Index.html";
-                } else {
-                    btnVolver.href = "../Cliente/Index.html";
-                }
-            }
-        }
+            if (res.perfil.fotoRuta) { // Si el perfil tiene una ruta de fotografía registrada
+                previewFoto.src = res.perfil.fotoRuta; // Muestra la foto guardada en la vista previa
+            } // Cierre de la actualización de foto
+            if (btnVolver) { // Verifica que el botón de volver al panel exista
+                if (rolLower.includes("admin")) { // Si el rol contiene admin
+                    btnVolver.href = "../Admin/Index.html"; // Enlaza hacia el panel de administrador
+                } else if (rolLower.includes("entrenador")) { // Si el rol contiene entrenador
+                    btnVolver.href = "../Entrenador/Index.html"; // Enlaza hacia el panel de entrenador
+                } else if (rolLower.includes("nutricion")) { // Si el rol contiene nutricion
+                    btnVolver.href = "../Nutricionista/Index.html"; // Enlaza hacia el panel de nutricionista
+                } else { // Para cualquier otro rol (clientes)
+                    btnVolver.href = "../Cliente/Index.html"; // Enlaza hacia el panel de cliente
+                } // Cierre de la selección de ruta de retorno
+            } // Cierre de la configuración del botón volver
+        } // Cierre de la función cargarPerfil
 
-        cargarPerfil();
+        cargarPerfil(); // Invoca la carga inicial del perfil al abrir la página
 
-        document.getElementById("formPerfil")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            alertaExito.style.display = "none";
-            alertaError.style.display = "none";
+        document.getElementById("formPerfil")?.addEventListener("submit", async (e) => { // Escucha el envío del formulario de actualización de perfil
+            e.preventDefault(); // Evita la recarga tradicional de la página al enviar el formulario
+            alertaExito.style.display = "none"; // Oculta cualquier alerta de éxito previa
+            alertaError.style.display = "none"; // Oculta cualquier alerta de error previa
 
-            const payload = {
-                nombre: inputNombre.value,
-                fotoArchivo: inputFoto.files?.[0] || null,
-            };
+            const payload = { // Construye el objeto con los datos a enviar al controlador
+                nombre: inputNombre.value, // Incluye el nombre editado por el usuario
+                fotoArchivo: inputFoto.files?.[0] || null, // Incluye el archivo de imagen seleccionado o null si no se cambió
+            }; // Cierre del objeto payload inicial
 
-            if (esClienteActual) {
-                payload.restriccionesAlimenticias = recolectarRestricciones("#chipsAlimenticias", inputOtrasAlimenticias);
-                payload.restriccionesFisicas = recolectarRestricciones("#chipsFisicas", inputOtrasFisicas);
-            }
+            if (esClienteActual) { // Si el usuario es cliente añade sus restricciones al payload
+                payload.restriccionesAlimenticias = recolectarRestricciones("#chipsAlimenticias", inputOtrasAlimenticias); // Recopila restricciones alimenticias seleccionadas y escritas
+                payload.restriccionesFisicas = recolectarRestricciones("#chipsFisicas", inputOtrasFisicas); // Recopila condiciones físicas seleccionadas y escritas
+            } // Cierre del bloque de restricciones para clientes
 
-            const res = await accountController.actualizarPerfil(payload);
+            const res = await accountController.actualizarPerfil(payload); // Envía la actualización al backend mediante el controlador
 
-            if (!res.ok) {
-                textoError.textContent = res.message || "No se pudo actualizar el perfil.";
-                alertaError.style.display = "block";
-                return;
-            }
+            if (!res.ok) { // Si ocurre un error durante el guardado
+                textoError.textContent = res.message || "No se pudo actualizar el perfil."; // Muestra el mensaje de error recibido o uno genérico
+                alertaError.style.display = "block"; // Hace visible la alerta de error
+                return; // Finaliza el manejador sin continuar
+            } // Cierre del manejo de error
 
-            if (res.fotoRuta) {
-                previewFoto.src = res.fotoRuta;
-            }
-            textoExito.textContent = res.message || "Perfil actualizado correctamente.";
-            alertaExito.style.display = "block";
-        });
-    </script>
-</body>
-</html>
+            if (res.fotoRuta) { // Si el servidor devolvió la nueva ruta de la foto guardada
+                previewFoto.src = res.fotoRuta; // Actualiza la imagen de vista previa con la ruta definitiva
+            } // Cierre de la actualización de ruta de foto
+            textoExito.textContent = res.message || "Perfil actualizado correctamente."; // Establece el texto de confirmación en la alerta
+            alertaExito.style.display = "block"; // Hace visible la alerta de éxito
+        }); // Cierre del listener submit del formulario
+    </script> <!-- Cierre del módulo de script -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del elemento raíz HTML -->

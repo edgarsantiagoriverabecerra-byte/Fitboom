@@ -1,48 +1,49 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configuración</title>
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz del documento configurado en idioma español -->
+<head> <!-- Inicio de la cabecera con metadatos y recursos externos -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 para admitir acentos y símbolos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración de vista adaptable a dispositivos móviles -->
+    <title>Configuración</title> <!-- Título que se muestra en la pestaña del navegador -->
     <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-black">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Hoja de estilos principal de Bootstrap 5 desde CDN -->
+</head> <!-- Cierre de la cabecera del documento -->
+<body class="bg-black"> <!-- Cuerpo de la página con fondo negro usando clase de Bootstrap -->
 
-    <div class="container mt-5 text-white" style="max-width: 600px;">
-        <h2 class="mb-4" style="color: #ADFF2F;">Configuración de la Cuenta</h2>
+    <div class="container mt-5 text-white" style="max-width: 600px;"> <!-- Contenedor principal centrado con ancho máximo de 600px y texto blanco -->
+        <h2 class="mb-4" style="color: #ADFF2F;">Configuración de la Cuenta</h2> <!-- Título principal de la vista en color verde neón -->
 
         <!-- Alerta de Éxito (Opcional / Dinámica) -->
-        <div class="alert alert-success bg-dark text-success border-success mb-3" style="display: none;" id="alertaExito">
+        <div class="alert alert-success bg-dark text-success border-success mb-3" style="display: none;" id="alertaExito"> <!-- Contenedor oculto para mostrar mensajes de éxito dinámicos -->
             <!-- Mensaje de éxito aquí -->
-        </div>
+        </div> <!-- Cierre del contenedor de alerta de éxito -->
 
         <!-- Alerta de Error (Opcional / Dinámica) -->
-        <div class="alert alert-danger bg-dark text-danger border-danger mb-3" style="display: none;" id="alertaError">
+        <div class="alert alert-danger bg-dark text-danger border-danger mb-3" style="display: none;" id="alertaError"> <!-- Contenedor oculto para mostrar mensajes de error dinámicos -->
             <!-- Mensaje de error aquí -->
-        </div>
+        </div> <!-- Cierre del contenedor de alerta de error -->
 
-        <div class="p-4 bg-dark rounded border border-secondary mb-4">
-            <h4 class="h5 mb-3 text-white">Cambiar Contraseña</h4>
-            <form action="tu-ruta-de-destino" method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Contraseña Actual</label>
-                    <input type="password" name="contrasenaActual" class="form-control bg-secondary text-white border-0" required />
-                </div>
+        <div class="p-4 bg-dark rounded border border-secondary mb-4"> <!-- Tarjeta oscura con bordes redondeados para el formulario de contraseña -->
+            <h4 class="h5 mb-3 text-white">Cambiar Contraseña</h4> <!-- Subtítulo de la sección de cambio de contraseña -->
+            <form action="tu-ruta-de-destino" method="POST"> <!-- Formulario enviado por POST para actualizar la contraseña -->
+                <div class="mb-3"> <!-- Grupo de formulario para la contraseña actual -->
+                    <label class="form-label">Contraseña Actual</label> <!-- Etiqueta descriptiva del campo de contraseña actual -->
+                    <input type="password" name="contrasenaActual" class="form-control bg-secondary text-white border-0" required /> <!-- Campo obligatorio para ingresar la contraseña actual -->
+                </div> <!-- Cierre del grupo de contraseña actual -->
 
-                <div class="mb-3">
-                    <label class="form-label">Nueva Contraseña</label>
-                    <input type="password" name="nuevaContrasena" class="form-control bg-secondary text-white border-0" required />
-                </div>
+                <div class="mb-3"> <!-- Grupo de formulario para la nueva contraseña -->
+                    <label class="form-label">Nueva Contraseña</label> <!-- Etiqueta descriptiva del campo de nueva contraseña -->
+                    <input type="password" name="nuevaContrasena" class="form-control bg-secondary text-white border-0" required /> <!-- Campo obligatorio para ingresar la nueva contraseña -->
+                </div> <!-- Cierre del grupo de nueva contraseña -->
 
+                <!-- Botón de envío estilizado en verde neón para guardar la nueva contraseña -->
                 <button type="submit" class="btn" style="background-color: #ADFF2F; color: black; font-weight: bold;">
                     Actualizar Contraseña
-                </button>
-            </form>
-        </div>
-    </div>
+                </button> <!-- Cierre del botón de actualización -->
+            </form> <!-- Cierre del formulario de cambio de contraseña -->
+        </div> <!-- Cierre de la tarjeta del formulario -->
+    </div> <!-- Cierre del contenedor principal -->
 
     <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Script compilado de Bootstrap 5 con Popper incluido -->
+</body> <!-- Cierre del cuerpo del documento -->
+</html> <!-- Cierre del elemento raíz HTML -->
