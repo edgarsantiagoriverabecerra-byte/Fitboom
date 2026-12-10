@@ -1,6 +1,7 @@
 import { solicitudesController } from "./SolicitudesController.js"; // Importa el controlador compartido de solicitudes y notificaciones
 
-const API_BASE = new URL("./AdminController.php", import.meta.url).href; // Resuelve la URL absoluta hacia el endpoint PHP del administrador
+const API_BASE = new URL("./AdminController.php", import.meta.url).href;
+const USUARIO_API_BASE = new URL("../Models/Usuario.php", import.meta.url).href;
 
 export class AdminController { // Exporta la clase controladora para las operaciones del panel administrativo
   constructor(apiUrl = API_BASE) { // Constructor que permite inyectar una URL base alternativa
@@ -262,6 +263,43 @@ export class AdminController { // Exporta la clase controladora para las operaci
   async listarUsuariosAdmin() { // Delega la consulta detallada de usuarios para administración
     return solicitudesController.listarUsuariosAdmin(); // Retorna el listado administrativo de usuarios
   } // Cierra el método listarUsuariosAdmin
+
+  async gestionarUsuarioAdmin(action, datos) {
+    try {
+      const response = await fetch(`${USUARIO_API_BASE}?action=${encodeURIComponent(action)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(datos),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        return { ok: false, message: data.message || "No se pudo completar la gestión del usuario." };
+      }
+      return data;
+    } catch (error) {
+      return {
+        ok: false,
+        message: error.message || "No se pudo conectar con el servicio de usuarios.",
+      };
+    }
+  }
+
+  crearUsuarioAdmin(datos) {
+    return this.gestionarUsuarioAdmin("adminCrearUsuario", datos);
+  }
+
+  editarUsuarioAdmin(datos) {
+    return this.gestionarUsuarioAdmin("adminEditarUsuario", datos);
+  }
+
+  eliminarUsuarioAdmin(idUsuario) {
+    return this.gestionarUsuarioAdmin("adminEliminarUsuario", { idUsuario });
+  }
+
+  cambiarEstadoUsuarioAdmin(idUsuario, activo) {
+    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo });
+  }
 
   async obtenerControlProfesionales() {
     return solicitudesController.obtenerControlProfesionales();
