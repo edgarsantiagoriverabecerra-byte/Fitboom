@@ -181,30 +181,36 @@ small.text-secondary { /* Selecciona elementos small con clase text-secondary */
 /* ========================================================
    FITBOT FLOTANTE Y CHATBOX
    ======================================================== */
-.fitbot-floating-btn { /* Botón circular flotante que abre el asistente FitBot */
-    position: fixed; /* Fija el botón en la ventana sin moverse al hacer scroll */
-    bottom: 25px; /* Separa el botón 25px desde el borde inferior */
-    right: 25px; /* Separa el botón 25px desde el borde derecho */
-    width: 60px; /* Define el ancho del botón circular */
-    height: 60px; /* Define el alto del botón circular */
-    border-radius: 50%; /* Convierte el botón en un círculo perfecto */
-    background-color: var(--brand-color) !important; /* Aplica el fondo verde neón */
-    color: #000000 !important; /* Colorea el ícono interno en negro */
-    border: none; /* Elimina el borde por defecto */
-    font-size: 28px; /* Ajusta el tamaño del ícono dentro del botón */
-    display: flex; /* Activa flexbox para centrar el ícono */
-    align-items: center; /* Centra el ícono verticalmente */
-    justify-content: center; /* Centra el ícono horizontalmente */
-    box-shadow: 0 4px 20px rgba(212, 255, 0, 0.4); /* Agrega resplandor neón alrededor del botón */
-    cursor: pointer; /* Indica que el elemento es clicable */
-    z-index: 1060; /* Posiciona el botón por encima de la mayoría de capas */
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Suaviza el escalado y brillo al interactuar */
-} /* Cierra .fitbot-floating-btn */
+.fitbot-floating-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--brand-color) !important;
+    color: #000000 !important;
+    border: none;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(212, 255, 0, 0.4);
+    cursor: pointer;
+    z-index: 1060;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    list-style: none;
+    user-select: none;
+}
 
-    .fitbot-floating-btn:hover { /* Efecto visual al pasar el cursor por el botón flotante */
-        transform: scale(1.08); /* Agranda ligeramente el botón */
-        box-shadow: 0 6px 25px rgba(212, 255, 0, 0.6); /* Intensifica el resplandor neón */
-    } /* Cierra .fitbot-floating-btn:hover */
+    .fitbot-floating-btn::-webkit-details-marker {
+        display: none;
+    }
+
+    .fitbot-floating-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 25px rgba(212, 255, 0, 0.6);
+    }
 
 .fitbot-pulse::before { /* Pseudo-elemento que crea el anillo de pulso animado */
     content: ''; /* Requerido para renderizar el pseudo-elemento */
@@ -236,33 +242,33 @@ small.text-secondary { /* Selecciona elementos small con clase text-secondary */
     } /* Cierra 100% */
 } /* Cierra @keyframes fitbotPulseAnim */
 
-.fitbot-window { /* Ventana emergente principal del chatbox FitBot */
-    position: fixed !important; /* Mantiene la ventana fija en pantalla */
-    bottom: 95px !important; /* La ubica justo encima del botón flotante */
-    right: 25px !important; /* Alinea la ventana al margen derecho */
-    width: 360px !important; /* Ancho estándar de la caja de chat */
-    max-width: calc(100vw - 40px) !important; /* Adapta el ancho en pantallas móviles pequeñas */
-    height: 520px !important; /* Altura fija de la ventana de chat */
-    background-color: #111111 !important; /* Fondo oscuro de la interfaz de chat */
-    border: 1px solid #2a2a2a !important; /* Borde gris sutil */
-    border-radius: 16px !important; /* Esquinas redondeadas modernas */
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9) !important; /* Sombra profunda para elevar la ventana */
-    display: flex !important; /* Organiza cabecera, cuerpo y pie con flexbox */
-    flex-direction: column !important; /* Apila las secciones en columna vertical */
-    overflow: hidden !important; /* Recorta el contenido dentro de los bordes redondeados */
-    z-index: 1060 !important; /* Mantiene la ventana sobre el resto de la página */
-    transform: translateY(20px) scale(0.95); /* Estado inicial desplazado y reducido (oculta) */
-    opacity: 0; /* Transparente cuando está cerrada */
-    pointer-events: none; /* Desactiva clics mientras está oculta */
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* Transición fluida al abrir y cerrar */
-} /* Cierra .fitbot-window */
+.fitbot-window {
+    position: fixed !important;
+    bottom: 95px !important;
+    right: 25px !important;
+    width: 360px !important;
+    max-width: calc(100vw - 40px) !important;
+    height: 520px !important;
+    background-color: #111111 !important;
+    border: 1px solid #2a2a2a !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9) !important;
+    display: none !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    z-index: 1060 !important;
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-    .fitbot-window.open, /* Estado abierto de la ventana usando clase .open */
-    .fitbot-window.active { /* Estado abierto de la ventana usando clase .active */
-        transform: translateY(0) scale(1) !important; /* Restaura su posición y escala normal */
-        opacity: 1 !important; /* Hace completamente visible la ventana */
-        pointer-events: all !important; /* Habilita la interacción con el chat */
-    } /* Cierra .fitbot-window.open y .active */
+    .fitbot-container[open] .fitbot-window {
+        display: flex !important;
+        transform: translateY(0) scale(1) !important;
+        opacity: 1 !important;
+        pointer-events: all !important;
+    }
 
 .fitbot-header { /* Barra superior del chatbox con título y controles */
     background-color: #181818 !important; /* Fondo ligeramente más claro que el cuerpo */

@@ -928,74 +928,75 @@
         </div> <!-- Fin contenedor del footer -->
     </footer> <!-- Fin pie de página -->
 
-    <!-- FitBot Floating Button & Window: botón flotante y ventana del chatbot asistente -->
-    <button type="button" id="fitbotToggle" class="fitbot-floating-btn" title="Abrir FitBot" aria-label="Abrir FitBot"> <!-- Botón circular que abre/cierra el chat de FitBot -->
-        <!-- Gráfico vectorial (SVG) del rostro amigable del robot FitBot -->
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true">
-            <line x1="24" y1="6" x2="24" y2="12" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" /> <!-- Antena vertical del robot -->
-            <circle cx="24" cy="5.5" r="2.5" fill="#EF4444" /> <!-- Punta roja de la antena -->
-            <rect x="11" y="12" width="26" height="22" rx="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" /> <!-- Cabeza blanca redondeada -->
-            <rect x="14.5" y="16.5" width="19" height="10" rx="4.5" fill="#1E293B" /> <!-- Visor oscuro de la cara -->
-            <circle cx="19.5" cy="21.5" r="2.2" fill="#38BDF8" /> <!-- Ojo izquierdo celeste -->
-            <circle cx="28.5" cy="21.5" r="2.2" fill="#38BDF8" /> <!-- Ojo derecho celeste -->
-            <circle cx="16.5" cy="29.5" r="1.6" fill="#F472B6" /> <!-- Mejilla izquierda rosada -->
-            <circle cx="31.5" cy="29.5" r="1.6" fill="#F472B6" /> <!-- Mejilla derecha rosada -->
-            <!-- Curva de la sonrisa del robot -->
-            <path d="M20.5 30.2C21.6 31.3 26.4 31.3 27.5 30.2" stroke="#1E293B" stroke-width="2"
-                stroke-linecap="round" />
-            <rect x="19" y="34" width="10" height="3.5" rx="1.75" fill="#1E293B" /> <!-- Base/cuello del robot -->
-        </svg> <!-- Fin del ícono SVG -->
-    </button> <!-- Fin botón flotante FitBot -->
+    <!-- FitBot Floating Button & Window -->
+    <details id="fitbotContainer" class="fitbot-container">
+        <summary id="fitbotToggle" class="fitbot-floating-btn" title="Abrir FitBot"
+            aria-label="Abrir FitBot" aria-controls="fitbotWindow" aria-expanded="false">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <line x1="24" y1="6" x2="24" y2="12" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="24" cy="5.5" r="2.5" fill="#EF4444" />
+                <rect x="11" y="12" width="26" height="22" rx="7" fill="#FFFFFF" stroke="#1E293B"
+                    stroke-width="2.5" />
+                <rect x="14.5" y="16.5" width="19" height="10" rx="4.5" fill="#1E293B" />
+                <circle cx="19.5" cy="21.5" r="2.2" fill="#38BDF8" />
+                <circle cx="28.5" cy="21.5" r="2.2" fill="#38BDF8" />
+                <circle cx="16.5" cy="29.5" r="1.6" fill="#F472B6" />
+                <circle cx="31.5" cy="29.5" r="1.6" fill="#F472B6" />
+                <path d="M20.5 30.2C21.6 31.3 26.4 31.3 27.5 30.2" stroke="#1E293B" stroke-width="2"
+                    stroke-linecap="round" />
+                <rect x="19" y="34" width="10" height="3.5" rx="1.75" fill="#1E293B" />
+            </svg>
+        </summary>
 
-    <div id="fitbotWindow" class="fitbot-window" aria-live="polite"> <!-- Ventana flotante del chat con soporte de accesibilidad aria-live -->
-        <div class="fitbot-header"> <!-- Barra superior de la ventana del chat -->
-            <div class="d-flex align-items-center gap-2"> <!-- Agrupa indicador verde y nombre -->
-                <span class="fitbot-status-dot"></span> <!-- Punto verde de estado activo -->
-                <strong class="brand-title fs-5 text-white">FITBOT</strong> <!-- Título del asistente -->
-            </div> <!-- Fin grupo izquierdo cabecera -->
-            <!-- Botón X blanco para cerrar la ventana del chat -->
+        <div id="fitbotWindow" class="fitbot-window" aria-live="polite">
+        <div class="fitbot-header">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fitbot-status-dot"></span>
+                <strong class="brand-title fs-5 text-white">FITBOT</strong>
+            </div>
             <button type="button" id="fitbotClose" class="btn-close btn-close-white btn-sm"
                 aria-label="Cerrar FitBot"></button>
         </div> <!-- Fin cabecera de FitBot -->
         <div id="fitbotBody" class="fitbot-body"> <!-- Contenedor donde aparecen los mensajes y botones de opción -->
             <div class="fitbot-msg bot"> <!-- Mensaje inicial de bienvenida del bot -->
                 ¡Hola! Soy <strong>FitBot</strong>. ¿En qué te ayudo hoy para forjar tu mejor versión?
-            </div> <!-- Fin mensaje de bienvenida -->
-            <button type="button" class="fitbot-opt-btn" data-opt="programas"> <!-- Opción rápida: Programas -->
-                <span>Ver programas y rutinas</span> <!-- Texto visible del botón -->
-                <i class="bi bi-chevron-right"></i> <!-- Ícono de flecha derecha -->
-            </button> <!-- Fin opción programas -->
-            <button type="button" class="fitbot-opt-btn" data-opt="nutricion"> <!-- Opción rápida: Nutrición -->
-                <span>Planes de nutrición</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción nutrición -->
-            <button type="button" class="fitbot-opt-btn" data-opt="membresias"> <!-- Opción rápida: Membresías -->
-                <span>Precios y membresías</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción membresías -->
-            <button type="button" class="fitbot-opt-btn" data-opt="entrenadores"> <!-- Opción rápida: Entrenadores -->
-                <span>Conocer a los entrenadores</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción entrenadores -->
-            <button type="button" class="fitbot-opt-btn" data-opt="testimonios"> <!-- Opción rápida: Testimonios -->
-                <span>Opiniones de miembros</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción testimonios -->
-            <button type="button" class="fitbot-opt-btn" data-opt="horario"> <!-- Opción rápida: Horario y ubicación -->
-                <span>Horario y ubicación</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción horario -->
-            <button type="button" class="fitbot-opt-btn" data-opt="registro"> <!-- Opción rápida: Abrir modal de registro -->
-                <span>Quiero registrarme</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción registro -->
-            <button type="button" class="fitbot-opt-btn" data-opt="login"> <!-- Opción rápida: Abrir modal de inicio de sesión -->
-                <span>Ya tengo cuenta</span> <!-- Texto visible -->
-                <i class="bi bi-chevron-right"></i> <!-- Flecha -->
-            </button> <!-- Fin opción login -->
-        </div> <!-- Fin cuerpo del chat FitBot -->
-    </div> <!-- Fin ventana flotante FitBot -->
+            </div>
+            <button type="button" class="fitbot-opt-btn" data-opt="programas">
+                <span>Ver programas y rutinas</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="nutricion">
+                <span>Planes de nutrición</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="membresias">
+                <span>Precios y membresías</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="entrenadores">
+                <span>Conocer a los entrenadores</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="testimonios">
+                <span>Opiniones de miembros</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="horario">
+                <span>Horario y ubicación</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="registro">
+                <span>Quiero registrarme</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="fitbot-opt-btn" data-opt="login">
+                <span>Ya tengo cuenta</span>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+        </div>
+    </details>
 
     <!-- Modal Iniciar Sesión: ventana emergente para autenticación de usuarios -->
     <div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true"> <!-- Contenedor del modal Bootstrap con animación fade -->
@@ -1208,19 +1209,36 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga el JavaScript oficial de Bootstrap 5.3.3 -->
 
         <!-- Lógica FitBot y Formulario Contacto -->
-    <script> // Inicio del bloque JavaScript clásico para el asistente FitBot
-        const fitbotToggle = document.getElementById("fitbotToggle"); // Referencia al botón flotante que abre/cierra FitBot
-        const fitbotWindow = document.getElementById("fitbotWindow"); // Referencia a la ventana principal del chat FitBot
-        const fitbotClose = document.getElementById("fitbotClose"); // Referencia al botón X para cerrar el chat
-        const fitbotBody = document.getElementById("fitbotBody"); // Referencia al área donde se agregan los mensajes
+    <script>
+        const fitbotToggle = document.getElementById("fitbotToggle");
+        const fitbotContainer = document.getElementById("fitbotContainer");
+        const fitbotWindow = document.getElementById("fitbotWindow");
+        const fitbotClose = document.getElementById("fitbotClose");
+        const fitbotBody = document.getElementById("fitbotBody");
 
-        fitbotToggle?.addEventListener("click", () => { // Escucha clics en el botón flotante (si existe)
-            fitbotWindow?.classList.toggle("open"); // Alterna la clase "open" para mostrar u ocultar la ventana del chat
-        }); // Fin del evento click de apertura/cierre
+        const setFitbotOpen = (isOpen) => {
+            if (!fitbotContainer || !fitbotToggle) {
+                console.error("No se pudo cambiar el estado de FitBot: faltan elementos del chat.");
+                return;
+            }
 
-        fitbotClose?.addEventListener("click", () => { // Escucha clics en el botón de cerrar (X)
-            fitbotWindow?.classList.remove("open"); // Quita la clase "open" para ocultar la ventana
-        }); // Fin del evento click de cierre
+            fitbotContainer.open = isOpen;
+            fitbotToggle.setAttribute("aria-expanded", String(isOpen));
+        };
+
+        if (!fitbotToggle || !fitbotContainer || !fitbotWindow || !fitbotClose || !fitbotBody) {
+            console.error("No se pudo inicializar FitBot: faltan elementos del chat.");
+        }
+
+        fitbotContainer?.addEventListener("toggle", () => {
+            fitbotToggle?.setAttribute("aria-expanded", String(fitbotContainer.open));
+        });
+
+        if (fitbotToggle) {
+            fitbotToggle.setAttribute("aria-expanded", String(fitbotContainer?.open || false));
+        }
+
+        fitbotClose?.addEventListener("click", () => setFitbotOpen(false));
 
         const respuestasFitBot = { // Diccionario con las respuestas automáticas del bot según la opción elegida
             programas: "Tenemos Entrenamiento Personal, Fuerza & Acondicionamiento, Nutrición y HIIT. Revisa la sección #programas.", // Respuesta para opción programas
@@ -1261,19 +1279,19 @@
 
             fitbotBody.scrollTop = fitbotBody.scrollHeight; // Desplaza el scroll del chat hacia abajo para ver los últimos mensajes
 
-            const destino = destinosFitBot[opt]; // Consulta si la opción tiene un destino (sección o modal)
-            if (destino) { // Verifica que exista un destino configurado
-                setTimeout(() => { // Espera 1.2 segundos para que el usuario alcance a leer la respuesta del bot
-                    if (destino.startsWith("#")) { // Si empieza con #, es un ancla hacia una sección de la página
-                        document.querySelector(destino)?.scrollIntoView({ behavior: "smooth" }); // Hace scroll suave hasta esa sección
-                    } else { // Si no empieza con #, corresponde al ID de un modal Bootstrap
-                        fitbotWindow.classList.remove("open"); // Cierra la ventana del chat FitBot
-                        new bootstrap.Modal(document.getElementById(destino)).show(); // Instancia y abre el modal correspondiente
-                    } // Fin condición sección vs modal
-                }, 1200); // Retardo de 1200 milisegundos (1.2 segundos)
-            } // Fin verificación de destino
-        }); // Fin del manejador de clics en FitBot
-    </script> <!-- Fin del script de FitBot -->
+            const destino = destinosFitBot[opt];
+            if (destino) {
+                setTimeout(() => {
+                    if (destino.startsWith("#")) {
+                        document.querySelector(destino)?.scrollIntoView({ behavior: "smooth" });
+                    } else {
+                        setFitbotOpen(false);
+                        new bootstrap.Modal(document.getElementById(destino)).show();
+                    }
+                }, 1200);
+            }
+        });
+    </script>
 
     <!-- Conexión con AccountController.js y SolicitudesController.js -->
     <script type="module"> // Script tipo módulo ES6 para poder usar importaciones (import)
@@ -1483,19 +1501,19 @@
                     return; // Sale sin limpiar el formulario
                 } // Fin manejo de error en onboarding
 
-                onboardingFeedback.className = "alert alert-success py-2 small"; // Cambia la alerta a estilo verde (éxito)
-                onboardingFeedback.textContent = `${resultado.message} Ya puedes ir al panel para completar tu pago de prueba. `; // Muestra mensaje de confirmación e invitación a pagar
-                const irAPagar = document.createElement("a"); // Crea dinámicamente un enlace HTML <a>
-                irAPagar.href = "../Cliente/Index.html#membresiasCliente"; // Apunta a la sección de membresías dentro del panel del cliente
-                irAPagar.className = "alert-link"; // Aplica clase de Bootstrap para enlaces dentro de alertas
-                irAPagar.textContent = "Ir a pagar"; // Define el texto visible del enlace
-                onboardingFeedback.appendChild(irAPagar); // Agrega el enlace al final del mensaje de éxito
-                onboardingFeedback.classList.remove("d-none"); // Muestra la alerta verde completa
-                formOnboarding.reset(); // Restablece todos los campos del formulario del modal
-                actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje); // Sincroniza el mensaje de destinatarios al estado inicial
-            }); // Fin evento submit de formOnboarding
-        } // Fin validación existencia formOnboarding
-    </script> <!-- Fin del bloque de script módulo -->
-</body> <!-- Fin del cuerpo visible del documento -->
+                onboardingFeedback.className = "alert alert-success py-2 small";
+                onboardingFeedback.textContent = `${resultado.message} Ya puedes ir al panel para completar tu pago de prueba. `;
+                const irAPagar = document.createElement("a");
+                irAPagar.href = "../Cliente/Membresias.html#membresiasCliente";
+                irAPagar.className = "alert-link";
+                irAPagar.textContent = "Ir a pagar";
+                onboardingFeedback.appendChild(irAPagar);
+                onboardingFeedback.classList.remove("d-none");
+                formOnboarding.reset();
+                actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);
+            });
+        }
+    </script>
+</body>
 
 </html> <!-- Fin del documento HTML --> 
