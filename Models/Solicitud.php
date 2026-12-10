@@ -2,9 +2,10 @@
 
 require_once __DIR__ . '/../Config/Conexion.php'; // Importa la clase de conexión PDO a la base de datos una sola vez
 
-class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes, notificaciones y planes
-{ // Abre el cuerpo de la clase Solicitud
-    private PDO $conexion; // Propiedad privada que almacena la instancia activa de conexión PDO
+class Solicitud
+{
+    private PDO $conexion;
+    private ?string $columnaEstadoUsuario = null;
 
     public function __construct() // Constructor que inicializa la conexión y verifica la estructura de tablas
     { // Abre el cuerpo del constructor
@@ -32,9 +33,42 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         } // Cierra el bloque catch
     } // Cierra asegurarColumna
 
-    public function asegurarTablas(): void // Crea las tablas principales del módulo si aún no existen y aplica migraciones suaves
-    { // Abre el cuerpo de asegurarTablas
-        // Ejecuta DDL para crear la tabla solicitudes_contacto con índices por categoría/estado y correo
+    private function asegurarColumnaEstadoUsuario(): void
+    {
+        $columnas = $this->conexion->query("DESCRIBE `usuarios`")->fetchAll(PDO::FETCH_COLUMN);
+        $mapaColumnas = [];
+        foreach ($columnas as $columna) {
+            $mapaColumnas[mb_strtolower($columna, 'UTF-8')] = $columna;
+        }
+
+        $this->columnaEstadoUsuario = $mapaColumnas['estado'] ?? $mapaColumnas['activo'] ?? null;
+        if ($this->columnaEstadoUsuario === null) {
+            $this->asegurarColumna('usuarios', 'Estado', "ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo'");
+            $columnas = $this->conexion->query("DESCRIBE `usuarios`")->fetchAll(PDO::FETCH_COLUMN);
+            foreach ($columnas as $columna) {
+                if (mb_strtolower($columna, 'UTF-8') === 'estado') {
+                    $this->columnaEstadoUsuario = $columna;
+                    break;
+                }
+            }
+        }
+
+        if ($this->columnaEstadoUsuario === null) {
+            throw new RuntimeException('No se encontró la columna Estado de los usuarios.');
+        }
+    }
+
+    private function condicionUsuarioActivo(string $alias = ''): string
+    {
+        if ($this->columnaEstadoUsuario === null) {
+            $this->asegurarColumnaEstadoUsuario();
+        }
+        $prefijo = $alias !== '' ? "`{$alias}`." : '';
+        return "LOWER(CAST({$prefijo}`{$this->columnaEstadoUsuario}` AS CHAR)) IN ('1', 'true', 'activo', 'active')";
+    }
+
+    public function asegurarTablas(): void
+    {
         $this->conexion->exec("
             CREATE TABLE IF NOT EXISTS solicitudes_contacto (
                 idSolicitud INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -153,7 +187,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         }
         $this->asegurarColumna('usuarios', 'restriccionesAlimenticias', 'TEXT NULL');
         $this->asegurarColumna('usuarios', 'restriccionesFisicas', 'TEXT NULL');
-        $this->asegurarColumna('usuarios', 'Activo', 'TINYINT(1) NOT NULL DEFAULT 1');
+        $this->asegurarColumnaEstadoUsuario();
         $this->asegurarColumna('usuarios', 'Documento', 'VARCHAR(30) NULL');
         $this->asegurarColumna('usuarios', 'Telefono', 'VARCHAR(30) NULL');
         $this->asegurarColumna('usuarios', 'fechaNacimiento', 'DATE NULL');
@@ -334,7 +368,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
             $params[':programa'] = $programa; // Enlaza el nombre del programa a filtrar
         } // Cierra filtro por programa
 
-        // Construye la consulta principal uniendo solicitudes con usuario, plan nutricional y plan de entrenamiento
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $sql = "
             SELECT
                 s.*,
@@ -375,7 +409,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 pe.nombreEntrenador
             FROM solicitudes_contacto s
             LEFT JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
-                AND u.Activo = 1
+                AND {$estadoActivoUsuario}
             LEFT JOIN planes_nutricionales_recetados p ON p.idSolicitud = s.idSolicitud
             LEFT JOIN planes_entrenamiento_recetados pe ON pe.idSolicitud = s.idSolicitud
         "; // Fin de la consulta base de listado de solicitudes
@@ -1275,7 +1309,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         } // Cierra el recorrido de solicitudes
 
         // 2. Clientes registrados (por si el profesional desea recetar directamente a un cliente registrado)
-        // Consulta todos los usuarios con rol Cliente junto con su teléfono y restricciones
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $stmtCli = $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1286,7 +1320,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.restriccionesFisicas
             FROM usuarios u
             LEFT JOIN clientes c ON c.idUsuario = u.idUsuario
-            WHERE u.Rol = 'Cliente' AND u.Activo = 1
+            WHERE u.Rol = 'Cliente' AND {$estadoActivoUsuario}
             ORDER BY u.Nombre ASC
         "); // Fin de consulta de clientes registrados
         foreach ($stmtCli->fetchAll() as $c) { // Recorre cada cliente registrado en el sistema
@@ -1313,20 +1347,20 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         return $lista; // Retorna el listado combinado de solicitantes y clientes
     } // Cierra listarUsuariosParaRecetar
 
-    public function listarEntrenadores(): array // Obtiene la lista de usuarios con rol Entrenador ordenados alfabéticamente
-    { // Abre el cuerpo de listarEntrenadores
-        // Ejecuta consulta SELECT de entrenadores activos para asignación en panel administrativo
+    public function listarEntrenadores(): array
+    {
+        $estadoActivoUsuario = $this->condicionUsuarioActivo();
         return $this->conexion->query("
             SELECT idUsuario, Nombre, Apellido, Correo, Rol
             FROM usuarios
-            WHERE Rol = 'Entrenador' AND Activo = 1
+            WHERE Rol = 'Entrenador' AND {$estadoActivoUsuario}
             ORDER BY Nombre ASC
         ")->fetchAll(); // Devuelve todos los entrenadores encontrados
     } // Cierra listarEntrenadores
 
-    public function listarUsuariosAdmin(): array // Lista todos los usuarios con sus datos de cliente y restricciones para administración
-    { // Abre el cuerpo de listarUsuariosAdmin
-        // Consulta usuarios unidos opcionalmente a clientes, ordenando primero por jerarquía de rol y luego por ID descendente
+    public function listarUsuariosAdmin(): array
+    {
+        $columnaEstadoUsuario = $this->columnaEstadoUsuario ?? 'Estado';
         return $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1334,6 +1368,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.Apellido,
                 u.Correo,
                 u.Rol,
+                u.`{$columnaEstadoUsuario}` AS Activo,
                 u.restriccionesAlimenticias,
                 u.restriccionesFisicas,
                 COALESCE(c.Documento, u.Documento) AS Documento,
@@ -1348,9 +1383,9 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         ")->fetchAll(); // Retorna el arreglo completo de usuarios para el panel Admin
     } // Cierra listarUsuariosAdmin
 
-    public function obtenerControlProfesionales(): array // Genera el reporte de control de Entrenadores y Nutricionistas con sus solicitudes y planes recetados
-    { // Abre el cuerpo de obtenerControlProfesionales
-        // Consulta la lista de profesionales (Entrenadores y Nutricionistas) ordenada por rol y nombre
+    public function obtenerControlProfesionales(): array
+    {
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $profs = $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1359,7 +1394,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
                 u.Correo,
                 u.Rol
             FROM usuarios u
-            WHERE u.Rol IN ('Entrenador', 'Nutricionista') AND u.Activo = 1
+            WHERE u.Rol IN ('Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}
             ORDER BY FIELD(u.Rol, 'Entrenador', 'Nutricionista'), u.Nombre ASC
         ")->fetchAll(); // Obtiene todos los registros de profesionales
 
@@ -1433,9 +1468,10 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
 
     public function obtenerResumenAdmin(): array
     {
-        $totalUsuarios = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Activo = 1")->fetchColumn();
-        $totalClientes = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol = 'Cliente' AND Activo = 1")->fetchColumn();
-        $totalProfesionales = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol IN ('Entrenador', 'Nutricionista') AND Activo = 1")->fetchColumn();
+        $estadoActivoUsuario = $this->condicionUsuarioActivo();
+        $totalUsuarios = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE {$estadoActivoUsuario}")->fetchColumn();
+        $totalClientes = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol = 'Cliente' AND {$estadoActivoUsuario}")->fetchColumn();
+        $totalProfesionales = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol IN ('Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}")->fetchColumn();
         $totalPendientes = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE estado = 'Pendiente'")->fetchColumn();
         $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Entrenamiento'")->fetchColumn();
         $totalNutricion = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Nutricion'")->fetchColumn();
@@ -1446,7 +1482,7 @@ class Solicitud // Declara la clase modelo Solicitud para gestionar solicitudes,
         $staff = $this->conexion->query("
             SELECT idUsuario, Nombre, Apellido, Correo, Rol
             FROM usuarios
-            WHERE Rol IN ('Administrador', 'Entrenador', 'Nutricionista') AND Activo = 1
+            WHERE Rol IN ('Administrador', 'Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}
             ORDER BY FIELD(Rol, 'Administrador', 'Entrenador', 'Nutricionista'), Nombre ASC
         ")->fetchAll(); // Recupera la lista ordenada del personal
 

@@ -264,12 +264,13 @@ export class AdminController { // Exporta la clase controladora para las operaci
     return solicitudesController.listarUsuariosAdmin(); // Retorna el listado administrativo de usuarios
   } // Cierra el método listarUsuariosAdmin
 
-  async gestionarUsuarioAdmin(action, datos) {
+  async gestionarUsuarioAdmin(action, datos, keepalive = false) {
     try {
       const response = await fetch(`${USUARIO_API_BASE}?action=${encodeURIComponent(action)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
+        keepalive,
         body: JSON.stringify(datos),
       });
       const data = await response.json();
@@ -298,48 +299,11 @@ export class AdminController { // Exporta la clase controladora para las operaci
   }
 
   cambiarEstadoUsuarioAdmin(idUsuario, activo) {
-    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo });
+    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo }, true);
   }
 
   async obtenerControlProfesionales() {
     return solicitudesController.obtenerControlProfesionales();
-  }
-
-  async gestionarUsuarioAdmin(action, datos) {
-    try {
-      const response = await fetch(`../../Models/Usuario.php?action=${encodeURIComponent(action)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify(datos),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        return { ok: false, message: data.message || "No se pudo completar la gestión del usuario." };
-      }
-      return data;
-    } catch (error) {
-      return {
-        ok: false,
-        message: error.message || "No se pudo conectar con el servicio de usuarios.",
-      };
-    }
-  }
-
-  crearUsuarioAdmin(datos) {
-    return this.gestionarUsuarioAdmin("adminCrearUsuario", datos);
-  }
-
-  editarUsuarioAdmin(datos) {
-    return this.gestionarUsuarioAdmin("adminEditarUsuario", datos);
-  }
-
-  eliminarUsuarioAdmin(idUsuario) {
-    return this.gestionarUsuarioAdmin("adminEliminarUsuario", { idUsuario });
-  }
-
-  cambiarEstadoUsuarioAdmin(idUsuario, activo) {
-    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo });
   }
 }
 
