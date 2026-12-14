@@ -19,7 +19,6 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
             CREATE TABLE IF NOT EXISTS encuestas_entrenamiento (
                 idEncuesta INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                 idUsuario INT UNSIGNED NOT NULL,
-                idCliente INT UNSIGNED NULL,
                 estado ENUM('Borrador','Enviada') NOT NULL DEFAULT 'Borrador',
                 objetivoPrincipal VARCHAR(100) NULL,
                 nivelExperiencia VARCHAR(50) NULL,
@@ -39,7 +38,6 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
                 fechaActualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 fechaEnvio DATETIME NULL,
                 UNIQUE KEY uq_encuesta_usuario (idUsuario),
-                INDEX idx_encuesta_cliente (idCliente),
                 INDEX idx_encuesta_estado (estado)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         "); // Cierra creación de encuestas_entrenamiento
@@ -65,11 +63,10 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
 
     public function obtenerDatosPerfil(int $idUsuario): ?array // Obtiene los datos del usuario y su idCliente asociado
     { // Abre obtenerDatosPerfil
-        // Consulta la fila del usuario y busca su registro relacionado en clientes
+        // Consulta la fila del usuario
         $stmt = $this->db->prepare("
-            SELECT u.idUsuario, u.Nombre, u.Apellido, u.Correo, u.Rol, c.idCliente
+            SELECT u.idUsuario, u.Nombre, u.Apellido, u.Correo, u.Rol
             FROM usuarios u
-            LEFT JOIN clientes c ON c.idUsuario = u.idUsuario
             WHERE u.idUsuario = :id
             LIMIT 1
         "); // Cierra consulta de perfil
@@ -81,7 +78,6 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
         $nombreCompleto = trim((string)($fila['Nombre'] ?? '') . ' ' . (string)($fila['Apellido'] ?? '')); // Compone el nombre completo
         return [ // Devuelve el resumen del perfil del cliente
             'idUsuario' => (int)$fila['idUsuario'], // ID en tabla usuarios
-            'idCliente' => isset($fila['idCliente']) && $fila['idCliente'] !== null ? (int)$fila['idCliente'] : null, // ID en tabla clientes si existe
             'nombre' => $nombreCompleto !== '' ? $nombreCompleto : 'Cliente', // Nombre visible del cliente
             'correo' => (string)($fila['Correo'] ?? ''), // Correo electrónico del cliente
             'rol' => (string)($fila['Rol'] ?? 'Cliente'), // Rol del usuario
@@ -176,7 +172,7 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
         return [ // Construye el objeto limpio de encuesta para el frontend
             'idEncuesta' => (int)$fila['idEncuesta'], // ID de la encuesta
             'idUsuario' => (int)$fila['idUsuario'], // ID del usuario vinculado
-            'idCliente' => isset($fila['idCliente']) && $fila['idCliente'] !== null ? (int)$fila['idCliente'] : $perfil['idCliente'], // ID del cliente vinculado
+            'idCliente' => $perfil['idUsuario'], // Compatibilidad: ID de usuario cliente
             'estado' => (string)$fila['estado'], // Borrador o Enviada
             'objetivoPrincipal' => (string)($fila['objetivoPrincipal'] ?? ''), // Objetivo elegido
             'nivelExperiencia' => (string)($fila['nivelExperiencia'] ?? ''), // Nivel físico
@@ -197,7 +193,7 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
             'alertaMedica' => $riesgo, // Detalle de alerta médica para mostrar en interfaz
             'vinculacionPerfil' => [ // Datos visibles que confirman la vinculación con el perfil del cliente
                 'idUsuario' => $perfil['idUsuario'], // ID del perfil
-                'idCliente' => $perfil['idCliente'], // ID de cliente
+                'idCliente' => $perfil['idUsuario'], // Compatibilidad: ID de usuario cliente
                 'nombreCliente' => $perfil['nombre'], // Nombre completo del cliente
                 'correoCliente' => $perfil['correo'], // Correo del cliente
             ], // Cierra resumen de vinculación
@@ -262,18 +258,17 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
         // Inserta un nuevo borrador o actualiza el existente manteniendo estado 'Borrador'
         $sql = "
             INSERT INTO encuestas_entrenamiento (
-                idUsuario, idCliente, estado, objetivoPrincipal, nivelExperiencia,
+                idUsuario, estado, objetivoPrincipal, nivelExperiencia,
                 diasDisponibles, duracionSesionMin, lugarEntrenamiento, pesoKg, estaturaCm,
                 sinCondiciones, condicionesMedicas, detalleMedico, restriccionesAlimenticias,
                 alertaRiesgo, nivelRiesgo, vinculadaPerfil
             ) VALUES (
-                :idUsuario, :idCliente, 'Borrador', :objetivo, :nivel,
+                :idUsuario, 'Borrador', :objetivo, :nivel,
                 :dias, :duracion, :lugar, :peso, :estatura,
                 :sinCond, :condiciones, :detalle, :restAlim,
                 :alerta, :nivelRiesgo, 0
             )
             ON DUPLICATE KEY UPDATE
-                idCliente = VALUES(idCliente),
                 estado = 'Borrador',
                 objetivoPrincipal = VALUES(objetivoPrincipal),
                 nivelExperiencia = VALUES(nivelExperiencia),
@@ -293,7 +288,6 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
         $stmt = $this->db->prepare($sql); // Prepara la consulta UPSERT
         $stmt->execute([ // Ejecuta el guardado del borrador
             ':idUsuario' => $perfil['idUsuario'], // ID usuario
-            ':idCliente' => $perfil['idCliente'], // ID cliente
             ':objetivo' => $campos['objetivoPrincipal'] !== '' ? $campos['objetivoPrincipal'] : null, // Objetivo parcial o null
             ':nivel' => $campos['nivelExperiencia'] !== '' ? $campos['nivelExperiencia'] : null, // Nivel parcial o null
             ':dias' => $campos['diasDisponibles'], // Días o null
@@ -380,18 +374,17 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
             // Inserta o actualiza la encuesta como Enviada y vinculada al perfil del cliente
             $sql = "
                 INSERT INTO encuestas_entrenamiento (
-                    idUsuario, idCliente, estado, objetivoPrincipal, nivelExperiencia,
+                    idUsuario, estado, objetivoPrincipal, nivelExperiencia,
                     diasDisponibles, duracionSesionMin, lugarEntrenamiento, pesoKg, estaturaCm,
                     sinCondiciones, condicionesMedicas, detalleMedico, restriccionesAlimenticias,
                     alertaRiesgo, nivelRiesgo, vinculadaPerfil, fechaEnvio
                 ) VALUES (
-                    :idUsuario, :idCliente, 'Enviada', :objetivo, :nivel,
+                    :idUsuario, 'Enviada', :objetivo, :nivel,
                     :dias, :duracion, :lugar, :peso, :estatura,
                     :sinCond, :condiciones, :detalle, :restAlim,
                     :alerta, :nivelRiesgo, 1, CURRENT_TIMESTAMP
                 )
                 ON DUPLICATE KEY UPDATE
-                    idCliente = VALUES(idCliente),
                     estado = 'Enviada',
                     objetivoPrincipal = VALUES(objetivoPrincipal),
                     nivelExperiencia = VALUES(nivelExperiencia),
@@ -412,7 +405,6 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
             "; // Cierra UPSERT definitivo
             $this->db->prepare($sql)->execute([ // Ejecuta el guardado definitivo
                 ':idUsuario' => $perfil['idUsuario'], // ID del usuario
-                ':idCliente' => $perfil['idCliente'], // ID del cliente
                 ':objetivo' => $campos['objetivoPrincipal'], // Objetivo validado
                 ':nivel' => $campos['nivelExperiencia'], // Nivel validado
                 ':dias' => $campos['diasDisponibles'], // Días validados

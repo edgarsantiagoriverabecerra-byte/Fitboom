@@ -15,7 +15,7 @@ class Pago // Declara la clase modelo encargada de las operaciones CRUD sobre la
     public function obtenerPagos(): array // Obtiene el listado completo de pagos ordenados del más reciente al más antiguo
     { // Abre el bloque del método obtenerPagos
         // Define la consulta SQL multilínea para listar todos los pagos ordenados descendentemente por ID
-        $sql = "SELECT idPago, idCliente, idInscripcion, fechaPago, Valor, MetodoPago, Concepto
+        $sql = "SELECT idPago, idUsuario, idInscripcion, fechaPago, Valor, MetodoPago, Concepto
                 FROM pagos
                 ORDER BY idPago DESC"; // Finaliza la cadena SQL de selección de pagos
         $consulta = $this->conexion->prepare($sql); // Prepara la consulta SQL en PDO
@@ -24,7 +24,7 @@ class Pago // Declara la clase modelo encargada de las operaciones CRUD sobre la
     } // Cierra el método obtenerPagos
 
     public function registrarPago( // Declara el método para insertar un nuevo pago y devolver su ID generado
-        int $idCliente, // Identificador del cliente que realiza el pago
+        int $idUsuario, // Identificador del cliente que realiza el pago
         ?int $idInscripcion, // Identificador opcional de la inscripción asociada al pago
         string $fechaPago, // Fecha en que se efectúa el pago
         float $valor, // Monto monetario del pago
@@ -32,11 +32,11 @@ class Pago // Declara la clase modelo encargada de las operaciones CRUD sobre la
         string $concepto // Descripción o concepto del pago
     ): int { // Indica que el método devuelve un entero (el ID del pago) y abre el bloque
         // Define la consulta SQL multilínea para insertar un nuevo registro en la tabla pagos
-        $sql = "INSERT INTO pagos (idCliente, idInscripcion, fechaPago, Valor, MetodoPago, Concepto)
-                VALUES (:idCliente, :idInscripcion, :fechaPago, :valor, :metodoPago, :concepto)"; // Finaliza la cadena SQL de inserción
+        $sql = "INSERT INTO pagos (idUsuario, idInscripcion, fechaPago, Valor, MetodoPago, Concepto)
+                VALUES (:idUsuario, :idInscripcion, :fechaPago, :valor, :metodoPago, :concepto)"; // Finaliza la cadena SQL de inserción
         $consulta = $this->conexion->prepare($sql); // Prepara la sentencia INSERT con parámetros nombrados
         $consulta->execute([ // Ejecuta la inserción vinculando cada parámetro con su valor
-            ':idCliente' => $idCliente, // Asocia el ID del cliente
+            ':idUsuario' => $idUsuario, // Asocia el ID del cliente
             ':idInscripcion' => $idInscripcion, // Asocia el ID de la inscripción (o null)
             ':fechaPago' => $fechaPago, // Asocia la fecha del pago
             ':valor' => $valor, // Asocia el valor pagado

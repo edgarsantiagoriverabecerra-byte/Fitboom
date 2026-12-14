@@ -80,8 +80,7 @@ class Solicitud
                 mensaje TEXT NULL,
                 estado ENUM('Pendiente','Aceptada','Rechazada','Completada') NOT NULL DEFAULT 'Pendiente',
                 idUsuarioCliente INT UNSIGNED NULL,
-                asignadoA VARCHAR(120) NULL,
-                idProfesionalAsignado INT UNSIGNED NULL,
+                idUsuarioProfesional INT UNSIGNED NULL,
                 notasGestion TEXT NULL,
                 fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 fechaActualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -108,83 +107,39 @@ class Solicitud
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         "); // Fin de la creación de la tabla notificaciones
 
-        // Ejecuta DDL para crear la tabla planes_nutricionales_recetados con macros, comidas y restricciones
         $this->conexion->exec("
-            CREATE TABLE IF NOT EXISTS planes_nutricionales_recetados (
-                idPlanRecetado INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            CREATE TABLE IF NOT EXISTS planes (
+                idPlan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                tipo ENUM('Entrenamiento','Nutricion') NOT NULL,
                 idSolicitud INT UNSIGNED NULL,
                 idUsuarioCliente INT UNSIGNED NULL,
-                correoCliente VARCHAR(120) NOT NULL,
-                nombreCliente VARCHAR(120) NOT NULL,
-                idNutricionistaUsuario INT UNSIGNED NULL,
-                nombreNutricionista VARCHAR(120) NOT NULL,
-                planBase VARCHAR(120) NULL,
-                nombrePlan VARCHAR(120) NOT NULL,
+                idUsuarioProfesional INT UNSIGNED NULL,
+                nombre VARCHAR(120) NOT NULL,
                 objetivo VARCHAR(250) NOT NULL,
-                restriccionesAlimenticias TEXT NULL,
-                planModificado TINYINT(1) NOT NULL DEFAULT 0,
-                necesidades TEXT NULL,
-                caloriasDiarias INT NOT NULL DEFAULT 2000,
-                proteinasG INT NOT NULL DEFAULT 140,
-                carbohidratosG INT NOT NULL DEFAULT 220,
-                grasasG INT NOT NULL DEFAULT 65,
+                nivel VARCHAR(50) NULL,
+                duracionSemanas INT UNSIGNED NULL,
+                diasSemana INT UNSIGNED NULL,
+                duracionSesionMin INT UNSIGNED NULL,
+                detalle TEXT NULL,
+                restricciones TEXT NULL,
+                recomendaciones TEXT NULL,
+                caloriasDiarias INT UNSIGNED NULL,
+                proteinasG INT UNSIGNED NULL,
+                carbohidratosG INT UNSIGNED NULL,
+                grasasG INT UNSIGNED NULL,
                 desayuno TEXT NULL,
                 almuerzo TEXT NULL,
                 merienda TEXT NULL,
                 cena TEXT NULL,
-                hidratacionVasos INT NOT NULL DEFAULT 8,
-                recomendaciones TEXT NULL,
+                hidratacionVasos INT UNSIGNED NULL,
                 fechaInicio DATE NULL,
                 fechaFin DATE NULL,
                 fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 fechaActualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                UNIQUE KEY uq_solicitud_plan (idSolicitud),
-                INDEX idx_correo_cliente (correoCliente),
-                INDEX idx_usuario_cliente (idUsuarioCliente)
+                INDEX idx_planes_tipo (tipo),
+                INDEX idx_planes_solicitud (idSolicitud)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-        "); // Fin de la creación de la tabla planes_nutricionales_recetados
-
-        // Ejecuta DDL para crear la tabla planes_entrenamiento_recetados con rutinas y adaptaciones médicas
-        $this->conexion->exec("
-            CREATE TABLE IF NOT EXISTS planes_entrenamiento_recetados (
-                idPlanEntrenoRecetado INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                idSolicitud INT UNSIGNED NULL,
-                idUsuarioCliente INT UNSIGNED NULL,
-                correoCliente VARCHAR(120) NOT NULL,
-                nombreCliente VARCHAR(120) NOT NULL,
-                idEntrenadorUsuario INT UNSIGNED NULL,
-                nombreEntrenador VARCHAR(120) NOT NULL,
-                planBase VARCHAR(120) NOT NULL,
-                programa VARCHAR(100) NOT NULL,
-                nivel VARCHAR(50) NOT NULL DEFAULT 'Intermedio',
-                objetivo VARCHAR(250) NOT NULL,
-                restriccionesFisicas TEXT NULL,
-                planModificado TINYINT(1) NOT NULL DEFAULT 0,
-                duracionSemanas INT NOT NULL DEFAULT 4,
-                diasSemana INT NOT NULL DEFAULT 4,
-                duracionSesionMin INT NOT NULL DEFAULT 60,
-                rutinaDetalle TEXT NOT NULL,
-                adaptacionesMedicas TEXT NULL,
-                recomendaciones TEXT NULL,
-                fechaInicio DATE NULL,
-                fechaFin DATE NULL,
-                fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                fechaActualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                INDEX idx_sol_entreno (idSolicitud),
-                INDEX idx_correo_entreno (correoCliente),
-                INDEX idx_usuario_entreno (idUsuarioCliente),
-                INDEX idx_entrenador (idEntrenadorUsuario)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-        "); // Fin de la creación de la tabla planes_entrenamiento_recetados
-
-        // Migraciones suaves sobre tablas ya existentes
-        $this->asegurarColumna('planes_nutricionales_recetados', 'planBase', 'VARCHAR(120) NULL AFTER nombreNutricionista');
-        $this->asegurarColumna('planes_nutricionales_recetados', 'restriccionesAlimenticias', 'TEXT NULL AFTER objetivo');
-        $this->asegurarColumna('planes_nutricionales_recetados', 'planModificado', 'TINYINT(1) NOT NULL DEFAULT 0 AFTER restriccionesAlimenticias');
-        try {
-            $this->conexion->exec("ALTER TABLE planes_nutricionales_recetados MODIFY COLUMN idSolicitud INT UNSIGNED NULL");
-        } catch (Throwable $ignored) {
-        }
+        ");
         $this->asegurarColumna('usuarios', 'restriccionesAlimenticias', 'TEXT NULL');
         $this->asegurarColumna('usuarios', 'restriccionesFisicas', 'TEXT NULL');
         $this->asegurarColumnaEstadoUsuario();
@@ -374,13 +329,13 @@ class Solicitud
                 s.*,
                 u.restriccionesAlimenticias AS usuarioRestriccionesAlimenticias,
                 u.restriccionesFisicas AS usuarioRestriccionesFisicas,
-                p.idPlanRecetado,
-                p.planBase AS planNutriBase,
-                p.nombrePlan,
+                p.idPlan AS idPlanRecetado,
+                p.nombre AS planNutriBase,
+                p.nombre AS nombrePlan,
                 p.objetivo AS planObjetivo,
-                p.restriccionesAlimenticias AS planRestriccionesAlimenticias,
-                p.planModificado AS planNutriModificado,
-                p.necesidades AS planNecesidades,
+                p.restricciones AS planRestriccionesAlimenticias,
+                0 AS planNutriModificado,
+                NULL AS planNecesidades,
                 p.caloriasDiarias,
                 p.proteinasG,
                 p.carbohidratosG,
@@ -393,25 +348,27 @@ class Solicitud
                 p.recomendaciones,
                 p.fechaInicio AS planFechaInicio,
                 p.fechaFin AS planFechaFin,
-                p.nombreNutricionista,
-                pe.idPlanEntrenoRecetado,
-                pe.planBase AS planEntrenoBase,
+                profesional.Nombre AS nombreNutricionista,
+                pe.idPlan AS idPlanEntrenoRecetado,
+                pe.nombre AS planEntrenoBase,
                 pe.nivel AS planEntrenoNivel,
                 pe.objetivo AS planEntrenoObjetivo,
-                pe.restriccionesFisicas AS planEntrenoRestricciones,
-                pe.planModificado AS planEntrenoModificado,
+                pe.restricciones AS planEntrenoRestricciones,
+                CASE WHEN pe.restricciones IS NULL OR pe.restricciones = '' THEN 0 ELSE 1 END AS planEntrenoModificado,
                 pe.duracionSemanas,
                 pe.diasSemana,
                 pe.duracionSesionMin,
-                pe.rutinaDetalle,
-                pe.adaptacionesMedicas,
+                pe.detalle AS rutinaDetalle,
+                pe.detalle AS adaptacionesMedicas,
                 pe.recomendaciones AS planEntrenoRecomendaciones,
-                pe.nombreEntrenador
+                profesionalEntrenador.Nombre AS nombreEntrenador
             FROM solicitudes_contacto s
             LEFT JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
                 AND {$estadoActivoUsuario}
-            LEFT JOIN planes_nutricionales_recetados p ON p.idSolicitud = s.idSolicitud
-            LEFT JOIN planes_entrenamiento_recetados pe ON pe.idSolicitud = s.idSolicitud
+            LEFT JOIN planes p ON p.idSolicitud = s.idSolicitud AND p.tipo = 'Nutricion'
+            LEFT JOIN planes pe ON pe.idSolicitud = s.idSolicitud AND pe.tipo = 'Entrenamiento'
+            LEFT JOIN usuarios profesional ON profesional.idUsuario = p.idUsuarioProfesional
+            LEFT JOIN usuarios profesionalEntrenador ON profesionalEntrenador.idUsuario = pe.idUsuarioProfesional
         "; // Fin de la consulta base de listado de solicitudes
         if (!empty($where)) { // Comprueba si existen cláusulas de filtrado acumuladas
             $sql .= " WHERE " . implode(' AND ', $where); // Concatena las condiciones WHERE separadas por AND
@@ -531,18 +488,14 @@ class Solicitud
             throw new InvalidArgumentException('Estado no válido.'); // Lanza excepción si el estado no pertenece a la lista permitida
         } // Cierra validación de estado
 
-        $asignadoA = array_key_exists('asignadoA', $datos) // Comprueba si se envió explícitamente el nombre del profesional asignado
-            ? trim((string)$datos['asignadoA']) // Limpia el valor recibido para asignadoA
-            : ($solicitud['asignadoA'] ?? ''); // Mantiene el valor previo si no se envió en la petición
-        $idProfesionalAsignado = array_key_exists('idProfesionalAsignado', $datos) && $datos['idProfesionalAsignado'] !== '' // Comprueba si se proporcionó un ID de profesional asignado
-            ? (int)$datos['idProfesionalAsignado'] // Convierte a entero el ID recibido
-            : ($solicitud['idProfesionalAsignado'] ? (int)$solicitud['idProfesionalAsignado'] : null); // Conserva el ID previo o null si no había asignación
+        $idProfesionalAsignado = array_key_exists('idProfesionalAsignado', $datos) && $datos['idProfesionalAsignado'] !== ''
+            ? (int)$datos['idProfesionalAsignado']
+            : ($solicitud['idUsuarioProfesional'] ? (int)$solicitud['idUsuarioProfesional'] : null);
         $notasGestion = array_key_exists('notasGestion', $datos) // Verifica si se enviaron notas de gestión
             ? trim((string)$datos['notasGestion']) // Limpia las nuevas notas de gestión
             : ($solicitud['notasGestion'] ?? ''); // Conserva las notas previas si no se modificaron
 
-        if ($estadoNuevo === 'Aceptada' && $asignadoA === '') { // Si se acepta sin especificar responsable, asigna automáticamente al actor actual
-            $asignadoA = $nombreActor; // Asigna el nombre del usuario que gestiona la solicitud
+        if ($estadoNuevo === 'Aceptada' && $idProfesionalAsignado === null) {
             $idProfesionalAsignado = $idActor; // Asigna el ID del usuario que gestiona la solicitud
         } // Cierra la autoasignación al aceptar
 
@@ -550,13 +503,11 @@ class Solicitud
         $this->conexion->prepare("
             UPDATE solicitudes_contacto
             SET estado = :estado,
-                asignadoA = :asignadoA,
-                idProfesionalAsignado = :idProf,
+                idUsuarioProfesional = :idProf,
                 notasGestion = :notas
             WHERE idSolicitud = :id
         ")->execute([ // Ejecuta el UPDATE con los valores actualizados
             ':estado' => $estadoNuevo, // Enlaza el nuevo estado
-            ':asignadoA' => $asignadoA !== '' ? $asignadoA : null, // Enlaza el nombre del asignado o null
             ':idProf' => $idProfesionalAsignado, // Enlaza el ID del profesional asignado
             ':notas' => $notasGestion !== '' ? $notasGestion : null, // Enlaza las notas de gestión o null
             ':id' => $idSolicitud, // Enlaza el ID de la solicitud a actualizar
@@ -570,7 +521,7 @@ class Solicitud
         ")->execute([':idSolicitud' => $idSolicitud, ':rol' => $rolNorm]); // Ejecuta el marcado de lectura
 
         if ($rolNorm === 'Administrador' && $solicitud['categoria'] === 'Entrenamiento' && $estadoNuevo === 'Aceptada') { // Si un Administrador aprueba una solicitud de Entrenamiento, avisa al Entrenador
-            $quien = $asignadoA !== '' ? " (asignado a {$asignadoA})" : ''; // Prepara texto adicional indicando a quién se asignó
+            $quien = $idProfesionalAsignado ? " (asignado al profesional)" : '';
             $this->crearNotificacion( // Genera notificación para el rol Entrenador
                 $idSolicitud, // Vincula la solicitud aprobada
                 'Entrenador', // Define el rol destinatario Entrenador
@@ -671,145 +622,61 @@ class Solicitud
                     UPDATE solicitudes_contacto
                     SET estado = 'Aceptada',
                         idUsuarioCliente = COALESCE(idUsuarioCliente, :idCli),
-                        asignadoA = :nutri,
-                        idProfesionalAsignado = :idNutri,
+                        idUsuarioProfesional = :idNutri,
                         notasGestion = :notas
                     WHERE idSolicitud = :id
                 ")->execute([ // Enlaza los valores de gestión de la solicitud
                     ':idCli' => $idUsuarioCliente, // Vincula el ID de cliente si no estaba guardado
-                    ':nutri' => $nombreNutricionista, // Asigna el nombre del nutricionista responsable
+ // Asigna el nombre del nutricionista responsable
                     ':idNutri' => $idNutricionistaUsuario, // Asigna el ID del nutricionista responsable
                     ':notas' => "Plan nutricional recetado: {$nombrePlan}" . ($planModificado ? " (Adaptado: {$restriccionesTexto})" : ''), // Registra en notas el nombre del plan y si fue adaptado
                     ':id' => (int)$solicitud['idSolicitud'], // Identifica la solicitud a actualizar
                 ]); // Finaliza la actualización de solicitudes_contacto
             } // Cierra actualización condicional de solicitud
 
-            $idPlanExistente = null; // Inicializa el identificador de un plan existente para decidir entre UPDATE o INSERT
-            if (!empty($datos['idPlanRecetado'])) { // Verifica si se recibió un ID explícito de plan para editar
-                $idPlanExistente = (int)$datos['idPlanRecetado']; // Usa el ID de plan proporcionado
-            } elseif ($solicitud) { // Si hay solicitud asociada, comprueba si ya tiene un plan nutricional previo
-                $chk = $this->conexion->prepare("SELECT idPlanRecetado FROM planes_nutricionales_recetados WHERE idSolicitud = :id LIMIT 1"); // Prepara búsqueda de plan existente por idSolicitud
-                $chk->execute([':id' => (int)$solicitud['idSolicitud']]); // Ejecuta la consulta de verificación
-                $idPlanExistente = $chk->fetchColumn() ? (int)$chk->fetchColumn() : null; // Verifica si hubo resultado en la consulta
-                if (!$idPlanExistente) { // Revalida obteniendo la columna en una variable temporal para recuperar el ID exacto
-                    $chk2 = $this->conexion->prepare("SELECT idPlanRecetado FROM planes_nutricionales_recetados WHERE idSolicitud = :id LIMIT 1"); // Prepara segunda consulta de verificación por idSolicitud
-                    $chk2->execute([':id' => (int)$solicitud['idSolicitud']]); // Ejecuta la segunda consulta
-                    $val = $chk2->fetchColumn(); // Almacena el valor de la columna idPlanRecetado
-                    $idPlanExistente = $val ? (int)$val : null; // Convierte a entero si existe o mantiene null
-                } // Cierra la segunda comprobación
-            } // Cierra la determinación de plan existente
-
-            if ($idPlanExistente) { // Si ya existe un plan, actualiza todos sus campos
-                // Prepara y ejecuta la actualización completa del plan nutricional existente
+            $stmtExistente = $this->conexion->prepare("SELECT idPlan FROM planes WHERE tipo = 'Nutricion' AND idSolicitud <=> :idSolicitud LIMIT 1");
+            $stmtExistente->execute([':idSolicitud' => $solicitud ? (int)$solicitud['idSolicitud'] : null]);
+            $idPlanExistente = $stmtExistente->fetchColumn();
+            $parametros = [
+                ':tipo' => 'Nutricion',
+                ':idSolicitud' => $solicitud ? (int)$solicitud['idSolicitud'] : null,
+                ':idUsuarioCliente' => $idUsuarioCliente,
+                ':idUsuarioProfesional' => $idNutricionistaUsuario,
+                ':nombre' => $nombrePlan,
+                ':objetivo' => $objetivo,
+                ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null,
+                ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null,
+                ':calorias' => $calorias,
+                ':proteinas' => $proteinas,
+                ':carbohidratos' => $carbohidratos,
+                ':grasas' => $grasas,
+                ':desayuno' => $desayuno !== '' ? $desayuno : null,
+                ':almuerzo' => $almuerzo !== '' ? $almuerzo : null,
+                ':merienda' => $merienda !== '' ? $merienda : null,
+                ':cena' => $cena !== '' ? $cena : null,
+                ':hidratacion' => $hidratacion,
+                ':fechaInicio' => $fechaInicio !== '' ? $fechaInicio : null,
+                ':fechaFin' => $fechaFin !== '' ? $fechaFin : null,
+            ];
+            if ($idPlanExistente) {
                 $this->conexion->prepare("
-                    UPDATE planes_nutricionales_recetados
-                    SET idUsuarioCliente = :idUsuarioCliente,
-                        correoCliente = :correoCliente,
-                        nombreCliente = :nombreCliente,
-                        idNutricionistaUsuario = :idNutricionistaUsuario,
-                        nombreNutricionista = :nombreNutricionista,
-                        planBase = :planBase,
-                        nombrePlan = :nombrePlan,
-                        objetivo = :objetivo,
-                        restriccionesAlimenticias = :restricciones,
-                        planModificado = :planModificado,
-                        necesidades = :necesidades,
-                        caloriasDiarias = :caloriasDiarias,
-                        proteinasG = :proteinasG,
-                        carbohidratosG = :carbohidratosG,
-                        grasasG = :grasasG,
-                        desayuno = :desayuno,
-                        almuerzo = :almuerzo,
-                        merienda = :merienda,
-                        cena = :cena,
-                        hidratacionVasos = :hidratacionVasos,
-                        recomendaciones = :recomendaciones,
-                        fechaInicio = :fechaInicio,
-                        fechaFin = :fechaFin
-                    WHERE idPlanRecetado = :idPlan
-                ")->execute([ // Enlaza todos los parámetros del plan actualizado
-                    ':idUsuarioCliente' => $idUsuarioCliente, // ID del usuario cliente
-                    ':correoCliente' => $correoCliente, // Correo del cliente
-                    ':nombreCliente' => $nombreCliente, // Nombre del cliente
-                    ':idNutricionistaUsuario' => $idNutricionistaUsuario, // ID del nutricionista
-                    ':nombreNutricionista' => $nombreNutricionista, // Nombre del nutricionista
-                    ':planBase' => $planBase !== '' ? $planBase : $nombrePlan, // Plan base o el nombre del plan si está vacío
-                    ':nombrePlan' => $nombrePlan, // Nombre del plan recetado
-                    ':objetivo' => $objetivo, // Objetivo nutricional
-                    ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null, // Restricciones alimenticias o null
-                    ':planModificado' => $planModificado, // Bandera de plan modificado (1 o 0)
-                    ':necesidades' => $necesidades !== '' ? $necesidades : null, // Necesidades particulares o null
-                    ':caloriasDiarias' => $calorias, // Calorías diarias objetivo
-                    ':proteinasG' => $proteinas, // Gramos diarios de proteína
-                    ':carbohidratosG' => $carbohidratos, // Gramos diarios de carbohidratos
-                    ':grasasG' => $grasas, // Gramos diarios de grasa
-                    ':desayuno' => $desayuno !== '' ? $desayuno : null, // Menú de desayuno o null
-                    ':almuerzo' => $almuerzo !== '' ? $almuerzo : null, // Menú de almuerzo o null
-                    ':merienda' => $merienda !== '' ? $merienda : null, // Menú de merienda o null
-                    ':cena' => $cena !== '' ? $cena : null, // Menú de cena o null
-                    ':hidratacionVasos' => $hidratacion, // Vasos de agua recomendados
-                    ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null, // Recomendaciones adicionales o null
-                    ':fechaInicio' => $fechaInicio !== '' ? $fechaInicio : null, // Fecha de inicio del plan o null
-                    ':fechaFin' => $fechaFin !== '' ? $fechaFin : null, // Fecha de fin del plan o null
-                    ':idPlan' => $idPlanExistente, // ID del plan existente a actualizar
-                ]); // Finaliza la ejecución del UPDATE
-                $idFinal = $idPlanExistente; // Conserva el ID del plan actualizado para retornarlo al final
-            } else { // Si no existe un plan previo, inserta un nuevo registro
-                // Prepara y ejecuta la inserción de un nuevo plan nutricional recetado
+                    UPDATE planes SET idUsuarioCliente=:idUsuarioCliente, idUsuarioProfesional=:idUsuarioProfesional,
+                        nombre=:nombre, objetivo=:objetivo, restricciones=:restricciones, recomendaciones=:recomendaciones,
+                        caloriasDiarias=:calorias, proteinasG=:proteinas, carbohidratosG=:carbohidratos, grasasG=:grasas,
+                        desayuno=:desayuno, almuerzo=:almuerzo, merienda=:merienda, cena=:cena,
+                        hidratacionVasos=:hidratacion, fechaInicio=:fechaInicio, fechaFin=:fechaFin
+                    WHERE idPlan=:idPlan
+                ")->execute($parametros + [':idPlan' => (int)$idPlanExistente]);
+                $idFinal = (int)$idPlanExistente;
+            } else {
                 $this->conexion->prepare("
-                    INSERT INTO planes_nutricionales_recetados (
-                        idSolicitud, idUsuarioCliente, correoCliente, nombreCliente,
-                        idNutricionistaUsuario, nombreNutricionista, planBase, nombrePlan, objetivo,
-                        restriccionesAlimenticias, planModificado, necesidades,
-                        caloriasDiarias, proteinasG, carbohidratosG, grasasG,
-                        desayuno, almuerzo, merienda, cena, hidratacionVasos,
-                        recomendaciones, fechaInicio, fechaFin
-                    ) VALUES (
-                        :idSolicitud, :idUsuarioCliente, :correoCliente, :nombreCliente,
-                        :idNutricionistaUsuario, :nombreNutricionista, :planBase, :nombrePlan, :objetivo,
-                        :restricciones, :planModificado, :necesidades,
-                        :caloriasDiarias, :proteinasG, :carbohidratosG, :grasasG,
-                        :desayuno, :almuerzo, :merienda, :cena, :hidratacionVasos,
-                        :recomendaciones, :fechaInicio, :fechaFin
-                    )
-                ")->execute([ // Enlaza los valores del nuevo plan nutricional
-                    ':idSolicitud' => $solicitud ? (int)$solicitud['idSolicitud'] : null, // ID de la solicitud asociada o null
-                    ':idUsuarioCliente' => $idUsuarioCliente, // ID del usuario cliente
-                    ':correoCliente' => $correoCliente, // Correo del cliente
-                    ':nombreCliente' => $nombreCliente, // Nombre del cliente
-                    ':idNutricionistaUsuario' => $idNutricionistaUsuario, // ID del nutricionista
-                    ':nombreNutricionista' => $nombreNutricionista, // Nombre del nutricionista
-                    ':planBase' => $planBase !== '' ? $planBase : $nombrePlan, // Nombre del plan base o del plan
-                    ':nombrePlan' => $nombrePlan, // Nombre del plan nutricional
-                    ':objetivo' => $objetivo, // Objetivo nutricional
-                    ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null, // Restricciones alimenticias o null
-                    ':planModificado' => $planModificado, // Indicador de adaptación del plan
-                    ':necesidades' => $necesidades !== '' ? $necesidades : null, // Notas de necesidades o null
-                    ':caloriasDiarias' => $calorias, // Calorías diarias
-                    ':proteinasG' => $proteinas, // Proteínas diarias en gramos
-                    ':carbohidratosG' => $carbohidratos, // Carbohidratos diarios en gramos
-                    ':grasasG' => $grasas, // Grasas diarias en gramos
-                    ':desayuno' => $desayuno !== '' ? $desayuno : null, // Detalle de desayuno o null
-                    ':almuerzo' => $almuerzo !== '' ? $almuerzo : null, // Detalle de almuerzo o null
-                    ':merienda' => $merienda !== '' ? $merienda : null, // Detalle de merienda o null
-                    ':cena' => $cena !== '' ? $cena : null, // Detalle de cena o null
-                    ':hidratacionVasos' => $hidratacion, // Vasos de hidratación diaria
-                    ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null, // Recomendaciones adicionales o null
-                    ':fechaInicio' => $fechaInicio !== '' ? $fechaInicio : null, // Fecha de inicio o null
-                    ':fechaFin' => $fechaFin !== '' ? $fechaFin : null, // Fecha de finalización o null
-                ]); // Finaliza la inserción del nuevo plan
-                $idFinal = (int)$this->conexion->lastInsertId(); // Obtiene el ID autoincremental recién insertado
-            } // Cierra bifurcación entre actualización e inserción
-
-            $this->sincronizarPlanAlimenticioLegacy( // Replica el plan en la tabla heredada planes_alimenticios si aplica
-                $idUsuarioCliente, // ID de usuario del cliente
-                $idNutricionistaUsuario, // ID de usuario del nutricionista
-                $nombrePlan, // Nombre del plan nutricional
-                $objetivo, // Objetivo del plan
-                $fechaInicio, // Fecha de inicio
-                $fechaFin, // Fecha de fin
-                $recomendaciones // Observaciones o recomendaciones
-            ); // Finaliza la sincronización legacy
+                    INSERT INTO planes (tipo,idSolicitud,idUsuarioCliente,idUsuarioProfesional,nombre,objetivo,restricciones,recomendaciones,
+                        caloriasDiarias,proteinasG,carbohidratosG,grasasG,desayuno,almuerzo,merienda,cena,hidratacionVasos,fechaInicio,fechaFin)
+                    VALUES (:tipo,:idSolicitud,:idUsuarioCliente,:idUsuarioProfesional,:nombre,:objetivo,:restricciones,:recomendaciones,
+                        :calorias,:proteinas,:carbohidratos,:grasas,:desayuno,:almuerzo,:merienda,:cena,:hidratacion,:fechaInicio,:fechaFin)
+                ")->execute($parametros);
+                $idFinal = (int)$this->conexion->lastInsertId();
+            }
 
             if ($solicitud) { // Si proviene de una solicitud, marca como leídas las notificaciones del Nutricionista
                 // Actualiza el estado de lectura de notificaciones nutricionales de esa solicitud
@@ -834,7 +701,7 @@ class Solicitud
 
             $this->conexion->commit(); // Confirma toda la transacción en base de datos
 
-            $stmtPlan = $this->conexion->prepare("SELECT * FROM planes_nutricionales_recetados WHERE idPlanRecetado = :id LIMIT 1"); // Prepara consulta para recuperar el registro guardado
+            $stmtPlan = $this->conexion->prepare("SELECT * FROM planes WHERE idPlan = :id AND tipo = 'Nutricion' LIMIT 1");
             $stmtPlan->execute([':id' => $idFinal]); // Ejecuta la consulta por el ID final del plan
             return $stmtPlan->fetch() ?: []; // Devuelve los datos completos del plan guardado o arreglo vacío
         } catch (Throwable $e) { // Captura cualquier excepción durante el proceso transaccional
@@ -897,125 +764,55 @@ class Solicitud
                     UPDATE solicitudes_contacto
                     SET estado = 'Aceptada',
                         idUsuarioCliente = COALESCE(idUsuarioCliente, :idCli),
-                        asignadoA = :entrenador,
-                        idProfesionalAsignado = :idEnt,
+                        idUsuarioProfesional = :idEnt,
                         notasGestion = :notas
                     WHERE idSolicitud = :id
                 ")->execute([ // Enlaza los parámetros de actualización de la solicitud
                     ':idCli' => $idUsuarioCliente, // Vincula el ID de usuario cliente si estaba vacío
-                    ':entrenador' => $nombreEntrenador, // Registra el nombre del entrenador asignado
+ // Registra el nombre del entrenador asignado
                     ':idEnt' => $idEntrenadorUsuario, // Registra el ID del entrenador asignado
                     ':notas' => "Plan de entrenamiento recetado: {$planBase}" . ($planModificado ? " (Adaptado: {$restriccionesTexto})" : ''), // Deja constancia del plan y sus adaptaciones
                     ':id' => (int)$solicitud['idSolicitud'], // Identifica la solicitud objetivo
                 ]); // Finaliza el UPDATE de solicitudes_contacto
             } // Cierra actualización condicional de la solicitud
 
-            $idExistente = !empty($datos['idPlanEntrenoRecetado']) ? (int)$datos['idPlanEntrenoRecetado'] : null; // Verifica si se envió un ID de plan existente para actualizar
-            if (!$idExistente && $solicitud) { // Si no llegó ID explícito pero hay solicitud, busca si ya existe un plan asociado
-                $chk = $this->conexion->prepare("SELECT idPlanEntrenoRecetado FROM planes_entrenamiento_recetados WHERE idSolicitud = :id LIMIT 1"); // Prepara consulta de existencia por idSolicitud
-                $chk->execute([':id' => (int)$solicitud['idSolicitud']]); // Ejecuta la búsqueda por solicitud
-                $val = $chk->fetchColumn(); // Obtiene el ID del plan si existe
-                $idExistente = $val ? (int)$val : null; // Convierte a entero o mantiene null
-            } // Cierra búsqueda de plan existente
-
-            if ($idExistente) { // Si existe un plan previo, actualiza su contenido completo
-                // Prepara y ejecuta el UPDATE del plan de entrenamiento recetado
+            $chk = $this->conexion->prepare("SELECT idPlan FROM planes WHERE tipo='Entrenamiento' AND idSolicitud <=> :id LIMIT 1");
+            $chk->execute([':id' => $solicitud ? (int)$solicitud['idSolicitud'] : null]);
+            $idExistente = $chk->fetchColumn();
+            $parametros = [
+                ':tipo' => 'Entrenamiento',
+                ':idSolicitud' => $solicitud ? (int)$solicitud['idSolicitud'] : null,
+                ':idUsuarioCliente' => $idUsuarioCliente,
+                ':idUsuarioProfesional' => $idEntrenadorUsuario,
+                ':nombre' => $planBase,
+                ':objetivo' => $objetivo,
+                ':nivel' => $nivel,
+                ':semanas' => $duracionSemanas,
+                ':dias' => $diasSemana,
+                ':mins' => $duracionSesionMin,
+                ':detalle' => $rutinaDetalle,
+                ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null,
+                ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null,
+                ':fechaInicio' => $fechaInicio !== '' ? $fechaInicio : null,
+                ':fechaFin' => $fechaFin !== '' ? $fechaFin : null,
+            ];
+            if ($idExistente) {
                 $this->conexion->prepare("
-                    UPDATE planes_entrenamiento_recetados
-                    SET idUsuarioCliente = :idCli,
-                        correoCliente = :correo,
-                        nombreCliente = :nombre,
-                        idEntrenadorUsuario = :idEnt,
-                        nombreEntrenador = :nomEnt,
-                        planBase = :planBase,
-                        programa = :programa,
-                        nivel = :nivel,
-                        objetivo = :objetivo,
-                        restriccionesFisicas = :restricciones,
-                        planModificado = :planModificado,
-                        duracionSemanas = :semanas,
-                        diasSemana = :dias,
-                        duracionSesionMin = :mins,
-                        rutinaDetalle = :rutina,
-                        adaptacionesMedicas = :adaptaciones,
-                        recomendaciones = :recomendaciones,
-                        fechaInicio = :fInicio,
-                        fechaFin = :fFin
-                    WHERE idPlanEntrenoRecetado = :idPlan
-                ")->execute([ // Enlaza los parámetros para la actualización del plan
-                    ':idCli' => $idUsuarioCliente, // ID del usuario cliente
-                    ':correo' => $correoCliente, // Correo del cliente
-                    ':nombre' => $nombreCliente, // Nombre del cliente
-                    ':idEnt' => $idEntrenadorUsuario, // ID del entrenador
-                    ':nomEnt' => $nombreEntrenador, // Nombre del entrenador
-                    ':planBase' => $planBase, // Nombre del plan base
-                    ':programa' => $programa, // Nombre del programa
-                    ':nivel' => $nivel, // Nivel de dificultad
-                    ':objetivo' => $objetivo, // Objetivo principal
-                    ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null, // Restricciones físicas o null
-                    ':planModificado' => $planModificado, // Indicador de adaptación (1 o 0)
-                    ':semanas' => $duracionSemanas, // Duración en semanas
-                    ':dias' => $diasSemana, // Días por semana
-                    ':mins' => $duracionSesionMin, // Minutos por sesión
-                    ':rutina' => $rutinaDetalle, // Detalle de ejercicios y bloques
-                    ':adaptaciones' => $adaptacionesMedicas !== '' ? $adaptacionesMedicas : null, // Adaptaciones médicas o null
-                    ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null, // Recomendaciones adicionales o null
-                    ':fInicio' => $fechaInicio !== '' ? $fechaInicio : null, // Fecha de inicio o null
-                    ':fFin' => $fechaFin !== '' ? $fechaFin : null, // Fecha de fin o null
-                    ':idPlan' => $idExistente, // ID del plan existente a actualizar
-                ]); // Finaliza la actualización del plan de entrenamiento
-                $idFinal = $idExistente; // Conserva el ID del registro actualizado
-            } else { // Si no existe plan previo, inserta un nuevo registro de entrenamiento recetado
-                // Prepara y ejecuta el INSERT en planes_entrenamiento_recetados
+                    UPDATE planes SET idUsuarioCliente=:idUsuarioCliente, idUsuarioProfesional=:idUsuarioProfesional,
+                        nombre=:nombre, objetivo=:objetivo, nivel=:nivel, duracionSemanas=:semanas,
+                        diasSemana=:dias, duracionSesionMin=:mins, detalle=:detalle,
+                        restricciones=:restricciones, recomendaciones=:recomendaciones,
+                        fechaInicio=:fechaInicio, fechaFin=:fechaFin
+                    WHERE idPlan=:idPlan
+                ")->execute($parametros + [':idPlan' => (int)$idExistente]);
+                $idFinal = (int)$idExistente;
+            } else {
                 $this->conexion->prepare("
-                    INSERT INTO planes_entrenamiento_recetados (
-                        idSolicitud, idUsuarioCliente, correoCliente, nombreCliente,
-                        idEntrenadorUsuario, nombreEntrenador, planBase, programa, nivel,
-                        objetivo, restriccionesFisicas, planModificado,
-                        duracionSemanas, diasSemana, duracionSesionMin,
-                        rutinaDetalle, adaptacionesMedicas, recomendaciones, fechaInicio, fechaFin
-                    ) VALUES (
-                        :idSol, :idCli, :correo, :nombre,
-                        :idEnt, :nomEnt, :planBase, :programa, :nivel,
-                        :objetivo, :restricciones, :planModificado,
-                        :semanas, :dias, :mins,
-                        :rutina, :adaptaciones, :recomendaciones, :fInicio, :fFin
-                    )
-                ")->execute([ // Enlaza todos los campos del nuevo plan de entrenamiento
-                    ':idSol' => $solicitud ? (int)$solicitud['idSolicitud'] : null, // ID de solicitud vinculada o null
-                    ':idCli' => $idUsuarioCliente, // ID del usuario cliente
-                    ':correo' => $correoCliente, // Correo del cliente
-                    ':nombre' => $nombreCliente, // Nombre del cliente
-                    ':idEnt' => $idEntrenadorUsuario, // ID del entrenador
-                    ':nomEnt' => $nombreEntrenador, // Nombre del entrenador
-                    ':planBase' => $planBase, // Nombre del plan base
-                    ':programa' => $programa, // Programa de entrenamiento
-                    ':nivel' => $nivel, // Nivel del plan
-                    ':objetivo' => $objetivo, // Objetivo físico
-                    ':restricciones' => $restriccionesTexto !== '' ? $restriccionesTexto : null, // Restricciones físicas o null
-                    ':planModificado' => $planModificado, // Bandera de plan modificado
-                    ':semanas' => $duracionSemanas, // Duración total en semanas
-                    ':dias' => $diasSemana, // Días de entrenamiento por semana
-                    ':mins' => $duracionSesionMin, // Duración en minutos por sesión
-                    ':rutina' => $rutinaDetalle, // Texto detallado de la rutina
-                    ':adaptaciones' => $adaptacionesMedicas !== '' ? $adaptacionesMedicas : null, // Adaptaciones médicas o null
-                    ':recomendaciones' => $recomendaciones !== '' ? $recomendaciones : null, // Recomendaciones del entrenador o null
-                    ':fInicio' => $fechaInicio !== '' ? $fechaInicio : null, // Fecha de inicio o null
-                    ':fFin' => $fechaFin !== '' ? $fechaFin : null, // Fecha de fin o null
-                ]); // Finaliza la inserción del nuevo plan de entrenamiento
-                $idFinal = (int)$this->conexion->lastInsertId(); // Recupera el ID autoincremental generado
-            } // Cierra bifurcación UPDATE / INSERT
-
-            // Sincronizar con tabla plan_entrenamiento si existe en clientes
-            $this->sincronizarPlanEntrenamientoLegacy( // Replica el plan en la tabla heredada plan_entrenamiento si el usuario es cliente
-                $idUsuarioCliente, // ID de usuario del cliente
-                $planBase, // Nombre del plan
-                $objetivo, // Objetivo del plan
-                $nivel, // Nivel de dificultad
-                $duracionSemanas, // Duración en semanas
-                $fechaInicio, // Fecha de inicio
-                $fechaFin // Fecha de finalización
-            ); // Finaliza la sincronización legacy
+                    INSERT INTO planes (tipo,idSolicitud,idUsuarioCliente,idUsuarioProfesional,nombre,objetivo,nivel,duracionSemanas,diasSemana,duracionSesionMin,detalle,restricciones,recomendaciones,fechaInicio,fechaFin)
+                    VALUES (:tipo,:idSolicitud,:idUsuarioCliente,:idUsuarioProfesional,:nombre,:objetivo,:nivel,:semanas,:dias,:mins,:detalle,:restricciones,:recomendaciones,:fechaInicio,:fechaFin)
+                ")->execute($parametros);
+                $idFinal = (int)$this->conexion->lastInsertId();
+            }
 
             if ($solicitud) { // Si se atendió una solicitud, marca como leídas las notificaciones del Entrenador
                 // Marca como leídas las notificaciones de entrenamiento asociadas a la solicitud
@@ -1040,7 +837,7 @@ class Solicitud
 
             $this->conexion->commit(); // Confirma permanentemente los cambios de la transacción
 
-            $stmtPlan = $this->conexion->prepare("SELECT * FROM planes_entrenamiento_recetados WHERE idPlanEntrenoRecetado = :id LIMIT 1"); // Prepara la consulta para devolver el plan recién guardado
+            $stmtPlan = $this->conexion->prepare("SELECT * FROM planes WHERE idPlan = :id AND tipo = 'Entrenamiento' LIMIT 1");
             $stmtPlan->execute([':id' => $idFinal]); // Ejecuta la búsqueda por el ID final
             return $stmtPlan->fetch() ?: []; // Devuelve el plan completo o un arreglo vacío
         } catch (Throwable $e) { // Captura cualquier fallo durante la transacción
@@ -1051,108 +848,6 @@ class Solicitud
         } // Cierra el bloque catch
     } // Cierra recetarPlanEntrenamiento
 
-    private function sincronizarPlanEntrenamientoLegacy( // Inserta una copia del plan de entrenamiento en la tabla heredada plan_entrenamiento
-        ?int $idUsuarioCliente, // ID del usuario cliente
-        string $nombrePlan, // Nombre del plan de entrenamiento
-        string $objetivo, // Objetivo del plan
-        string $nivel, // Nivel del plan
-        int $duracionSemanas, // Duración en semanas
-        string $fechaInicio, // Fecha de inicio del plan
-        string $fechaFin // Fecha de finalización del plan
-    ): void { // No retorna valor; falla en silencio si la estructura heredada no aplica
-        if (!$idUsuarioCliente) { // Aborta si no hay un usuario registrado vinculado
-            return; // Sale sin insertar en la tabla heredada
-        } // Cierra verificación de usuario
-        try { // Protege la sincronización legacy para no interrumpir el flujo principal
-            $stmtCli = $this->conexion->prepare("SELECT idCliente FROM clientes WHERE idUsuario = :id LIMIT 1"); // Busca el registro correspondiente en la tabla clientes
-            $stmtCli->execute([':id' => $idUsuarioCliente]); // Ejecuta la búsqueda por idUsuario
-            $idCliente = $stmtCli->fetchColumn(); // Extrae el idCliente asociado
-            if (!$idCliente) { // Si el usuario no tiene registro en clientes, finaliza
-                return; // Sale sin realizar inserción
-            } // Cierra verificación de idCliente
-            // Inserta el plan activo en la tabla legacy plan_entrenamiento respetando longitudes máximas
-            $this->conexion->prepare("
-                INSERT INTO plan_entrenamiento
-                    (idCliente, NombrePlan, Objetivo, Nivel, DuracionSemanas, FechaInicio, FechaFin, Estado)
-                VALUES
-                    (:idCliente, :nombrePlan, :objetivo, :nivel, :duracion, :fInicio, :fFin, 'Activo')
-            ")->execute([ // Ejecuta el INSERT con los datos ajustados a la tabla heredada
-                ':idCliente' => (int)$idCliente, // Enlaza el ID de cliente
-                ':nombrePlan' => mb_substr($nombrePlan, 0, 50, 'UTF-8'), // Trunca el nombre del plan a 50 caracteres
-                ':objetivo' => mb_substr($objetivo, 0, 250, 'UTF-8'), // Trunca el objetivo a 250 caracteres
-                ':nivel' => mb_substr($nivel, 0, 50, 'UTF-8'), // Trunca el nivel a 50 caracteres
-                ':duracion' => $duracionSemanas, // Enlaza la duración en semanas
-                ':fInicio' => $fechaInicio !== '' ? $fechaInicio : date('Y-m-d'), // Usa la fecha de inicio o la fecha actual
-                ':fFin' => $fechaFin !== '' ? $fechaFin : date('Y-m-d', strtotime("+{$duracionSemanas} weeks")), // Usa la fecha fin o la calcula por semanas
-            ]); // Finaliza la inserción en plan_entrenamiento
-        } catch (Throwable $ignored) { // Silencia cualquier error de compatibilidad con la tabla heredada
-        } // Cierra el bloque catch
-    } // Cierra sincronizarPlanEntrenamientoLegacy
-
-    private function sincronizarPlanAlimenticioLegacy( // Inserta una copia del plan nutricional en la tabla heredada planes_alimenticios
-        ?int $idUsuarioCliente, // ID del usuario cliente
-        int $idNutricionistaUsuario, // ID del usuario nutricionista
-        string $nombrePlan, // Nombre del plan nutricional
-        string $objetivo, // Objetivo nutricional
-        string $fechaInicio, // Fecha de inicio
-        string $fechaFin, // Fecha de finalización
-        string $recomendaciones // Recomendaciones u observaciones
-    ): void { // No retorna valor; silencia errores si las tablas heredadas no coinciden
-        if (!$idUsuarioCliente) { // Verifica que exista un usuario cliente registrado
-            return; // Finaliza si no hay usuario vinculado
-        } // Cierra verificación de idUsuarioCliente
-        try { // Inicia bloque protegido contra errores de esquema heredado
-            $stmtCli = $this->conexion->prepare("SELECT idCliente FROM clientes WHERE idUsuario = :id LIMIT 1"); // Consulta el idCliente correspondiente al usuario
-            $stmtCli->execute([':id' => $idUsuarioCliente]); // Ejecuta la consulta por idUsuario
-            $idCliente = $stmtCli->fetchColumn(); // Obtiene el idCliente
-            if (!$idCliente) { // Aborta si el usuario no existe en la tabla clientes
-                return; // Finaliza sin insertar
-            } // Cierra validación de idCliente
-
-            $stmtUser = $this->conexion->prepare("SELECT Nombre, Apellido, Correo FROM usuarios WHERE idUsuario = :id LIMIT 1"); // Obtiene los datos del usuario nutricionista
-            $stmtUser->execute([':id' => $idNutricionistaUsuario]); // Ejecuta la búsqueda del nutricionista en usuarios
-            $uNutri = $stmtUser->fetch(); // Almacena los datos del nutricionista
-            $idNutricionista = null; // Inicializa el ID en la tabla heredada nutricionistas
-
-            if ($uNutri) { // Si se encontraron datos del nutricionista, busca o crea su ficha en la tabla nutricionistas
-                $stmtNut = $this->conexion->prepare("SELECT idNutricionista FROM nutricionistas WHERE LOWER(Correo) = LOWER(:correo) LIMIT 1"); // Busca el nutricionista por correo
-                $stmtNut->execute([':correo' => $uNutri['Correo']]); // Ejecuta la búsqueda por correo
-                $idNutricionista = $stmtNut->fetchColumn() ?: null; // Guarda el idNutricionista si ya existe
-
-                if (!$idNutricionista) { // Si no existe aún en la tabla heredada nutricionistas, lo crea automáticamente
-                    // Inserta el perfil del nutricionista con especialidad por defecto Nutrición Deportiva
-                    $insNut = $this->conexion->prepare("
-                        INSERT INTO nutricionistas (Nombre, Apellido, Especialidad, Correo)
-                        VALUES (:nombre, :apellido, 'Nutrición Deportiva', :correo)
-                    "); // Fin de preparación de INSERT en nutricionistas
-                    $insNut->execute([ // Ejecuta el alta del nutricionista recortando longitudes a 50 caracteres
-                        ':nombre' => mb_substr((string)$uNutri['Nombre'], 0, 50, 'UTF-8'), // Enlaza el nombre del nutricionista
-                        ':apellido' => mb_substr((string)($uNutri['Apellido'] ?? ''), 0, 50, 'UTF-8'), // Enlaza el apellido del nutricionista
-                        ':correo' => mb_substr((string)$uNutri['Correo'], 0, 50, 'UTF-8'), // Enlaza el correo del nutricionista
-                    ]); // Finaliza la inserción del nutricionista
-                    $idNutricionista = (int)$this->conexion->lastInsertId(); // Obtiene el nuevo idNutricionista generado
-                } // Cierra creación automática del nutricionista
-            } // Cierra resolución de idNutricionista
-
-            // Inserta el plan en la tabla heredada planes_alimenticios
-            $this->conexion->prepare("
-                INSERT INTO planes_alimenticios
-                    (idCliente, NombrePlan, Objetivo, FechaInicio, FechaFin, Observaciones, idNutricionista)
-                VALUES
-                    (:idCliente, :nombrePlan, :objetivo, :fechaInicio, :fechaFin, :observaciones, :idNutricionista)
-            ")->execute([ // Enlaza los campos respetando restricciones de longitud de columnas legacy
-                ':idCliente' => (int)$idCliente, // Enlaza el ID de cliente
-                ':nombrePlan' => mb_substr($nombrePlan, 0, 50, 'UTF-8'), // Trunca el nombre del plan a 50 caracteres
-                ':objetivo' => mb_substr($objetivo, 0, 250, 'UTF-8'), // Trunca el objetivo a 250 caracteres
-                ':fechaInicio' => $fechaInicio !== '' ? $fechaInicio : date('Y-m-d'), // Fecha de inicio o fecha actual
-                ':fechaFin' => $fechaFin !== '' ? $fechaFin : date('Y-m-d', strtotime('+30 days')), // Fecha fin o +30 días por defecto
-                ':observaciones' => mb_substr($recomendaciones !== '' ? $recomendaciones : 'Plan recetado en FITBOOM', 0, 50, 'UTF-8'), // Recorta las observaciones a 50 caracteres con texto respaldo
-                ':idNutricionista' => $idNutricionista ? (int)$idNutricionista : null, // Asocia el ID del nutricionista o null
-            ]); // Finaliza la inserción en planes_alimenticios
-        } catch (Throwable $ignored) { // Silencia errores de sincronización legacy para no afectar la operación principal
-        } // Cierra el bloque catch
-    } // Cierra sincronizarPlanAlimenticioLegacy
-
     public function clienteTieneAccesoPlanesPersonalizados(?int $idUsuario): bool // Verifica si un cliente cuenta con membresía activa Pro o Élite para ver planes personalizados
     { // Abre el cuerpo de clienteTieneAccesoPlanesPersonalizados
         if (!$idUsuario) { // Retorna falso de inmediato si no se recibe ID de usuario
@@ -1162,10 +857,9 @@ class Solicitud
         // Consulta si el cliente posee una inscripción activa vigente en una membresía Pro o Élite
         $stmt = $this->conexion->prepare("
             SELECT 1
-            FROM clientes c
-            INNER JOIN inscripciones i ON i.idCliente = c.idCliente
+            FROM inscripciones i
             INNER JOIN membresias m ON m.idMembresia = i.idMembresia
-            WHERE c.idUsuario = :idUsuario
+            WHERE i.idUsuario = :idUsuario
               AND i.Estado = 'Activo'
               AND i.fechaFin >= CURRENT_DATE
               AND LOWER(m.Nombre) IN ('pro', 'elite', 'élite')
@@ -1183,18 +877,13 @@ class Solicitud
 
         $stmt = $this->conexion->prepare("
             SELECT 1
-            FROM clientes c
-            WHERE c.idUsuario = :idUsuario
-              AND EXISTS (
-                  SELECT 1
-                  FROM inscripciones vencidas
-                  WHERE vencidas.idCliente = c.idCliente
-                    AND vencidas.fechaFin < CURRENT_DATE
-              )
+            FROM inscripciones i
+            WHERE i.idUsuario = :idUsuario
+              AND i.fechaFin < CURRENT_DATE
               AND NOT EXISTS (
                   SELECT 1
                   FROM inscripciones activas
-                  WHERE activas.idCliente = c.idCliente
+                  WHERE activas.idUsuario = :idUsuario
                     AND activas.Estado = 'Activo'
                     AND activas.fechaFin >= CURRENT_DATE
               )
@@ -1207,9 +896,11 @@ class Solicitud
     public function obtenerPlanCliente(?int $idUsuario, ?string $correo): ?array
     {
         $stmt = $this->conexion->prepare("
-            SELECT * FROM planes_nutricionales_recetados
-            WHERE (:idUsuario IS NOT NULL AND idUsuarioCliente = :idUsuario2)
-               OR (:correo IS NOT NULL AND LOWER(correoCliente) = LOWER(:correo2))
+            SELECT p.* FROM planes p
+            LEFT JOIN usuarios u ON u.idUsuario = p.idUsuarioCliente
+            WHERE p.tipo = 'Nutricion'
+              AND ((:idUsuario IS NOT NULL AND p.idUsuarioCliente = :idUsuario2)
+               OR (:correo IS NOT NULL AND LOWER(u.Correo) = LOWER(:correo2)))
             ORDER BY fechaActualizacion DESC, fechaCreacion DESC
             LIMIT 1
         "); // Fin de consulta preparada de plan nutricional del cliente
@@ -1227,9 +918,11 @@ class Solicitud
     { // Abre el cuerpo de obtenerPlanEntrenamientoCliente
         // Prepara la consulta del último plan de entrenamiento asignado al cliente
         $stmt = $this->conexion->prepare("
-            SELECT * FROM planes_entrenamiento_recetados
-            WHERE (:idUsuario IS NOT NULL AND idUsuarioCliente = :idUsuario2)
-               OR (:correo IS NOT NULL AND LOWER(correoCliente) = LOWER(:correo2))
+            SELECT p.* FROM planes p
+            LEFT JOIN usuarios u ON u.idUsuario = p.idUsuarioCliente
+            WHERE p.tipo = 'Entrenamiento'
+              AND ((:idUsuario IS NOT NULL AND p.idUsuarioCliente = :idUsuario2)
+               OR (:correo IS NOT NULL AND LOWER(u.Correo) = LOWER(:correo2)))
             ORDER BY fechaActualizacion DESC, fechaCreacion DESC
             LIMIT 1
         "); // Fin de consulta preparada de plan de entrenamiento del cliente
@@ -1246,21 +939,21 @@ class Solicitud
     public function listarPlanesEntrenamiento(?int $idEntrenador = null): array // Lista todos los planes de entrenamiento recetados o solo los de un entrenador específico
     { // Abre el cuerpo de listarPlanesEntrenamiento
         if ($idEntrenador) { // Si se indica un entrenador, filtra los planes creados por ese usuario
-            $stmt = $this->conexion->prepare("SELECT * FROM planes_entrenamiento_recetados WHERE idEntrenadorUsuario = :id ORDER BY fechaActualizacion DESC"); // Prepara consulta filtrada por entrenador
+            $stmt = $this->conexion->prepare("SELECT * FROM planes WHERE tipo = 'Entrenamiento' AND idUsuarioProfesional = :id ORDER BY fechaActualizacion DESC"); // Prepara consulta filtrada por entrenador
             $stmt->execute([':id' => $idEntrenador]); // Ejecuta la consulta con el ID del entrenador
             return $stmt->fetchAll(); // Devuelve los planes de entrenamiento de ese entrenador
         } // Cierra filtro por entrenador
-        return $this->conexion->query("SELECT * FROM planes_entrenamiento_recetados ORDER BY fechaActualizacion DESC")->fetchAll(); // Retorna todos los planes de entrenamiento ordenados por actualización
+        return $this->conexion->query("SELECT * FROM planes WHERE tipo = 'Entrenamiento' ORDER BY fechaActualizacion DESC")->fetchAll(); // Retorna todos los planes de entrenamiento ordenados por actualización
     } // Cierra listarPlanesEntrenamiento
 
     public function listarPlanesNutricion(?int $idNutricionista = null): array // Lista todos los planes nutricionales recetados o solo los de un nutricionista específico
     { // Abre el cuerpo de listarPlanesNutricion
         if ($idNutricionista) { // Si se indica un nutricionista, filtra únicamente sus planes
-            $stmt = $this->conexion->prepare("SELECT * FROM planes_nutricionales_recetados WHERE idNutricionistaUsuario = :id ORDER BY fechaActualizacion DESC"); // Prepara consulta filtrada por nutricionista
+            $stmt = $this->conexion->prepare("SELECT * FROM planes WHERE tipo = 'Nutricion' AND idUsuarioProfesional = :id ORDER BY fechaActualizacion DESC"); // Prepara consulta filtrada por nutricionista
             $stmt->execute([':id' => $idNutricionista]); // Ejecuta la consulta con el ID del nutricionista
             return $stmt->fetchAll(); // Devuelve los planes del nutricionista indicado
         } // Cierra filtro por nutricionista
-        return $this->conexion->query("SELECT * FROM planes_nutricionales_recetados ORDER BY fechaActualizacion DESC")->fetchAll(); // Retorna todos los planes nutricionales ordenados por última actualización
+        return $this->conexion->query("SELECT * FROM planes WHERE tipo = 'Nutricion' ORDER BY fechaActualizacion DESC")->fetchAll(); // Retorna todos los planes nutricionales ordenados por última actualización
     } // Cierra listarPlanesNutricion
 
     public function listarUsuariosParaRecetar(string $categoria): array // Construye la lista unificada de solicitantes y clientes registrados elegibles para recibir un plan
@@ -1315,11 +1008,10 @@ class Solicitud
                 u.idUsuario,
                 TRIM(CONCAT(COALESCE(u.Nombre,''), ' ', COALESCE(u.Apellido,''))) AS nombre,
                 u.Correo AS correo,
-                COALESCE(c.Telefono, '') AS telefono,
+                COALESCE(u.telefono, '') AS telefono,
                 u.restriccionesAlimenticias,
                 u.restriccionesFisicas
             FROM usuarios u
-            LEFT JOIN clientes c ON c.idUsuario = u.idUsuario
             WHERE u.Rol = 'Cliente' AND {$estadoActivoUsuario}
             ORDER BY u.Nombre ASC
         "); // Fin de consulta de clientes registrados
@@ -1371,14 +1063,13 @@ class Solicitud
                 u.`{$columnaEstadoUsuario}` AS Activo,
                 u.restriccionesAlimenticias,
                 u.restriccionesFisicas,
-                COALESCE(c.Documento, u.Documento) AS Documento,
-                COALESCE(c.Telefono, u.Telefono) AS Telefono,
-                COALESCE(c.fechaNacimiento, u.fechaNacimiento) AS fechaNacimiento,
-                COALESCE(c.Genero, u.Genero) AS Genero,
+                u.documento AS Documento,
+                u.telefono AS Telefono,
+                u.fechaNacimiento AS fechaNacimiento,
+                u.genero AS Genero,
                 u.Ciudad,
-                COALESCE(c.Direccion, u.Direccion) AS Direccion
+                u.direccion AS Direccion
             FROM usuarios u
-            LEFT JOIN clientes c ON c.idUsuario = u.idUsuario AND u.Rol = 'Cliente'
             ORDER BY FIELD(u.Rol, 'Administrador', 'Entrenador', 'Nutricionista', 'Cliente'), u.idUsuario DESC
         ")->fetchAll(); // Retorna el arreglo completo de usuarios para el panel Admin
     } // Cierra listarUsuariosAdmin
@@ -1398,14 +1089,14 @@ class Solicitud
             ORDER BY FIELD(u.Rol, 'Entrenador', 'Nutricionista'), u.Nombre ASC
         ")->fetchAll(); // Obtiene todos los registros de profesionales
 
-        $planesEntreno = $this->conexion->query("SELECT * FROM planes_entrenamiento_recetados ORDER BY fechaCreacion DESC")->fetchAll(); // Carga todos los planes de entrenamiento recetados
-        $planesNutri = $this->conexion->query("SELECT * FROM planes_nutricionales_recetados ORDER BY fechaCreacion DESC")->fetchAll(); // Carga todos los planes nutricionales recetados
+        $planesEntreno = $this->conexion->query("SELECT * FROM planes WHERE tipo='Entrenamiento' ORDER BY fechaCreacion DESC")->fetchAll();
+        $planesNutri = $this->conexion->query("SELECT * FROM planes WHERE tipo='Nutricion' ORDER BY fechaCreacion DESC")->fetchAll();
         // Cuenta cuántas solicitudes tiene asignadas cada profesional usando un mapa idProfesional => total
         $solsPorProf = $this->conexion->query("
-            SELECT idProfesionalAsignado, COUNT(*) AS total
+            SELECT idUsuarioProfesional, COUNT(*) AS total
             FROM solicitudes_contacto
-            WHERE idProfesionalAsignado IS NOT NULL
-            GROUP BY idProfesionalAsignado
+            WHERE idUsuarioProfesional IS NOT NULL
+            GROUP BY idUsuarioProfesional
         ")->fetchAll(PDO::FETCH_KEY_PAIR); // Obtiene pares clave-valor (ID profesional => total asignadas)
 
         $resultado = []; // Inicializa el arreglo de salida consolidado por profesional
@@ -1416,17 +1107,17 @@ class Solicitud
 
             if ($p['Rol'] === 'Entrenador') { // Si es Entrenador, agrupa sus planes de entrenamiento recetados
                 foreach ($planesEntreno as $pe) { // Recorre todos los planes de entrenamiento
-                    if ((int)($pe['idEntrenadorUsuario'] ?? 0) === $id) { // Comprueba si el plan pertenece a este entrenador
+                    if ((int)($pe['idUsuarioProfesional'] ?? 0) === $id) {
                         $planes[] = [ // Añade el resumen estructurado del plan de entrenamiento
-                            'idPlan' => (int)$pe['idPlanEntrenoRecetado'], // ID del plan de entrenamiento
+                            'idPlan' => (int)$pe['idPlan'],
                             'tipo' => 'Entrenamiento', // Tipo de plan para la vista
-                            'nombrePlan' => $pe['planBase'], // Nombre del plan base recetado
-                            'programa' => $pe['programa'], // Programa asociado
-                            'usuario' => $pe['nombreCliente'], // Nombre del cliente destinatario
-                            'correoUsuario' => $pe['correoCliente'], // Correo del cliente destinatario
+                            'nombrePlan' => $pe['nombre'],
+                            'programa' => 'Entrenamiento Personal',
+                            'usuario' => 'Cliente',
+                            'correoUsuario' => '',
                             'objetivo' => $pe['objetivo'], // Objetivo del entrenamiento
-                            'restricciones' => $pe['restriccionesFisicas'] ?? '', // Restricciones físicas consideradas
-                            'modificado' => (bool)$pe['planModificado'], // Indicador booleano de adaptación
+                            'restricciones' => $pe['restricciones'] ?? '',
+                            'modificado' => !empty($pe['restricciones']),
                             'detalleExtra' => "{$pe['diasSemana']} días/sem · {$pe['duracionSesionMin']} min · {$pe['duracionSemanas']} sem", // Resumen de volumen y frecuencia
                             'fecha' => $pe['fechaActualizacion'] ?? $pe['fechaCreacion'], // Fecha más reciente del plan
                         ]; // Cierra el elemento de plan de entrenamiento
@@ -1434,17 +1125,17 @@ class Solicitud
                 } // Cierra recorrido de planes de entrenamiento
             } else { // Caso contrario (Nutricionista), agrupa sus planes nutricionales recetados
                 foreach ($planesNutri as $pn) { // Recorre todos los planes nutricionales
-                    if ((int)($pn['idNutricionistaUsuario'] ?? 0) === $id) { // Comprueba si el plan fue recetado por este nutricionista
+                    if ((int)($pn['idUsuarioProfesional'] ?? 0) === $id) {
                         $planes[] = [ // Añade el resumen estructurado del plan nutricional
-                            'idPlan' => (int)$pn['idPlanRecetado'], // ID del plan nutricional
+                            'idPlan' => (int)$pn['idPlan'],
                             'tipo' => 'Nutrición', // Tipo de plan para la vista
-                            'nombrePlan' => $pn['nombrePlan'], // Nombre del plan nutricional
+                            'nombrePlan' => $pn['nombre'],
                             'programa' => 'Nutrición & Estilo de Vida', // Programa nutricional asociado
-                            'usuario' => $pn['nombreCliente'], // Nombre del cliente destinatario
-                            'correoUsuario' => $pn['correoCliente'], // Correo del cliente destinatario
+                            'usuario' => 'Cliente',
+                            'correoUsuario' => '',
                             'objetivo' => $pn['objetivo'], // Objetivo nutricional
-                            'restricciones' => $pn['restriccionesAlimenticias'] ?? ($pn['necesidades'] ?? ''), // Restricciones o necesidades registradas
-                            'modificado' => (bool)$pn['planModificado'], // Indicador booleano de plan adaptado
+                            'restricciones' => $pn['restricciones'] ?? '',
+                            'modificado' => !empty($pn['restricciones']),
                             'detalleExtra' => "{$pn['caloriasDiarias']} kcal · {$pn['proteinasG']}g P / {$pn['carbohidratosG']}g C / {$pn['grasasG']}g G", // Resumen de calorías y macronutrientes
                             'fecha' => $pn['fechaActualizacion'] ?? $pn['fechaCreacion'], // Fecha más reciente del plan
                         ]; // Cierra el elemento de plan nutricional
@@ -1475,8 +1166,8 @@ class Solicitud
         $totalPendientes = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE estado = 'Pendiente'")->fetchColumn();
         $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Entrenamiento'")->fetchColumn();
         $totalNutricion = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Nutricion'")->fetchColumn();
-        $planesEntrenoCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_entrenamiento_recetados")->fetchColumn();
-        $planesNutriCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes_nutricionales_recetados")->fetchColumn();
+        $planesEntrenoCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes WHERE tipo='Entrenamiento'")->fetchColumn();
+        $planesNutriCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes WHERE tipo='Nutricion'")->fetchColumn();
 
         // Consulta los miembros del equipo interno (Administradores, Entrenadores y Nutricionistas)
         $staff = $this->conexion->query("
@@ -1536,6 +1227,36 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
                 'message' => "¡Solicitud enviada con éxito! Se ha notificado a {$destTexto} sobre tu interés en \"{$res['programa']}\".", // Mensaje amigable de confirmación
             ]); // Finaliza la respuesta 201
         } // Cierra la ruta crear
+
+        if ($action === 'calificarChat' && $method === 'POST') {
+            $puntuacion = (int)($body['puntuacion'] ?? 0);
+            $comentario = trim((string)($body['comentario'] ?? ''));
+            $temas = trim((string)($body['temasConsultados'] ?? ''));
+            $transferido = !empty($body['transferidoHumano']) ? 1 : 0;
+
+            if ($puntuacion < 1 || $puntuacion > 5) {
+                $responder(400, ['ok' => false, 'message' => 'Selecciona una calificación entre 1 y 5 estrellas.']);
+            }
+
+            $idUsuario = isset($_SESSION['usuario_id']) ? (int)$_SESSION['usuario_id'] : null;
+            $stmtCal = $modelo->getConexion()->prepare("
+                INSERT INTO calificaciones_chat (idUsuario, puntuacion, comentario, temasConsultados, transferidoHumano)
+                VALUES (:idUsuario, :puntuacion, :comentario, :temas, :transferido)
+            ");
+            $stmtCal->execute([
+                ':idUsuario' => $idUsuario > 0 ? $idUsuario : null,
+                ':puntuacion' => $puntuacion,
+                ':comentario' => $comentario !== '' ? mb_substr($comentario, 0, 1000, 'UTF-8') : null,
+                ':temas' => $temas !== '' ? mb_substr($temas, 0, 255, 'UTF-8') : null,
+                ':transferido' => $transferido,
+            ]);
+
+            $responder(201, [
+                'ok' => true,
+                'idCalificacion' => (int)$modelo->getConexion()->lastInsertId(),
+                'message' => '¡Gracias por calificar nuestra atención!',
+            ]);
+        }
 
         // Rutas autenticadas
         $idSesion = isset($_SESSION['usuario_id']) ? (int)$_SESSION['usuario_id'] : null; // Lee el ID de usuario de la sesión activa si existe
@@ -1724,51 +1445,6 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Solicitud.php' && isset($_G
                 'profesionales' => $modelo->obtenerControlProfesionales(), // Reporte consolidado de profesionales
             ]); // Finaliza la respuesta de profesionalesControl
         } // Cierra la ruta profesionalesControl
-
-        // 16. Guardar calificación de atención del chatbot FitBot
-        if ($action === 'calificarChat' && $method === 'POST') { // Ruta POST pública para registrar la calificación al finalizar el chat de FitBot
-            $puntuacion = (int)($body['puntuacion'] ?? 0); // Lee la calificación numérica de 1 a 5 estrellas
-            $comentario = trim((string)($body['comentario'] ?? '')); // Lee y limpia el comentario opcional del usuario
-            $temas = trim((string)($body['temasConsultados'] ?? '')); // Lee los temas consultados durante la conversación
-            $transferido = !empty($body['transferidoHumano']) ? 1 : 0; // Indica si el usuario solicitó transferencia a un agente humano
-
-            if ($puntuacion < 1 || $puntuacion > 5) { // Valida que la calificación esté en el rango 1 a 5
-                $responder(400, ['ok' => false, 'message' => 'Selecciona una calificación entre 1 y 5 estrellas.']); // Devuelve error 400 si está fuera de rango
-            } // Cierra validación de rango
-
-            $dbChat = (new conexion())->conectar(); // Obtiene conexión PDO para registrar la calificación
-            // Crea la tabla calificaciones_chat automáticamente si todavía no existe en MySQL
-            $dbChat->exec("
-                CREATE TABLE IF NOT EXISTS calificaciones_chat (
-                    idCalificacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                    idUsuario INT UNSIGNED NULL,
-                    puntuacion TINYINT UNSIGNED NOT NULL,
-                    comentario TEXT NULL,
-                    temasConsultados VARCHAR(255) NULL,
-                    transferidoHumano TINYINT(1) NOT NULL DEFAULT 0,
-                    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-            "); // Cierra creación automática de calificaciones_chat
-
-            // Inserta la calificación registrada por el usuario al finalizar FitBot
-            $stmtCal = $dbChat->prepare("
-                INSERT INTO calificaciones_chat (idUsuario, puntuacion, comentario, temasConsultados, transferidoHumano)
-                VALUES (:idUsuario, :puntuacion, :comentario, :temas, :transferido)
-            "); // Cierra preparación del INSERT
-            $stmtCal->execute([ // Ejecuta el guardado de la calificación
-                ':idUsuario' => $idSesion > 0 ? $idSesion : null, // Asocia al usuario en sesión si está autenticado o NULL si es visitante
-                ':puntuacion' => $puntuacion, // Calificación de 1 a 5 estrellas
-                ':comentario' => $comentario !== '' ? $comentario : null, // Comentario opcional
-                ':temas' => $temas !== '' ? mb_substr($temas, 0, 255, 'UTF-8') : null, // Resumen de temas consultados
-                ':transferido' => $transferido, // Bandera de transferencia a agente humano
-            ]); // Cierra ejecución del INSERT
-
-            $responder(201, [ // Responde 201 Created confirmando el registro de la calificación
-                'ok' => true, // Indica éxito
-                'idCalificacion' => (int)$dbChat->lastInsertId(), // ID de la calificación guardada
-                'message' => '¡Gracias por calificar nuestra atención!', // Mensaje de agradecimiento
-            ]); // Finaliza la respuesta de calificarChat
-        } // Cierra la ruta calificarChat
 
         $responder(400, ['ok' => false, 'message' => 'Acción no reconocida.']); // Responde 400 Bad Request si ninguna ruta coincidió con action/method
     } catch (InvalidArgumentException $e) { // Captura errores de validación de entrada del cliente

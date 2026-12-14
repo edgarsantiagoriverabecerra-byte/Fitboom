@@ -39,7 +39,7 @@ class AdminDashboardViewModel // Declara el modelo de vista para gestionar datos
 
     public function obtenerEntrenadores(): array // Método que consulta todos los registros de la tabla entrenadores
     { // Abre el bloque del método obtenerEntrenadores
-        $sql = "SELECT * FROM entrenadores"; // Define la consulta SQL para seleccionar todos los entrenadores
+        $sql = "SELECT idUsuario, Nombre, Apellido, documento AS Documento, telefono AS Telefono, Especialidad, Correo FROM usuarios WHERE Rol = 'Entrenador'"; // Define la consulta SQL para seleccionar todos los entrenadores
         $consulta = $this->conexion->prepare($sql); // Prepara la sentencia SQL en PDO
         $consulta->execute(); // Ejecuta la consulta preparada contra la base de datos
         return $consulta->fetchAll(); // Devuelve todos los entrenadores obtenidos como arreglo
@@ -47,7 +47,7 @@ class AdminDashboardViewModel // Declara el modelo de vista para gestionar datos
 
     public function obtenerNutricionistas(): array // Método que consulta todos los registros de la tabla nutricionistas
     { // Abre el bloque del método obtenerNutricionistas
-        $sql = "SELECT * FROM nutricionistas"; // Define la consulta SQL para seleccionar todos los nutricionistas
+        $sql = "SELECT idUsuario, Nombre, Apellido, documento AS Documento, telefono AS Telefono, Especialidad, Correo FROM usuarios WHERE Rol = 'Nutricionista'"; // Define la consulta SQL para seleccionar todos los nutricionistas
         $consulta = $this->conexion->prepare($sql); // Prepara la sentencia SQL en PDO
         $consulta->execute(); // Ejecuta la consulta preparada contra la base de datos
         return $consulta->fetchAll(); // Devuelve todos los nutricionistas obtenidos como arreglo

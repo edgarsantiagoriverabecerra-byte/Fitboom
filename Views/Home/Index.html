@@ -1186,72 +1186,12 @@
                         </div> <!-- Fin campo Contraseña -->
                         <div id="loginErrorMsg" class="alert alert-danger d-none py-2 small"></div> <!-- Alerta roja oculta que muestra errores de login -->
                         <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100">Ingresar</button> <!-- Botón de envío del login -->
-                        <div class="text-center mt-3"> <!-- Contenedor del enlace/botón para restablecer contraseña -->
-                            <button type="button" id="btnAbrirResetPassword" class="btn btn-link btn-sm text-brand text-decoration-none p-0"> <!-- Botón que abre el flujo de restablecimiento de contraseña -->
-                                <i class="bi bi-key-fill me-1"></i>¿Olvidaste tu contraseña? Restablecer contraseña <!-- Texto claro para el usuario -->
-                            </button> <!-- Fin botón restablecer contraseña -->
-                        </div> <!-- Fin contenedor botón restablecer -->
                     </form> <!-- Fin formulario login -->
                 </div> <!-- Fin cuerpo modal login -->
             </div> <!-- Fin contenido modal login -->
         </div> <!-- Fin diálogo modal login -->
     </div> <!-- Fin modal Iniciar Sesión -->
 
-    <!-- Modal Restablecer Contraseña: flujo útil en 2 pasos (código de verificación + nueva clave) -->
-    <div class="modal fade" id="modalResetPassword" tabindex="-1" aria-labelledby="modalResetPasswordLabel" aria-hidden="true"> <!-- Modal Bootstrap para recuperar acceso a la cuenta -->
-        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
-            <div class="modal-content bg-dark text-white border-secondary"> <!-- Contenido oscuro del modal -->
-                <div class="modal-header border-secondary"> <!-- Cabecera del modal de restablecimiento -->
-                    <h5 class="modal-title brand-title text-uppercase text-brand" id="modalResetPasswordLabel">Restablecer Contraseña — FITBOOM</h5> <!-- Título del modal -->
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón X de cierre -->
-                </div> <!-- Fin cabecera modal reset -->
-                <div class="modal-body"> <!-- Cuerpo del modal con los 2 pasos -->
-                    <p class="small text-secondary mb-3"> <!-- Instrucciones breves del flujo de recuperación -->
-                        Ingresa el correo registrado en tu cuenta para generar un código de verificación y definir tu nueva contraseña.
-                    </p> <!-- Fin instrucciones -->
-
-                    <div id="resetFeedback" class="alert d-none py-2 small"></div> <!-- Alerta para errores o confirmaciones del restablecimiento -->
-                    <div id="resetCodigoDemoBox" class="alert alert-info bg-black text-white border-info d-none py-2 small"></div> <!-- Muestra el código de verificación temporal generado en entorno local -->
-
-                    <!-- Paso 1: Solicitar código de verificación -->
-                    <form id="formSolicitarReset" class="mb-3"> <!-- Formulario para pedir el código al backend -->
-                        <div class="mb-3"> <!-- Campo Correo registrado -->
-                            <label for="resetCorreo" class="form-label small text-uppercase">Correo electrónico registrado</label> <!-- Etiqueta -->
-                            <input type="email" class="form-control bg-black text-white border-secondary" id="resetCorreo" name="correo" placeholder="tu@email.com" required> <!-- Correo obligatorio -->
-                        </div> <!-- Fin campo Correo -->
-                        <button type="submit" id="btnSolicitarCodigoReset" class="btn btn-outline-light fw-bold text-uppercase w-100 btn-sm py-2"> <!-- Botón para generar código -->
-                            Enviar código de verificación
-                        </button> <!-- Fin botón solicitar código -->
-                    </form> <!-- Fin formulario Paso 1 -->
-
-                    <!-- Paso 2: Ingresar código y nueva contraseña (visible tras generar el código) -->
-                    <form id="formConfirmarReset" class="d-none border-top border-secondary pt-3"> <!-- Formulario del paso 2 para actualizar la clave -->
-                        <div class="mb-3"> <!-- Campo Código de 6 dígitos -->
-                            <label for="resetCodigo" class="form-label small text-uppercase">Código de verificación (6 dígitos)</label> <!-- Etiqueta -->
-                            <input type="text" class="form-control bg-black text-white border-secondary" id="resetCodigo" name="codigo" maxlength="6" placeholder="Ej. 123456" required> <!-- Entrada del código -->
-                        </div> <!-- Fin campo Código -->
-                        <div class="mb-3"> <!-- Campo Nueva contraseña -->
-                            <label for="resetNuevaPassword" class="form-label small text-uppercase">Nueva contraseña</label> <!-- Etiqueta -->
-                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetNuevaPassword" name="nuevaContrasena" minlength="6" placeholder="Mínimo 6 caracteres" required> <!-- Entrada de nueva contraseña -->
-                        </div> <!-- Fin campo Nueva contraseña -->
-                        <div class="mb-3"> <!-- Campo Confirmar nueva contraseña -->
-                            <label for="resetConfirmarPassword" class="form-label small text-uppercase">Confirmar nueva contraseña</label> <!-- Etiqueta -->
-                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetConfirmarPassword" name="confirmarContrasena" minlength="6" placeholder="Repite tu nueva contraseña" required> <!-- Entrada de confirmación -->
-                        </div> <!-- Fin campo Confirmar contraseña -->
-                        <button type="submit" id="btnConfirmarReset" class="btn btn-brand fw-bold text-uppercase w-100 py-2"> <!-- Botón para guardar la nueva contraseña -->
-                            Restablecer Contraseña
-                        </button> <!-- Fin botón confirmar reset -->
-                    </form> <!-- Fin formulario Paso 2 -->
-
-                    <div class="text-center mt-3"> <!-- Enlace para volver al modal de inicio de sesión -->
-                        <button type="button" id="btnVolverLoginDesdeReset" class="btn btn-link btn-sm text-secondary text-decoration-none p-0"> <!-- Botón de regreso a Login -->
-                            <i class="bi bi-arrow-left me-1"></i>Volver a Iniciar Sesión <!-- Texto del botón -->
-                        </button> <!-- Fin botón regresar -->
-                    </div> <!-- Fin contenedor volver -->
-                </div> <!-- Fin cuerpo modal reset -->
-            </div> <!-- Fin contenido modal reset -->
-        </div> <!-- Fin diálogo modal reset -->
-    </div> <!-- Fin modal Restablecer Contraseña -->
 
     <!-- Modal Onboarding / Registro: ventana emergente para crear cuenta nueva -->
     <div class="modal fade" id="modalOnboarding" tabindex="-1" aria-labelledby="modalOnboardingLabel"
@@ -1581,7 +1521,7 @@
                 submitBtn.textContent = "Enviando..."; // Muestra estado de carga
 
                 try { // Envía la calificación al endpoint PHP para guardarla en MySQL
-                    await fetch("../../Models/Solicitud.php?action=calificarChat", { // Petición POST a calificarChat
+                    const response = await fetch("../../Models/Solicitud.php?action=calificarChat", { // Petición POST a calificarChat
                         method: "POST", // Método HTTP POST
                         headers: { "Content-Type": "application/json" }, // Encabezado JSON
                         credentials: "include", // Incluye sesión si existe
@@ -1592,7 +1532,15 @@
                             transferidoHumano: fitbotEstado.transferidoHumano, // Si pidió agente humano
                         }), // Cierra JSON.stringify
                     }); // Cierra fetch
-                } catch (ignored) { // Si falla la red, igual guarda respaldo local para no bloquear al usuario
+                    const resultado = await response.json();
+                    if (!response.ok || !resultado.ok) {
+                        throw new Error(resultado.message || "No se pudo guardar la calificación.");
+                    }
+                } catch (error) { // Si falla el guardado, informa al usuario
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Enviar calificación";
+                    alert(error.message || "No se pudo guardar la calificación.");
+                    return;
                 } // Fin try/catch de red
 
                 try { // Guarda también un respaldo local en localStorage
@@ -1905,125 +1853,6 @@
                 if (regEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(regEl).show(); // Muestra registro
             }, 220); // Retardo de transición
         }); // Fin botón ir a registro
-
-        // Lógica del flujo de Restablecimiento de Contraseña desde el modal de Login
-        const modalLoginEl = document.getElementById("modalLogin"); // Elemento del modal de inicio de sesión
-        const modalResetEl = document.getElementById("modalResetPassword"); // Elemento del modal de restablecimiento
-        const btnAbrirResetPassword = document.getElementById("btnAbrirResetPassword"); // Botón "¿Olvidaste tu contraseña?"
-        const btnVolverLoginDesdeReset = document.getElementById("btnVolverLoginDesdeReset"); // Botón "Volver a Iniciar Sesión"
-        const formSolicitarReset = document.getElementById("formSolicitarReset"); // Formulario Paso 1 (solicitar código)
-        const formConfirmarReset = document.getElementById("formConfirmarReset"); // Formulario Paso 2 (confirmar código y nueva clave)
-        const resetCorreoInput = document.getElementById("resetCorreo"); // Campo correo en el modal de restablecimiento
-        const resetFeedback = document.getElementById("resetFeedback"); // Caja de alertas de error/éxito del restablecimiento
-        const resetCodigoDemoBox = document.getElementById("resetCodigoDemoBox"); // Caja que muestra el código temporal en entorno local
-        const btnSolicitarCodigoReset = document.getElementById("btnSolicitarCodigoReset"); // Botón submit del Paso 1
-        const btnConfirmarReset = document.getElementById("btnConfirmarReset"); // Botón submit del Paso 2
-
-        function mostrarAlertaReset(tipo, texto) { // Muestra un mensaje de estado (success, danger o warning) en el modal de reset
-            if (!resetFeedback) return; // Sale si no existe la alerta
-            resetFeedback.className = `alert alert-${tipo} py-2 small`; // Aplica el estilo Bootstrap indicado
-            resetFeedback.textContent = texto; // Inserta el texto de forma segura
-            resetFeedback.classList.remove("d-none"); // Hace visible la alerta
-        } // Fin mostrarAlertaReset
-
-        btnAbrirResetPassword?.addEventListener("click", () => { // Al pulsar "Restablecer contraseña" en Login, cambia al modal de recuperación
-            const correoEscrito = document.getElementById("loginCorreo")?.value.trim() || ""; // Recupera el correo si el usuario ya lo escribió
-            if (resetCorreoInput && correoEscrito) { // Si había escrito su correo en Login
-                resetCorreoInput.value = correoEscrito; // Lo precarga automáticamente en el modal de restablecimiento
-            } // Fin precarga de correo
-            resetFeedback?.classList.add("d-none"); // Limpia alertas anteriores
-            resetCodigoDemoBox?.classList.add("d-none"); // Oculta códigos anteriores
-            formConfirmarReset?.classList.add("d-none"); // Inicia siempre en el Paso 1
-            formConfirmarReset?.reset(); // Limpia campos de contraseña previos
-
-            const instLogin = modalLoginEl ? window.bootstrap?.Modal.getOrCreateInstance(modalLoginEl) : null; // Obtiene la instancia del modal de login
-            const instReset = modalResetEl ? window.bootstrap?.Modal.getOrCreateInstance(modalResetEl) : null; // Obtiene la instancia del modal de reset
-            instLogin?.hide(); // Cierra el modal de login
-            setTimeout(() => instReset?.show(), 220); // Abre el modal de restablecimiento suavemente
-        }); // Fin apertura del modal de restablecimiento
-
-        btnVolverLoginDesdeReset?.addEventListener("click", () => { // Permite regresar desde Restablecer Contraseña hacia Iniciar Sesión
-            const correoReset = resetCorreoInput?.value.trim() || ""; // Lee el correo ingresado en reset
-            if (correoReset && document.getElementById("loginCorreo")) { // Si tiene correo
-                document.getElementById("loginCorreo").value = correoReset; // Lo deja listo en el formulario de login
-            } // Fin sincronización de correo
-            const instReset = modalResetEl ? window.bootstrap?.Modal.getOrCreateInstance(modalResetEl) : null; // Instancia modal reset
-            const instLogin = modalLoginEl ? window.bootstrap?.Modal.getOrCreateInstance(modalLoginEl) : null; // Instancia modal login
-            instReset?.hide(); // Oculta el modal de restablecimiento
-            setTimeout(() => instLogin?.show(), 220); // Vuelve a mostrar el modal de login
-        }); // Fin regreso a login
-
-        formSolicitarReset?.addEventListener("submit", async (e) => { // Procesa el Paso 1: solicita un código temporal al backend
-            e.preventDefault(); // Evita recarga de la página
-            resetFeedback?.classList.add("d-none"); // Oculta alertas previas
-            resetCodigoDemoBox?.classList.add("d-none"); // Oculta código anterior
-
-            const correo = resetCorreoInput?.value.trim() || ""; // Obtiene el correo ingresado
-            if (btnSolicitarCodigoReset) { // Muestra estado de carga en el botón
-                btnSolicitarCodigoReset.disabled = true; // Bloquea envíos duplicados
-                btnSolicitarCodigoReset.textContent = "GENERANDO CÓDIGO..."; // Texto de espera
-            } // Fin estado de carga
-
-            const res = await accountController.solicitarRestablecimiento({ correo }); // Llama al endpoint PHP solicitarRestablecimiento
-
-            if (btnSolicitarCodigoReset) { // Restaura el botón al terminar
-                btnSolicitarCodigoReset.disabled = false; // Habilita el botón
-                btnSolicitarCodigoReset.textContent = "REENVIAR CÓDIGO DE VERIFICACIÓN"; // Permite pedir otro código si hiciera falta
-            } // Fin restauración de botón
-
-            if (!res.ok) { // Si el correo no existe o es inválido
-                mostrarAlertaReset("danger", res.message || "No se pudo generar el código."); // Muestra el error
-                return; // Detiene el flujo
-            } // Fin manejo de error
-
-            mostrarAlertaReset("success", res.message || "Código generado correctamente."); // Muestra confirmación
-            if (resetCodigoDemoBox && res.codigoVerificacion) { // Muestra el código generado en entorno local para completar el restablecimiento
-                resetCodigoDemoBox.innerHTML = `<i class="bi bi-shield-lock-fill text-info me-1"></i>Tu código de verificación es <strong class="text-brand fs-6">${res.codigoVerificacion}</strong> <span class="text-secondary">(válido por ${res.expiraMinutos} min)</span>.`; // Presenta el código de 6 dígitos
-                resetCodigoDemoBox.classList.remove("d-none"); // Hace visible la caja del código
-            } // Fin caja de código
-            formConfirmarReset?.classList.remove("d-none"); // Despliega el Paso 2 para definir la nueva contraseña
-            document.getElementById("resetCodigo")?.focus(); // Enfoca el campo de código
-        }); // Fin submit Paso 1
-
-        formConfirmarReset?.addEventListener("submit", async (e) => { // Procesa el Paso 2: valida el código y guarda la nueva contraseña en MySQL
-            e.preventDefault(); // Evita recarga de la página
-            resetFeedback?.classList.add("d-none"); // Oculta alertas previas
-
-            const correo = resetCorreoInput?.value.trim() || ""; // Lee el correo verificado
-            const codigo = document.getElementById("resetCodigo")?.value.trim() || ""; // Lee el código de 6 dígitos
-            const nuevaContrasena = document.getElementById("resetNuevaPassword")?.value || ""; // Lee la nueva contraseña
-            const confirmarContrasena = document.getElementById("resetConfirmarPassword")?.value || ""; // Lee la confirmación
-
-            if (btnConfirmarReset) { // Activa estado de carga del botón
-                btnConfirmarReset.disabled = true; // Bloquea doble clic
-                btnConfirmarReset.textContent = "ACTUALIZANDO CONTRASEÑA..."; // Texto de estado
-            } // Fin estado de carga
-
-            const res = await accountController.restablecerContrasena({ // Envía la confirmación al controlador
-                correo, // Correo electrónico
-                codigo, // Código temporal
-                nuevaContrasena, // Nueva contraseña
-                confirmarContrasena, // Confirmación
-            }); // Fin llamada a restablecerContrasena
-
-            if (btnConfirmarReset) { // Restaura el botón
-                btnConfirmarReset.disabled = false; // Habilita el botón
-                btnConfirmarReset.textContent = "RESTABLECER CONTRASEÑA"; // Texto original
-            } // Fin restauración de botón
-
-            if (!res.ok) { // Si el código expiró, es incorrecto o las claves no coinciden
-                mostrarAlertaReset("danger", res.message || "No se pudo restablecer la contraseña."); // Muestra el error
-                return; // Detiene el flujo
-            } // Fin manejo de error
-
-            resetCodigoDemoBox?.classList.add("d-none"); // Oculta la caja del código ya consumido
-            formConfirmarReset.reset(); // Limpia las contraseñas escritas
-            formConfirmarReset.classList.add("d-none"); // Oculta el paso 2 completado
-            mostrarAlertaReset("success", res.message || "Contraseña restablecida correctamente."); // Muestra confirmación exitosa
-            if (document.getElementById("loginCorreo")) { // Prellena el correo en el modal de login
-                document.getElementById("loginCorreo").value = correo; // Facilita el ingreso inmediato
-            } // Fin prellenado de login
-        }); // Fin submit Paso 2
 
         const modalOnboarding = document.getElementById("modalOnboarding"); // Referencia al modal de registro
         const selectPlan = document.getElementById("onboardingPlan"); // Referencia al desplegable de plan dentro del modal

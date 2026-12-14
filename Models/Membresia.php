@@ -52,7 +52,7 @@ class Membresia // Declara la clase modelo encargada de gestionar los planes de 
                 m.Duracion,
                 m.Precio,
                 m.Estado,
-                COUNT(DISTINCT CASE WHEN i.Estado = 'Activo' THEN i.idCliente END) AS usuariosInscritos
+                COUNT(DISTINCT CASE WHEN i.Estado = 'Activo' THEN i.idUsuario END) AS usuariosInscritos
             FROM membresias m
             LEFT JOIN inscripciones i ON i.idMembresia = m.idMembresia
             GROUP BY m.idMembresia, m.Nombre, m.Descripcion, m.Duracion, m.Precio, m.Estado
@@ -82,7 +82,7 @@ class Membresia // Declara la clase modelo encargada de gestionar los planes de 
                 m.Duracion,
                 m.Precio,
                 m.Estado,
-                COUNT(DISTINCT CASE WHEN i.Estado = 'Activo' THEN i.idCliente END) AS usuariosInscritos
+                COUNT(DISTINCT CASE WHEN i.Estado = 'Activo' THEN i.idUsuario END) AS usuariosInscritos
             FROM membresias m
             LEFT JOIN inscripciones i ON i.idMembresia = m.idMembresia
             WHERE m.idMembresia = :id

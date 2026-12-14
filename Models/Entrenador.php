@@ -17,24 +17,20 @@ try { // Inicia el bloque de manejo de excepciones para la conexión
 $action = $_GET['action'] ?? $_POST['action'] ?? ''; // Obtiene la acción solicitada desde GET, o desde POST, o cadena vacía por defecto
 
 function obtenerIdEntrenador(PDO $db): ?int { // Declara la función auxiliar que resuelve el ID del entrenador actual o disponible
-    if (!empty($_SESSION['idEntrenador'])) { // Verifica si el ID del entrenador ya está guardado en sesión
-        return (int) $_SESSION['idEntrenador']; // Devuelve el ID del entrenador almacenado convertido a entero
-    } // Cierra la comprobación de idEntrenador en sesión
-
     if (!empty($_SESSION['idUsuario'])) { // Comprueba si existe un ID de usuario autenticado en la sesión
-        $stmt = $db->prepare('SELECT idEntrenador FROM entrenadores WHERE idUsuario = :idUsuario LIMIT 1'); // Prepara consulta para buscar al entrenador por su idUsuario
+        $stmt = $db->prepare("SELECT idUsuario FROM usuarios WHERE idUsuario = :idUsuario AND Rol = 'Entrenador' LIMIT 1");
         $stmt->execute([':idUsuario' => (int) $_SESSION['idUsuario']]); // Ejecuta la consulta pasando el idUsuario de sesión como entero
         $row = $stmt->fetch(); // Obtiene el primer registro coincidente
         if ($row) { // Comprueba si se encontró un entrenador asociado al usuario
-            $_SESSION['idEntrenador'] = (int) $row['idEntrenador']; // Guarda el idEntrenador en la sesión para futuras peticiones
-            return (int) $row['idEntrenador']; // Retorna el identificador del entrenador encontrado
+            $_SESSION['idEntrenador'] = (int) $row['idUsuario'];
+            return (int) $row['idUsuario'];
         } // Cierra la validación de fila encontrada
     } // Cierra la comprobación de idUsuario en sesión
 
-    $stmtFallback = $db->query('SELECT idEntrenador FROM entrenadores ORDER BY idEntrenador ASC LIMIT 1'); // Consulta de respaldo que busca el primer entrenador registrado en la tabla
+    $stmtFallback = $db->query("SELECT idUsuario FROM usuarios WHERE Rol = 'Entrenador' ORDER BY idUsuario ASC LIMIT 1");
     $rowFallback = $stmtFallback ? $stmtFallback->fetch() : false; // Obtiene el registro si la consulta fue exitosa, o false si falló
     if ($rowFallback) { // Verifica si existe al menos un entrenador de respaldo
-        return (int) $rowFallback['idEntrenador']; // Retorna el ID del primer entrenador encontrado
+        return (int) $rowFallback['idUsuario'];
     } // Cierra la comprobación del respaldo
 
     return null; // Retorna null si no existe ningún entrenador registrado
@@ -46,26 +42,25 @@ try { // Inicia el bloque try principal para procesar las acciones del entrenado
             // Define la consulta SQL multilínea que une clientes con usuarios y su rutina más reciente
             $sql = "
                 SELECT
-                    c.idCliente,
-                    c.idUsuario,
-                    c.Documento,
-                    c.Telefono,
-                    COALESCE(NULLIF(TRIM(u.Nombre), ''), CONCAT('Cliente #', c.idCliente)) AS nombreCliente,
+                    u.idUsuario,
+                    u.documento AS Documento,
+                    u.telefono AS Telefono,
+                    COALESCE(NULLIF(TRIM(u.Nombre), ''), CONCAT('Cliente #', u.idUsuario)) AS nombreCliente,
                     r.idRutina,
                     COALESCE(r.Nombre, 'Sin asignar') AS rutinaActual,
                     COALESCE(NULLIF(TRIM(r.Objetivo), ''), 'General') AS objetivo,
                     r.FechaInicio,
                     r.FechaFin
-                FROM clientes c
-                LEFT JOIN usuarios u ON u.idUsuario = c.idUsuario
+                FROM usuarios u
                 LEFT JOIN rutinas r ON r.idRutina = (
                     SELECT r2.idRutina
                     FROM rutinas r2
-                    WHERE r2.idCliente = c.idCliente
+                    WHERE r2.idUsuarioCliente = u.idUsuario
                     ORDER BY r2.idRutina DESC
                     LIMIT 1
                 )
-                ORDER BY c.idCliente DESC
+                WHERE u.Rol = 'Cliente'
+                ORDER BY u.idUsuario DESC
             "; // Finaliza la cadena SQL para listar clientes con su última rutina
 
             $stmt = $db->query($sql); // Ejecuta directamente la consulta SQL sobre la base de datos
@@ -75,7 +70,7 @@ try { // Inicia el bloque try principal para procesar las acciones del entrenado
             foreach ($filas as $fila) { // Recorre cada fila obtenida desde la base de datos
                 $tieneRutina = ($fila['rutinaActual'] !== 'Sin asignar'); // Determina si el cliente ya cuenta con una rutina asignada
                 $clientes[] = [ // Agrega el objeto formateado del cliente al arreglo de salida
-                    'id' => (int) $fila['idCliente'], // Identificador entero del cliente
+                    'id' => (int) $fila['idUsuario'], // Identificador entero del cliente
                     'nombre' => $fila['nombreCliente'], // Nombre del cliente o etiqueta generada por defecto
                     'objetivo' => $fila['objetivo'], // Objetivo de la rutina actual o 'General'
                     'rutina' => $fila['rutinaActual'], // Nombre de la rutina actual o 'Sin asignar'
@@ -131,13 +126,13 @@ try { // Inicia el bloque try principal para procesar las acciones del entrenado
 
             // Prepara la sentencia SQL multilínea para insertar la nueva rutina en la base de datos
             $stmt = $db->prepare("
-                INSERT INTO rutinas (idCliente, idEntrenador, Nombre, Objetivo, FechaInicio, FechaFin)
-                VALUES (:idCliente, :idEntrenador, :nombre, :objetivo, :fechaInicio, :fechaFin)
+                INSERT INTO rutinas (idUsuarioCliente, idUsuarioProfesional, Nombre, Objetivo, FechaInicio, FechaFin)
+                VALUES (:idUsuarioCliente, :idUsuarioProfesional, :nombre, :objetivo, :fechaInicio, :fechaFin)
             "); // Finaliza la preparación de la consulta INSERT
 
             $ok = $stmt->execute([ // Ejecuta la inserción vinculando todos los parámetros de la rutina
-                ':idCliente' => $idCliente, // ID del cliente beneficiario
-                ':idEntrenador' => $idEntrenador, // ID del entrenador que asigna
+                ':idUsuarioCliente' => $idCliente, // ID del cliente beneficiario
+                ':idUsuarioProfesional' => $idEntrenador, // ID del entrenador que asigna
                 ':nombre' => $nombreRutina, // Nombre formateado de la rutina
                 ':objetivo' => $objetivoFinal, // Objetivo y notas combinadas
                 ':fechaInicio' => $fechaInicio, // Fecha de inicio calculada

@@ -77,18 +77,6 @@ if ($idUsuario <= 0 || $rol !== 'Cliente') { // Verifica que el usuario esté au
     responderCheckout(401, ['ok' => false, 'message' => 'Inicia sesión con una cuenta de cliente para continuar.']); // Responde 401 no autorizado
 } // Cierra la validación de autenticación y rol
 
-try { // Abre el bloque try para consultar el idCliente asociado al usuario
-    $stmtCliente = $db->prepare('SELECT idCliente FROM clientes WHERE idUsuario = :idUsuario LIMIT 1'); // Prepara consulta para obtener el idCliente
-    $stmtCliente->execute([':idUsuario' => $idUsuario]); // Ejecuta la consulta con el ID del usuario autenticado
-    $idCliente = (int)($stmtCliente->fetchColumn() ?: 0); // Extrae el idCliente como entero o asigna 0 si no existe
-} catch (Throwable $e) { // Captura cualquier error de consulta sobre la tabla clientes
-    error_log('Checkout simulado: error al consultar cliente: ' . $e->getMessage()); // Registra el error en el log del servidor
-    responderCheckout(500, ['ok' => false, 'message' => 'No se pudo consultar el perfil del cliente.']); // Devuelve error 500
-} // Cierra el bloque try/catch de búsqueda de cliente
-if ($idCliente <= 0) { // Verifica si la cuenta de usuario carece de registro en la tabla clientes
-    responderCheckout(403, ['ok' => false, 'message' => 'La cuenta no tiene un perfil de cliente asociado.']); // Devuelve error 403 prohibido
-} // Cierra la validación del perfil de cliente
-
 $action = (string)($_GET['action'] ?? ''); // Obtiene la acción solicitada desde el parámetro query string 'action'
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')); // Normaliza a mayúsculas el método HTTP de la solicitud
 
@@ -108,13 +96,13 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
             SELECT i.fechaInicio, i.fechaFin, m.Nombre AS membresia
             FROM inscripciones i
             INNER JOIN membresias m ON m.idMembresia = i.idMembresia
-            WHERE i.idCliente = :idCliente
+            WHERE i.idUsuario = :idUsuario
               AND i.Estado = 'Activo'
               AND i.fechaFin >= CURRENT_DATE
             ORDER BY i.fechaFin DESC
             LIMIT 1
         "); // Cierra la preparación de la consulta de inscripción activa
-        $stmtActiva->execute([':idCliente' => $idCliente]); // Ejecuta la consulta pasando el ID del cliente
+        $stmtActiva->execute([':idUsuario' => $idUsuario]);
 
         responderCheckout(200, [ // Envía respuesta HTTP 200 con los planes y la membresía activa
             'ok' => true, // Indica que la solicitud fue exitosa
@@ -129,13 +117,13 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
             SELECT m.Nombre
             FROM inscripciones i
             INNER JOIN membresias m ON m.idMembresia = i.idMembresia
-            WHERE i.idCliente = :idCliente
+            WHERE i.idUsuario = :idUsuario
               AND i.Estado = 'Activo'
               AND i.fechaFin >= CURRENT_DATE
             ORDER BY i.fechaFin DESC
             LIMIT 1
         "); // Cierra la preparación de consulta de membresía activa
-        $stmtActiva->execute([':idCliente' => $idCliente]); // Ejecuta la consulta para el cliente actual
+        $stmtActiva->execute([':idUsuario' => $idUsuario]);
         $membresia = (string)($stmtActiva->fetchColumn() ?: ''); // Obtiene el nombre de la membresía activa o cadena vacía
         $nivelActual = nivelCheckout($membresia); // Calcula el nivel numérico correspondiente a la membresía
         if ($nivelActual === 0) { // Verifica si el cliente no cuenta con membresía activa válida
@@ -230,11 +218,11 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
             FROM pagos p
             LEFT JOIN inscripciones i ON i.idIncripcion = p.idInscripcion
             LEFT JOIN membresias m ON m.idMembresia = i.idMembresia
-            WHERE p.idCliente = :idCliente
+            WHERE p.idUsuario = :idUsuario
             ORDER BY p.idPago DESC
             LIMIT 10
         "); // Cierra la preparación de la consulta de historial
-        $stmt->execute([':idCliente' => $idCliente]); // Ejecuta la consulta filtrando por el cliente actual
+        $stmt->execute([':idUsuario' => $idUsuario]);
         responderCheckout(200, ['ok' => true, 'pagos' => $stmt->fetchAll()]); // Devuelve los pagos encontrados en formato JSON
     } // Cierra el manejador de la acción 'historial'
 
@@ -255,14 +243,14 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
         $stmtActiva = $db->prepare("
             SELECT fechaFin
             FROM inscripciones
-            WHERE idCliente = :idCliente
+            WHERE idUsuario = :idUsuario
               AND Estado = 'Activo'
               AND fechaFin >= CURRENT_DATE
             ORDER BY fechaFin DESC
             LIMIT 1
             FOR UPDATE
         "); // Cierra la preparación de la verificación de membresía activa
-        $stmtActiva->execute([':idCliente' => $idCliente]); // Ejecuta la verificación para el cliente actual
+        $stmtActiva->execute([':idUsuario' => $idUsuario]);
         $inscripcionActiva = $stmtActiva->fetch(); // Obtiene la inscripción activa si existe
         if ($inscripcionActiva) { // Comprueba si el cliente ya tiene una suscripción vigente
             $db->rollBack(); // Revierte y cierra la transacción abierta
@@ -290,11 +278,11 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
         $fechaFin = $fechaInicio->modify('+' . (int)$plan['Duracion'] . ' months'); // Calcula la fecha fin sumando los meses de duración del plan
         // Prepara la sentencia SQL multilínea para insertar la nueva inscripción activa del cliente
         $stmtInscripcion = $db->prepare("
-            INSERT INTO inscripciones (idCliente, idMembresia, fechaInicio, fechaFin, Estado)
-            VALUES (:idCliente, :idMembresia, :fechaInicio, :fechaFin, 'Activo')
+            INSERT INTO inscripciones (idUsuario, idMembresia, fechaInicio, fechaFin, Estado)
+            VALUES (:idUsuario, :idMembresia, :fechaInicio, :fechaFin, 'Activo')
         "); // Cierra la preparación de inserción de inscripción
         $stmtInscripcion->execute([ // Ejecuta el registro de la nueva inscripción
-            ':idCliente' => $idCliente, // ID del cliente que compra
+            ':idUsuario' => $idUsuario,
             ':idMembresia' => (int)$plan['idMembresia'], // ID de la membresía adquirida
             ':fechaInicio' => $fechaInicio->format('Y-m-d'), // Fecha de inicio en formato YYYY-MM-DD
             ':fechaFin' => $fechaFin->format('Y-m-d'), // Fecha de vencimiento en formato YYYY-MM-DD
@@ -303,11 +291,11 @@ try { // Abre el bloque try principal para manejar todas las acciones del checko
 
         // Prepara la sentencia SQL multilínea para registrar el pago simulado asociado a la inscripción
         $stmtPago = $db->prepare("
-            INSERT INTO pagos (idCliente, idInscripcion, fechaPago, Valor, MetodoPago, Concepto)
-            VALUES (:idCliente, :idInscripcion, CURRENT_DATE, :valor, :metodo, :concepto)
+            INSERT INTO pagos (idUsuario, idInscripcion, fechaPago, Valor, MetodoPago, Concepto)
+            VALUES (:idUsuario, :idInscripcion, CURRENT_DATE, :valor, :metodo, :concepto)
         "); // Cierra la preparación de inserción del pago
         $stmtPago->execute([ // Ejecuta la inserción del comprobante de pago
-            ':idCliente' => $idCliente, // ID del cliente pagador
+            ':idUsuario' => $idUsuario,
             ':idInscripcion' => $idInscripcion, // ID de la inscripción recién creada
             ':valor' => $plan['Precio'], // Monto correspondiente al precio del plan
             ':metodo' => $metodo, // Método de pago elegido por el usuario
