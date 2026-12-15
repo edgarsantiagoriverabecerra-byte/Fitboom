@@ -36,8 +36,79 @@ function obtenerIdEntrenador(PDO $db): ?int {
     return null; 
 } 
 
-try { 
-    switch ($action) { 
+try { // Abre bloque principal de enrutamiento de acciones
+    switch ($action) { // Selecciona la acción solicitada por el cliente
+        case 'listarPublicos': // Devuelve el listado público de entrenadores y especialistas activos para el carrusel del Home
+            $colsUsuarios = $db->query("SHOW COLUMNS FROM usuarios")->fetchAll(PDO::FETCH_COLUMN); // Obtiene las columnas disponibles en la tabla usuarios
+            $tieneApellido = in_array('Apellido', $colsUsuarios, true); // Verifica si existe columna Apellido
+            $tieneFoto = in_array('fotoRuta', $colsUsuarios, true); // Verifica si existe columna fotoRuta
+            $tieneEspecialidad = in_array('Especialidad', $colsUsuarios, true); // Verifica si existe columna Especialidad
+            $tieneEstado = in_array('Estado', $colsUsuarios, true); // Verifica si existe columna Estado
+            $tieneActivo = in_array('Activo', $colsUsuarios, true); // Verifica si existe columna Activo
+
+            $selApellido = $tieneApellido ? "COALESCE(u.Apellido, '')" : "''"; // Construye selección segura de apellido
+            $selFoto = $tieneFoto ? "COALESCE(u.fotoRuta, '')" : "''"; // Construye selección segura de fotografía
+            $selEsp = $tieneEspecialidad ? "COALESCE(u.Especialidad, '')" : "''"; // Construye selección segura de especialidad
+            $filtroActivo = $tieneEstado // Filtra únicamente cuentas activas si existe columna de estado
+                ? "AND LOWER(COALESCE(u.Estado, 'Activo')) = 'activo'"
+                : ($tieneActivo ? "AND COALESCE(u.Activo, 1) = 1" : "");
+
+            $sqlPublicos = "
+                SELECT
+                    u.idUsuario,
+                    TRIM(CONCAT(COALESCE(u.Nombre, ''), ' ', {$selApellido})) AS nombreCompleto,
+                    COALESCE(u.Rol, 'Entrenador') AS rol,
+                    {$selEsp} AS especialidad,
+                    {$selFoto} AS fotoRuta
+                FROM usuarios u
+                WHERE LOWER(COALESCE(u.Rol, '')) IN ('entrenador', 'nutricionista')
+                  {$filtroActivo}
+                ORDER BY CASE WHEN LOWER(u.Rol) = 'entrenador' THEN 0 ELSE 1 END, u.idUsuario ASC
+            "; // Consulta únicamente campos públicos seguros (sin correos ni teléfonos)
+
+            $filasPub = $db->query($sqlPublicos)->fetchAll(PDO::FETCH_ASSOC); // Ejecuta la consulta de equipo activo
+            $fotosRespaldo = [ // Fotografías optimizadas de respaldo cuando un entrenador aún no sube foto propia
+                'Entrenador' => [
+                    'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=600&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&auto=format&fit=crop',
+                ],
+                'Nutricionista' => [
+                    'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=600&auto=format&fit=crop',
+                ],
+            ]; // Fin arreglo de fotografías de respaldo
+
+            $equipoPublico = []; // Arreglo de salida con los perfiles públicos formateados
+            foreach ($filasPub as $idx => $fila) { // Recorre cada integrante encontrado en la BD
+                $nombre = trim((string)($fila['nombreCompleto'] ?? '')); // Limpia el nombre completo
+                if ($nombre === '') continue; // Omite registros sin nombre
+                $esNutri = mb_strtolower((string)$fila['rol'], 'UTF-8') === 'nutricionista'; // Identifica si es nutricionista
+                $grupoFotos = $esNutri ? $fotosRespaldo['Nutricionista'] : $fotosRespaldo['Entrenador']; // Selecciona conjunto de respaldo
+                $foto = trim((string)($fila['fotoRuta'] ?? '')); // Toma la foto personalizada si existe
+                if ($foto === '') { // Asigna foto optimizada de respaldo si no tiene foto cargada
+                    $foto = $grupoFotos[$idx % count($grupoFotos)]; // Rota entre fotos optimizadas
+                } // Fin respaldo de foto
+                $espBd = trim((string)($fila['especialidad'] ?? '')); // Lee la especialidad guardada en BD si existe
+                $equipoPublico[] = [ // Agrega perfil público seguro al listado
+                    'id' => (int)$fila['idUsuario'], // ID público del integrante
+                    'nombre' => $nombre, // Nombre completo del profesional
+                    'badge' => $esNutri ? 'Nutrición Clínica • FITBOOM' : 'Coach Certificado • FITBOOM', // Etiqueta de certificación
+                    'especialidad' => $espBd !== '' // Usa la especialidad real de BD o un texto descriptivo por defecto
+                        ? $espBd
+                        : ($esNutri
+                            ? 'Nutricionista Deportivo • Planes Personalizados'
+                            : 'Entrenador Personal • Fuerza & Acondicionamiento'),
+                    'foto' => $foto, // Ruta o URL optimizada de fotografía
+                ]; // Fin ítem público
+            } // Fin recorrido de profesionales
+
+            echo json_encode([ // Responde JSON con el equipo público activo
+                'ok' => true,
+                'entrenadores' => $equipoPublico,
+            ], JSON_UNESCAPED_UNICODE); // Fin respuesta JSON
+            break; // Fin caso listarPublicos
+
         case 'listarClientes': 
             
             $sql = "

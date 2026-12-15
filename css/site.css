@@ -144,34 +144,121 @@ small.text-secondary {
 } 
 
 
-.trainer-card { 
-    transition: transform 0.3s ease, border-color 0.3s ease; 
-    cursor: pointer; 
-} 
+/* Animación interactiva y carrusel fluido para el equipo de entrenadores */
+.trainer-card { /* Tarjeta contenedora de cada entrenador */
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; /* Suaviza elevación, borde y resplandor */
+    cursor: pointer; /* Muestra cursor de puntero indicando interactividad */
+    overflow: hidden; /* Mantiene el zoom de la foto dentro de la tarjeta */
+} /* Cierra .trainer-card */
 
-    .trainer-card:hover { 
-        border-color: var(--brand-color) !important; 
-    } 
+    .trainer-card:hover { /* Efecto visual interactivo al posar el cursor */
+        transform: translateY(-6px); /* Eleva la tarjeta indicando interactividad */
+        border-color: var(--brand-color) !important; /* Resalta el borde en verde neón */
+        box-shadow: 0 14px 32px rgba(212, 255, 0, 0.16); /* Resplandor sutil de marca */
+    } /* Cierra .trainer-card:hover */
 
-.trainer-img-wrapper { 
-    overflow: hidden !important; 
-    border-top-left-radius: calc(var(--bs-border-radius) - 1px); 
-    border-top-right-radius: calc(var(--bs-border-radius) - 1px); 
-    height: 280px; 
-    width: 100%; 
-} 
+.trainer-img-wrapper { /* Marco uniforme de fotografía sin distorsión */
+    overflow: hidden !important; /* Recorta bordes durante el zoom */
+    border-top-left-radius: calc(var(--bs-border-radius) - 1px); /* Radio superior izquierdo */
+    border-top-right-radius: calc(var(--bs-border-radius) - 1px); /* Radio superior derecho */
+    height: 300px; /* Altura fija uniforme */
+    width: 100%; /* Ancho completo */
+    background-color: #161616; /* Fondo oscuro mientras carga la foto */
+} /* Cierra .trainer-img-wrapper */
 
-.trainer-img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-    display: block; 
-    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1) !important; 
-} 
+.trainer-img { /* Fotografía optimizada del entrenador */
+    width: 100%; /* Ancho completo */
+    height: 100%; /* Alto completo */
+    object-fit: cover; /* Evita estiramientos o distorsiones */
+    object-position: center top; /* Prioriza encuadre superior del retrato */
+    display: block; /* Elimina espacio inferior */
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1) !important; /* Transición suave para zoom */
+} /* Cierra .trainer-img */
 
-.trainer-card:hover .trainer-img { 
-    transform: scale(1.08) !important; 
-} 
+.trainer-card:hover .trainer-img { /* Zoom al posar el cursor sobre la tarjeta */
+    transform: scale(1.08) !important; /* Amplía suavemente la foto un 8% */
+} /* Cierra .trainer-card:hover .trainer-img */
+
+.trainers-carousel-track { /* Pista horizontal con desplazamiento suave y ajuste por tarjeta */
+    display: flex; /* Organiza las tarjetas en una fila deslizable */
+    gap: 1.5rem; /* Separación uniforme entre tarjetas */
+    overflow-x: auto; /* Permite navegar fluidamente cuando hay más integrantes */
+    scroll-behavior: smooth; /* Desplazamiento animado */
+    scroll-snap-type: x mandatory; /* Alinea cada tarjeta al detener el scroll */
+    padding: 8px 2px 14px; /* Espacio vertical para no cortar sombra en hover */
+    scrollbar-width: none; /* Oculta barra de scroll en Firefox */
+} /* Cierra .trainers-carousel-track */
+
+.trainers-carousel-track::-webkit-scrollbar { /* Oculta scrollbar en WebKit */
+    display: none; /* Mantiene navegación limpia con botones y puntos */
+} /* Cierra ::-webkit-scrollbar */
+
+.trainer-slide { /* Contenedor individual de cada tarjeta en el carrusel */
+    flex: 0 0 calc((100% - 3rem) / 3); /* Muestra 3 tarjetas simultáneas en escritorio */
+    min-width: 280px; /* Ancho mínimo legible */
+    scroll-snap-align: start; /* Punto de ajuste del carrusel */
+} /* Cierra .trainer-slide */
+
+@media (max-width: 991.98px) { /* Responsive para tabletas */
+    .trainer-slide { /* Muestra 2 tarjetas por pantalla */
+        flex: 0 0 calc((100% - 1.5rem) / 2); /* Dos columnas fluidas */
+    } /* Cierra .trainer-slide tablet */
+} /* Cierra media query tablet */
+
+@media (max-width: 575.98px) { /* Responsive para móviles */
+    .trainer-slide { /* Muestra 1 tarjeta enfocada dejando ver la siguiente */
+        flex: 0 0 88%; /* Invita al deslizamiento táctil */
+    } /* Cierra .trainer-slide móvil */
+} /* Cierra media query móvil */
+
+.trainers-nav-btn { /* Botón circular anterior/siguiente del carrusel */
+    width: 42px; /* Ancho fijo */
+    height: 42px; /* Alto fijo */
+    border-radius: 50%; /* Forma circular */
+    border: 1px solid #333333; /* Borde oscuro sutil */
+    background-color: #141414; /* Fondo oscuro */
+    color: #ffffff; /* Flecha blanca */
+    display: inline-flex; /* Centra el ícono */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    cursor: pointer; /* Indicador clicable */
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; /* Animación suave */
+} /* Cierra .trainers-nav-btn */
+
+.trainers-nav-btn:hover:not(:disabled) { /* Hover del botón de navegación */
+    background-color: var(--brand-color); /* Fondo verde neón */
+    border-color: var(--brand-color); /* Borde verde neón */
+    color: #000000; /* Ícono negro de contraste */
+    transform: scale(1.06); /* Leve aumento de tamaño */
+} /* Cierra hover de .trainers-nav-btn */
+
+.trainers-nav-btn:disabled { /* Estado deshabilitado en los extremos */
+    opacity: 0.35; /* Atenuado visualmente */
+    cursor: not-allowed; /* Cursor de no disponible */
+} /* Cierra disabled de .trainers-nav-btn */
+
+.trainers-dots { /* Barra de indicadores de paginación del carrusel */
+    display: flex; /* Fila horizontal */
+    justify-content: center; /* Centrados */
+    gap: 8px; /* Espacio entre puntos */
+    margin-top: 16px; /* Margen superior */
+} /* Cierra .trainers-dots */
+
+.trainers-dot { /* Indicador individual de posición */
+    width: 10px; /* Tamaño inactivo */
+    height: 10px; /* Alto uniforme */
+    border-radius: 999px; /* Forma circular o píldora */
+    border: 0; /* Sin borde */
+    padding: 0; /* Sin relleno */
+    background-color: #3a3a3a; /* Color inactivo */
+    cursor: pointer; /* Clicable */
+    transition: width 0.25s ease, background-color 0.25s ease; /* Animación suave */
+} /* Cierra .trainers-dot */
+
+.trainers-dot.active { /* Indicador de posición activa */
+    width: 28px; /* Forma píldora destacada */
+    background-color: var(--brand-color); /* Color verde neón */
+} /* Cierra .trainers-dot.active */
 
 
 .fitbot-floating-btn {

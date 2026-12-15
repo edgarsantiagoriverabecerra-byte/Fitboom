@@ -575,7 +575,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             $usuario = $modelo->obtenerPorCorreo($correo);
             $hashGuardado = (string)($usuario[$colPassword] ?? '');
             if (!$usuario || (!password_verify($contrasena, $hashGuardado) && !hash_equals($hashGuardado, $contrasena))) {
-                $responder(401, ['ok' => false, 'message' => 'Usuario o contraseña incorrectos.']);
+                $responder(401, ['ok' => false, 'message' => 'Usuario o contraseña incorrectos. Vuelve a intentarlo o restablece tu contraseña.']);
             }
             $activoUsuario = strtolower(trim((string)($usuario[$colEstado] ?? '1')));
             if (!in_array($activoUsuario, ['1', 'true', 'activo', 'active'], true)) {
@@ -769,6 +769,195 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             } 
         } 
 
+        // Helper para enviar mensajes de autenticación/seguridad al correo y registrar auditoría local
+        $enviarCorreoAutenticacion = static function (string $destinatario, string $asunto, string $mensajeHtml, string $mensajeTexto): bool {
+            $cabeceras = implode("\r\n", [
+                'MIME-Version: 1.0',
+                'Content-Type: text/html; charset=UTF-8',
+                'From: FITBOOM Seguridad <no-reply@fitboom.com>',
+                'Reply-To: soporte@fitboom.com',
+            ]);
+            $enviado = function_exists('mail') ? @mail($destinatario, $asunto, $mensajeHtml, $cabeceras) : false;
+
+            // Registra copia del mensaje de autenticación en logs/correos_autenticacion.log para verificación local
+            try {
+                $dirLogs = __DIR__ . '/../logs';
+                if (!is_dir($dirLogs)) {
+                    @mkdir($dirLogs, 0775, true);
+                }
+                $entrada = sprintf(
+                    "[%s] PARA: %s | ASUNTO: %s | MAIL_PHP: %s\n%s\n%s\n",
+                    date('Y-m-d H:i:s'),
+                    $destinatario,
+                    $asunto,
+                    $enviado ? 'ENVIADO' : 'LOCAL_FALLBACK',
+                    $mensajeTexto,
+                    str_repeat('-', 70)
+                );
+                @file_put_contents($dirLogs . '/correos_autenticacion.log', $entrada, FILE_APPEND);
+            } catch (Throwable $ignored) {
+            }
+            return (bool)$enviado;
+        };
+
+        // Garantiza la tabla password_resets para códigos de recuperación temporales de 6 dígitos
+        $asegurarTablaReset = static function () use ($db): void {
+            $db->exec("
+                CREATE TABLE IF NOT EXISTS password_resets (
+                    idReset INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    idUsuario INT UNSIGNED NOT NULL,
+                    correo VARCHAR(120) NOT NULL,
+                    codigoHash VARCHAR(255) NOT NULL,
+                    expiraEn DATETIME NOT NULL,
+                    usado TINYINT(1) NOT NULL DEFAULT 0,
+                    enviadoCorreo TINYINT(1) NOT NULL DEFAULT 0,
+                    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    INDEX idx_reset_correo (correo),
+                    INDEX idx_reset_usuario (idUsuario)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ");
+        };
+
+        if ($action === 'solicitarReset' && $method === 'POST') { // Genera código de 6 dígitos y envía correo de autenticación para recuperar contraseña
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
+            if ($correo === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+                $responder(400, ['ok' => false, 'message' => 'Ingresa un correo electrónico válido para recibir tu código de recuperación.']);
+            }
+            $usuario = $modelo->obtenerPorCorreo($correo);
+            if (!$usuario) {
+                $responder(404, ['ok' => false, 'message' => 'No encontramos ninguna cuenta registrada con ese correo electrónico.']);
+            }
+            $activoUsuario = strtolower(trim((string)($usuario[$colEstado] ?? '1')));
+            if (!in_array($activoUsuario, ['1', 'true', 'activo', 'active'], true)) {
+                $responder(403, ['ok' => false, 'message' => 'Esta cuenta está desactivada. Contacta al administrador.']);
+            }
+
+            $asegurarTablaReset();
+            $idUserReset = (int)$usuario[$colId];
+            $nombreUserReset = trim(($usuario[$colNombre] ?? '') . ' ' . ($colApellido ? ($usuario[$colApellido] ?? '') : '')) ?: 'Usuario';
+            $correoReal = (string)($usuario[$colCorreo] ?? $correo);
+
+            // Invalida códigos anteriores pendientes del mismo usuario
+            $db->prepare('UPDATE password_resets SET usado = 1 WHERE idUsuario = :id AND usado = 0')
+                ->execute([':id' => $idUserReset]);
+
+            $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+            $codigoHash = password_hash($codigo, PASSWORD_DEFAULT);
+            $expiraEn = date('Y-m-d H:i:s', time() + 15 * 60);
+
+            $asunto = 'FITBOOM — Código de autenticación para restablecer tu contraseña';
+            $mensajeTexto = "Hola {$nombreUserReset}, recibimos una solicitud para cambiar tu contraseña en FITBOOM. Tu código de recuperación es: {$codigo}. Este código expira en 15 minutos. Si no realizaste esta solicitud, ignora este mensaje.";
+            $mensajeHtml = "<div style='font-family:Segoe UI,Arial,sans-serif;background:#111;color:#fff;padding:24px;border-radius:12px;'>"
+                . "<h2 style='color:#ADFF2F;margin-top:0;'>FITBOOM — Autenticación de Seguridad</h2>"
+                . "<p>Hola <strong>" . htmlspecialchars($nombreUserReset, ENT_QUOTES, 'UTF-8') . "</strong>,</p>"
+                . "<p>Recibimos una solicitud para restablecer la contraseña de tu cuenta (<strong>" . htmlspecialchars($correoReal, ENT_QUOTES, 'UTF-8') . "</strong>).</p>"
+                . "<p style='font-size:26px;font-weight:800;letter-spacing:6px;color:#ADFF2F;background:#1c1c1c;padding:12px 18px;display:inline-block;border-radius:8px;border:1px solid #ADFF2F;'>{$codigo}</p>"
+                . "<p style='color:#bbb;font-size:13px;'>Este código de recuperación es válido durante <strong>15 minutos</strong>. Si no intentaste cambiar tu contraseña, ignora este correo.</p>"
+                . "</div>";
+
+            $enviadoCorreo = $enviarCorreoAutenticacion($correoReal, $asunto, $mensajeHtml, $mensajeTexto);
+
+            $db->prepare("
+                INSERT INTO password_resets (idUsuario, correo, codigoHash, expiraEn, usado, enviadoCorreo)
+                VALUES (:idUsuario, :correo, :codigoHash, :expiraEn, 0, :enviadoCorreo)
+            ")->execute([
+                ':idUsuario' => $idUserReset,
+                ':correo' => $correoReal,
+                ':codigoHash' => $codigoHash,
+                ':expiraEn' => $expiraEn,
+                ':enviadoCorreo' => $enviadoCorreo ? 1 : 0,
+            ]);
+
+            $hostActual = strtolower((string)($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost'));
+            $esEntornoLocal = in_array($hostActual, ['localhost', '127.0.0.1', '::1', ''], true)
+                || str_ends_with($hostActual, '.test')
+                || str_ends_with($hostActual, '.local')
+                || PHP_SAPI === 'cli';
+
+            $payloadReset = [
+                'ok' => true,
+                'correo' => $correoReal,
+                'correoEnviado' => $enviadoCorreo,
+                'expiraMinutos' => 15,
+                'asuntoCorreo' => $asunto,
+                'mensajeCorreo' => $mensajeTexto,
+                'message' => $enviadoCorreo
+                    ? "Enviamos un mensaje de autenticación con tu código de recuperación al correo {$correoReal}."
+                    : "Se generó tu código de autenticación para {$correoReal} (entorno local sin SMTP externo; revisa el mensaje de autenticación mostrado abajo).",
+            ];
+            if ($esEntornoLocal) {
+                $payloadReset['codigoRecuperacion'] = $codigo;
+            }
+            $responder(200, $payloadReset);
+        }
+
+        if ($action === 'confirmarReset' && $method === 'POST') { // Valida código de recuperación y actualiza la contraseña en MySQL
+            $correo = trim((string)($body['correo'] ?? $body['email'] ?? ''));
+            $codigo = preg_replace('/\D+/', '', (string)($body['codigo'] ?? ''));
+            $nueva = (string)($body['nuevaContrasena'] ?? $body['password'] ?? '');
+            $confirmar = (string)($body['confirmarContrasena'] ?? $body['password_confirmation'] ?? $nueva);
+
+            if ($correo === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+                $responder(400, ['ok' => false, 'message' => 'Correo electrónico inválido.']);
+            }
+            if (strlen($codigo) !== 6) {
+                $responder(400, ['ok' => false, 'message' => 'Ingresa el código de recuperación de 6 dígitos enviado a tu correo.']);
+            }
+            if (strlen($nueva) < 6) {
+                $responder(400, ['ok' => false, 'message' => 'La nueva contraseña debe tener al menos 6 caracteres.']);
+            }
+            if ($nueva !== $confirmar) {
+                $responder(400, ['ok' => false, 'message' => 'La nueva contraseña y su confirmación no coinciden.']);
+            }
+
+            $usuario = $modelo->obtenerPorCorreo($correo);
+            if (!$usuario) {
+                $responder(404, ['ok' => false, 'message' => 'No se encontró una cuenta asociada a ese correo.']);
+            }
+
+            $asegurarTablaReset();
+            $idUserReset = (int)$usuario[$colId];
+            $correoReal = (string)($usuario[$colCorreo] ?? $correo);
+            $nombreUserReset = trim(($usuario[$colNombre] ?? '') . ' ' . ($colApellido ? ($usuario[$colApellido] ?? '') : '')) ?: 'Usuario';
+
+            $stmtReset = $db->prepare("
+                SELECT idReset, codigoHash, expiraEn
+                FROM password_resets
+                WHERE idUsuario = :idUsuario
+                  AND usado = 0
+                  AND expiraEn >= NOW()
+                ORDER BY idReset DESC
+                LIMIT 1
+            ");
+            $stmtReset->execute([':idUsuario' => $idUserReset]);
+            $registroReset = $stmtReset->fetch();
+
+            if (!$registroReset || !password_verify($codigo, (string)$registroReset['codigoHash'])) {
+                $responder(400, ['ok' => false, 'message' => 'El código de recuperación es incorrecto o ya expiró. Solicita un nuevo código.']);
+            }
+
+            $db->beginTransaction();
+            $db->prepare("UPDATE usuarios SET `{$colPassword}` = :pass WHERE `{$colId}` = :id")
+                ->execute([
+                    ':pass' => password_hash($nueva, PASSWORD_DEFAULT),
+                    ':id' => $idUserReset,
+                ]);
+            $db->prepare('UPDATE password_resets SET usado = 1 WHERE idUsuario = :idUsuario AND usado = 0')
+                ->execute([':idUsuario' => $idUserReset]);
+            $db->commit();
+
+            $asuntoConfirm = 'FITBOOM — Tu contraseña ha sido actualizada';
+            $textoConfirm = "Hola {$nombreUserReset}, te confirmamos que la contraseña de tu cuenta FITBOOM ({$correoReal}) fue restablecida correctamente el " . date('d/m/Y H:i') . '.';
+            $htmlConfirm = "<p>Hola <strong>" . htmlspecialchars($nombreUserReset, ENT_QUOTES, 'UTF-8') . "</strong>,</p><p>Te confirmamos que la contraseña de tu cuenta FITBOOM fue actualizada correctamente.</p>";
+            $correoConfirmEnviado = $enviarCorreoAutenticacion($correoReal, $asuntoConfirm, $htmlConfirm, $textoConfirm);
+
+            $responder(200, [
+                'ok' => true,
+                'correoNotificado' => $correoConfirmEnviado,
+                'message' => '¡Contraseña restablecida correctamente! Ya puedes iniciar sesión con tu nueva contraseña.',
+            ]);
+        }
+
         if ($action === 'cambiarContrasena' && $method === 'POST') { 
             $idUsuario = $_SESSION['usuario_id'] ?? null; 
             if (!$idUsuario) { 
@@ -783,7 +972,18 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Usuario.php' && isset($_GET
             } 
             $db->prepare("UPDATE usuarios SET `{$colPassword}` = :pass WHERE `{$colId}` = :id") 
                 ->execute([':pass' => password_hash($nueva, PASSWORD_DEFAULT), ':id' => $idUsuario]); 
-            $responder(200, ['ok' => true, 'message' => 'Contraseña actualizada correctamente.']); 
+            $correoUser = (string)($usuario[$colCorreo] ?? '');
+            $nombreUser = trim(($usuario[$colNombre] ?? '') . ' ' . ($colApellido ? ($usuario[$colApellido] ?? '') : '')) ?: 'Usuario';
+            $correoNotif = false;
+            if ($correoUser !== '') {
+                $correoNotif = $enviarCorreoAutenticacion(
+                    $correoUser,
+                    'FITBOOM — Alerta de seguridad: cambio de contraseña',
+                    "<p>Hola <strong>" . htmlspecialchars($nombreUser, ENT_QUOTES, 'UTF-8') . "</strong>, se registró un cambio de contraseña en tu cuenta FITBOOM.</p>",
+                    "Hola {$nombreUser}, se registró un cambio de contraseña en tu cuenta FITBOOM el " . date('d/m/Y H:i') . '.'
+                );
+            }
+            $responder(200, ['ok' => true, 'correoNotificado' => $correoNotif, 'message' => 'Contraseña actualizada correctamente y notificación enviada a tu correo.']); 
         } 
 
         if ($action === 'logout') { 

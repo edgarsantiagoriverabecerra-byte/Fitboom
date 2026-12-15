@@ -363,7 +363,8 @@ class Solicitud
                 pe.recomendaciones AS planEntrenoRecomendaciones,
                 profesionalEntrenador.Nombre AS nombreEntrenador
             FROM solicitudes_contacto s
-            LEFT JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+            INNER JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+                AND LOWER(TRIM(COALESCE(u.Rol, ''))) = 'cliente'
                 AND {$estadoActivoUsuario}
             LEFT JOIN planes p ON p.idSolicitud = s.idSolicitud AND p.tipo = 'Nutricion'
             LEFT JOIN planes pe ON pe.idSolicitud = s.idSolicitud AND pe.tipo = 'Entrenamiento'
@@ -414,16 +415,41 @@ class Solicitud
                 ':correo2' => $correo, 
             ]); 
             $lista = $stmt->fetchAll(); 
-        } else { 
-            
+        } else { // Notificaciones para Administrador, Entrenador y Nutricionista: únicamente originadas por usuarios con rol Cliente
+            $estadoActivoNotif = $this->condicionUsuarioActivo('u'); // Verifica que la cuenta del cliente esté activa
             $stmt = $this->conexion->prepare("
-                SELECT * FROM notificaciones
-                WHERE rolDestino = :rol
-                ORDER BY fechaCreacion DESC
+                SELECT DISTINCT n.*
+                FROM notificaciones n
+                LEFT JOIN solicitudes_contacto s ON s.idSolicitud = n.idSolicitud
+                LEFT JOIN usuarios u ON (
+                    u.idUsuario = s.idUsuarioCliente
+                    OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci
+                )
+                WHERE n.rolDestino = :rol
+                  AND (
+                      (
+                          n.idSolicitud IS NOT NULL
+                          AND u.idUsuario IS NOT NULL
+                          AND LOWER(TRIM(COALESCE(u.Rol, ''))) = 'cliente'
+                          AND {$estadoActivoNotif}
+                      )
+                      OR (
+                          n.idSolicitud IS NULL
+                          AND (
+                              n.correoDestino IS NULL
+                              OR EXISTS (
+                                  SELECT 1 FROM usuarios uc
+                                  WHERE LOWER(uc.Correo) COLLATE utf8mb4_unicode_ci = LOWER(n.correoDestino) COLLATE utf8mb4_unicode_ci
+                                    AND LOWER(TRIM(COALESCE(uc.Rol, ''))) = 'cliente'
+                              )
+                          )
+                      )
+                  )
+                ORDER BY n.fechaCreacion DESC
                 LIMIT {$limite}
-            "); 
-            $stmt->execute([':rol' => $rolNorm]); 
-            $lista = $stmt->fetchAll(); 
+            "); // Filtra para mostrar solo notificaciones generadas por clientes
+            $stmt->execute([':rol' => $rolNorm]); // Ejecuta la consulta para el rol autenticado
+            $lista = $stmt->fetchAll(); // Obtiene únicamente notificaciones de clientes
         } 
 
         $noLeidas = 0; 
@@ -964,6 +990,7 @@ class Solicitud
 
         
         
+        $estadoActivoUsuario = $this->condicionUsuarioActivo('u'); // Condición para validar que el cliente esté activo
         $stmtSol = $this->conexion->prepare("
             SELECT
                 s.idSolicitud,
@@ -977,7 +1004,9 @@ class Solicitud
                 u.restriccionesAlimenticias,
                 u.restriccionesFisicas
             FROM solicitudes_contacto s
-            LEFT JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+            INNER JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+                AND LOWER(TRIM(COALESCE(u.Rol, ''))) = 'cliente'
+                AND {$estadoActivoUsuario}
             WHERE s.categoria = :cat AND s.estado <> 'Rechazada'
             ORDER BY s.fechaCreacion DESC
         "); 
@@ -1002,7 +1031,6 @@ class Solicitud
         } 
 
         
-        $estadoActivoUsuario = $this->condicionUsuarioActivo('u');
         $stmtCli = $this->conexion->query("
             SELECT
                 u.idUsuario,
@@ -1092,11 +1120,15 @@ class Solicitud
         $planesEntreno = $this->conexion->query("SELECT * FROM planes WHERE tipo='Entrenamiento' ORDER BY fechaCreacion DESC")->fetchAll();
         $planesNutri = $this->conexion->query("SELECT * FROM planes WHERE tipo='Nutricion' ORDER BY fechaCreacion DESC")->fetchAll();
         
+        $estadoActivoProfSol = $this->condicionUsuarioActivo('u'); // Condición para contar solo solicitudes de clientes activos
         $solsPorProf = $this->conexion->query("
-            SELECT idUsuarioProfesional, COUNT(*) AS total
-            FROM solicitudes_contacto
-            WHERE idUsuarioProfesional IS NOT NULL
-            GROUP BY idUsuarioProfesional
+            SELECT s.idUsuarioProfesional, COUNT(DISTINCT s.idSolicitud) AS total
+            FROM solicitudes_contacto s
+            INNER JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+                AND LOWER(TRIM(COALESCE(u.Rol, ''))) = 'cliente'
+                AND {$estadoActivoProfSol}
+            WHERE s.idUsuarioProfesional IS NOT NULL
+            GROUP BY s.idUsuarioProfesional
         ")->fetchAll(PDO::FETCH_KEY_PAIR); 
 
         $resultado = []; 
@@ -1160,12 +1192,18 @@ class Solicitud
     public function obtenerResumenAdmin(): array
     {
         $estadoActivoUsuario = $this->condicionUsuarioActivo();
+        $estadoActivoJoin = $this->condicionUsuarioActivo('u'); // Condición de usuario activo con alias u para métricas de solicitudes de clientes
+        $joinSoloClientes = "
+            INNER JOIN usuarios u ON (u.idUsuario = s.idUsuarioCliente OR LOWER(u.Correo) COLLATE utf8mb4_unicode_ci = LOWER(s.correo) COLLATE utf8mb4_unicode_ci)
+                AND LOWER(TRIM(COALESCE(u.Rol, ''))) = 'cliente'
+                AND {$estadoActivoJoin}
+        "; // Asegura que todos los conteos incluyan únicamente solicitudes de clientes
         $totalUsuarios = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE {$estadoActivoUsuario}")->fetchColumn();
         $totalClientes = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol = 'Cliente' AND {$estadoActivoUsuario}")->fetchColumn();
         $totalProfesionales = (int)$this->conexion->query("SELECT COUNT(*) FROM usuarios WHERE Rol IN ('Entrenador', 'Nutricionista') AND {$estadoActivoUsuario}")->fetchColumn();
-        $totalPendientes = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE estado = 'Pendiente'")->fetchColumn();
-        $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Entrenamiento'")->fetchColumn();
-        $totalNutricion = (int)$this->conexion->query("SELECT COUNT(*) FROM solicitudes_contacto WHERE categoria = 'Nutricion'")->fetchColumn();
+        $totalPendientes = (int)$this->conexion->query("SELECT COUNT(DISTINCT s.idSolicitud) FROM solicitudes_contacto s {$joinSoloClientes} WHERE s.estado = 'Pendiente'")->fetchColumn();
+        $totalEntrenamiento = (int)$this->conexion->query("SELECT COUNT(DISTINCT s.idSolicitud) FROM solicitudes_contacto s {$joinSoloClientes} WHERE s.categoria = 'Entrenamiento'")->fetchColumn();
+        $totalNutricion = (int)$this->conexion->query("SELECT COUNT(DISTINCT s.idSolicitud) FROM solicitudes_contacto s {$joinSoloClientes} WHERE s.categoria = 'Nutricion'")->fetchColumn();
         $planesEntrenoCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes WHERE tipo='Entrenamiento'")->fetchColumn();
         $planesNutriCount = (int)$this->conexion->query("SELECT COUNT(*) FROM planes WHERE tipo='Nutricion'")->fetchColumn();
 

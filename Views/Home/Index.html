@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> 
 
     
-    <link rel="stylesheet" href="../../css/site.css" /> 
+    <link rel="stylesheet" href="../../css/site.css?v=2" /> <!-- Hoja de estilos global actualizada con carrusel de entrenadores -->
 
     <style> 
         html { 
@@ -407,9 +407,9 @@
                         <hr class="border-secondary"> 
                         <div class="d-flex justify-content-between align-items-center"> 
                             <span class="small text-secondary">3-5 sesiones / sem</span> 
-                            
-                            <a href="#" class="text-brand text-decoration-none fw-bold small" data-bs-toggle="modal"
-                                data-bs-target="#modalOnboarding">Ver Más &rarr;</a>
+                            <!-- Enlace interactivo con preselección de programa y control de sesión activa -->
+                            <a href="#modalOnboarding" class="text-brand text-decoration-none fw-bold small btn-ver-mas-programa"
+                                data-programa="Entrenamiento Personal 1 a 1" data-programa-titulo="Entrenamiento Personal">Ver Más &rarr;</a>
                         </div> 
                     </div> 
                 </div> 
@@ -423,9 +423,9 @@
                         <hr class="border-secondary"> 
                         <div class="d-flex justify-content-between align-items-center"> 
                             <span class="small text-secondary">4 sesiones / sem</span> 
-                            
-                            <a href="#" class="text-brand text-decoration-none fw-bold small" data-bs-toggle="modal"
-                                data-bs-target="#modalOnboarding">Ver Más &rarr;</a>
+                            <!-- Enlace interactivo con preselección de programa y control de sesión activa -->
+                            <a href="#modalOnboarding" class="text-brand text-decoration-none fw-bold small btn-ver-mas-programa"
+                                data-programa="Fuerza &amp; Acondicionamiento" data-programa-titulo="Fuerza &amp; Acondicionamiento">Ver Más &rarr;</a>
                         </div> 
                     </div> 
                 </div> 
@@ -439,9 +439,9 @@
                         <hr class="border-secondary"> 
                         <div class="d-flex justify-content-between align-items-center"> 
                             <span class="small text-secondary">Consulta + Guía</span> 
-                            
-                            <a href="#nutricion" class="text-brand text-decoration-none fw-bold small">Ver Más
-                                &rarr;</a>
+                            <!-- Enlace interactivo que redirige al registro preseleccionando Nutrición & Estilo de Vida -->
+                            <a href="#modalOnboarding" class="text-brand text-decoration-none fw-bold small btn-ver-mas-programa"
+                                data-programa="Nutrición &amp; Estilo de Vida" data-programa-titulo="Nutrición &amp; Estilo de Vida">Ver Más &rarr;</a>
                         </div> 
                     </div> 
                 </div> 
@@ -455,9 +455,9 @@
                         <hr class="border-secondary"> 
                         <div class="d-flex justify-content-between align-items-center"> 
                             <span class="small text-secondary">5 sesiones / sem</span> 
-                            
-                            <a href="#" class="text-brand text-decoration-none fw-bold small" data-bs-toggle="modal"
-                                data-bs-target="#modalOnboarding">Ver Más &rarr;</a>
+                            <!-- Enlace interactivo con preselección de programa y control de sesión activa -->
+                            <a href="#modalOnboarding" class="text-brand text-decoration-none fw-bold small btn-ver-mas-programa"
+                                data-programa="HIIT &amp; Cardio Funcional" data-programa-titulo="HIIT &amp; Cardio Funcional">Ver Más &rarr;</a>
                         </div> 
                     </div> 
                 </div> 
@@ -641,59 +641,90 @@
     </section> 
 
     
-    <section id="entrenadores" class="py-5 bg-black border-top border-secondary"> 
-        <div class="container py-4"> 
-            <p class="text-brand fw-bold mb-1 text-uppercase">// Entrenadores</p> 
-            <h2 class="display-4 fw-bold text-uppercase text-white mb-5 brand-title">El equipo que te transforma</h2> 
+    <!-- Entrenadores: presentación del equipo certificado en carrusel fluido -->
+    <section id="entrenadores" class="py-5 bg-black border-top border-secondary"> <!-- Sección #entrenadores con fondo negro -->
+        <div class="container py-4"> <!-- Contenedor principal -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"> <!-- Encabezado con controles de carrusel -->
+                <div> <!-- Bloque de etiqueta y encabezado principal -->
+                    <p class="text-brand fw-bold mb-1 text-uppercase">// Entrenadores</p> <!-- Etiqueta decorativa -->
+                    <h2 class="display-4 fw-bold text-uppercase text-white mb-0 brand-title">El equipo que te transforma</h2> <!-- Encabezado requerido -->
+                </div> <!-- Fin bloque de título -->
+                <div class="d-flex align-items-center gap-2"> <!-- Botones de navegación fluida del carrusel -->
+                    <span id="trainersCountInfo" class="small text-secondary me-2 d-none d-sm-inline">4 especialistas certificados</span> <!-- Contador de integrantes -->
+                    <button type="button" id="btnTrainersPrev" class="trainers-nav-btn" aria-label="Entrenadores anteriores" title="Anterior"> <!-- Botón anterior -->
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i> <!-- Ícono flecha izquierda -->
+                    </button> <!-- Fin botón anterior -->
+                    <button type="button" id="btnTrainersNext" class="trainers-nav-btn" aria-label="Siguientes entrenadores" title="Siguiente"> <!-- Botón siguiente -->
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i> <!-- Ícono flecha derecha -->
+                    </button> <!-- Fin botón siguiente -->
+                </div> <!-- Fin controles de carrusel -->
+            </div> <!-- Fin encabezado entrenadores -->
 
-            <div class="row g-4"> 
-                <div class="col-md-4"> 
-                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> 
-                        <div class="trainer-img-wrapper"> 
-                            
+            <div id="trainersCarouselTrack" class="trainers-carousel-track" tabindex="0" role="region" aria-label="Carrusel de entrenadores certificados"> <!-- Pista horizontal deslizable -->
+                <div class="trainer-slide"> <!-- Tarjeta del entrenador 1 -->
+                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> <!-- Tarjeta con efecto hover interactivo -->
+                        <div class="trainer-img-wrapper"> <!-- Marco de altura uniforme sin distorsión -->
                             <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600&auto=format&fit=crop"
-                                class="trainer-img" alt="Carlos Mejía">
-                        </div> 
-                        <div class="card-body"> 
-                            <span class="badge badge-tag mb-2">NSCA-CSCS • FMS</span> 
-                            <h4 class="brand-title text-uppercase mb-1">Carlos Mejía</h4> 
-                            <p class="text-secondary small mb-0">Head Coach • Fuerza & Biomecánica (12 años exp.)</p> 
-                        </div> 
-                    </div> 
-                </div> 
+                                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                                loading="lazy" decoding="async" class="trainer-img" alt="Carlos Bejar"> <!-- Foto optimizada de Carlos Bejar -->
+                        </div> <!-- Fin marco de foto -->
+                        <div class="card-body"> <!-- Información del entrenador -->
+                            <span class="badge badge-tag mb-2">NSCA-CSCS • FMS</span> <!-- Certificaciones -->
+                            <h4 class="brand-title text-uppercase mb-1">Carlos Bejar</h4> <!-- Nombre completo -->
+                            <p class="text-secondary small mb-0">Head Coach • Fuerza &amp; Biomecánica (12 años exp.)</p> <!-- Cargo y especialidad -->
+                        </div> <!-- Fin cuerpo tarjeta 1 -->
+                    </div> <!-- Fin tarjeta 1 -->
+                </div> <!-- Fin slide 1 -->
 
-                <div class="col-md-4"> 
-                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> 
-                        <div class="trainer-img-wrapper"> 
-                            
+                <div class="trainer-slide"> <!-- Tarjeta de la entrenadora 2 -->
+                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> <!-- Tarjeta con efecto hover interactivo -->
+                        <div class="trainer-img-wrapper"> <!-- Marco de foto -->
                             <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600&auto=format&fit=crop"
-                                class="trainer-img" alt="Andrea Torres">
-                        </div> 
-                        <div class="card-body"> 
-                            <span class="badge badge-tag mb-2">PN Level 2 • ACSM</span> 
-                            <h4 class="brand-title text-uppercase mb-1">Andrea Torres</h4> 
-                            <p class="text-secondary small mb-0">Nutrición Deportiva & Bienestar (8 años exp.)</p> 
-                        </div> 
-                    </div> 
-                </div> 
+                                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                                loading="lazy" decoding="async" class="trainer-img" alt="Andrea Torres"> <!-- Foto optimizada de Andrea Torres -->
+                        </div> <!-- Fin marco de foto -->
+                        <div class="card-body"> <!-- Información de la especialista -->
+                            <span class="badge badge-tag mb-2">PN Level 2 • ACSM</span> <!-- Certificaciones -->
+                            <h4 class="brand-title text-uppercase mb-1">Andrea Torres</h4> <!-- Nombre completo -->
+                            <p class="text-secondary small mb-0">Nutrición Deportiva &amp; Bienestar (8 años exp.)</p> <!-- Cargo y especialidad -->
+                        </div> <!-- Fin cuerpo tarjeta 2 -->
+                    </div> <!-- Fin tarjeta 2 -->
+                </div> <!-- Fin slide 2 -->
 
-                <div class="col-md-4"> 
-                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> 
-                        <div class="trainer-img-wrapper"> 
-                            
+                <div class="trainer-slide"> <!-- Tarjeta del entrenador 3 -->
+                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> <!-- Tarjeta con efecto hover interactivo -->
+                        <div class="trainer-img-wrapper"> <!-- Marco de foto -->
                             <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?q=80&w=600&auto=format&fit=crop"
-                                class="trainer-img" alt="Diego Vargas">
-                        </div> 
-                        <div class="card-body"> 
-                            <span class="badge badge-tag mb-2">CrossFit L3 • USAW</span> 
-                            <h4 class="brand-title text-uppercase mb-1">Diego Vargas</h4> 
-                            <p class="text-secondary small mb-0">HIIT & Acondicionamiento (9 años exp.)</p> 
-                        </div> 
-                    </div> 
-                </div> 
-            </div> 
-        </div> 
-    </section> 
+                                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                                loading="lazy" decoding="async" class="trainer-img" alt="Diego Ramirez"> <!-- Foto optimizada de Diego Ramirez -->
+                        </div> <!-- Fin marco de foto -->
+                        <div class="card-body"> <!-- Información del entrenador -->
+                            <span class="badge badge-tag mb-2">CrossFit L3 • USAW</span> <!-- Certificaciones -->
+                            <h4 class="brand-title text-uppercase mb-1">Diego Ramirez</h4> <!-- Nombre completo -->
+                            <p class="text-secondary small mb-0">HIIT &amp; Acondicionamiento (9 años exp.)</p> <!-- Cargo y especialidad -->
+                        </div> <!-- Fin cuerpo tarjeta 3 -->
+                    </div> <!-- Fin tarjeta 3 -->
+                </div> <!-- Fin slide 3 -->
+
+                <div class="trainer-slide"> <!-- Tarjeta de la especialista 4 (habilita navegación inmediata del carrusel) -->
+                    <div class="card bg-dark text-white border-secondary trainer-card h-100"> <!-- Tarjeta con efecto hover interactivo -->
+                        <div class="trainer-img-wrapper"> <!-- Marco de foto -->
+                            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600&auto=format&fit=crop"
+                                onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                                loading="lazy" decoding="async" class="trainer-img" alt="Laura Gómez"> <!-- Foto optimizada de Laura Gómez -->
+                        </div> <!-- Fin marco de foto -->
+                        <div class="card-body"> <!-- Información de la especialista -->
+                            <span class="badge badge-tag mb-2">ISSN-SNS • Movilidad</span> <!-- Certificaciones -->
+                            <h4 class="brand-title text-uppercase mb-1">Laura Gómez</h4> <!-- Nombre completo -->
+                            <p class="text-secondary small mb-0">Rehabilitación &amp; Entrenamiento Funcional (7 años exp.)</p> <!-- Cargo y especialidad -->
+                        </div> <!-- Fin cuerpo tarjeta 4 -->
+                    </div> <!-- Fin tarjeta 4 -->
+                </div> <!-- Fin slide 4 -->
+            </div> <!-- Fin pista del carrusel -->
+
+            <div id="trainersDots" class="trainers-dots" aria-label="Indicadores del carrusel de entrenadores"></div> <!-- Indicadores de paginación del carrusel -->
+        </div> <!-- Fin contenedor de entrenadores -->
+    </section> <!-- Fin sección Entrenadores -->
 
     
     <section id="testimonios" class="py-5 bg-dark text-white border-top border-secondary"> 
@@ -836,18 +867,32 @@
                         Agenda tu prueba gratuita o indícanos tus objetivos para asignarte el entrenador adecuado.
                     </p> 
 
-                    <div class="small text-secondary"> 
-                        <p class="mb-2"> 
-                            <strong class="text-white">Ubicación:</strong> Carrera 18 # 42-27, Barrio El Prado
-                        </p>
-                        <p class="mb-2"> 
-                            <strong class="text-white">Horario:</strong> Lun - Vie: 5:00 am - 11:00 pm | Sáb - Dom: 7:00
-                            am - 9:00 pm
-                        </p>
-                        <p class="mb-0"> 
-                            <strong class="text-white">Contacto:</strong> +57 314 255 6987 | contacto@fitboom.co
-                        </p>
-                    </div> 
+                    <div class="d-flex flex-column gap-3 small text-secondary" id="infoContactoFisica"> <!-- Información física de contacto al costado del formulario -->
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-black border border-secondary">
+                            <i class="bi bi-geo-alt-fill text-brand fs-5 mt-1" aria-hidden="true"></i>
+                            <div>
+                                <div class="text-white fw-bold text-uppercase small">Ubicación</div>
+                                <div>Carrera 18 # 42-27, Barrio El Prado</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-black border border-secondary">
+                            <i class="bi bi-clock-fill text-brand fs-5 mt-1" aria-hidden="true"></i>
+                            <div>
+                                <div class="text-white fw-bold text-uppercase small">Horarios de atención</div>
+                                <div>Lun - Vie: 5:00 am - 11:00 pm &nbsp;|&nbsp; Sáb - Dom: 7:00 am - 9:00 pm</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-black border border-secondary">
+                            <i class="bi bi-envelope-fill text-brand fs-5 mt-1" aria-hidden="true"></i>
+                            <div>
+                                <div class="text-white fw-bold text-uppercase small">Correo electrónico</div>
+                                <div>
+                                    <a href="mailto:contacto@fitboom.co" class="text-brand text-decoration-none fw-semibold">contacto@fitboom.co</a>
+                                    <span class="text-secondary"> &nbsp;|&nbsp; Tel: +57 314 255 6987</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- Fin información física de contacto -->
                 </div> 
 
                 <div class="col-lg-6"> 
@@ -857,7 +902,7 @@
                                 <div class="col-md-6 mb-3"> 
                                     
                                     <label for="contactoNombre"
-                                        class="form-label small text-uppercase text-secondary fw-semibold">Nombre</label>
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Nombre <span class="text-danger">*</span></label>
                                     
                                     <input type="text" class="form-control bg-dark text-white border-secondary py-2"
                                         id="contactoNombre" name="nombre" placeholder="Tu nombre" required>
@@ -865,7 +910,7 @@
                                 <div class="col-md-6 mb-3"> 
                                     
                                     <label for="contactoApellido"
-                                        class="form-label small text-uppercase text-secondary fw-semibold">Apellido</label>
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Apellido <span class="text-danger">*</span></label>
                                     
                                     <input type="text" class="form-control bg-dark text-white border-secondary py-2"
                                         id="contactoApellido" name="apellido" placeholder="Tu apellido" required>
@@ -876,29 +921,48 @@
                                 
                                 <label for="contactoCorreo"
                                     class="form-label small text-uppercase text-secondary fw-semibold">Correo
-                                    electrónico</label>
+                                    electrónico <span class="text-danger">*</span></label>
                                 
                                 <input type="email" class="form-control bg-dark text-white border-secondary py-2"
-                                    id="contactoCorreo" name="correo" placeholder="tu@email.com" required>
+                                    id="contactoCorreo" name="correo" placeholder="usuario@dominio.com"
+                                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                                    title="Ingresa un correo electrónico válido (ej. usuario@dominio.com)" required>
                             </div> 
 
                             <div class="row"> 
                                 <div class="col-md-6 mb-3"> 
                                     
                                     <label for="contactoTelefono"
-                                        class="form-label small text-uppercase text-secondary fw-semibold">Teléfono</label>
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Teléfono <span class="text-danger">*</span></label>
                                     
                                     <input type="tel" class="form-control bg-dark text-white border-secondary py-2"
                                         id="contactoTelefono" name="telefono" placeholder="+57 300 000 0000" required>
                                 </div> 
                                 <div class="col-md-6 mb-3"> 
+                                    <!-- Lista desplegable obligatoria de horario de preferencia para llamada o visita -->
+                                    <label for="contactoHorario"
+                                        class="form-label small text-uppercase text-secondary fw-semibold">Horario de
+                                        preferencia <span class="text-danger">*</span></label>
                                     
-                                    <label for="contactoDocumento"
-                                        class="form-label small text-uppercase text-secondary fw-semibold">Documento</label>
-                                    
-                                    <input type="text" class="form-control bg-dark text-white border-secondary py-2"
-                                        id="contactoDocumento" name="documento" placeholder="Número de documento" required>
+                                    <select class="form-select bg-dark text-white border-secondary py-2"
+                                        id="contactoHorario" name="horarioPreferencia" required>
+                                        <option value="">Selecciona un horario para llamada / visita...</option>
+                                        <option value="Mañana (6:00 am - 11:00 am)">Mañana (6:00 am - 11:00 am)</option>
+                                        <option value="Mediodía (11:00 am - 2:00 pm)">Mediodía (11:00 am - 2:00 pm)</option>
+                                        <option value="Tarde (2:00 pm - 6:00 pm)">Tarde (2:00 pm - 6:00 pm)</option>
+                                        <option value="Noche (6:00 pm - 9:00 pm)">Noche (6:00 pm - 9:00 pm)</option>
+                                        <option value="Fin de semana (Sáb - Dom, 7:00 am - 5:00 pm)">Fin de semana (Sáb - Dom, 7:00 am - 5:00 pm)</option>
+                                    </select>
                                 </div> 
+                            </div> 
+
+                            <div class="mb-3"> 
+                                
+                                <label for="contactoDocumento"
+                                    class="form-label small text-uppercase text-secondary fw-semibold">Documento <span class="text-danger">*</span></label>
+                                
+                                <input type="text" class="form-control bg-dark text-white border-secondary py-2"
+                                    id="contactoDocumento" name="documento" placeholder="Número de documento" required>
                             </div> 
 
                             <div class="row"> 
@@ -1027,7 +1091,7 @@
                                     placeholder="Cuéntanos tu objetivo, nivel actual, disponibilidad o alguna lesión/restricción..."></textarea>
                             </div> 
 
-                            <div id="contactoFeedback" class="alert d-none py-2 small"></div> 
+                            <div id="contactoFeedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div> 
 
                             
                             <button type="submit" id="btnEnviarContacto" class="btn btn-brand fw-bold text-uppercase w-100 py-2">Enviar
@@ -1178,19 +1242,128 @@
                             <input type="email" class="form-control bg-black text-white border-secondary"
                                 id="loginCorreo" name="correo" required>
                         </div> 
-                        <div class="mb-3"> 
-                            <label for="loginPassword" class="form-label small text-uppercase">Contraseña</label> 
-                            
+                        <div class="mb-2"> <!-- Campo de contraseña en el modal de inicio de sesión -->
+                            <label for="loginPassword" class="form-label small text-uppercase">Contraseña</label> <!-- Etiqueta contraseña -->
                             <input type="password" class="form-control bg-black text-white border-secondary"
-                                id="loginPassword" name="password" required>
-                        </div> 
-                        <div id="loginErrorMsg" class="alert alert-danger d-none py-2 small"></div> 
-                        <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100">Ingresar</button> 
-                    </form> 
-                </div> 
-            </div> 
-        </div> 
-    </div> 
+                                id="loginPassword" name="password" required> <!-- Entrada obligatoria de contraseña -->
+                        </div> <!-- Cierre campo contraseña -->
+                        <div class="d-flex justify-content-end mb-3"> <!-- Enlace/botón visible para restablecer contraseña olvidada -->
+                            <button type="button" id="btnAbrirResetPassword" class="btn btn-link btn-sm text-brand text-decoration-none p-0 fw-semibold"> <!-- Abre el modal de recuperación con código al correo -->
+                                <i class="bi bi-key-fill me-1"></i>¿Olvidaste tu contraseña? Restablecer contraseña
+                            </button> <!-- Cierre botón restablecer contraseña -->
+                        </div> <!-- Cierre fila enlace restablecer -->
+                        <div id="loginErrorMsg" class="alert alert-danger d-none py-2 small"></div> <!-- Alerta de error cuando las credenciales son incorrectas -->
+                        <button type="submit" class="btn btn-brand fw-bold text-uppercase w-100">Ingresar</button> <!-- Botón enviar login -->
+                    </form> <!-- Cierre formulario login -->
+                </div> <!-- Cierre cuerpo modal login -->
+            </div> <!-- Cierre contenido modal login -->
+        </div> <!-- Cierre diálogo modal login -->
+    </div> <!-- Cierre #modalLogin -->
+
+    <!-- Modal Restablecer Contraseña en 2 pasos (envío de correo de autenticación con código de 6 dígitos + nueva contraseña) -->
+    <div class="modal fade" id="modalResetPassword" tabindex="-1" aria-labelledby="modalResetPasswordLabel" aria-hidden="true"> <!-- Modal interactivo para recuperar contraseña -->
+        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado -->
+            <div class="modal-content bg-dark text-white border-secondary"> <!-- Contenedor oscuro -->
+                <div class="modal-header border-secondary"> <!-- Cabecera del modal -->
+                    <h5 class="modal-title brand-title text-uppercase text-brand" id="modalResetPasswordLabel"> <!-- Título -->
+                        <i class="bi bi-shield-lock-fill me-2"></i>Restablecer Contraseña — FITBOOM
+                    </h5> <!-- Fin título -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button> <!-- Botón cerrar -->
+                </div> <!-- Fin cabecera -->
+                <div class="modal-body"> <!-- Cuerpo con Paso 1 y Paso 2 -->
+                    <!-- Paso 1: Ingresar correo para recibir código de recuperación -->
+                    <form id="formSolicitarReset"> <!-- Formulario paso 1 -->
+                        <p class="small text-secondary mb-3">
+                            Ingresa el correo electrónico de tu cuenta. Te enviaremos un mensaje de autenticación con un <strong>código de recuperación de 6 dígitos</strong> válido por 15 minutos.
+                        </p>
+                        <div class="mb-3"> <!-- Campo correo de recuperación -->
+                            <label for="resetCorreo" class="form-label small text-uppercase">Correo electrónico registrado</label>
+                            <input type="email" class="form-control bg-black text-white border-secondary" id="resetCorreo" placeholder="tu@correo.com" required>
+                        </div>
+                        <div id="resetPaso1Feedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div> <!-- Feedback del paso 1 -->
+                        <button type="submit" id="btnEnviarCodigoReset" class="btn btn-brand fw-bold text-uppercase w-100"> <!-- Botón enviar código -->
+                            <i class="bi bi-envelope-check-fill me-1"></i>Enviar código de recuperación
+                        </button>
+                    </form> <!-- Fin formulario paso 1 -->
+
+                    <!-- Vista del mensaje de autenticación enviado al correo (útil en entorno local sin SMTP externo) -->
+                    <div id="resetCorreoPreview" class="d-none mt-3 p-3 rounded border" style="background:#12161c; border-color:#ADFF2F !important;"> <!-- Tarjeta de correo de autenticación -->
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-brand text-dark fw-bold"><i class="bi bi-envelope-fill me-1"></i>Mensaje de autenticación enviado</span>
+                            <small class="text-secondary">Válido 15 min</small>
+                        </div>
+                        <div class="small text-white fw-semibold" id="resetCorreoAsunto"></div>
+                        <div class="small text-secondary mt-1" id="resetCorreoTexto"></div>
+                        <div class="mt-2 d-flex align-items-center justify-content-between p-2 rounded bg-black border border-secondary">
+                            <span class="small text-secondary">Código de recuperación:</span>
+                            <strong id="resetCodigoDemo" class="fs-5 text-brand" style="letter-spacing: 4px;">------</strong>
+                        </div>
+                    </div> <!-- Fin tarjeta vista previa correo -->
+
+                    <!-- Paso 2: Ingresar código recibido y nueva contraseña -->
+                    <form id="formConfirmarReset" class="d-none mt-3 pt-3 border-top border-secondary"> <!-- Formulario paso 2 -->
+                        <div class="mb-3">
+                            <label for="resetCodigo" class="form-label small text-uppercase">Código de recuperación (6 dígitos)</label>
+                            <input type="text" class="form-control bg-black text-white border-secondary text-center fw-bold" id="resetCodigo" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="000000" style="letter-spacing: 6px;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="resetNuevaPassword" class="form-label small text-uppercase">Nueva contraseña</label>
+                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetNuevaPassword" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="resetConfirmarPassword" class="form-label small text-uppercase">Confirmar nueva contraseña</label>
+                            <input type="password" class="form-control bg-black text-white border-secondary" id="resetConfirmarPassword" minlength="6" placeholder="Repite tu nueva contraseña" required>
+                        </div>
+                        <div id="resetPaso2Feedback" class="alert d-none py-2 small" role="status" aria-live="polite"></div> <!-- Feedback del paso 2 -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" id="btnConfirmarReset" class="btn btn-brand fw-bold text-uppercase"> <!-- Botón confirmar nueva contraseña -->
+                                <i class="bi bi-check-circle-fill me-1"></i>Restablecer contraseña
+                            </button>
+                            <button type="button" id="btnReenviarCodigoReset" class="btn btn-outline-light btn-sm"> <!-- Botón reenviar código -->
+                                <i class="bi bi-arrow-clockwise me-1"></i>Reenviar código al correo
+                            </button>
+                        </div>
+                    </form> <!-- Fin formulario paso 2 -->
+
+                    <div class="text-center mt-3 pt-2 border-top border-secondary"> <!-- Volver al inicio de sesión -->
+                        <button type="button" id="btnVolverLoginDesdeReset" class="btn btn-link btn-sm text-secondary text-decoration-none">
+                            <i class="bi bi-arrow-left me-1"></i>Volver a Iniciar Sesión
+                        </button>
+                    </div>
+                </div> <!-- Fin cuerpo modal reset -->
+            </div> <!-- Fin contenido modal reset -->
+        </div> <!-- Fin diálogo modal reset -->
+    </div> <!-- Fin #modalResetPassword -->
+
+    <!-- Modal informativo para clientes ya autenticados al hacer clic en "Ver Más" de un programa -->
+    <div class="modal fade" id="modalSesionActivaPrograma" tabindex="-1" aria-labelledby="modalSesionActivaProgramaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title brand-title text-uppercase text-brand" id="modalSesionActivaProgramaLabel">
+                        <i class="bi bi-person-check-fill me-2"></i>Ya tienes sesión activa
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <span id="sesionActivaProgramaBadge" class="badge bg-brand text-black fw-bold text-uppercase px-3 py-2">Programa seleccionado</span>
+                    </div>
+                    <p id="sesionActivaProgramaMsg" class="text-light small mb-3">
+                        Ya cuentas con una sesión iniciada en FITBOOM, por lo que no necesitas crear una cuenta duplicada. Puedes continuar directamente desde tu panel.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a id="btnIrPanelDesdePrograma" href="../Cliente/Index.html" class="btn btn-brand fw-bold text-uppercase">
+                            <i class="bi bi-speedometer2 me-1"></i>Ir a mi Panel
+                        </a>
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">
+                            Seguir explorando
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- Fin #modalSesionActivaPrograma -->
 
 
     
@@ -1596,7 +1769,7 @@
             programas: "Tenemos Entrenamiento Personal, Fuerza & Acondicionamiento, Nutrición y HIIT. Revisa la sección #programas.", 
             nutricion: "Adaptamos planes según tu nivel (Principiante, Intermedio o Avanzado) y restricciones. Mira #nutricion.", 
             membresias: "Planes desde Básico ($80,000/mes), Pro ($230,000/3 meses) hasta Élite ($900,000/año) en #membresias.", 
-            entrenadores: "Nuestro equipo está certificado: Carlos Mejía (fuerza), Andrea Torres (nutrición) y Diego Vargas (HIIT). Te llevo a #entrenadores.", 
+            entrenadores: "Nuestro equipo está certificado: Carlos Bejar (fuerza), Andrea Torres (nutrición) y Diego Ramirez (HIIT). Te llevo a #entrenadores.", 
             testimonios: "Mira lo que dicen quienes ya forjaron su mejor versión con nosotros. Te llevo a #testimonios.", 
             horario: "Carrera 18 # 42-27, Barrio El Prado. Lun-Vie 5:00 am - 11:00 pm, Sáb-Dom 7:00 am - 9:00 pm. Te llevo a #contacto.", 
             registro: "¡Genial! Te abro el formulario de registro.", 
@@ -1648,7 +1821,7 @@
 
     
     <script type="module"> 
-        import { accountController } from "../../Controllers/AccountController.js?v=8"; 
+        import { accountController } from "../../Controllers/AccountController.js?v=9"; 
 
         function actualizarMensajeDestino(selectEl, infoEl, mensajeEl) { 
             if (!selectEl || !infoEl) return; 
@@ -1679,6 +1852,20 @@
         ); 
         actualizarMensajeDestino(contactoPrograma, contactoDestinoInfo, contactoMensaje); 
 
+        const contactoCorreoInput = document.getElementById("contactoCorreo"); // Campo correo electrónico con validación de estructura válida
+        const regexEmailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // Exige usuario@dominio.extensión
+
+        contactoCorreoInput?.addEventListener("input", () => { // Limpia mensaje de validez personalizada mientras escribe
+            contactoCorreoInput.setCustomValidity("");
+        });
+        contactoCorreoInput?.addEventListener("invalid", () => { // Mensaje descriptivo si la estructura del correo no es válida
+            if (!contactoCorreoInput.value.trim()) {
+                contactoCorreoInput.setCustomValidity("El correo electrónico es obligatorio.");
+            } else {
+                contactoCorreoInput.setCustomValidity("Ingresa un correo electrónico válido (ej. usuario@dominio.com).");
+            }
+        });
+
         formContacto?.addEventListener("submit", async (e) => { 
             e.preventDefault(); 
             contactoFeedback.classList.add("d-none"); 
@@ -1687,6 +1874,7 @@
             const apellido = document.getElementById("contactoApellido").value.trim(); 
             const correo = document.getElementById("contactoCorreo").value.trim(); 
             const telefono = document.getElementById("contactoTelefono").value.trim(); 
+            const horarioPreferencia = document.getElementById("contactoHorario")?.value.trim() || ""; 
             const documento = document.getElementById("contactoDocumento").value.trim(); 
             const fechaNacimiento = document.getElementById("contactoFechaNacimiento").value; 
             const genero = document.getElementById("contactoGenero").value; 
@@ -1697,7 +1885,26 @@
             const programa = contactoPrograma.value; 
             const password = document.getElementById("contactoPassword").value; 
             const password_confirmation = document.getElementById("contactoPasswordConfirm").value; 
-            const mensaje = contactoMensaje ? contactoMensaje.value.trim() : ""; 
+            const mensajeBase = contactoMensaje ? contactoMensaje.value.trim() : ""; 
+
+            // Validación explícita de campos obligatorios y formato de correo electrónico
+            if (!nombre || !apellido || !correo || !telefono || !horarioPreferencia) {
+                contactoFeedback.className = "alert alert-danger py-2 small";
+                contactoFeedback.textContent = "Todos los campos obligatorios (Nombre completo, Correo electrónico, Teléfono y Horario de preferencia) deben estar completos.";
+                contactoFeedback.classList.remove("d-none");
+                return;
+            }
+            if (!regexEmailValido.test(correo)) {
+                contactoFeedback.className = "alert alert-danger py-2 small";
+                contactoFeedback.textContent = "Ingresa un correo electrónico con estructura válida (ej. usuario@dominio.com).";
+                contactoFeedback.classList.remove("d-none");
+                contactoCorreoInput?.focus();
+                return;
+            }
+
+            const mensaje = mensajeBase
+                ? `Horario de preferencia (llamada/visita): ${horarioPreferencia} | ${mensajeBase}`
+                : `Horario de preferencia (llamada/visita): ${horarioPreferencia}`; 
 
             if (btnEnviarContacto) { 
                 btnEnviarContacto.disabled = true; 
@@ -1736,8 +1943,9 @@
             } 
 
             contactoFeedback.className = "alert alert-success py-2 small"; 
-            contactoFeedback.textContent = resultado.message; 
+            contactoFeedback.textContent = `¡Mensaje enviado con éxito! ${resultado.message} Te contactaremos en tu horario de preferencia: ${horarioPreferencia}.`; 
             contactoFeedback.classList.remove("d-none"); 
+            contactoFeedback.scrollIntoView({ behavior: "smooth", block: "nearest" }); 
             formContacto.reset(); 
             actualizarMensajeDestino(contactoPrograma, contactoDestinoInfo, contactoMensaje); 
         }); 
@@ -1787,7 +1995,160 @@
                     window.location.href = resultado.redirectUrl; 
                 } 
             }); 
-        } 
+        }
+
+        // ==================== RESTABLECER CONTRASEÑA (CORREO DE AUTENTICACIÓN + CÓDIGO DE RECUPERACIÓN) ====================
+        const modalLoginEl = document.getElementById("modalLogin");
+        const modalResetEl = document.getElementById("modalResetPassword");
+        const btnAbrirReset = document.getElementById("btnAbrirResetPassword");
+        const btnVolverLogin = document.getElementById("btnVolverLoginDesdeReset");
+        const formSolicitarReset = document.getElementById("formSolicitarReset");
+        const formConfirmarReset = document.getElementById("formConfirmarReset");
+        const resetCorreoInput = document.getElementById("resetCorreo");
+        const resetPaso1Feedback = document.getElementById("resetPaso1Feedback");
+        const resetPaso2Feedback = document.getElementById("resetPaso2Feedback");
+        const resetCorreoPreview = document.getElementById("resetCorreoPreview");
+        const resetCorreoAsunto = document.getElementById("resetCorreoAsunto");
+        const resetCorreoTexto = document.getElementById("resetCorreoTexto");
+        const resetCodigoDemo = document.getElementById("resetCodigoDemo");
+        const btnEnviarCodigoReset = document.getElementById("btnEnviarCodigoReset");
+        const btnConfirmarReset = document.getElementById("btnConfirmarReset");
+        const btnReenviarCodigoReset = document.getElementById("btnReenviarCodigoReset");
+        let correoEnRecuperacion = "";
+
+        function mostrarFeedbackReset(el, tipo, texto) {
+            if (!el) return;
+            el.className = `alert alert-${tipo} py-2 small`;
+            el.textContent = texto;
+            el.classList.remove("d-none");
+        }
+
+        function reiniciarModalReset(correoInicial = "") {
+            formSolicitarReset?.reset();
+            formConfirmarReset?.reset();
+            if (resetCorreoInput && correoInicial) resetCorreoInput.value = correoInicial;
+            resetPaso1Feedback?.classList.add("d-none");
+            resetPaso2Feedback?.classList.add("d-none");
+            resetCorreoPreview?.classList.add("d-none");
+            formConfirmarReset?.classList.add("d-none");
+            correoEnRecuperacion = correoInicial;
+        }
+
+        btnAbrirReset?.addEventListener("click", () => { // Abre el modal de recuperación al pulsar "Restablecer contraseña" en el login
+            const correoActual = document.getElementById("loginCorreo")?.value?.trim() || "";
+            reiniciarModalReset(correoActual);
+            if (modalLoginEl && window.bootstrap) {
+                window.bootstrap.Modal.getOrCreateInstance(modalLoginEl).hide();
+            }
+            setTimeout(() => {
+                if (modalResetEl && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(modalResetEl).show();
+                }
+            }, 220);
+        });
+
+        btnVolverLogin?.addEventListener("click", () => { // Regresa al modal de inicio de sesión precargando el correo
+            const correoPrev = resetCorreoInput?.value?.trim() || correoEnRecuperacion;
+            if (modalResetEl && window.bootstrap) {
+                window.bootstrap.Modal.getOrCreateInstance(modalResetEl).hide();
+            }
+            setTimeout(() => {
+                if (correoPrev) {
+                    const loginCorreoEl = document.getElementById("loginCorreo");
+                    if (loginCorreoEl) loginCorreoEl.value = correoPrev;
+                }
+                if (modalLoginEl && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(modalLoginEl).show();
+                }
+            }, 220);
+        });
+
+        async function enviarSolicitudCodigoReset() { // Ejecuta el envío del correo de autenticación con código de 6 dígitos
+            const correo = resetCorreoInput?.value?.trim() || "";
+            resetPaso1Feedback?.classList.add("d-none");
+            resetPaso2Feedback?.classList.add("d-none");
+
+            if (!correo) {
+                mostrarFeedbackReset(resetPaso1Feedback, "danger", "Ingresa tu correo electrónico registrado.");
+                return;
+            }
+            if (btnEnviarCodigoReset) {
+                btnEnviarCodigoReset.disabled = true;
+                btnEnviarCodigoReset.textContent = "ENVIANDO CÓDIGO...";
+            }
+
+            const res = await accountController.solicitarRestablecimiento(correo);
+
+            if (btnEnviarCodigoReset) {
+                btnEnviarCodigoReset.disabled = false;
+                btnEnviarCodigoReset.innerHTML = `<i class="bi bi-envelope-check-fill me-1"></i>Enviar código de recuperación`;
+            }
+
+            if (!res.ok) {
+                mostrarFeedbackReset(resetPaso1Feedback, "danger", res.message || "No se pudo enviar el código de recuperación.");
+                return;
+            }
+
+            correoEnRecuperacion = res.correo || correo;
+            mostrarFeedbackReset(resetPaso1Feedback, "success", res.message);
+
+            if (res.codigoRecuperacion && resetCorreoPreview) {
+                if (resetCorreoAsunto) resetCorreoAsunto.textContent = res.asuntoCorreo || "Código de autenticación FITBOOM";
+                if (resetCorreoTexto) resetCorreoTexto.textContent = res.mensajeCorreo || "";
+                if (resetCodigoDemo) resetCodigoDemo.textContent = res.codigoRecuperacion;
+                resetCorreoPreview.classList.remove("d-none");
+            }
+            formConfirmarReset?.classList.remove("d-none");
+            document.getElementById("resetCodigo")?.focus();
+        }
+
+        formSolicitarReset?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await enviarSolicitudCodigoReset();
+        });
+
+        btnReenviarCodigoReset?.addEventListener("click", async () => {
+            await enviarSolicitudCodigoReset();
+        });
+
+        formConfirmarReset?.addEventListener("submit", async (e) => { // Valida el código recibido y actualiza la contraseña en MySQL
+            e.preventDefault();
+            resetPaso2Feedback?.classList.add("d-none");
+
+            const correo = resetCorreoInput?.value?.trim() || correoEnRecuperacion;
+            const codigo = document.getElementById("resetCodigo")?.value?.trim() || "";
+            const nuevaContrasena = document.getElementById("resetNuevaPassword")?.value || "";
+            const confirmarContrasena = document.getElementById("resetConfirmarPassword")?.value || "";
+
+            if (btnConfirmarReset) {
+                btnConfirmarReset.disabled = true;
+                btnConfirmarReset.textContent = "ACTUALIZANDO...";
+            }
+
+            const res = await accountController.confirmarRestablecimiento({
+                correo,
+                codigo,
+                nuevaContrasena,
+                confirmarContrasena,
+            });
+
+            if (btnConfirmarReset) {
+                btnConfirmarReset.disabled = false;
+                btnConfirmarReset.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Restablecer contraseña`;
+            }
+
+            if (!res.ok) {
+                mostrarFeedbackReset(resetPaso2Feedback, "danger", res.message || "No se pudo restablecer la contraseña.");
+                return;
+            }
+
+            mostrarFeedbackReset(resetPaso2Feedback, "success", res.message);
+            formConfirmarReset.reset();
+            resetCorreoPreview?.classList.add("d-none");
+            setTimeout(() => {
+                btnVolverLogin?.click();
+            }, 1800);
+        }); 
 
         
         document.querySelectorAll('#nutriTabs button[data-bs-toggle="pill"]').forEach((tabBtn) => { 
@@ -1856,6 +2217,28 @@
 
         const modalOnboarding = document.getElementById("modalOnboarding"); 
         const selectPlan = document.getElementById("onboardingPlan"); 
+        const formOnboarding = document.getElementById("formOnboardingModal"); 
+        const onboardingFeedback = document.getElementById("onboardingFeedback"); 
+        const onboardingPrograma = document.getElementById("onboardingPrograma"); 
+        const onboardingDestinoInfo = document.getElementById("onboardingDestinoInfo"); 
+        const onboardingMensaje = document.getElementById("onboardingMensaje"); 
+
+        function obtenerRutaPanelActivo(rol = "") { // Resuelve la URL del panel según el rol autenticado en sesión
+            const rolNormalizado = String(rol || "").trim().toLowerCase();
+            if (rolNormalizado === "administrador" || rolNormalizado === "admin") return "../Admin/Index.html";
+            if (rolNormalizado === "entrenador") return "../Entrenador/Index.html";
+            if (rolNormalizado === "nutricionista") return "../Nutricionista/Index.html";
+            return "../Cliente/Index.html";
+        } // Fin obtenerRutaPanelActivo
+
+        function preseleccionarProgramaOnboarding(programa = "") { // Selecciona en el desplegable el programa elegido y actualiza la nota de destino
+            if (!onboardingPrograma || !programa) return;
+            const opcionCoincidente = Array.from(onboardingPrograma.options).find((opt) => opt.value === programa);
+            if (opcionCoincidente) {
+                onboardingPrograma.value = programa;
+            }
+            actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);
+        } // Fin preseleccionarProgramaOnboarding
 
         if (modalOnboarding && selectPlan) { 
             modalOnboarding.addEventListener("show.bs.modal", (event) => { 
@@ -1864,14 +2247,52 @@
                 if (planElegido) { 
                     selectPlan.value = planElegido; 
                 } 
+                const programaElegido = trigger?.getAttribute("data-programa"); // Preselecciona el programa si el disparador lo indica
+                if (programaElegido) {
+                    preseleccionarProgramaOnboarding(programaElegido);
+                }
             }); 
         } 
 
-        const formOnboarding = document.getElementById("formOnboardingModal"); 
-        const onboardingFeedback = document.getElementById("onboardingFeedback"); 
-        const onboardingPrograma = document.getElementById("onboardingPrograma"); 
-        const onboardingDestinoInfo = document.getElementById("onboardingDestinoInfo"); 
-        const onboardingMensaje = document.getElementById("onboardingMensaje"); 
+        const modalSesionActivaProgramaEl = document.getElementById("modalSesionActivaPrograma"); // Modal informativo para usuarios ya autenticados
+        const sesionActivaProgramaBadge = document.getElementById("sesionActivaProgramaBadge"); // Insignia del programa elegido
+        const sesionActivaProgramaMsg = document.getElementById("sesionActivaProgramaMsg"); // Mensaje de sesión activa
+        const btnIrPanelDesdePrograma = document.getElementById("btnIrPanelDesdePrograma"); // Botón de acceso directo al panel
+
+        document.querySelectorAll(".btn-ver-mas-programa").forEach((enlacePrograma) => { // Controla los 4 botones "Ver Más" de la sección de programas
+            enlacePrograma.addEventListener("click", (e) => {
+                e.preventDefault();
+                const programa = enlacePrograma.getAttribute("data-programa") || "";
+                const titulo = enlacePrograma.getAttribute("data-programa-titulo") || programa;
+                const usuarioId = sessionStorage.getItem("UsuarioId");
+
+                if (usuarioId) { // Si ya hay sesión activa, evita crear cuentas duplicadas y ofrece ir al panel
+                    const nombreActivo = sessionStorage.getItem("UsuarioNombre") || "Usuario";
+                    const rolActivo = sessionStorage.getItem("UsuarioRol") || "Cliente";
+                    const rutaPanel = obtenerRutaPanelActivo(rolActivo);
+
+                    if (sesionActivaProgramaBadge) {
+                        sesionActivaProgramaBadge.textContent = `Programa: ${titulo}`;
+                    }
+                    if (sesionActivaProgramaMsg) {
+                        sesionActivaProgramaMsg.textContent = `Hola ${nombreActivo}, ya tienes una sesión activa como ${rolActivo} en FITBOOM. No necesitas crear una cuenta nueva para explorar "${titulo}": puedes gestionar tus planes y seguimiento directamente desde tu panel.`;
+                    }
+                    if (btnIrPanelDesdePrograma) {
+                        btnIrPanelDesdePrograma.href = rutaPanel;
+                    }
+                    if (modalSesionActivaProgramaEl && window.bootstrap) {
+                        window.bootstrap.Modal.getOrCreateInstance(modalSesionActivaProgramaEl).show();
+                    }
+                    return;
+                }
+
+                // Visitante sin sesión: preselecciona el programa correspondiente y abre el formulario de registro
+                preseleccionarProgramaOnboarding(programa);
+                if (modalOnboarding && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(modalOnboarding).show();
+                }
+            });
+        }); // Fin manejador de botones "Ver Más" de programas
 
         onboardingPrograma?.addEventListener("change", () => 
             actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje) 
@@ -1937,6 +2358,128 @@
                 actualizarMensajeDestino(onboardingPrograma, onboardingDestinoInfo, onboardingMensaje);
             });
         }
+
+        // ==================== CARRUSEL FLUIDO DE ENTRENADORES Y CARGA DINÁMICA ====================
+        const trainersTrack = document.getElementById("trainersCarouselTrack"); // Pista horizontal deslizable del carrusel
+        const btnTrainersPrev = document.getElementById("btnTrainersPrev"); // Botón para retroceder en el carrusel
+        const btnTrainersNext = document.getElementById("btnTrainersNext"); // Botón para avanzar en el carrusel
+        const trainersDots = document.getElementById("trainersDots"); // Contenedor de puntos indicadores
+        const trainersCountInfo = document.getElementById("trainersCountInfo"); // Etiqueta con cantidad de especialistas
+
+        function escaparHome(valor = "") { // Escapa texto dinámico para prevenir inyección HTML/XSS
+            return String(valor ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        } // Fin escaparHome
+
+        function obtenerPasoCarrusel() { // Calcula el ancho de una tarjeta más el espacio entre tarjetas
+            const slide = trainersTrack?.querySelector(".trainer-slide");
+            if (!slide) return 320;
+            const estilos = window.getComputedStyle(trainersTrack);
+            const gap = parseFloat(estilos.columnGap || estilos.gap || "24") || 24;
+            return slide.getBoundingClientRect().width + gap;
+        } // Fin obtenerPasoCarrusel
+
+        function actualizarControlesCarrusel() { // Sincroniza botones anterior/siguiente e indicadores de paginación
+            if (!trainersTrack) return;
+            const maxScroll = Math.max(0, trainersTrack.scrollWidth - trainersTrack.clientWidth);
+            const sinDesborde = maxScroll <= 4;
+            if (btnTrainersPrev) btnTrainersPrev.disabled = sinDesborde || trainersTrack.scrollLeft <= 4;
+            if (btnTrainersNext) btnTrainersNext.disabled = sinDesborde || trainersTrack.scrollLeft >= maxScroll - 4;
+
+            if (trainersDots) {
+                const paso = Math.max(1, obtenerPasoCarrusel());
+                const totalPaginas = Math.max(1, Math.round(maxScroll / paso) + 1);
+                const paginaActiva = Math.min(totalPaginas - 1, Math.round(trainersTrack.scrollLeft / paso));
+
+                if (trainersDots.childElementCount !== totalPaginas) {
+                    trainersDots.innerHTML = Array.from({ length: totalPaginas }, (_, idx) => (
+                        `<button type="button" class="trainers-dot ${idx === paginaActiva ? "active" : ""}" data-slide-idx="${idx}" aria-label="Ver grupo de entrenadores ${idx + 1}"></button>`
+                    )).join("");
+                } else {
+                    trainersDots.querySelectorAll(".trainers-dot").forEach((dot, idx) => {
+                        dot.classList.toggle("active", idx === paginaActiva);
+                    });
+                }
+                trainersDots.classList.toggle("d-none", totalPaginas <= 1);
+            }
+        } // Fin actualizarControlesCarrusel
+
+        btnTrainersPrev?.addEventListener("click", () => { // Retrocede suavemente una tarjeta
+            trainersTrack?.scrollBy({ left: -obtenerPasoCarrusel(), behavior: "smooth" });
+        });
+
+        btnTrainersNext?.addEventListener("click", () => { // Avanza suavemente una tarjeta
+            trainersTrack?.scrollBy({ left: obtenerPasoCarrusel(), behavior: "smooth" });
+        });
+
+        trainersDots?.addEventListener("click", (e) => { // Navega al grupo seleccionado al pulsar un punto
+            const dot = e.target.closest(".trainers-dot[data-slide-idx]");
+            if (!dot || !trainersTrack) return;
+            const idx = Number(dot.getAttribute("data-slide-idx")) || 0;
+            trainersTrack.scrollTo({ left: idx * obtenerPasoCarrusel(), behavior: "smooth" });
+        });
+
+        trainersTrack?.addEventListener("keydown", (e) => { // Permite navegar con las flechas del teclado
+            if (e.key === "ArrowRight") {
+                e.preventDefault();
+                trainersTrack.scrollBy({ left: obtenerPasoCarrusel(), behavior: "smooth" });
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                trainersTrack.scrollBy({ left: -obtenerPasoCarrusel(), behavior: "smooth" });
+            }
+        });
+
+        trainersTrack?.addEventListener("scroll", actualizarControlesCarrusel, { passive: true });
+        window.addEventListener("resize", actualizarControlesCarrusel);
+
+        async function cargarEquipoAdicionalCarrusel() { // Carga entrenadores y especialistas adicionales registrados en MySQL
+            if (!trainersTrack) return;
+            try {
+                const res = await fetch("../../Models/Entrenador.php?action=listarPublicos");
+                const data = await res.json();
+                const lista = Array.isArray(data?.entrenadores) ? data.entrenadores : [];
+                const nombresBase = new Set(["carlos bejar", "andrea torres", "diego ramirez", "laura gómez", "laura gomez"]);
+
+                lista.forEach((prof) => {
+                    const nombreNorm = String(prof.nombre || "").trim().toLowerCase();
+                    if (!nombreNorm || nombresBase.has(nombreNorm)) return;
+                    nombresBase.add(nombreNorm);
+
+                    const slide = document.createElement("div");
+                    slide.className = "trainer-slide";
+                    slide.innerHTML = `
+                        <div class="card bg-dark text-white border-secondary trainer-card h-100">
+                            <div class="trainer-img-wrapper">
+                                <img src="${escaparHome(prof.foto)}"
+                                    onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
+                                    loading="lazy" decoding="async" class="trainer-img" alt="${escaparHome(prof.nombre)}">
+                            </div>
+                            <div class="card-body">
+                                <span class="badge badge-tag mb-2">${escaparHome(prof.badge || "Coach Certificado • FITBOOM")}</span>
+                                <h4 class="brand-title text-uppercase mb-1">${escaparHome(prof.nombre)}</h4>
+                                <p class="text-secondary small mb-0">${escaparHome(prof.especialidad || "Entrenador Personal")}</p>
+                            </div>
+                        </div>
+                    `;
+                    trainersTrack.appendChild(slide);
+                });
+            } catch {
+                // Conserva los 3 entrenadores destacados si no hay respuesta del servidor
+            } finally {
+                const total = trainersTrack.querySelectorAll(".trainer-slide").length;
+                if (trainersCountInfo) {
+                    trainersCountInfo.textContent = `${total} especialistas certificados`;
+                }
+                actualizarControlesCarrusel();
+            }
+        } // Fin cargarEquipoAdicionalCarrusel
+
+        actualizarControlesCarrusel();
+        cargarEquipoAdicionalCarrusel();
     </script>
 </body>
 

@@ -144,7 +144,50 @@
             height: 100%; 
             background-color: var(--accent-green); 
             border-radius: 10px; 
+            transition: width 0.3s ease; 
         } 
+
+        .progress-fill-carb { 
+            background-color: #38bdf8; 
+        } 
+
+        .progress-fill-grasa { 
+            background-color: #fbbf24; 
+        } 
+
+        .cal-progress-header { /* Cabecera de la barra de progreso general de calorías */
+            background-color: #121212;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+
+        .cal-pct-pill { /* Insignia destacada con el porcentaje general alcanzado */
+            background-color: rgba(173, 255, 47, 0.16);
+            color: var(--accent-green);
+            border: 1px solid rgba(173, 255, 47, 0.45);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .comida-registrada-item { /* Fila de comida registrada hoy en el panel del cliente */
+            background-color: #121212;
+            border: 1px solid #262626;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nutrition-card.plan-activo { /* Resaltado visual del plan de nutrición seleccionado */
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 1px rgba(173, 255, 47, 0.45);
+        }
 
         
         .form-title { 
@@ -1050,13 +1093,29 @@
         <div class="row"> 
             
             <div class="col-lg-6"> 
-                <div class="dashboard-box"> 
+                <div class="dashboard-box" id="boxProgresoNutricional"> 
+                    <!-- Barra de progreso general de calorías consumidas frente a la meta -->
+                    <div class="cal-progress-header">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold text-white"><i class="fa-solid fa-fire me-1" style="color: var(--accent-green);"></i>Progreso diario de calorías</span>
+                            <span id="calPorcentajeBadge" class="cal-pct-pill">0%</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center small mb-2" style="color: var(--text-muted);">
+                            <span id="calProgresoTexto">0 / 2,300 kcal consumidas</span>
+                            <span id="calRestantesTexto">Restan 2,300 kcal</span>
+                        </div>
+                        <div class="progress-bar-custom" style="height: 10px;">
+                            <div class="progress-fill" id="calGeneralBar" role="progressbar" aria-label="Progreso diario de calorías" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
                     <div class="row align-items-center"> 
                         <div class="col-sm-5 text-center mb-3 mb-sm-0"> 
                             <div class="cal-circle-container"> 
                                 <div class="cal-circle-inner"> 
                                     <span class="cal-number" id="calActuales">0</span> 
                                     <span class="cal-sub" id="calMeta">de 2,300 kcal</span> 
+                                    <span class="small fw-bold mt-1" id="calCirclePct" style="color: var(--accent-green); font-size: 0.72rem;">0%</span>
                                 </div> 
                             </div> 
                         </div> 
@@ -1064,41 +1123,56 @@
                             <div class="macros-title">Macros del día</div> 
 
                             <div class="macro-row"> 
-                                <div class="macro-info"><span>Proteínas</span><span id="macroProtText">0 / 140 g</span></div> 
+                                <div class="macro-info"><span><i class="fa-solid fa-drumstick-bite me-1" style="color: var(--accent-green);"></i>Proteínas</span><span id="macroProtText">0 / 140 g (0%)</span></div> 
                                 <div class="progress-bar-custom"><div class="progress-fill" id="macroProtBar" style="width: 0%;"></div></div> 
                             </div> 
 
                             <div class="macro-row"> 
-                                <div class="macro-info"><span>Carbohidratos</span><span id="macroCarbText">0 / 260 g</span></div> 
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroCarbBar" style="width: 0%;"></div></div> 
+                                <div class="macro-info"><span><i class="fa-solid fa-wheat-awn me-1" style="color: #38bdf8;"></i>Carbohidratos</span><span id="macroCarbText">0 / 260 g (0%)</span></div> 
+                                <div class="progress-bar-custom"><div class="progress-fill progress-fill-carb" id="macroCarbBar" style="width: 0%;"></div></div> 
                             </div> 
 
                             <div class="macro-row mb-0"> 
-                                <div class="macro-info"><span>Grasas</span><span id="macroGrasaText">0 / 72 g</span></div> 
-                                <div class="progress-bar-custom"><div class="progress-fill" id="macroGrasaBar" style="width: 0%;"></div></div> 
+                                <div class="macro-info"><span><i class="fa-solid fa-droplet me-1" style="color: #fbbf24;"></i>Grasas</span><span id="macroGrasaText">0 / 72 g (0%)</span></div> 
+                                <div class="progress-bar-custom"><div class="progress-fill progress-fill-grasa" id="macroGrasaBar" style="width: 0%;"></div></div> 
                             </div> 
                         </div> 
                     </div> 
                 </div> 
 
                 
-                <div class="dashboard-box"> 
-                    <div class="form-title">Añadir comida</div> 
+                <div class="dashboard-box" id="boxAnadirComida"> 
+                    <div class="form-title d-flex justify-content-between align-items-center">
+                        <span><i class="fa-solid fa-plus-circle me-2" style="color: var(--accent-green);"></i>Añadir comida</span>
+                        <span id="contadorComidasHoy" class="badge bg-dark border border-secondary text-light fw-semibold">0 hoy</span>
+                    </div> 
                     <form id="formAnadirComida"> 
-                        <div class="row"> 
+                        <div class="row g-2"> 
                             <div class="col-md-6"> 
-                                <input type="text" id="alimentoNombre" class="form-control input-fitboom" placeholder="Nombre del alimento" required> 
+                                <label for="alimentoNombre" class="form-label small text-secondary mb-1">Nombre del alimento</label>
+                                <input type="text" id="alimentoNombre" class="form-control input-fitboom" placeholder="Ej. Pechuga de pollo" maxlength="120" required> 
                             </div> 
                             <div class="col-md-6"> 
-                                <input type="number" id="alimentoCantidad" class="form-control input-fitboom" placeholder="Cantidad (g)" min="1" required> 
+                                <label for="alimentoCantidad" class="form-label small text-secondary mb-1">Cantidad (g)</label>
+                                <input type="number" id="alimentoCantidad" class="form-control input-fitboom" placeholder="Ej. 180" min="1" max="5000" step="1" required> 
                             </div> 
                         </div> 
-                        <div class="row"> 
+                        <div class="row g-2"> 
                             <div class="col-md-6"> 
-                                <input type="number" id="alimentoCalorias" class="form-control input-fitboom" placeholder="Calorías (ej. 250)" min="1" required> 
+                                <label for="alimentoCategoria" class="form-label small text-secondary mb-1">Categoría</label>
+                                <select id="alimentoCategoria" class="form-select input-fitboom" required> 
+                                    <option value="Proteína">Proteína</option> 
+                                    <option value="Carbohidrato">Carbohidrato</option> 
+                                    <option value="Grasa saludable">Grasa saludable</option> 
+                                    <option value="Frutas y Verduras">Frutas y Verduras</option> 
+                                    <option value="Lácteo / Bebida">Lácteo / Bebida</option> 
+                                    <option value="Comida balanceada" selected>Comida balanceada</option> 
+                                    <option value="Snack / Suplemento">Snack / Suplemento</option> 
+                                </select> 
                             </div> 
                             <div class="col-md-6"> 
-                                <select id="alimentoTipo" class="form-control input-fitboom"> 
+                                <label for="alimentoTipo" class="form-label small text-secondary mb-1">Tipo de comida</label>
+                                <select id="alimentoTipo" class="form-select input-fitboom" required> 
                                     <option value="Desayuno">Desayuno</option> 
                                     <option value="Almuerzo">Almuerzo</option> 
                                     <option value="Cena">Cena</option> 
@@ -1106,9 +1180,23 @@
                                 </select> 
                             </div> 
                         </div> 
-                        <div id="comidaFeedback" class="small mb-2 d-none" style="color: var(--accent-green);"></div> 
+                        <div class="row g-2"> 
+                            <div class="col-12"> 
+                                <label for="alimentoCalorias" class="form-label small text-secondary mb-1">Calorías (kcal) <span class="text-muted">(opcional: se calculan automáticamente si lo dejas vacío)</span></label>
+                                <input type="number" id="alimentoCalorias" class="form-control input-fitboom" placeholder="Ej. 250 (o déjalo vacío para estimar según gramos y categoría)" min="1" max="5000"> 
+                            </div> 
+                        </div> 
+                        <div id="comidaFeedback" class="small mb-2 d-none" style="color: var(--accent-green);" role="status" aria-live="polite"></div> 
                         <button type="submit" id="btnRegistrarAlimento" class="btn-registrar">+ REGISTRAR</button> 
                     </form> 
+
+                    <!-- Historial de comidas almacenadas hoy -->
+                    <div class="mt-3 pt-3 border-top border-secondary">
+                        <div class="small fw-bold text-uppercase text-secondary mb-2">Comidas registradas hoy</div>
+                        <div id="listaComidasHoy" class="d-flex flex-column gap-2">
+                            <p class="small text-secondary mb-0">Aún no has registrado comidas hoy. Usa el formulario superior para añadir tu primer alimento.</p>
+                        </div>
+                    </div>
                 </div> 
             </div> 
 
@@ -1121,38 +1209,41 @@
                     </div> 
                     <div class="row g-3"> 
                         <div class="col-6"> 
-                            <div class="rec-card" role="button" data-nombre="Huevos revueltos" data-calorias="180" data-prot="12" data-tipo="Desayuno"> 
+                            <div class="rec-card" role="button" data-nombre="Huevos revueltos" data-gramos="120" data-categoria="Proteína" data-calorias="180" data-prot="12" data-carb="2" data-grasa="13" data-tipo="Desayuno"> 
                                 <div class="rec-food-title"><i class="fa-solid fa-egg me-1" style="color:#d1b3ff;"></i> Huevos revueltos</div> 
-                                <div class="rec-food-sub">180 kcal • +12g prot</div> 
+                                <div class="rec-food-sub">180 kcal • 12g P • 2g C • 13g G</div> 
                             </div> 
                         </div> 
                         <div class="col-6"> 
-                            <div class="rec-card" role="button" data-nombre="Manzana con almendras" data-calorias="165" data-prot="4" data-tipo="Snack"> 
+                            <div class="rec-card" role="button" data-nombre="Manzana con almendras" data-gramos="150" data-categoria="Frutas y Verduras" data-calorias="165" data-prot="4" data-carb="24" data-grasa="7" data-tipo="Snack"> 
                                 <div class="rec-food-title"><i class="fa-solid fa-apple-whole me-1" style="color:var(--accent-green);"></i> Manzana con almendras</div> 
-                                <div class="rec-food-sub">165 kcal • snack</div> 
+                                <div class="rec-food-sub">165 kcal • 4g P • 24g C • 7g G</div> 
                             </div> 
                         </div> 
                         <div class="col-6"> 
-                            <div class="rec-card" role="button" data-nombre="Batido de proteína" data-calorias="190" data-prot="24" data-tipo="Snack"> 
+                            <div class="rec-card" role="button" data-nombre="Batido de proteína" data-gramos="300" data-categoria="Snack / Suplemento" data-calorias="190" data-prot="24" data-carb="14" data-grasa="4" data-tipo="Snack"> 
                                 <div class="rec-food-title"><i class="fa-solid fa-seedling me-1" style="color:var(--accent-green);"></i> Batido de proteína</div> 
-                                <div class="rec-food-sub">190 kcal • post-entreno</div> 
+                                <div class="rec-food-sub">190 kcal • 24g P • 14g C • 4g G</div> 
                             </div> 
                         </div> 
                         <div class="col-6"> 
-                            <div class="rec-card" role="button" data-nombre="Arroz integral con atún" data-calorias="340" data-prot="28" data-tipo="Almuerzo"> 
+                            <div class="rec-card" role="button" data-nombre="Arroz integral con atún" data-gramos="260" data-categoria="Comida balanceada" data-calorias="340" data-prot="28" data-carb="42" data-grasa="6" data-tipo="Almuerzo"> 
                                 <div class="rec-food-title"><i class="fa-solid fa-bowl-rice me-1" style="color:#d1b3ff;"></i> Arroz integral con atún</div> 
-                                <div class="rec-food-sub">340 kcal • almuerzo</div> 
+                                <div class="rec-food-sub">340 kcal • 28g P • 42g C • 6g G</div> 
                             </div> 
                         </div> 
                     </div> 
                 </div> 
 
                 
-                <div class="dashboard-box"> 
+                <div class="dashboard-box" id="boxHidratacion"> 
                     <div class="hydration-header"> 
-                        <h4 class="hydration-title">Hidratación</h4> 
-                        <span class="hydration-counter" id="hydrationCounter">0 / 8 vasos</span> 
+                        <h4 class="hydration-title"><i class="fa-solid fa-glass-water me-2" style="color: var(--accent-green);"></i>Hidratación</h4> 
+                        <span class="hydration-counter" id="hydrationCounter">0 / 8 vasos · 0.0 L</span> 
                     </div> 
+                    <div class="progress-bar-custom mb-3" style="height: 8px;">
+                        <div class="progress-fill" id="hydrationProgressBar" role="progressbar" aria-label="Progreso diario de hidratación" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+                    </div>
                     <div class="water-drops" id="waterDrops"> 
                     </div> 
                     <div class="hydration-actions"> 
@@ -1219,43 +1310,43 @@
         <h1 class="section-title">Planes de <span>Nutrición</span></h1> 
         <p class="section-subtitle">Alimentación estratégica diseñada para potenciar tus resultados y rendimiento físico.</p> 
 
-        <div class="row"> 
+        <div class="row g-4" id="catalogoPlanesNutricion"> 
             <div class="col-md-4"> 
-                <div class="nutrition-card" role="button" data-plan="Deficit Calórico Limpio" data-cal="1850" data-prot="140"> 
+                <div class="nutrition-card" role="button" data-plan="Déficit Calórico Limpio" data-cal="1850" data-prot="140" data-carb="185" data-grasa="60"> 
                     <div class="nutrition-img-container"> 
                         <span class="badge-tag">DIETA</span> 
-                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600" alt="Deficit Calorico"> 
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600" alt="Déficit Calórico Limpio"> 
                     </div> 
                     <div class="nutrition-body"> 
-                        <h3 class="nutrition-title">Deficit Calórico Limpio</h3> 
+                        <h3 class="nutrition-title">Déficit Calórico Limpio</h3> 
                         <p class="nutrition-desc">Optimizado para la pérdida de grasa corporal preservando la masa magra mediante alta densidad proteica.</p> 
                         <div class="nutrition-footer"> 
                             <div class="stat-box"><span class="stat-label">Calorías</span><span class="stat-value">1,850 kcal</span></div> 
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Proteínas</span><span class="stat-value">140g</span></div> 
+                            <div class="stat-box"><span class="stat-label">Prot / Carb / Grasa</span><span class="stat-value">140 / 185 / 60g</span></div> 
                         </div> 
                     </div> 
                 </div> 
             </div> 
 
             <div class="col-md-4"> 
-                <div class="nutrition-card" role="button" data-plan="Volumen Muscular Limpio" data-cal="2800" data-prot="185"> 
+                <div class="nutrition-card" role="button" data-plan="Volumen Muscular Limpio" data-cal="2800" data-prot="185" data-carb="355" data-grasa="72"> 
                     <div class="nutrition-img-container"> 
                         <span class="badge-tag">DIETA</span> 
-                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" alt="Volumen Muscular"> 
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" alt="Volumen Muscular Limpio"> 
                     </div> 
                     <div class="nutrition-body"> 
                         <h3 class="nutrition-title">Volumen Muscular Limpio</h3> 
                         <p class="nutrition-desc">Aporte calórico estratégico con carbohidratos complejos para maximizar el crecimiento muscular.</p> 
                         <div class="nutrition-footer"> 
                             <div class="stat-box"><span class="stat-label">Calorías</span><span class="stat-value">2,800 kcal</span></div> 
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Proteínas</span><span class="stat-value">185g</span></div> 
+                            <div class="stat-box"><span class="stat-label">Prot / Carb / Grasa</span><span class="stat-value">185 / 355 / 72g</span></div> 
                         </div> 
                     </div> 
                 </div> 
             </div> 
 
             <div class="col-md-4"> 
-                <div class="nutrition-card" role="button" data-plan="Enfoque Cetogénico KETO" data-cal="2100" data-prot="130"> 
+                <div class="nutrition-card" role="button" data-plan="Enfoque Cetogénico KETO" data-cal="2100" data-prot="135" data-carb="45" data-grasa="150"> 
                     <div class="nutrition-img-container"> 
                         <span class="badge-tag">DIETA</span> 
                         <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600" alt="Enfoque Cetogénico KETO"> 
@@ -1265,7 +1356,7 @@
                         <p class="nutrition-desc">Alto contenido de grasas saludables y bajo en carbohidratos para potenciar la flexibilidad metabólica.</p> 
                         <div class="nutrition-footer"> 
                             <div class="stat-box"><span class="stat-label">Calorías</span><span class="stat-value">2,100 kcal</span></div> 
-                            <div class="stat-box" style="text-align: right;"><span class="stat-label">Grasas Sal.</span><span class="stat-value">130g</span></div> 
+                            <div class="stat-box"><span class="stat-label">Prot / Carb / Grasa</span><span class="stat-value">135 / 45 / 150g</span></div> 
                         </div> 
                     </div> 
                 </div> 
@@ -1466,6 +1557,7 @@
         import { solicitudesController } from "../../Controllers/SolicitudesController.js?v=1"; 
         import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; 
         import { encuestaController } from "../../Controllers/EncuestaController.js?v=1"; 
+        import { alimentosController } from "../../Controllers/AlimentosController.js?v=2"; // Controlador de comidas diarias sincronizadas con MySQL
 
         const saludoEl = document.getElementById("clienteSaludo"); 
         const avatarEl = document.getElementById("clienteAvatar"); 
@@ -1774,6 +1866,7 @@
 
         sincronizarCliente().then(() => { 
             cargarEstadoDashboard(); 
+            cargarComidasHoyServidor(); 
             cargarPlanYNotificacionesCliente(); 
             cargarEncuestaCliente(); 
             renderizarPlanPorNivel("Principiante", true); 
@@ -2036,6 +2129,7 @@
         const encAlertaMedica = document.getElementById("encuestaAlertaMedica"); 
         const encAlertaMedicaTitulo = document.getElementById("encuestaAlertaMedicaTitulo"); 
         const encAlertaMedicaTexto = document.getElementById("encuestaAlertaMedicaTexto"); 
+        let encuestaLimiteAlcanzado = false; // Bloquea nuevos envíos cuando el cliente ya envió las 2 respuestas máximas
 
         function mostrarFeedbackEncuesta(tipo, mensaje) { 
             if (!encFeedback) return; 
@@ -2139,27 +2233,56 @@
 
         function renderEstadoEncuesta(encuesta, alertaExtra = null) { 
             if (!encuesta) { 
+                encuestaLimiteAlcanzado = false; // Permite enviar hasta 2 respuestas
                 if (encEstadoBadge) { 
                     encEstadoBadge.className = "badge bg-secondary rounded-pill px-3 py-2"; 
                     encEstadoBadge.textContent = "SIN COMPLETAR"; 
                 } 
-                if (encFechaInfo) encFechaInfo.textContent = "Aún no has guardado un borrador ni enviado la encuesta."; 
+                if (encFechaInfo) encFechaInfo.textContent = "Aún no has guardado un borrador ni enviado la encuesta (máximo 2 envíos)."; 
                 encVinculacionBox?.classList.add("d-none"); 
                 return; 
             } 
 
             const esEnviada = encuesta.estado === "Enviada" && Boolean(encuesta.vinculadaPerfil); 
+            const enviosRealizados = Number(encuesta.enviosRealizados ?? (esEnviada ? 1 : 0)); // Conteo actual de envíos definitivos
+            const maxEnvios = Number(encuesta.maxEnvios ?? 2); // Límite máximo de respuestas permitidas (2)
+            const enviosRestantes = Math.max(0, maxEnvios - enviosRealizados); // Envíos restantes
+            encuestaLimiteAlcanzado = Boolean(encuesta.limiteAlcanzado) || enviosRealizados >= maxEnvios; // Bandera de bloqueo tras 2 respuestas
+
             if (encEstadoBadge) { 
                 encEstadoBadge.className = esEnviada ? "badge-vinculada" : "badge-borrador"; 
-                encEstadoBadge.textContent = esEnviada ? "ENVIADA Y VINCULADA AL PERFIL" : "BORRADOR GUARDADO"; 
+                encEstadoBadge.textContent = encuestaLimiteAlcanzado
+                    ? `LÍMITE ALCANZADO (${enviosRealizados}/${maxEnvios})`
+                    : (esEnviada ? `ENVIADA (${enviosRealizados}/${maxEnvios}) · VINCULADA` : "BORRADOR GUARDADO"); 
             } 
 
             if (encFechaInfo) { 
                 const fechaRef = esEnviada ? encuesta.fechaEnvio : encuesta.fechaActualizacion; 
-                encFechaInfo.textContent = esEnviada
-                    ? `Vinculada el ${fechaRef || "hoy"}` 
-                    : `Último borrador guardado: ${fechaRef || "recientemente"}`; 
+                encFechaInfo.textContent = encuestaLimiteAlcanzado
+                    ? `Vinculada el ${fechaRef || "hoy"} · Límite máximo de ${maxEnvios} respuestas alcanzado`
+                    : (esEnviada
+                        ? `Vinculada el ${fechaRef || "hoy"} · Envíos: ${enviosRealizados}/${maxEnvios} (te queda ${enviosRestantes})`
+                        : `Último borrador guardado: ${fechaRef || "recientemente"} · Envíos: ${enviosRealizados}/${maxEnvios}`); 
             } 
+
+            // Bloquea controles cuando ya se enviaron las 2 respuestas máximas permitidas
+            const btnBorrador = document.getElementById("btnGuardarBorradorEncuesta");
+            const btnEnviar = document.getElementById("btnEnviarEncuestaDefinitiva");
+            if (formEncuesta) {
+                formEncuesta.querySelectorAll("input, select, textarea").forEach((el) => {
+                    el.disabled = encuestaLimiteAlcanzado;
+                });
+            }
+            if (btnBorrador) btnBorrador.disabled = encuestaLimiteAlcanzado;
+            if (btnEnviar) {
+                btnEnviar.disabled = encuestaLimiteAlcanzado;
+                btnEnviar.innerHTML = encuestaLimiteAlcanzado
+                    ? `<i class="fa-solid fa-lock me-2"></i>Límite de ${maxEnvios} respuestas alcanzado`
+                    : `<i class="fa-solid fa-paper-plane me-2"></i>Enviar encuesta y vincular a mi perfil`;
+            }
+            if (encuestaLimiteAlcanzado) {
+                mostrarFeedbackEncuesta("warning", `Has alcanzado el límite máximo de ${maxEnvios} respuestas enviadas para esta encuesta. Tus datos permanecen vinculados a tu perfil.`);
+            }
 
             if (esEnviada && encVinculacionBox && encVinculacionDetalle) { 
                 const vp = encuesta.vinculacionPerfil || {}; 
@@ -2213,6 +2336,10 @@
         } 
 
         document.getElementById("btnGuardarBorradorEncuesta")?.addEventListener("click", async () => { 
+            if (encuestaLimiteAlcanzado) { // Impide guardar borradores tras completar el límite de 2 envíos
+                mostrarFeedbackEncuesta("warning", "Ya alcanzaste el límite máximo de 2 respuestas enviadas para esta encuesta.");
+                return;
+            }
             limpiarErroresEncuesta(); 
             const btn = document.getElementById("btnGuardarBorradorEncuesta"); 
             if (btn) btn.disabled = true; 
@@ -2232,6 +2359,10 @@
 
         formEncuesta?.addEventListener("submit", async (e) => { 
             e.preventDefault(); 
+            if (encuestaLimiteAlcanzado) { // Impide enviar una tercera respuesta desde el frontend
+                mostrarFeedbackEncuesta("warning", "Has alcanzado el límite máximo de 2 respuestas enviadas para esta encuesta. No se permiten más envíos.");
+                return;
+            }
             const payload = recopilarPayloadEncuesta(); 
             const faltantes = validarCamposObligatoriosEncuesta(payload); 
 
@@ -2273,9 +2404,12 @@
             grasaActual: 0, 
             grasaMeta: 72, 
             vasos: 0, 
+            vasosMeta: 8, 
             fechaHidratacion: fechaLocalHoy(), 
+            planSeleccionado: "", 
         }; 
         let estado = { ...estadoDefault }; 
+        let comidasHoyCliente = []; // Lista de alimentos registrados hoy por el cliente
 
         function claveEstadoUsuario() { 
             const uid = sessionStorage.getItem("UsuarioId") || "default"; 
@@ -2286,25 +2420,104 @@
             localStorage.setItem(claveEstadoUsuario(), JSON.stringify(estado)); 
         } 
 
+        function redondear1(val) { // Formatea decimales evitando ruido flotante
+            return Math.round((Number(val) || 0) * 10) / 10;
+        }
+
+        function renderizarListaComidasHoy() { // Dibuja las comidas almacenadas hoy con sus macros y botón de eliminar
+            const contenedor = document.getElementById("listaComidasHoy");
+            const contador = document.getElementById("contadorComidasHoy");
+            if (contador) contador.textContent = `${comidasHoyCliente.length} hoy`;
+            if (!contenedor) return;
+
+            if (!comidasHoyCliente.length) {
+                contenedor.innerHTML = `<p class="small text-secondary mb-0">Aún no has registrado comidas hoy. Usa el formulario superior para añadir tu primer alimento.</p>`;
+                return;
+            }
+
+            contenedor.innerHTML = comidasHoyCliente.map((item) => `
+                <div class="comida-registrada-item">
+                    <div>
+                        <div class="small fw-bold text-white">
+                            ${escaparHtmlCliente(item.alimento)}
+                            <span class="text-secondary fw-normal">(${escaparHtmlCliente(item.porcion)})</span>
+                        </div>
+                        <div class="small text-secondary">
+                            <span style="color: var(--accent-green);">${escaparHtmlCliente(item.categoria)}</span>
+                            · ${escaparHtmlCliente(item.categoriaAlimento || "Comida balanceada")}
+                            · <strong class="text-white">${redondear1(item.calorias)} kcal</strong>
+                            (P ${redondear1(item.proteinas)}g · C ${redondear1(item.carbohidratos)}g · G ${redondear1(item.grasas)}g)
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2 btn-eliminar-comida-hoy" data-id="${Number(item.idRegistro)}" title="Eliminar comida" aria-label="Eliminar ${escaparHtmlCliente(item.alimento)}">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function aplicarTotalesComidasHoy(registros, totales) { // Sincroniza los totales diarios de calorías y macros con los registros de MySQL
+            comidasHoyCliente = Array.isArray(registros) ? registros : [];
+            if (totales) {
+                estado.calActuales = Math.round(Number(totales.calorias) || 0);
+                estado.protActual = redondear1(totales.proteinas);
+                estado.carbActual = redondear1(totales.carbohidratos);
+                estado.grasaActual = redondear1(totales.grasas);
+            }
+            guardarEstadoDashboard();
+            renderizarDashboard();
+            renderizarListaComidasHoy();
+        }
+
+        async function cargarComidasHoyServidor() { // Carga desde MySQL las comidas registradas hoy por el cliente autenticado
+            const res = await alimentosController.listarMisComidasHoy();
+            if (res.ok) {
+                aplicarTotalesComidasHoy(res.registrosHoy, res.totalesHoy);
+            } else {
+                renderizarListaComidasHoy();
+            }
+        }
+
         function renderizarDashboard() { 
             const pct = Math.min(100, Math.round((estado.calActuales / Math.max(1, estado.calMeta)) * 100)); 
+            const restantes = Math.max(0, Math.round(estado.calMeta - estado.calActuales));
             document.getElementById("progresoPorcentaje").textContent = `${pct}%`; 
-            document.getElementById("calActuales").textContent = estado.calActuales.toLocaleString("es-CO"); 
+            document.getElementById("calActuales").textContent = Math.round(estado.calActuales).toLocaleString("es-CO"); 
             document.getElementById("calMeta").textContent = `de ${estado.calMeta.toLocaleString("es-CO")} kcal`; 
             document.querySelector(".cal-circle-container").style.setProperty("--progress", `${pct}%`); 
+
+            const calCirclePct = document.getElementById("calCirclePct");
+            if (calCirclePct) calCirclePct.textContent = `${pct}%`;
+            const calPctBadge = document.getElementById("calPorcentajeBadge");
+            if (calPctBadge) calPctBadge.textContent = `${pct}%`;
+            const calProgresoTexto = document.getElementById("calProgresoTexto");
+            if (calProgresoTexto) calProgresoTexto.textContent = `${Math.round(estado.calActuales).toLocaleString("es-CO")} / ${estado.calMeta.toLocaleString("es-CO")} kcal consumidas`;
+            const calRestantesTexto = document.getElementById("calRestantesTexto");
+            if (calRestantesTexto) {
+                calRestantesTexto.textContent = restantes === 0
+                    ? "Meta diaria alcanzada"
+                    : `Restan ${restantes.toLocaleString("es-CO")} kcal`;
+            }
+            const calGeneralBar = document.getElementById("calGeneralBar");
+            if (calGeneralBar) {
+                calGeneralBar.style.width = `${pct}%`;
+                calGeneralBar.setAttribute("aria-valuenow", String(pct));
+            }
 
             const pctProt = Math.min(100, Math.round((estado.protActual / Math.max(1, estado.protMeta)) * 100)); 
             const pctCarb = Math.min(100, Math.round((estado.carbActual / Math.max(1, estado.carbMeta)) * 100)); 
             const pctGrasa = Math.min(100, Math.round((estado.grasaActual / Math.max(1, estado.grasaMeta)) * 100)); 
 
-            document.getElementById("macroProtText").textContent = `${estado.protActual} / ${estado.protMeta} g`; 
+            document.getElementById("macroProtText").textContent = `${redondear1(estado.protActual)} / ${estado.protMeta} g (${pctProt}%)`; 
             document.getElementById("macroProtBar").style.width = `${pctProt}%`; 
-            document.getElementById("macroCarbText").textContent = `${estado.carbActual} / ${estado.carbMeta} g`; 
+            document.getElementById("macroCarbText").textContent = `${redondear1(estado.carbActual)} / ${estado.carbMeta} g (${pctCarb}%)`; 
             document.getElementById("macroCarbBar").style.width = `${pctCarb}%`; 
-            document.getElementById("macroGrasaText").textContent = `${estado.grasaActual} / ${estado.grasaMeta} g`; 
+            document.getElementById("macroGrasaText").textContent = `${redondear1(estado.grasaActual)} / ${estado.grasaMeta} g (${pctGrasa}%)`; 
             document.getElementById("macroGrasaBar").style.width = `${pctGrasa}%`; 
 
             const metaAgua = Math.max(1, Number(estado.vasosMeta) || 8); 
+            const pctAgua = Math.min(100, Math.round((estado.vasos / metaAgua) * 100));
+            const litros = (estado.vasos * 0.25).toFixed(2).replace(/0$/, "");
             const waterDrops = document.getElementById("waterDrops"); 
             if (waterDrops.childElementCount !== metaAgua) { 
                 waterDrops.innerHTML = Array.from({ length: metaAgua }, (_, index) => { 
@@ -2312,7 +2525,12 @@
                     return `<button type="button" class="drop-item inactive" data-vaso="${vaso}" aria-label="Registrar hasta ${vaso} vasos de agua" aria-pressed="false"><i class="fa-solid fa-droplet" aria-hidden="true"></i></button>`; 
                 }).join(""); 
             } 
-            document.getElementById("hydrationCounter").textContent = `${estado.vasos} / ${metaAgua} vasos`; 
+            document.getElementById("hydrationCounter").textContent = `${estado.vasos} / ${metaAgua} vasos · ${litros} L`; 
+            const hydrationBar = document.getElementById("hydrationProgressBar");
+            if (hydrationBar) {
+                hydrationBar.style.width = `${pctAgua}%`;
+                hydrationBar.setAttribute("aria-valuenow", String(pctAgua));
+            }
             document.querySelectorAll("#waterDrops .drop-item").forEach((drop) => { 
                 const activo = Number(drop.getAttribute("data-vaso")) <= estado.vasos; 
                 drop.classList.toggle("inactive", !activo); 
@@ -2323,6 +2541,11 @@
             document.getElementById("hydrationFooter").innerHTML = faltan === 0 
                 ? "<span>¡Meta diaria de hidratación completada!</span>" 
                 : `Te faltan <span>${faltan} vasos</span> para la meta diaria.`; 
+
+            // Resalta visualmente el plan de nutrición activo en las tarjetas de catálogo
+            document.querySelectorAll("#catalogoPlanesNutricion .nutrition-card[data-plan]").forEach((card) => {
+                card.classList.toggle("plan-activo", card.getAttribute("data-plan") === estado.planSeleccionado);
+            });
         } 
 
         function cargarEstadoDashboard() { 
@@ -2345,48 +2568,113 @@
             renderizarDashboard(); 
         } 
 
-        function mostrarFeedbackComida(texto) { 
+        function mostrarFeedbackComida(texto, esError = false) { 
             const fb = document.getElementById("comidaFeedback"); 
             if (!fb) return; 
+            fb.style.color = esError ? "#f87171" : "var(--accent-green)";
             fb.textContent = texto; 
             fb.classList.remove("d-none"); 
-            setTimeout(() => fb.classList.add("d-none"), 3500); 
+            setTimeout(() => fb.classList.add("d-none"), 4000); 
         } 
 
         
-        document.getElementById("formAnadirComida")?.addEventListener("submit", (e) => { 
+        document.getElementById("formAnadirComida")?.addEventListener("submit", async (e) => { 
             e.preventDefault(); 
             const nombre = document.getElementById("alimentoNombre").value.trim(); 
-            const cantidad = Number(document.getElementById("alimentoCantidad").value) || 0; 
-            const calorias = Number(document.getElementById("alimentoCalorias").value) || 0; 
-            const tipo = document.getElementById("alimentoTipo").value; 
+            const cantidadGramos = Number(document.getElementById("alimentoCantidad").value) || 0; 
+            const categoriaAlimento = document.getElementById("alimentoCategoria")?.value || "Comida balanceada"; 
+            const tipoComida = document.getElementById("alimentoTipo").value; 
+            const caloriasRaw = document.getElementById("alimentoCalorias").value.trim(); 
+            const calorias = caloriasRaw !== "" ? Number(caloriasRaw) : 0; 
 
-            if (!nombre || calorias <= 0) return; 
+            if (!nombre || cantidadGramos <= 0) {
+                mostrarFeedbackComida("Ingresa el nombre del alimento y una cantidad válida en gramos.", true);
+                return;
+            }
 
-            estado.calActuales += calorias; 
-            estado.protActual += Math.round((calorias * 0.25) / 4); 
-            estado.carbActual += Math.round((calorias * 0.45) / 4); 
-            estado.grasaActual += Math.round((calorias * 0.30) / 9); 
+            const btnReg = document.getElementById("btnRegistrarAlimento");
+            if (btnReg) {
+                btnReg.disabled = true;
+                btnReg.textContent = "GUARDANDO...";
+            }
 
-            guardarEstadoDashboard(); 
-            renderizarDashboard(); 
+            const res = await alimentosController.registrarComidaCliente({
+                alimento: nombre,
+                cantidadGramos,
+                categoriaAlimento,
+                tipoComida,
+                calorias,
+            });
+
+            if (btnReg) {
+                btnReg.disabled = false;
+                btnReg.textContent = "+ REGISTRAR";
+            }
+
+            if (!res.ok) {
+                mostrarFeedbackComida(res.message || "No se pudo almacenar el alimento.", true);
+                return;
+            }
+
+            aplicarTotalesComidasHoy(res.registrosHoy, res.totalesHoy);
             e.target.reset(); 
-            mostrarFeedbackComida(`+ ${nombre} (${cantidad}g, ${calorias} kcal) agregado a ${tipo}.`); 
+            const calFinal = res.data?.calorias ?? calorias;
+            mostrarFeedbackComida(`+ ${nombre} (${cantidadGramos}g · ${categoriaAlimento} · ${calFinal} kcal) guardado en ${tipoComida}.`); 
         }); 
+
+        document.getElementById("listaComidasHoy")?.addEventListener("click", async (event) => { // Permite eliminar una comida registrada hoy y recalcular el progreso
+            const btn = event.target.closest(".btn-eliminar-comida-hoy");
+            if (!btn) return;
+            const idRegistro = Number(btn.getAttribute("data-id")) || 0;
+            if (!idRegistro) return;
+
+            btn.disabled = true;
+            const res = await alimentosController.eliminarComidaCliente(idRegistro);
+            if (!res.ok) {
+                btn.disabled = false;
+                mostrarFeedbackComida(res.message || "No se pudo eliminar el registro.", true);
+                return;
+            }
+            aplicarTotalesComidasHoy(res.registrosHoy, res.totalesHoy);
+            mostrarFeedbackComida("Alimento eliminado de tus registros de hoy.");
+        });
 
         
         document.querySelectorAll(".rec-card[data-nombre]").forEach((card) => { 
-            card.addEventListener("click", () => { 
+            card.addEventListener("click", async () => { 
                 const nombre = card.getAttribute("data-nombre"); 
+                const cantidadGramos = Number(card.getAttribute("data-gramos")) || 150; 
+                const categoriaAlimento = card.getAttribute("data-categoria") || "Comida balanceada"; 
                 const calorias = Number(card.getAttribute("data-calorias")) || 0; 
                 const prot = Number(card.getAttribute("data-prot")) || 0; 
-                const tipo = card.getAttribute("data-tipo") || "Snack"; 
+                const carb = Number(card.getAttribute("data-carb")) || 0; 
+                const grasa = Number(card.getAttribute("data-grasa")) || 0; 
+                const tipoComida = card.getAttribute("data-tipo") || "Snack"; 
+
+                const res = await alimentosController.registrarComidaCliente({
+                    alimento: nombre,
+                    cantidadGramos,
+                    categoriaAlimento,
+                    tipoComida,
+                    calorias,
+                    proteinas: prot,
+                    carbohidratos: carb,
+                    grasas: grasa,
+                });
+
+                if (res.ok) {
+                    aplicarTotalesComidasHoy(res.registrosHoy, res.totalesHoy);
+                    mostrarFeedbackComida(`+ ${nombre} (${calorias} kcal) guardado en ${tipoComida}.`); 
+                    return;
+                }
 
                 estado.calActuales += calorias; 
                 estado.protActual += prot; 
+                estado.carbActual += carb; 
+                estado.grasaActual += grasa; 
                 guardarEstadoDashboard(); 
                 renderizarDashboard(); 
-                mostrarFeedbackComida(`+ ${nombre} (${calorias} kcal) registrado en ${tipo}.`); 
+                mostrarFeedbackComida(`+ ${nombre} (${calorias} kcal) registrado en ${tipoComida}.`); 
             }); 
         }); 
 
@@ -2408,7 +2696,8 @@
         document.getElementById("waterDrops")?.addEventListener("click", (event) => { 
             const drop = event.target.closest("button[data-vaso]"); 
             if (!drop) return; 
-            estado.vasos = Number(drop.getAttribute("data-vaso")); 
+            const seleccionado = Number(drop.getAttribute("data-vaso")); 
+            estado.vasos = (estado.vasos === seleccionado) ? Math.max(0, seleccionado - 1) : seleccionado; 
             estado.fechaHidratacion = fechaLocalHoy(); 
             guardarEstadoDashboard(); 
             renderizarDashboard(); 
@@ -2418,11 +2707,14 @@
         document.querySelectorAll(".nutrition-card[data-plan]").forEach((card) => { 
             card.addEventListener("click", () => { 
                 const plan = card.getAttribute("data-plan"); 
+                estado.planSeleccionado = plan; 
                 estado.calMeta = Number(card.getAttribute("data-cal")) || 2300; 
                 estado.protMeta = Number(card.getAttribute("data-prot")) || 140; 
+                estado.carbMeta = Number(card.getAttribute("data-carb")) || 260; 
+                estado.grasaMeta = Number(card.getAttribute("data-grasa")) || 72; 
                 guardarEstadoDashboard(); 
                 renderizarDashboard(); 
-                mostrarFeedbackComida(`Plan activo cambiado a: ${plan} (${estado.calMeta} kcal).`); 
+                mostrarFeedbackComida(`Plan activo cambiado a: ${plan} (${estado.calMeta} kcal · P ${estado.protMeta}g / C ${estado.carbMeta}g / G ${estado.grasaMeta}g).`); 
             }); 
         }); 
     </script> 

@@ -2,9 +2,11 @@
 
 require_once __DIR__ . '/../Config/Conexion.php'; 
 
-class Encuesta 
+class Encuesta // Modelo encargado de encuestas de evaluación física/médica y control de límite de envíos
 { 
     private PDO $db; 
+
+    public const MAX_ENVIOS = 2; // Límite máximo de respuestas definitivas permitidas por cliente 
 
     public function __construct() 
     { 
@@ -34,13 +36,21 @@ class Encuesta
                 alertaRiesgo TINYINT(1) NOT NULL DEFAULT 0,
                 nivelRiesgo ENUM('Bajo','Moderado','Alto') NOT NULL DEFAULT 'Bajo',
                 vinculadaPerfil TINYINT(1) NOT NULL DEFAULT 0,
+                enviosRealizados TINYINT UNSIGNED NOT NULL DEFAULT 0,
                 fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 fechaActualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 fechaEnvio DATETIME NULL,
                 UNIQUE KEY uq_encuesta_usuario (idUsuario),
                 INDEX idx_encuesta_estado (estado)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-        "); 
+        ");
+
+        // Asegura la columna enviosRealizados en instalaciones previas de encuestas_entrenamiento
+        $colsEnc = $this->db->query("SHOW COLUMNS FROM encuestas_entrenamiento")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('enviosRealizados', $colsEnc, true)) {
+            $this->db->exec("ALTER TABLE encuestas_entrenamiento ADD COLUMN enviosRealizados TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER vinculadaPerfil");
+            $this->db->exec("UPDATE encuestas_entrenamiento SET enviosRealizados = 1 WHERE estado = 'Enviada' AND enviosRealizados = 0");
+        } 
 
         
         $this->db->exec("
@@ -169,6 +179,9 @@ class Encuesta
         } 
         $riesgo = $this->evaluarRiesgoMedico($condiciones, (string)($fila['detalleMedico'] ?? '')); 
 
+        $envios = (int)($fila['enviosRealizados'] ?? ((string)$fila['estado'] === 'Enviada' ? 1 : 0)); // Cuenta envíos definitivos realizados
+        $restantes = max(0, self::MAX_ENVIOS - $envios); // Calcula cuántos envíos definitivos quedan disponibles
+
         return [ 
             'idEncuesta' => (int)$fila['idEncuesta'], 
             'idUsuario' => (int)$fila['idUsuario'], 
@@ -188,6 +201,10 @@ class Encuesta
             'alertaRiesgo' => (int)($fila['alertaRiesgo'] ?? 0) === 1, 
             'nivelRiesgo' => (string)($fila['nivelRiesgo'] ?? 'Bajo'), 
             'vinculadaPerfil' => (int)($fila['vinculadaPerfil'] ?? 0) === 1, 
+            'enviosRealizados' => $envios, // Número de respuestas definitivas enviadas (0, 1 o 2)
+            'maxEnvios' => self::MAX_ENVIOS, // Tope máximo permitido (2)
+            'enviosRestantes' => $restantes, // Respuestas disponibles restantes
+            'limiteAlcanzado' => $envios >= self::MAX_ENVIOS, // Bandera de bloqueo cuando ya alcanzó 2 envíos
             'fechaActualizacion' => $fila['fechaActualizacion'] ?? null, 
             'fechaEnvio' => $fila['fechaEnvio'] ?? null, 
             'alertaMedica' => $riesgo, 
@@ -250,6 +267,14 @@ class Encuesta
         if (!$perfil) { 
             throw new RuntimeException('No se encontró el perfil del cliente.'); 
         } 
+
+        // Impide modificar o guardar borradores cuando ya se alcanzó el límite máximo de 2 respuestas enviadas
+        $stmtChk = $this->db->prepare('SELECT enviosRealizados FROM encuestas_entrenamiento WHERE idUsuario = :id LIMIT 1');
+        $stmtChk->execute([':id' => $perfil['idUsuario']]);
+        $enviosPrevios = (int)($stmtChk->fetchColumn() ?: 0);
+        if ($enviosPrevios >= self::MAX_ENVIOS) {
+            throw new DomainException('Ya alcanzaste el límite máximo de 2 respuestas enviadas para esta encuesta. No es posible guardar nuevos borradores.');
+        }
 
         $campos = $this->normalizarEntrada($data); 
         $riesgo = $this->evaluarRiesgoMedico($campos['condicionesMedicas'], $campos['detalleMedico']); 
@@ -332,7 +357,7 @@ class Encuesta
         $perfil = $this->obtenerDatosPerfil($idUsuario); 
         if (!$perfil) { 
             throw new RuntimeException('No se encontró el perfil del cliente.'); 
-        } 
+        }
 
         $campos = $this->normalizarEntrada($data); 
         $faltantes = []; 
@@ -371,18 +396,26 @@ class Encuesta
 
         $this->db->beginTransaction(); 
         try { 
+            // Bloquea la fila del cliente y verifica que no haya superado el límite de 2 respuestas enviadas
+            $stmtCount = $this->db->prepare('SELECT enviosRealizados FROM encuestas_entrenamiento WHERE idUsuario = :id LIMIT 1 FOR UPDATE');
+            $stmtCount->execute([':id' => $perfil['idUsuario']]);
+            $enviosActuales = (int)($stmtCount->fetchColumn() ?: 0);
+            if ($enviosActuales >= self::MAX_ENVIOS) {
+                $this->db->rollBack();
+                throw new DomainException('Has alcanzado el límite máximo de 2 respuestas enviadas para esta encuesta. No se permiten más envíos.');
+            }
             
             $sql = "
                 INSERT INTO encuestas_entrenamiento (
                     idUsuario, estado, objetivoPrincipal, nivelExperiencia,
                     diasDisponibles, duracionSesionMin, lugarEntrenamiento, pesoKg, estaturaCm,
                     sinCondiciones, condicionesMedicas, detalleMedico, restriccionesAlimenticias,
-                    alertaRiesgo, nivelRiesgo, vinculadaPerfil, fechaEnvio
+                    alertaRiesgo, nivelRiesgo, vinculadaPerfil, enviosRealizados, fechaEnvio
                 ) VALUES (
                     :idUsuario, 'Enviada', :objetivo, :nivel,
                     :dias, :duracion, :lugar, :peso, :estatura,
                     :sinCond, :condiciones, :detalle, :restAlim,
-                    :alerta, :nivelRiesgo, 1, CURRENT_TIMESTAMP
+                    :alerta, :nivelRiesgo, 1, 1, CURRENT_TIMESTAMP
                 )
                 ON DUPLICATE KEY UPDATE
                     estado = 'Enviada',
@@ -400,6 +433,7 @@ class Encuesta
                     alertaRiesgo = VALUES(alertaRiesgo),
                     nivelRiesgo = VALUES(nivelRiesgo),
                     vinculadaPerfil = 1,
+                    enviosRealizados = enviosRealizados + 1,
                     fechaEnvio = CURRENT_TIMESTAMP,
                     fechaActualizacion = CURRENT_TIMESTAMP
             "; 
@@ -478,13 +512,22 @@ class Encuesta
         } 
 
         $actual = $this->obtenerPorUsuario($idUsuario); 
+        $enviosFinales = (int)($actual['encuesta']['enviosRealizados'] ?? 1);
+        $restantesFinales = (int)($actual['encuesta']['enviosRestantes'] ?? 0);
+        $avisoCupo = $restantesFinales > 0
+            ? " (Envío {$enviosFinales}/" . self::MAX_ENVIOS . "; te queda {$restantesFinales} envío disponible)."
+            : " (Envío {$enviosFinales}/" . self::MAX_ENVIOS . "; has alcanzado el límite máximo de respuestas).";
         return [ 
             'encuesta' => $actual['encuesta'], 
             'vinculadaPerfil' => true, 
+            'enviosRealizados' => $enviosFinales,
+            'maxEnvios' => self::MAX_ENVIOS,
+            'enviosRestantes' => $restantesFinales,
+            'limiteAlcanzado' => $enviosFinales >= self::MAX_ENVIOS,
             'alertaMedica' => array_merge($riesgo, ['notificacionesEnviadas' => $notificacionesGeneradas]), 
             'message' => $riesgo['detectada'] 
-                ? "Encuesta enviada y vinculada a tu perfil ({$perfil['nombre']}). Se generó una alerta médica ({$riesgo['nivel']}) y se notificó a " . implode(', ', $notificacionesGeneradas) . '.'
-                : "Encuesta enviada y vinculada correctamente a tu perfil ({$perfil['nombre']}). Tu equipo ya puede diseñar tu plan personalizado.",
+                ? "Encuesta enviada y vinculada a tu perfil ({$perfil['nombre']}). Se generó una alerta médica ({$riesgo['nivel']}) y se notificó a " . implode(', ', $notificacionesGeneradas) . ".{$avisoCupo}"
+                : "Encuesta enviada y vinculada correctamente a tu perfil ({$perfil['nombre']}). Tu equipo ya puede diseñar tu plan personalizado.{$avisoCupo}",
         ]; 
     } 
 } 
@@ -543,6 +586,8 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Encuesta.php' && isset($_GE
         $responder(400, ['ok' => false, 'message' => 'Acción de encuesta no reconocida.']); 
     } catch (InvalidArgumentException $e) { 
         $responder(400, ['ok' => false, 'message' => $e->getMessage()]); 
+    } catch (DomainException $e) { 
+        $responder(409, ['ok' => false, 'limiteAlcanzado' => true, 'message' => $e->getMessage()]); 
     } catch (RuntimeException $e) { 
         $responder(404, ['ok' => false, 'message' => $e->getMessage()]); 
     } catch (Throwable $e) { 

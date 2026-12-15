@@ -1823,11 +1823,19 @@
             } 
 
             
+            const fmtFechaAct = (f) => { // Formatea la fecha de última actualización del registro nutricional
+                if (!f) return "";
+                const d = new Date(String(f).replace(" ", "T"));
+                if (Number.isNaN(d.getTime())) return esc(String(f));
+                return d.toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" });
+            };
+
             tbody.innerHTML = filtrados.map((r) => `
                 <tr>
                     <td>
                         <div class="fw-bold text-white">${esc(r.alimento)}</div>
-                        <small class="text-secondary">${esc(r.porcion || "1 porción")}</small>
+                        <small class="text-secondary d-block">${esc(r.porcion || "1 porción")}${r.categoriaAlimento ? ` · ${esc(r.categoriaAlimento)}` : ""}</small>
+                        ${r.fechaActualizacion ? `<small class="text-secondary d-block" style="font-size: 0.72rem;"><i class="bi bi-clock-history me-1 text-neon"></i>Actualizado: ${fmtFechaAct(r.fechaActualizacion)}</small>` : ""}
                     </td>
                     <td>
                         <div class="d-flex align-items-center gap-2">

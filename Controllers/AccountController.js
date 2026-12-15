@@ -167,7 +167,7 @@ export class AccountController {
           redirectUrl: "/Views/Home/Index.html", 
           message: 
             data.message || 
-            "Usuario o contraseña incorrectos. No registrado en FITBOOM.", 
+            "Usuario o contraseña incorrectos. Vuelve a intentarlo o restablece tu contraseña.", 
         }; 
       } 
 
@@ -384,6 +384,74 @@ export class AccountController {
   } 
 
   
+  async solicitarRestablecimiento(correo) { // Solicita el envío del correo de autenticación con código de recuperación de 6 dígitos
+    const correoLimpio = String(correo ?? "").trim();
+    if (!correoLimpio) {
+      return { ok: false, message: "Ingresa tu correo electrónico registrado." };
+    }
+    try {
+      const response = await fetch(`${this.apiUrl}?action=solicitarReset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ correo: correoLimpio }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        return {
+          ok: false,
+          message: data.message || "No se pudo enviar el código de recuperación.",
+        };
+      }
+      return { ok: true, ...data };
+    } catch {
+      return {
+        ok: false,
+        message: "Error de conexión al solicitar el código de recuperación.",
+      };
+    }
+  }
+
+  async confirmarRestablecimiento({ correo, codigo, nuevaContrasena, confirmarContrasena }) { // Valida código de 6 dígitos y guarda la nueva contraseña
+    const correoLimpio = String(correo ?? "").trim();
+    const codigoLimpio = String(codigo ?? "").trim();
+    if (!correoLimpio || !codigoLimpio || !nuevaContrasena) {
+      return { ok: false, message: "Completa el correo, el código de recuperación y la nueva contraseña." };
+    }
+    if (nuevaContrasena.length < 6) {
+      return { ok: false, message: "La nueva contraseña debe tener al menos 6 caracteres." };
+    }
+    if (nuevaContrasena !== confirmarContrasena) {
+      return { ok: false, message: "La nueva contraseña y su confirmación no coinciden." };
+    }
+    try {
+      const response = await fetch(`${this.apiUrl}?action=confirmarReset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          correo: correoLimpio,
+          codigo: codigoLimpio,
+          nuevaContrasena,
+          confirmarContrasena,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        return {
+          ok: false,
+          message: data.message || "No se pudo restablecer la contraseña.",
+        };
+      }
+      return { ok: true, ...data };
+    } catch {
+      return {
+        ok: false,
+        message: "Error de conexión al confirmar el restablecimiento de contraseña.",
+      };
+    }
+  }
+
   async logout() { 
     try { 
       await fetch(`${this.apiUrl}?action=logout`, { 

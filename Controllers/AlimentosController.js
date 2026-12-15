@@ -73,6 +73,39 @@ export class AlimentosController {
             body: JSON.stringify({ idRegistro: Number(idRegistro) || 0 }), 
         }); 
     } 
+
+    async listarMisComidasHoy() { // Consulta las comidas registradas hoy y los totales de macros del cliente autenticado
+        const res = await this._request("misRegistrosHoy", { method: "GET" });
+        return {
+            ok: Boolean(res.ok),
+            registrosHoy: Array.isArray(res.registrosHoy) ? res.registrosHoy : [],
+            totalesHoy: res.totalesHoy || { calorias: 0, proteinas: 0, carbohidratos: 0, grasas: 0 },
+            message: res.message || "",
+        };
+    }
+
+    async registrarComidaCliente(datos) { // Envía una comida del formulario "Añadir comida" para almacenarla en MySQL
+        return this._request("crearCliente", {
+            method: "POST",
+            body: JSON.stringify({
+                alimento: String(datos.alimento || "").trim(),
+                cantidadGramos: Number(datos.cantidadGramos) || 0,
+                categoriaAlimento: String(datos.categoriaAlimento || "Comida balanceada").trim(),
+                tipoComida: String(datos.tipoComida || "Desayuno").trim(),
+                calorias: datos.calorias !== undefined && datos.calorias !== "" ? Number(datos.calorias) : 0,
+                ...(datos.proteinas !== undefined ? { proteinas: Number(datos.proteinas) } : {}),
+                ...(datos.carbohidratos !== undefined ? { carbohidratos: Number(datos.carbohidratos) } : {}),
+                ...(datos.grasas !== undefined ? { grasas: Number(datos.grasas) } : {}),
+            }),
+        });
+    }
+
+    async eliminarComidaCliente(idRegistro) { // Elimina una comida registrada hoy por el cliente autenticado
+        return this._request("eliminarCliente", {
+            method: "POST",
+            body: JSON.stringify({ idRegistro: Number(idRegistro) || 0 }),
+        });
+    }
 } 
 
-export const alimentosController = new AlimentosController(); 
+export const alimentosController = new AlimentosController();
