@@ -1,445 +1,445 @@
-<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
-<html lang="es"> <!-- Elemento raíz configurado en idioma español -->
-<head> <!-- Inicio de la cabecera del documento -->
-    <meta charset="UTF-8"> <!-- Establece la codificación de caracteres UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Habilita el diseño adaptable en dispositivos móviles -->
-    <title>Gestión de Nutrición y Alimentos - FITBOOM Admin</title> <!-- Título de la pestaña del navegador -->
-    <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Carga hoja de estilos de Bootstrap 5 -->
-    <!-- Bootstrap Icons CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> <!-- Carga fuente de iconos de Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Iconos FontAwesome para la barra lateral -->
-    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Estilos unificados de la barra lateral sin barra superior -->
-    <style> /* Inicio de estilos CSS personalizados de NutricionU */
-        :root { /* Variables globales de paleta oscura FITBOOM */
-            --bg-color: #121212; /* Color de fondo principal */
-            --card-bg: #181818; /* Color de fondo de tarjetas */
-            --accent-green: #ADFF2F; /* Verde neón de acento */
-            --text-main: #ffffff; /* Texto principal blanco */
-            --text-muted: #a0a0a0; /* Texto secundario gris */
-        } /* Cierre de variables :root */
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Gestión de Nutrición y Alimentos - FITBOOM Admin</title> 
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> 
+    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> 
+    <style> 
+        :root { 
+            --bg-color: #121212; 
+            --card-bg: #181818; 
+            --accent-green: #ADFF2F; 
+            --text-main: #ffffff; 
+            --text-muted: #a0a0a0; 
+        } 
 
-        body { /* Estilos base del cuerpo del documento */
-            min-height: 100vh; /* Garantiza una altura mínima igual a la ventana */
-            background-color: var(--bg-color); /* Aplica el fondo oscuro principal */
-        } /* Cierre de estilos del body */
+        body { 
+            min-height: 100vh; 
+            background-color: var(--bg-color); 
+        } 
 
-        .text-neon { /* Clase utilitaria para texto verde neón */
-            color: #ADFF2F !important; /* Aplica el verde neón sobrescribiendo Bootstrap */
-        } /* Cierre de text-neon */
+        .text-neon { 
+            color: #ADFF2F !important; 
+        } 
 
-        .btn-neon { /* Estilo del botón principal verde neón */
-            background-color: #ADFF2F !important; /* Fondo verde neón de acento */
-            border: none !important; /* Quita el borde predeterminado del botón */
-        } /* Cierre de btn-neon */
+        .btn-neon { 
+            background-color: #ADFF2F !important; 
+            border: none !important; 
+        } 
 
-        .btn-neon:hover { /* Estado hover del botón verde neón */
-            background-color: #9ee628 !important; /* Oscurece levemente el verde al pasar el cursor */
-        } /* Cierre de hover en btn-neon */
+        .btn-neon:hover { 
+            background-color: #9ee628 !important; 
+        } 
 
-        .page-header { /* Contenedor del encabezado superior de la vista */
-            flex-wrap: wrap; /* Permite que los bloques se acomoden en varias filas */
-            gap: 1rem; /* Separación uniforme entre los elementos del encabezado */
-        } /* Cierre de page-header */
+        .page-header { 
+            flex-wrap: wrap; 
+            gap: 1rem; 
+        } 
 
-        .page-title { /* Título principal de la página */
-            font-size: clamp(1.35rem, 2.5vw, 1.8rem); /* Tamaño tipográfico fluido según el viewport */
-        } /* Cierre de page-title */
+        .page-title { 
+            font-size: clamp(1.35rem, 2.5vw, 1.8rem); 
+        } 
 
-        .page-description { /* Descripción secundaria bajo el título */
-            color: #a7adb4 !important; /* Color gris claro para contraste en fondo oscuro */
-            line-height: 1.5; /* Interlineado legible */
-        } /* Cierre de page-description */
+        .page-description { 
+            color: #a7adb4 !important; 
+            line-height: 1.5; 
+        } 
 
-        .nav-pills-custom { /* Barra de navegación en estilo píldora */
-            display: flex; /* Dispone los enlaces en fila */
-            align-items: center; /* Centra verticalmente los elementos */
-            gap: 5px; /* Espacio entre pestañas */
-            max-width: 100%; /* Limita el ancho al contenedor padre */
-            overflow-x: auto; /* Permite desplazamiento horizontal si no caben todas */
-            padding: 6px; /* Espaciado interno de la cápsula */
-            border: 1px solid #2e2e2e; /* Borde oscuro sutil */
-            border-radius: 30px; /* Esquinas totalmente redondeadas */
-            background-color: #181818; /* Fondo oscuro de la barra */
-            scrollbar-width: thin; /* Hace delgada la barra de scroll en Firefox */
-        } /* Cierre de nav-pills-custom */
+        .nav-pills-custom { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            max-width: 100%; 
+            overflow-x: auto; 
+            padding: 6px; 
+            border: 1px solid #2e2e2e; 
+            border-radius: 30px; 
+            background-color: #181818; 
+            scrollbar-width: thin; 
+        } 
 
-        .nav-pill-item { /* Enlace individual dentro de la navegación */
-            flex: 0 0 auto; /* Evita que las pestañas se encojan o deformen */
-            padding: 8px 18px; /* Relleno interno del botón de navegación */
-            border-radius: 20px; /* Forma redondeada de píldora */
-            color: #a0a0a0; /* Color gris para pestañas inactivas */
-            font-size: 0.9rem; /* Tamaño de letra */
-            font-weight: 600; /* Grosor de fuente seminegrita */
-            text-decoration: none; /* Elimina subrayado de enlace */
-            transition: all 0.3s ease; /* Suaviza cambios de color y fondo */
-        } /* Cierre de nav-pill-item */
+        .nav-pill-item { 
+            flex: 0 0 auto; 
+            padding: 8px 18px; 
+            border-radius: 20px; 
+            color: #a0a0a0; 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            text-decoration: none; 
+            transition: all 0.3s ease; 
+        } 
 
-        .nav-pill-item:hover { /* Estado hover de pestaña de navegación */
-            color: #ffffff; /* Cambia el texto a blanco puro */
-        } /* Cierre de hover en nav-pill-item */
+        .nav-pill-item:hover { 
+            color: #ffffff; 
+        } 
 
-        .nav-pill-item.active { /* Estilo de la pestaña actualmente activa */
-            background-color: #ADFF2F; /* Fondo verde neón */
-            color: #121212; /* Texto oscuro para contraste */
-        } /* Cierre de nav-pill-item.active */
+        .nav-pill-item.active { 
+            background-color: #ADFF2F; 
+            color: #121212; 
+        } 
 
-        .records-card { /* Tarjeta que envuelve la tabla de alimentos */
-            border-color: #343a40 !important; /* Color de borde gris oscuro */
-            border-radius: 0.75rem; /* Esquinas redondeadas de la tarjeta */
-            overflow: hidden; /* Recorta bordes internos para respetar el radio */
-        } /* Cierre de records-card */
+        .records-card { 
+            border-color: #343a40 !important; 
+            border-radius: 0.75rem; 
+            overflow: hidden; 
+        } 
 
-        .records-table { /* Tabla de registros nutricionales */
-            min-width: 850px; /* Ancho mínimo para evitar que las columnas se aplasten */
-        } /* Cierre de records-table */
+        .records-table { 
+            min-width: 850px; 
+        } 
 
-        .table-responsive { /* Contenedor con desplazamiento horizontal de la tabla */
-            scrollbar-color: #5b626a #212529; /* Colores del scrollbar en navegadores compatibles */
-            scrollbar-width: thin; /* Grosor delgado del scrollbar */
-        } /* Cierre de table-responsive */
+        .table-responsive { 
+            scrollbar-color: #5b626a #212529; 
+            scrollbar-width: thin; 
+        } 
 
-        .table-responsive::-webkit-scrollbar { /* Barra de desplazamiento en motores WebKit */
-            height: 8px; /* Altura de la barra de scroll horizontal */
-        } /* Cierre de webkit-scrollbar */
+        .table-responsive::-webkit-scrollbar { 
+            height: 8px; 
+        } 
 
-        .table-responsive::-webkit-scrollbar-track { /* Carril del scrollbar horizontal */
-            background: #212529; /* Color de fondo oscuro del carril */
-        } /* Cierre de webkit-scrollbar-track */
+        .table-responsive::-webkit-scrollbar-track { 
+            background: #212529; 
+        } 
 
-        .table-responsive::-webkit-scrollbar-thumb { /* Control deslizante del scrollbar */
-            background: #5b626a; /* Color gris del deslizador */
-            border-radius: 999px; /* Bordes completamente redondeados */
-        } /* Cierre de webkit-scrollbar-thumb */
+        .table-responsive::-webkit-scrollbar-thumb { 
+            background: #5b626a; 
+            border-radius: 999px; 
+        } 
 
-        .records-table thead th { /* Encabezados de columna de la tabla */
-            color: #c3c9cf !important; /* Color de texto gris claro */
-            white-space: nowrap; /* Evita saltos de línea en los títulos de columna */
-        } /* Cierre de thead th */
+        .records-table thead th { 
+            color: #c3c9cf !important; 
+            white-space: nowrap; 
+        } 
 
-        .records-table tbody td { /* Celdas de datos del cuerpo de la tabla */
-            padding-top: 0.9rem; /* Relleno superior cómodo por fila */
-            padding-bottom: 0.9rem; /* Relleno inferior cómodo por fila */
-        } /* Cierre de tbody td */
+        .records-table tbody td { 
+            padding-top: 0.9rem; 
+            padding-bottom: 0.9rem; 
+        } 
 
-        .category-badge { /* Insignia para la categoría de comida */
-            display: inline-flex; /* Permite centrar contenido en línea */
-            min-width: 5.5rem; /* Ancho mínimo uniforme entre categorías */
-            justify-content: center; /* Centra el texto de la insignia */
-            border-radius: 999px; /* Forma de cápsula completa */
-            font-weight: 600; /* Texto seminegrita */
-        } /* Cierre de category-badge */
+        .category-badge { 
+            display: inline-flex; 
+            min-width: 5.5rem; 
+            justify-content: center; 
+            border-radius: 999px; 
+            font-weight: 600; 
+        } 
 
-        .category-breakfast { /* Colores para categoría Desayuno */
-            color: #ffd166; /* Texto amarillo cálido */
-            background-color: rgba(255, 193, 7, 0.15); /* Fondo amarillo translúcido */
-        } /* Cierre de category-breakfast */
+        .category-breakfast { 
+            color: #ffd166; 
+            background-color: rgba(255, 193, 7, 0.15); 
+        } 
 
-        .category-lunch { /* Colores para categoría Almuerzo */
-            color: #49d5ef; /* Texto cian claro */
-            background-color: rgba(13, 202, 240, 0.15); /* Fondo cian translúcido */
-        } /* Cierre de category-lunch */
+        .category-lunch { 
+            color: #49d5ef; 
+            background-color: rgba(13, 202, 240, 0.15); 
+        } 
 
-        .record-action { /* Botones cuadrados de editar y eliminar por fila */
-            width: 2.25rem; /* Ancho fijo del botón de acción */
-            height: 2.25rem; /* Alto fijo del botón de acción */
-            padding: 0; /* Sin relleno extra para centrar el icono */
-        } /* Cierre de record-action */
+        .record-action { 
+            width: 2.25rem; 
+            height: 2.25rem; 
+            padding: 0; 
+        } 
 
-        @media (max-width: 767.98px) { /* Ajustes responsivos para pantallas móviles */
-            .page-header { /* Encabezado adaptado a columna completa */
-                align-items: stretch !important; /* Estira los hijos al ancho completo */
-            } /* Cierre de ajuste page-header */
+        @media (max-width: 767.98px) { 
+            .page-header { 
+                align-items: stretch !important; 
+            } 
 
-            .page-header > div, /* Selector del bloque de título en móvil */
-            .page-header > .btn { /* Selector del botón Nuevo Registro en móvil */
-                width: 100%; /* Ocupan el 100% del ancho disponible */
-            } /* Cierre de ancho completo */
+            .page-header > div, 
+            .page-header > .btn { 
+                width: 100%; 
+            } 
 
-            .page-header > .nav-pills-custom { /* Barra de pestañas en móvil */
-                width: 100%; /* Ocupa todo el ancho */
-                flex-wrap: wrap; /* Permite agrupar pestañas en varias filas */
-                justify-content: center; /* Centra las pestañas */
-                overflow-x: visible; /* Desactiva el scroll horizontal al envolver */
-            } /* Cierre de ajuste nav-pills-custom */
+            .page-header > .nav-pills-custom { 
+                width: 100%; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                overflow-x: visible; 
+            } 
 
-            .nav-pill-item { /* Ajuste de tamaño de pestaña en móvil */
-                padding: 7px 12px; /* Reduce relleno interno */
-                font-size: 0.85rem; /* Reduce ligeramente el tamaño de fuente */
-            } /* Cierre de ajuste nav-pill-item */
+            .nav-pill-item { 
+                padding: 7px 12px; 
+                font-size: 0.85rem; 
+            } 
 
-            .page-title { /* Ajuste del título principal en móvil */
-                font-size: 1.4rem; /* Tamaño adecuado para pantallas angostas */
-            } /* Cierre de ajuste page-title */
-        } /* Cierre de media query móvil */
-    </style> <!-- Fin de estilos internos -->
-</head> <!-- Cierre de la cabecera del documento -->
-<body class="text-white"> <!-- Cuerpo con fondo oscuro y barra lateral unificada -->
+            .page-title { 
+                font-size: 1.4rem; 
+            } 
+        } 
+    </style> 
+</head> 
+<body class="text-white"> 
 
-    <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo oscuro para cerrar la barra lateral en móvil -->
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de navegación del cliente -->
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Enlace de marca hacia el panel principal del cliente -->
-            <div class="client-sidebar-profile"> <!-- Tarjeta de perfil del usuario integrada en la barra lateral -->
+    <div class="client-app"> 
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> 
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> 
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> 
+            <div class="client-sidebar-profile"> 
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto si falla la carga -->
-                <div class="user-text"> <!-- Contenedor de saludo y subtítulo del perfil -->
-                    <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo dinámico actualizado con el nombre del cliente -->
-                    <p>Registros nutricionales</p> <!-- Descripción breve de la vista actual -->
-                </div> <!-- Cierre de user-text -->
-            </div> <!-- Cierre de client-sidebar-profile -->
-            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Menú principal de secciones del cliente -->
-                <a href="Index.html#nutricion" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a Nutrición -->
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta Nutrición -->
-                </a> <!-- Cierre de enlace Nutrición -->
-                <a href="Index.html#rutinas" class="client-nav-link"> <!-- Enlace a la sección Rutinas -->
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta Rutinas -->
-                </a> <!-- Cierre de enlace Rutinas -->
-                <a href="Index.html#comunidad" class="client-nav-link"> <!-- Enlace a la sección Comunidad -->
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta Comunidad -->
-                </a> <!-- Cierre de enlace Comunidad -->
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta Encuesta -->
-                </a> <!-- Cierre de enlace Encuesta -->
-                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista de Membresías -->
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta Membresía -->
-                </a> <!-- Cierre de enlace Membresía -->
-            </nav> <!-- Cierre de la navegación lateral -->
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a las configuraciones del perfil -->
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta Configuraciones -->
-            </a> <!-- Cierre de enlace Configuraciones -->
-            <div class="client-sidebar-footer"> <!-- Zona inferior de la barra lateral -->
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Botón para cerrar sesión y regresar al inicio -->
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta Salir -->
-                </a> <!-- Cierre de enlace Salir -->
-            </div> <!-- Cierre de client-sidebar-footer -->
-        </aside> <!-- Cierre de la barra lateral -->
+                    alt="Avatar" class="user-avatar" /> 
+                <div class="user-text"> 
+                    <h4 id="clienteSaludo">Hola, Cliente</h4> 
+                    <p>Registros nutricionales</p> 
+                </div> 
+            </div> 
+            <nav class="client-nav" aria-label="Navegación del cliente"> 
+                <a href="Index.html#nutricion" class="client-nav-link active" aria-current="page"> 
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> 
+                </a> 
+                <a href="Index.html#rutinas" class="client-nav-link"> 
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> 
+                </a> 
+                <a href="Index.html#comunidad" class="client-nav-link"> 
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> 
+                </a> 
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> 
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> 
+                </a> 
+                <a href="Membresias.html" class="client-nav-link"> 
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> 
+                </a> 
+            </nav> 
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> 
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> 
+            </a> 
+            <div class="client-sidebar-footer"> 
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> 
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> 
+                </a> 
+            </div> 
+        </aside> 
 
-        <div class="client-main"> <!-- Área principal de contenido a la derecha de la barra lateral -->
-            <!-- Cabecera compacta visible únicamente en móvil para abrir la barra lateral -->
-            <header class="client-topbar"> <!-- Barra superior compacta solo para dispositivos móviles -->
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa que despliega la barra lateral -->
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
-                </button> <!-- Cierre del botón toggle -->
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM visible en móvil -->
-            </header> <!-- Cierre de client-topbar -->
+        <div class="client-main"> 
+            
+            <header class="client-topbar"> 
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> 
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> 
+                </button> 
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> 
+            </header> 
 
-    <main class="container-content"> <!-- Contenedor principal alineado a la izquierda junto a la barra lateral -->
-        <!-- Encabezado de la Sección -->
-        <div class="page-header d-flex justify-content-between align-items-center mb-4"> <!-- Fila superior con título y botón -->
-            <div> <!-- Bloque izquierdo con título y descripción -->
-                <h1 class="page-title fw-bold text-white mb-1"> <!-- Título principal de la vista -->
-                    <i class="bi bi-egg-fried text-neon me-2"></i>Gestión de Nutrición (Alimentos de Usuarios) <!-- Icono y texto del encabezado -->
-                </h1> <!-- Cierre del título principal -->
-                <p class="page-description small mb-0">Supervisa, modifica o elimina los registros nutricionales ingresados por la comunidad.</p> <!-- Descripción breve de la gestión -->
-            </div> <!-- Cierre del bloque de título -->
-            <button class="btn btn-neon fw-bold text-dark btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalNuevoAlimento"> <!-- Botón que abre el modal de nuevo registro -->
-                <i class="bi bi-plus-lg me-1"></i> Nuevo Registro <!-- Icono de suma y texto del botón -->
-            </button> <!-- Cierre del botón Nuevo Registro -->
-        </div> <!-- Cierre del encabezado de sección -->
+    <main class="container-content"> 
+        
+        <div class="page-header d-flex justify-content-between align-items-center mb-4"> 
+            <div> 
+                <h1 class="page-title fw-bold text-white mb-1"> 
+                    <i class="bi bi-egg-fried text-neon me-2"></i>Gestión de Nutrición (Alimentos de Usuarios) 
+                </h1> 
+                <p class="page-description small mb-0">Supervisa, modifica o elimina los registros nutricionales ingresados por la comunidad.</p> 
+            </div> 
+            <button class="btn btn-neon fw-bold text-dark btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalNuevoAlimento"> 
+                <i class="bi bi-plus-lg me-1"></i> Nuevo Registro 
+            </button> 
+        </div> 
 
-        <!-- Alerta de éxito (Oculta por defecto, activable mediante JS) -->
-        <div class="alert alert-success alert-dismissible fade show bg-dark text-success border-success mb-4" role="alert" id="alertaExito" style="display: none;"> <!-- Contenedor de alerta de confirmación -->
-            <i class="bi bi-check-circle-fill me-2"></i> <span id="textoMensajeAlerta">Registro procesado con éxito.</span> <!-- Icono y texto dinámico de la alerta -->
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botón para cerrar la alerta -->
-        </div> <!-- Cierre del bloque de alerta -->
+        
+        <div class="alert alert-success alert-dismissible fade show bg-dark text-success border-success mb-4" role="alert" id="alertaExito" style="display: none;"> 
+            <i class="bi bi-check-circle-fill me-2"></i> <span id="textoMensajeAlerta">Registro procesado con éxito.</span> 
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button> 
+        </div> 
 
-        <!-- Tarjeta con la Tabla de Registros -->
-        <div class="card records-card bg-dark shadow-sm"> <!-- Tarjeta oscura contenedora de la tabla -->
-            <div class="card-body p-0"> <!-- Cuerpo de tarjeta sin relleno para ajustar la tabla -->
-                <div class="table-responsive"> <!-- Contenedor desplazable horizontalmente -->
-                    <table class="records-table table table-dark table-hover align-middle mb-0"> <!-- Tabla oscura con efecto hover por fila -->
-                        <thead> <!-- Encabezado de columnas de la tabla -->
-                            <tr class="text-muted border-bottom border-secondary small text-uppercase"> <!-- Fila de títulos de columnas -->
-                                <th class="ps-3">Alimento / Plato</th> <!-- Columna de nombre y porción del alimento -->
-                                <th>Usuario</th> <!-- Columna del usuario propietario -->
-                                <th>Calorías</th> <!-- Columna de calorías registradas -->
-                                <th>Proteínas</th> <!-- Columna de gramos de proteína -->
-                                <th>Carbs</th> <!-- Columna de gramos de carbohidratos -->
-                                <th>Grasas</th> <!-- Columna de gramos de grasas -->
-                                <th>Categoría</th> <!-- Columna de categoría de comida -->
-                                <th class="text-end pe-3">Acciones</th> <!-- Columna de botones de edición y borrado -->
-                            </tr> <!-- Cierre de la fila de encabezado -->
-                        </thead> <!-- Cierre del thead -->
-                        <tbody> <!-- Cuerpo con los registros de alimentos -->
-                            <!-- Fila 1 -->
-                            <tr> <!-- Primera fila de registro nutricional -->
-                                <td class="ps-3 fw-semibold text-white"> <!-- Celda del nombre y peso del alimento -->
-                                    Avena con plátano <br> <!-- Nombre del plato con salto de línea -->
-                                    <small class="text-muted fw-normal">180g</small> <!-- Cantidad de la porción -->
-                                </td> <!-- Cierre de celda de alimento -->
-                                <td> <!-- Celda de información del usuario -->
-                                    <div class="d-flex align-items-center gap-2"> <!-- Contenedor en línea para iniciales y nombre -->
-                                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 28px; height: 28px; font-size: 0.75rem;">CM</div> <!-- Avatar circular con iniciales del usuario -->
-                                        <span class="text-light small">Carlos Méndez</span> <!-- Nombre completo del usuario -->
-                                    </div> <!-- Cierre del bloque de usuario -->
-                                </td> <!-- Cierre de celda de usuario -->
-                                <td class="text-light">312 kcal</td> <!-- Calorías del registro -->
-                                <td class="text-light">12.5 g</td> <!-- Proteínas del registro -->
-                                <td class="text-light">58 g</td> <!-- Carbohidratos del registro -->
-                                <td class="text-light">4.2 g</td> <!-- Grasas del registro -->
-                                <td><span class="category-badge badge px-2 py-1 category-breakfast">Desayuno</span></td> <!-- Insignia de categoría Desayuno -->
-                                <td class="text-end pe-3"> <!-- Celda de botones de acción -->
-                                    <button class="record-action btn btn-sm btn-outline-light border-secondary me-1" type="button" title="Modificar Datos" aria-label="Modificar Avena con plátano" data-bs-toggle="modal" data-bs-target="#modalEditarNutricion"> <!-- Botón para abrir el modal de edición -->
-                                        <i class="bi bi-pencil-square"></i> <!-- Icono de editar -->
-                                    </button> <!-- Cierre del botón modificar -->
-                                    <button class="record-action btn btn-sm btn-outline-danger border-secondary" type="button" title="Eliminar Registro" aria-label="Eliminar Avena con plátano" onclick="alert('¿Desea eliminar este registro nutricional?');"> <!-- Botón para confirmar eliminación del registro -->
-                                        <i class="bi bi-trash"></i> <!-- Icono de papelera -->
-                                    </button> <!-- Cierre del botón eliminar -->
-                                </td> <!-- Cierre de celda de acciones -->
-                            </tr> <!-- Cierre de fila 1 -->
-                            <!-- Fila 2 -->
-                            <tr> <!-- Segunda fila de registro nutricional -->
-                                <td class="ps-3 fw-semibold text-white"> <!-- Celda del nombre y peso del alimento -->
-                                    Pechuga de pollo a la plancha <br> <!-- Nombre del plato con salto de línea -->
-                                    <small class="text-muted fw-normal">220g</small> <!-- Cantidad de la porción -->
-                                </td> <!-- Cierre de celda de alimento -->
-                                <td> <!-- Celda de información del usuario -->
-                                    <div class="d-flex align-items-center gap-2"> <!-- Contenedor en línea para iniciales y nombre -->
-                                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 28px; height: 28px; font-size: 0.75rem;">CM</div> <!-- Avatar circular con iniciales del usuario -->
-                                        <span class="text-light small">Carlos Méndez</span> <!-- Nombre completo del usuario -->
-                                    </div> <!-- Cierre del bloque de usuario -->
-                                </td> <!-- Cierre de celda de usuario -->
-                                <td class="text-light">284 kcal</td> <!-- Calorías del registro -->
-                                <td class="text-light">46 g</td> <!-- Proteínas del registro -->
-                                <td class="text-light">0 g</td> <!-- Carbohidratos del registro -->
-                                <td class="text-light">6.2 g</td> <!-- Grasas del registro -->
-                                <td><span class="category-badge badge px-2 py-1 category-lunch">Almuerzo</span></td> <!-- Insignia de categoría Almuerzo -->
-                                <td class="text-end pe-3"> <!-- Celda de botones de acción -->
-                                    <button class="record-action btn btn-sm btn-outline-light border-secondary me-1" type="button" title="Modificar Datos" aria-label="Modificar Pechuga de pollo a la plancha" data-bs-toggle="modal" data-bs-target="#modalEditarNutricion"> <!-- Botón para abrir el modal de edición -->
-                                        <i class="bi bi-pencil-square"></i> <!-- Icono de editar -->
-                                    </button> <!-- Cierre del botón modificar -->
-                                    <button class="record-action btn btn-sm btn-outline-danger border-secondary" type="button" title="Eliminar Registro" aria-label="Eliminar Pechuga de pollo a la plancha" onclick="alert('¿Desea eliminar este registro nutricional?');"> <!-- Botón para confirmar eliminación del registro -->
-                                        <i class="bi bi-trash"></i> <!-- Icono de papelera -->
-                                    </button> <!-- Cierre del botón eliminar -->
-                                </td> <!-- Cierre de celda de acciones -->
-                            </tr> <!-- Cierre de fila 2 -->
-                        </tbody> <!-- Cierre del cuerpo de la tabla -->
-                    </table> <!-- Cierre de la tabla de registros -->
-                </div> <!-- Cierre del contenedor table-responsive -->
-            </div> <!-- Cierre de card-body -->
-        </div> <!-- Cierre de la tarjeta de registros -->
-    </main> <!-- Cierre del contenedor principal -->
-        </div> <!-- Cierre de client-main -->
-    </div> <!-- Cierre de client-app -->
+        
+        <div class="card records-card bg-dark shadow-sm"> 
+            <div class="card-body p-0"> 
+                <div class="table-responsive"> 
+                    <table class="records-table table table-dark table-hover align-middle mb-0"> 
+                        <thead> 
+                            <tr class="text-muted border-bottom border-secondary small text-uppercase"> 
+                                <th class="ps-3">Alimento / Plato</th> 
+                                <th>Usuario</th> 
+                                <th>Calorías</th> 
+                                <th>Proteínas</th> 
+                                <th>Carbs</th> 
+                                <th>Grasas</th> 
+                                <th>Categoría</th> 
+                                <th class="text-end pe-3">Acciones</th> 
+                            </tr> 
+                        </thead> 
+                        <tbody> 
+                            
+                            <tr> 
+                                <td class="ps-3 fw-semibold text-white"> 
+                                    Avena con plátano <br> 
+                                    <small class="text-muted fw-normal">180g</small> 
+                                </td> 
+                                <td> 
+                                    <div class="d-flex align-items-center gap-2"> 
+                                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 28px; height: 28px; font-size: 0.75rem;">CM</div> 
+                                        <span class="text-light small">Carlos Méndez</span> 
+                                    </div> 
+                                </td> 
+                                <td class="text-light">312 kcal</td> 
+                                <td class="text-light">12.5 g</td> 
+                                <td class="text-light">58 g</td> 
+                                <td class="text-light">4.2 g</td> 
+                                <td><span class="category-badge badge px-2 py-1 category-breakfast">Desayuno</span></td> 
+                                <td class="text-end pe-3"> 
+                                    <button class="record-action btn btn-sm btn-outline-light border-secondary me-1" type="button" title="Modificar Datos" aria-label="Modificar Avena con plátano" data-bs-toggle="modal" data-bs-target="#modalEditarNutricion"> 
+                                        <i class="bi bi-pencil-square"></i> 
+                                    </button> 
+                                    <button class="record-action btn btn-sm btn-outline-danger border-secondary" type="button" title="Eliminar Registro" aria-label="Eliminar Avena con plátano" onclick="alert('¿Desea eliminar este registro nutricional?');"> 
+                                        <i class="bi bi-trash"></i> 
+                                    </button> 
+                                </td> 
+                            </tr> 
+                            
+                            <tr> 
+                                <td class="ps-3 fw-semibold text-white"> 
+                                    Pechuga de pollo a la plancha <br> 
+                                    <small class="text-muted fw-normal">220g</small> 
+                                </td> 
+                                <td> 
+                                    <div class="d-flex align-items-center gap-2"> 
+                                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 28px; height: 28px; font-size: 0.75rem;">CM</div> 
+                                        <span class="text-light small">Carlos Méndez</span> 
+                                    </div> 
+                                </td> 
+                                <td class="text-light">284 kcal</td> 
+                                <td class="text-light">46 g</td> 
+                                <td class="text-light">0 g</td> 
+                                <td class="text-light">6.2 g</td> 
+                                <td><span class="category-badge badge px-2 py-1 category-lunch">Almuerzo</span></td> 
+                                <td class="text-end pe-3"> 
+                                    <button class="record-action btn btn-sm btn-outline-light border-secondary me-1" type="button" title="Modificar Datos" aria-label="Modificar Pechuga de pollo a la plancha" data-bs-toggle="modal" data-bs-target="#modalEditarNutricion"> 
+                                        <i class="bi bi-pencil-square"></i> 
+                                    </button> 
+                                    <button class="record-action btn btn-sm btn-outline-danger border-secondary" type="button" title="Eliminar Registro" aria-label="Eliminar Pechuga de pollo a la plancha" onclick="alert('¿Desea eliminar este registro nutricional?');"> 
+                                        <i class="bi bi-trash"></i> 
+                                    </button> 
+                                </td> 
+                            </tr> 
+                        </tbody> 
+                    </table> 
+                </div> 
+            </div> 
+        </div> 
+    </main> 
+        </div> 
+    </div> 
 
-    <!-- Modal Funcional para Modificar Alimento -->
-    <div class="modal fade" id="modalEditarNutricion" tabindex="-1" aria-hidden="true"> <!-- Contenedor modal Bootstrap para editar alimento -->
-        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
-            <div class="modal-content bg-dark border border-secondary text-white"> <!-- Contenido oscuro del modal -->
-                <div class="modal-header border-bottom border-secondary"> <!-- Cabecera del modal de edición -->
-                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-pencil-square me-2"></i>Modificar Registro Nutricional</h5> <!-- Título del modal con icono -->
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> <!-- Botón de cierre superior -->
-                </div> <!-- Cierre de modal-header -->
-                <div class="modal-body"> <!-- Cuerpo del modal con el formulario -->
-                    <form> <!-- Formulario para editar valores nutricionales -->
-                        <div class="mb-3"> <!-- Campo del nombre del alimento -->
-                            <label class="form-label text-muted small">Nombre del Alimento</label> <!-- Etiqueta del campo nombre -->
-                            <input type="text" class="form-control bg-black border-secondary text-white" value="Avena con plátano"> <!-- Entrada de texto precargada con el alimento -->
-                        </div> <!-- Cierre de grupo nombre -->
-                        <div class="row g-2 mb-3"> <!-- Fila con calorías y proteínas -->
-                            <div class="col-6"> <!-- Columna izquierda para calorías -->
-                                <label class="form-label text-muted small">Calorías (kcal)</label> <!-- Etiqueta de calorías -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" value="312"> <!-- Entrada numérica de calorías -->
-                            </div> <!-- Cierre de columna calorías -->
-                            <div class="col-6"> <!-- Columna derecha para proteínas -->
-                                <label class="form-label text-muted small">Proteínas (g)</label> <!-- Etiqueta de proteínas -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" value="12.5"> <!-- Entrada numérica de proteínas -->
-                            </div> <!-- Cierre de columna proteínas -->
-                        </div> <!-- Cierre de fila calorías y proteínas -->
-                        <div class="row g-2 mb-3"> <!-- Fila con carbohidratos y grasas -->
-                            <div class="col-6"> <!-- Columna izquierda para carbohidratos -->
-                                <label class="form-label text-muted small">Carbohidratos (g)</label> <!-- Etiqueta de carbohidratos -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" value="58"> <!-- Entrada numérica de carbohidratos -->
-                            </div> <!-- Cierre de columna carbohidratos -->
-                            <div class="col-6"> <!-- Columna derecha para grasas -->
-                                <label class="form-label text-muted small">Grasas (g)</label> <!-- Etiqueta de grasas -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" value="4.2"> <!-- Entrada numérica de grasas -->
-                            </div> <!-- Cierre de columna grasas -->
-                        </div> <!-- Cierre de fila carbohidratos y grasas -->
-                    </form> <!-- Cierre del formulario de edición -->
-                </div> <!-- Cierre de modal-body -->
-                <div class="modal-footer border-top border-secondary"> <!-- Pie del modal con botones de acción -->
-                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón que cierra el modal sin guardar -->
-                    <button type="button" class="btn btn-neon btn-sm fw-bold text-dark" onclick="alert('Cambios guardados con éxito'); location.reload();">Guardar Cambios</button> <!-- Botón que notifica guardado y recarga la página -->
-                </div> <!-- Cierre de modal-footer -->
-            </div> <!-- Cierre de modal-content -->
-        </div> <!-- Cierre de modal-dialog -->
-    </div> <!-- Cierre del modalEditarNutricion -->
+    
+    <div class="modal fade" id="modalEditarNutricion" tabindex="-1" aria-hidden="true"> 
+        <div class="modal-dialog modal-dialog-centered"> 
+            <div class="modal-content bg-dark border border-secondary text-white"> 
+                <div class="modal-header border-bottom border-secondary"> 
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-pencil-square me-2"></i>Modificar Registro Nutricional</h5> 
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> 
+                </div> 
+                <div class="modal-body"> 
+                    <form> 
+                        <div class="mb-3"> 
+                            <label class="form-label text-muted small">Nombre del Alimento</label> 
+                            <input type="text" class="form-control bg-black border-secondary text-white" value="Avena con plátano"> 
+                        </div> 
+                        <div class="row g-2 mb-3"> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Calorías (kcal)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" value="312"> 
+                            </div> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Proteínas (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" value="12.5"> 
+                            </div> 
+                        </div> 
+                        <div class="row g-2 mb-3"> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Carbohidratos (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" value="58"> 
+                            </div> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Grasas (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" value="4.2"> 
+                            </div> 
+                        </div> 
+                    </form> 
+                </div> 
+                <div class="modal-footer border-top border-secondary"> 
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> 
+                    <button type="button" class="btn btn-neon btn-sm fw-bold text-dark" onclick="alert('Cambios guardados con éxito'); location.reload();">Guardar Cambios</button> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
 
-    <!-- Modal Para Nuevo Alimento (Opcional adjunto al botón superior) -->
-    <div class="modal fade" id="modalNuevoAlimento" tabindex="-1" aria-hidden="true"> <!-- Contenedor modal Bootstrap para añadir nuevo alimento -->
-        <div class="modal-dialog modal-dialog-centered"> <!-- Diálogo centrado verticalmente -->
-            <div class="modal-content bg-dark border border-secondary text-white"> <!-- Contenido oscuro del modal -->
-                <div class="modal-header border-bottom border-secondary"> <!-- Cabecera del modal de creación -->
-                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-plus-circle me-2"></i>Añadir Nuevo Registro Nutricional</h5> <!-- Título del modal con icono -->
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> <!-- Botón de cierre superior -->
-                </div> <!-- Cierre de modal-header -->
-                <div class="modal-body"> <!-- Cuerpo del modal con formulario de alta -->
-                    <form> <!-- Formulario para registrar un nuevo alimento -->
-                        <div class="mb-3"> <!-- Campo del nombre del alimento o plato -->
-                            <label class="form-label text-muted small">Nombre del Alimento / Plato</label> <!-- Etiqueta del campo nombre -->
-                            <input type="text" class="form-control bg-black border-secondary text-white" placeholder="Ej. Salmón con espárragos"> <!-- Entrada de texto con ejemplo -->
-                        </div> <!-- Cierre de grupo nombre -->
-                        <div class="row g-2 mb-3"> <!-- Fila con calorías y proteínas -->
-                            <div class="col-6"> <!-- Columna izquierda para calorías -->
-                                <label class="form-label text-muted small">Calorías (kcal)</label> <!-- Etiqueta de calorías -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> <!-- Entrada numérica de calorías -->
-                            </div> <!-- Cierre de columna calorías -->
-                            <div class="col-6"> <!-- Columna derecha para proteínas -->
-                                <label class="form-label text-muted small">Proteínas (g)</label> <!-- Etiqueta de proteínas -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> <!-- Entrada numérica de proteínas -->
-                            </div> <!-- Cierre de columna proteínas -->
-                        </div> <!-- Cierre de fila calorías y proteínas -->
-                        <div class="row g-2 mb-3"> <!-- Fila con carbohidratos y grasas -->
-                            <div class="col-6"> <!-- Columna izquierda para carbohidratos -->
-                                <label class="form-label text-muted small">Carbohidratos (g)</label> <!-- Etiqueta de carbohidratos -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> <!-- Entrada numérica de carbohidratos -->
-                            </div> <!-- Cierre de columna carbohidratos -->
-                            <div class="col-6"> <!-- Columna derecha para grasas -->
-                                <label class="form-label text-muted small">Grasas (g)</label> <!-- Etiqueta de grasas -->
-                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> <!-- Entrada numérica de grasas -->
-                            </div> <!-- Cierre de columna grasas -->
-                        </div> <!-- Cierre de fila carbohidratos y grasas -->
-                        <div class="mb-3"> <!-- Campo de selección de categoría -->
-                            <label class="form-label text-muted small">Categoría</label> <!-- Etiqueta del selector de categoría -->
-                            <select class="form-control bg-black border-secondary text-white"> <!-- Lista desplegable de momentos de comida -->
-                                <option value="Desayuno">Desayuno</option> <!-- Opción Desayuno -->
-                                <option value="Almuerzo">Almuerzo</option> <!-- Opción Almuerzo -->
-                                <option value="Cena">Cena</option> <!-- Opción Cena -->
-                                <option value="Snack">Snack</option> <!-- Opción Snack -->
-                            </select> <!-- Cierre del selector de categoría -->
-                        </div> <!-- Cierre de grupo categoría -->
-                    </form> <!-- Cierre del formulario de creación -->
-                </div> <!-- Cierre de modal-body -->
-                <div class="modal-footer border-top border-secondary"> <!-- Pie del modal con botones -->
-                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> <!-- Botón para cancelar y cerrar modal -->
-                    <button type="button" class="btn btn-neon btn-sm fw-bold text-dark" onclick="alert('Nuevo registro añadido con éxito'); location.reload();">Registrar Alimento</button> <!-- Botón que confirma el alta y recarga la vista -->
-                </div> <!-- Cierre de modal-footer -->
-            </div> <!-- Cierre de modal-content -->
-        </div> <!-- Cierre de modal-dialog -->
-    </div> <!-- Cierre del modalNuevoAlimento -->
+    
+    <div class="modal fade" id="modalNuevoAlimento" tabindex="-1" aria-hidden="true"> 
+        <div class="modal-dialog modal-dialog-centered"> 
+            <div class="modal-content bg-dark border border-secondary text-white"> 
+                <div class="modal-header border-bottom border-secondary"> 
+                    <h5 class="modal-title fw-bold text-neon"><i class="bi bi-plus-circle me-2"></i>Añadir Nuevo Registro Nutricional</h5> 
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button> 
+                </div> 
+                <div class="modal-body"> 
+                    <form> 
+                        <div class="mb-3"> 
+                            <label class="form-label text-muted small">Nombre del Alimento / Plato</label> 
+                            <input type="text" class="form-control bg-black border-secondary text-white" placeholder="Ej. Salmón con espárragos"> 
+                        </div> 
+                        <div class="row g-2 mb-3"> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Calorías (kcal)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> 
+                            </div> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Proteínas (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> 
+                            </div> 
+                        </div> 
+                        <div class="row g-2 mb-3"> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Carbohidratos (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> 
+                            </div> 
+                            <div class="col-6"> 
+                                <label class="form-label text-muted small">Grasas (g)</label> 
+                                <input type="number" class="form-control bg-black border-secondary text-white" placeholder="0"> 
+                            </div> 
+                        </div> 
+                        <div class="mb-3"> 
+                            <label class="form-label text-muted small">Categoría</label> 
+                            <select class="form-control bg-black border-secondary text-white"> 
+                                <option value="Desayuno">Desayuno</option> 
+                                <option value="Almuerzo">Almuerzo</option> 
+                                <option value="Cena">Cena</option> 
+                                <option value="Snack">Snack</option> 
+                            </select> 
+                        </div> 
+                    </form> 
+                </div> 
+                <div class="modal-footer border-top border-secondary"> 
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button> 
+                    <button type="button" class="btn btn-neon btn-sm fw-bold text-dark" onclick="alert('Nuevo registro añadido con éxito'); location.reload();">Registrar Alimento</button> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
 
-    <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Carga scripts JS de Bootstrap 5 (modales y alertas) -->
-    <script type="module"> // Inicializa la barra lateral unificada y sincroniza perfil
-        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Controla menú lateral y botón Salir
-        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> 
+    <script type="module"> 
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; 
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; 
 
-        const saludoEl = document.getElementById("clienteSaludo"); // Saludo en la barra lateral
-        const avatarEl = document.getElementById("clienteAvatar"); // Avatar en la barra lateral
-        const nombreCache = sessionStorage.getItem("UsuarioNombre"); // Nombre guardado en caché de sesión
-        if (saludoEl && nombreCache) saludoEl.textContent = `Hola, ${nombreCache}`; // Muestra el saludo inmediato antes de consultar el backend
+        const saludoEl = document.getElementById("clienteSaludo"); 
+        const avatarEl = document.getElementById("clienteAvatar"); 
+        const nombreCache = sessionStorage.getItem("UsuarioNombre"); 
+        if (saludoEl && nombreCache) saludoEl.textContent = `Hola, ${nombreCache}`; 
 
-        accountController.obtenerPerfil().then((res) => { // Sincroniza datos reales de perfil desde el backend
-            if (res.ok && res.perfil) { // Verifica que el perfil se obtuvo correctamente
-                if (saludoEl) saludoEl.textContent = `Hola, ${(res.perfil.nombre || "Cliente").trim()}`; // Actualiza el saludo con el nombre real
-                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; // Actualiza la foto de perfil en la barra lateral
-            } // Cierre de validación de perfil válido
-        }); // Cierre de promesa obtenerPerfil
+        accountController.obtenerPerfil().then((res) => { 
+            if (res.ok && res.perfil) { 
+                if (saludoEl) saludoEl.textContent = `Hola, ${(res.perfil.nombre || "Cliente").trim()}`; 
+                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; 
+            } 
+        }); 
 
-        inicializarNavegacionCliente(() => accountController.logout()); // Conecta eventos de la barra lateral y cierre de sesión
-    </script> <!-- Cierre del módulo JavaScript -->
-</body> <!-- Cierre del cuerpo del documento -->
-</html> <!-- Cierre del documento HTML -->
+        inicializarNavegacionCliente(() => accountController.logout()); 
+    </script> 
+</body> 
+</html> 

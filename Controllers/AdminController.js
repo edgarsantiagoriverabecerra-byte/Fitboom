@@ -1,313 +1,313 @@
-import { solicitudesController } from "./SolicitudesController.js"; // Importa el controlador compartido de solicitudes y notificaciones
+import { solicitudesController } from "./SolicitudesController.js"; 
 
-const API_BASE = new URL("./AdminController.php", import.meta.url).href; // Resuelve la URL absoluta hacia el endpoint PHP del administrador
-const USUARIO_API = new URL("../Models/Usuario.php", import.meta.url).href; // Resuelve la URL absoluta del endpoint PHP de usuarios para operaciones CRUD y estado del administrador
+const API_BASE = new URL("./AdminController.php", import.meta.url).href; 
+const USUARIO_API = new URL("../Models/Usuario.php", import.meta.url).href; 
 
-export class AdminController { // Exporta la clase controladora para las operaciones del panel administrativo
-  constructor(apiUrl = API_BASE) { // Constructor que permite inyectar una URL base alternativa
-    this.apiUrl = apiUrl; // Guarda la URL base de la API en la instancia
-  } // Cierra el constructor
+export class AdminController { 
+  constructor(apiUrl = API_BASE) { 
+    this.apiUrl = apiUrl; 
+  } 
 
-  // INDEX: Resumen general del panel Admin
-  async index() { // Obtiene el resumen general de usuarios, membresías y personal para el panel Admin
-    try { // Inicia el bloque try para capturar errores de red o respuesta
-      const response = await fetch(`${this.apiUrl}?action=index`, { // Envía solicitud GET a la acción index
-        method: "GET", // Especifica método HTTP GET
-        credentials: "include", // Incluye las cookies de sesión en la solicitud
-      }); // Cierra la llamada a fetch
+  
+  async index() { 
+    try { 
+      const response = await fetch(`${this.apiUrl}?action=index`, { 
+        method: "GET", 
+        credentials: "include", 
+      }); 
 
-      const data = await response.json(); // Parsea la respuesta del servidor a formato JSON
-      if (!response.ok || !data.ok) { // Comprueba si el servidor devolvió un error HTTP o lógico
-        throw new Error(data.message || "Error al cargar el panel de administración."); // Lanza una excepción con el mensaje de error
-      } // Cierra la validación de error
+      const data = await response.json(); 
+      if (!response.ok || !data.ok) { 
+        throw new Error(data.message || "Error al cargar el panel de administración."); 
+      } 
 
-      const usuarios = Array.isArray(data.usuarios) ? data.usuarios : []; // Asegura que la lista de usuarios sea un arreglo válido
-      const membresias = Array.isArray(data.membresias) ? data.membresias : []; // Asegura que la lista de membresías sea un arreglo válido
+      const usuarios = Array.isArray(data.usuarios) ? data.usuarios : []; 
+      const membresias = Array.isArray(data.membresias) ? data.membresias : []; 
 
-      const adminUser = // Identifica al usuario administrador principal
-        data.adminUser || // Usa el objeto adminUser enviado por el backend si existe
-        usuarios.find((u) => { // Si no viene, busca en el arreglo de usuarios uno con rol administrador
-          const rol = (u.rol || "").toLowerCase(); // Normaliza el rol del usuario a minúsculas
-          return rol === "admin" || rol === "administrador" || rol.includes("admin"); // Comprueba si el rol corresponde a un administrador
-        }) || // Cierra la búsqueda en el arreglo
-        usuarios[0] || // Como respaldo toma el primer usuario de la lista
-        null; // Si no hay usuarios, asigna null
+      const adminUser = 
+        data.adminUser || 
+        usuarios.find((u) => { 
+          const rol = (u.rol || "").toLowerCase(); 
+          return rol === "admin" || rol === "administrador" || rol.includes("admin"); 
+        }) || 
+        usuarios[0] || 
+        null; 
 
-      const staffList = // Construye el listado de profesionales/personal
-        data.staffList || // Usa el staffList enviado por el backend si viene definido
-        usuarios.filter((u) => { // Si no, filtra del arreglo de usuarios los roles de staff
-          const rol = (u.rol || "").toLowerCase(); // Normaliza el rol a minúsculas
-          return ( // Evalúa si pertenece a alguna categoría de personal
-            rol.includes("entrenador") || // Verifica rol entrenador
-            rol.includes("trainer") || // Verifica rol trainer
-            rol.includes("nutricionista") || // Verifica rol nutricionista
-            rol.includes("staff") // Verifica rol staff
-          ); // Cierra la condición de filtrado
-        }); // Cierra el filter de staffList
+      const staffList = 
+        data.staffList || 
+        usuarios.filter((u) => { 
+          const rol = (u.rol || "").toLowerCase(); 
+          return ( 
+            rol.includes("entrenador") || 
+            rol.includes("trainer") || 
+            rol.includes("nutricionista") || 
+            rol.includes("staff") 
+          ); 
+        }); 
 
-      return { // Retorna el resumen estructurado para renderizar el dashboard
-        ok: true, // Indica que la carga fue exitosa
-        nombreAdmin: adminUser?.nombre || "Admin Central", // Nombre del administrador o valor por defecto
-        totalUsuarios: data.totalUsuarios ?? usuarios.length, // Total de usuarios reportado o longitud del arreglo
-        membresiasList: membresias, // Lista de membresías disponibles
-        staffList, // Lista de profesionales y entrenadores
-        todosLosUsuarios: usuarios, // Lista completa de usuarios registrados
-      }; // Cierra el objeto de retorno
-    } catch (error) { // Captura cualquier excepción producida durante la consulta
-      return { // Retorna respuesta de error controlada
-        ok: false, // Marca la operación como fallida
-        message: error.message || "No se pudo obtener la información del panel Admin.", // Mensaje de error descriptivo
-      }; // Cierra el objeto de error
-    } // Cierra el bloque try/catch
-  } // Cierra el método index
+      return { 
+        ok: true, 
+        nombreAdmin: adminUser?.nombre || "Admin Central", 
+        totalUsuarios: data.totalUsuarios ?? usuarios.length, 
+        membresiasList: membresias, 
+        staffList, 
+        todosLosUsuarios: usuarios, 
+      }; 
+    } catch (error) { 
+      return { 
+        ok: false, 
+        message: error.message || "No se pudo obtener la información del panel Admin.", 
+      }; 
+    } 
+  } 
 
-  // ==========================================
-  // USUARIOS, MEMBRESÍAS Y PROFESIONALES
+  
+  
 
-  async usuarios() { // Obtiene el listado completo de usuarios desde el backend
-    try { // Inicia el bloque de manejo de errores
-      const response = await fetch(`${this.apiUrl}?action=usuarios`, { // Realiza petición GET a la acción usuarios
-        method: "GET", // Usa método HTTP GET
-        credentials: "include", // Incluye las cookies de sesión
-      }); // Cierra la llamada a fetch
-      const data = await response.json(); // Convierte la respuesta a JSON
+  async usuarios() { 
+    try { 
+      const response = await fetch(`${this.apiUrl}?action=usuarios`, { 
+        method: "GET", 
+        credentials: "include", 
+      }); 
+      const data = await response.json(); 
 
-      if (!response.ok || !data.ok) { // Comprueba si hubo error en la respuesta
-        throw new Error(data.message || "Error al obtener usuarios."); // Lanza error con el mensaje recibido
-      } // Cierra la validación
+      if (!response.ok || !data.ok) { 
+        throw new Error(data.message || "Error al obtener usuarios."); 
+      } 
 
-      return { ok: true, usuarios: data.data ?? data.usuarios ?? [] }; // Retorna éxito junto con el arreglo de usuarios
-    } catch (error) { // Captura errores de red o del servidor
-      return { ok: false, usuarios: [], message: error.message }; // Retorna arreglo vacío y el mensaje de error
-    } // Cierra el bloque try/catch
-  } // Cierra el método usuarios
+      return { ok: true, usuarios: data.data ?? data.usuarios ?? [] }; 
+    } catch (error) { 
+      return { ok: false, usuarios: [], message: error.message }; 
+    } 
+  } 
 
-  async membresias() { // Obtiene el listado de membresías desde el backend
-    try { // Inicia el bloque try/catch
-      const response = await fetch(`${this.apiUrl}?action=membresias`, { // Ejecuta petición GET a la acción membresias
-        method: "GET", // Método HTTP GET
-        credentials: "include", // Incluye cookies de sesión
-      }); // Cierra fetch
-      const data = await response.json(); // Parsea la respuesta JSON
+  async membresias() { 
+    try { 
+      const response = await fetch(`${this.apiUrl}?action=membresias`, { 
+        method: "GET", 
+        credentials: "include", 
+      }); 
+      const data = await response.json(); 
 
-      if (!response.ok || !data.ok) { // Valida si la respuesta falló
-        throw new Error(data.message || "Error al obtener membresías."); // Lanza una excepción con el motivo
-      } // Cierra la validación
+      if (!response.ok || !data.ok) { 
+        throw new Error(data.message || "Error al obtener membresías."); 
+      } 
 
-      return { ok: true, membresias: data.data ?? data.membresias ?? [] }; // Retorna éxito con las membresías encontradas
-    } catch (error) { // Captura excepciones ocurridas
-      return { ok: false, membresias: [], message: error.message }; // Retorna lista vacía y el mensaje del error
-    } // Cierra el bloque try/catch
-  } // Cierra el método membresias
+      return { ok: true, membresias: data.data ?? data.membresias ?? [] }; 
+    } catch (error) { 
+      return { ok: false, membresias: [], message: error.message }; 
+    } 
+  } 
 
-  async profesionales() { // Obtiene y filtra el listado de profesionales registrados
-    try { // Inicia el bloque de manejo de errores
-      const response = await fetch(`${this.apiUrl}?action=profesionales`, { // Realiza petición GET a la acción profesionales
-        method: "GET", // Método HTTP GET
-        credentials: "include", // Envía cookies de sesión
-      }); // Cierra fetch
-      const data = await response.json(); // Parsea el cuerpo JSON de la respuesta
+  async profesionales() { 
+    try { 
+      const response = await fetch(`${this.apiUrl}?action=profesionales`, { 
+        method: "GET", 
+        credentials: "include", 
+      }); 
+      const data = await response.json(); 
 
-      if (!response.ok || !data.ok) { // Comprueba si la solicitud falló
-        throw new Error(data.message || "Error al obtener profesionales."); // Lanza error descriptivo
-      } // Cierra validación
+      if (!response.ok || !data.ok) { 
+        throw new Error(data.message || "Error al obtener profesionales."); 
+      } 
 
-      const lista = data.data ?? data.profesionales ?? []; // Extrae la lista cruda de profesionales o usa arreglo vacío
-      const filtrados = lista.filter((u) => { // Filtra los registros para conservar únicamente roles profesionales
-        const rol = (u.rol || "").toLowerCase(); // Normaliza el rol a minúsculas
-        return ( // Evalúa coincidencias de rol profesional
-          rol.includes("entrenador") || // Incluye entrenadores
-          rol.includes("trainer") || // Incluye trainers
-          rol.includes("nutricionista") || // Incluye nutricionistas
-          rol.includes("profesional") // Incluye rol profesional genérico
-        ); // Cierra condición de retorno
-      }); // Cierra el filtrado
+      const lista = data.data ?? data.profesionales ?? []; 
+      const filtrados = lista.filter((u) => { 
+        const rol = (u.rol || "").toLowerCase(); 
+        return ( 
+          rol.includes("entrenador") || 
+          rol.includes("trainer") || 
+          rol.includes("nutricionista") || 
+          rol.includes("profesional") 
+        ); 
+      }); 
 
-      return { ok: true, profesionales: filtrados }; // Retorna la lista filtrada de profesionales
-    } catch (error) { // Captura errores de red o servidor
-      return { ok: false, profesionales: [], message: error.message }; // Retorna fallo con arreglo vacío
-    } // Cierra el bloque try/catch
-  } // Cierra el método profesionales
+      return { ok: true, profesionales: filtrados }; 
+    } catch (error) { 
+      return { ok: false, profesionales: [], message: error.message }; 
+    } 
+  } 
 
-  // VISTAS: ALIMENTOS, RUTINAS Y CONFIGURACIÓN
-  alimentos() { // Devuelve la ruta de redirección hacia la vista de gestión de alimentos
-    return { redirectUrl: "/Views/Admin/Alimentos.html" }; // Objeto con la URL de la vista Alimentos
-  } // Cierra el método alimentos
+  
+  alimentos() { 
+    return { redirectUrl: "/Views/Admin/Alimentos.html" }; 
+  } 
 
-  rutinas() { // Devuelve la ruta de redirección hacia la vista de gestión de rutinas
-    return { redirectUrl: "/Views/Admin/Rutinas.html" }; // Objeto con la URL de la vista Rutinas
-  } // Cierra el método rutinas
+  rutinas() { 
+    return { redirectUrl: "/Views/Admin/Rutinas.html" }; 
+  } 
 
-  configuracion() { // Devuelve la ruta de redirección hacia la vista de configuración del sistema
-    return { redirectUrl: "/Views/Admin/Configuracion.html" }; // Objeto con la URL de la vista Configuración
-  } // Cierra el método configuracion
+  configuracion() { 
+    return { redirectUrl: "/Views/Admin/Configuracion.html" }; 
+  } 
 
-  // PERFIL ADMIN: GET Y POST
-  async obtenerPerfil() { // Consulta el perfil del administrador actual usando su correo en sesión
-    const emailSesion = sessionStorage.getItem("UsuarioEmail") || "SantiagoR@gmail.com"; // Obtiene el correo guardado en sesión o usa el correo por defecto
+  
+  async obtenerPerfil() { 
+    const emailSesion = sessionStorage.getItem("UsuarioEmail") || "SantiagoR@gmail.com"; 
 
-    try { // Inicia bloque de manejo de errores
-      const response = await fetch( // Ejecuta petición GET para consultar el perfil
-        `${this.apiUrl}?action=perfil&correo=${encodeURIComponent(emailSesion)}`, // URL con la acción perfil y el correo codificado
-        { // Opciones de la solicitud fetch
-          method: "GET", // Método HTTP GET
-          credentials: "include", // Incluye las cookies de sesión
-        } // Cierra opciones de fetch
-      ); // Cierra la llamada a fetch
+    try { 
+      const response = await fetch( 
+        `${this.apiUrl}?action=perfil&correo=${encodeURIComponent(emailSesion)}`, 
+        { 
+          method: "GET", 
+          credentials: "include", 
+        } 
+      ); 
 
-      const data = await response.json(); // Convierte la respuesta a JSON
+      const data = await response.json(); 
 
-      if (!response.ok || !data.ok || !data.usuario) { // Verifica si no se encontró o falló la consulta del perfil
-        return { // Retorna error con ruta de retorno al panel principal
-          ok: false, // Marca operación fallida
-          redirectUrl: "/Views/Admin/Index.html", // URL de redirección de respaldo
-          message: data.message || "No se encontró el perfil del administrador.", // Mensaje descriptivo
-        }; // Cierra objeto de error
-      } // Cierra validación de respuesta
+      if (!response.ok || !data.ok || !data.usuario) { 
+        return { 
+          ok: false, 
+          redirectUrl: "/Views/Admin/Index.html", 
+          message: data.message || "No se encontró el perfil del administrador.", 
+        }; 
+      } 
 
-      return { ok: true, usuario: data.usuario }; // Retorna el perfil encontrado del administrador
-    } catch (error) { // Captura fallos de red o parseo
-      return { // Retorna objeto de error de conexión
-        ok: false, // Marca fallo
-        redirectUrl: "/Views/Admin/Index.html", // URL de retorno al índice Admin
-        message: "Error al cargar el perfil del administrador.", // Mensaje amigable de error
-      }; // Cierra objeto de error
-    } // Cierra bloque try/catch
-  } // Cierra el método obtenerPerfil
+      return { ok: true, usuario: data.usuario }; 
+    } catch (error) { 
+      return { 
+        ok: false, 
+        redirectUrl: "/Views/Admin/Index.html", 
+        message: "Error al cargar el perfil del administrador.", 
+      }; 
+    } 
+  } 
 
-  async actualizarPerfil(model = {}, fotoUrl = "") { // Envía la actualización de datos, rol y foto del perfil administrador
-    const payload = { // Normaliza los campos del modelo aceptando nombres en camelCase o PascalCase
-      idUsuario: model.idUsuario ?? model.IdUsuario, // Identificador del usuario a actualizar
-      nombre: (model.nombre ?? model.Nombre ?? "").trim(), // Nombre recortado sin espacios extremos
-      apellido: (model.apellido ?? model.Apellido ?? "").trim(), // Apellido recortado sin espacios extremos
-      correo: (model.correo ?? model.Correo ?? "").trim(), // Correo electrónico recortado
-      rol: (model.rol ?? model.Rol ?? "").trim(), // Rol asignado al usuario
-      fotoUrl: (fotoUrl ?? model.fotoUrl ?? model.FotoUrl ?? "").trim(), // Ruta de foto priorizando el parámetro explícito
-    }; // Cierra el objeto payload
+  async actualizarPerfil(model = {}, fotoUrl = "") { 
+    const payload = { 
+      idUsuario: model.idUsuario ?? model.IdUsuario, 
+      nombre: (model.nombre ?? model.Nombre ?? "").trim(), 
+      apellido: (model.apellido ?? model.Apellido ?? "").trim(), 
+      correo: (model.correo ?? model.Correo ?? "").trim(), 
+      rol: (model.rol ?? model.Rol ?? "").trim(), 
+      fotoUrl: (fotoUrl ?? model.fotoUrl ?? model.FotoUrl ?? "").trim(), 
+    }; 
 
-    try { // Inicia bloque try para realizar la petición POST
-      const response = await fetch(`${this.apiUrl}?action=perfil`, { // Envía petición POST a la acción perfil
-        method: "POST", // Método HTTP POST
-        headers: { "Content-Type": "application/json" }, // Define el cuerpo como JSON
-        credentials: "include", // Incluye cookies de sesión
-        body: JSON.stringify(payload), // Serializa el objeto payload a cadena JSON
-      }); // Cierra llamada a fetch
+    try { 
+      const response = await fetch(`${this.apiUrl}?action=perfil`, { 
+        method: "POST", 
+        headers: { "Content-Type": "application/json" }, 
+        credentials: "include", 
+        body: JSON.stringify(payload), 
+      }); 
 
-      const data = await response.json(); // Parsea la respuesta del servidor a JSON
+      const data = await response.json(); 
 
-      if (!response.ok || !data.ok) { // Comprueba si la actualización falló
-        return { // Retorna fallo con el mensaje correspondiente
-          ok: false, // Estado fallido
-          message: data.message || "No se pudo actualizar el perfil.", // Mensaje del backend o predeterminado
-        }; // Cierra objeto de error
-      } // Cierra validación de error
+      if (!response.ok || !data.ok) { 
+        return { 
+          ok: false, 
+          message: data.message || "No se pudo actualizar el perfil.", 
+        }; 
+      } 
 
-      const actualizado = data.usuario || payload; // Toma el usuario devuelto por el servidor o el payload enviado
+      const actualizado = data.usuario || payload; 
 
-      if (actualizado.nombre) { // Si existe nombre actualizado
-        sessionStorage.setItem("UsuarioNombre", actualizado.nombre); // Actualiza el nombre en sessionStorage
-      } // Cierra actualización de nombre
-      if (actualizado.correo) { // Si existe correo actualizado
-        sessionStorage.setItem("UsuarioEmail", actualizado.correo); // Actualiza el correo en sessionStorage
-      } // Cierra actualización de correo
-      if (payload.fotoUrl) { // Si se proporcionó una nueva URL de foto
-        sessionStorage.setItem("UsuarioFoto", payload.fotoUrl); // Actualiza la ruta de foto en sessionStorage
-      } // Cierra actualización de foto
+      if (actualizado.nombre) { 
+        sessionStorage.setItem("UsuarioNombre", actualizado.nombre); 
+      } 
+      if (actualizado.correo) { 
+        sessionStorage.setItem("UsuarioEmail", actualizado.correo); 
+      } 
+      if (payload.fotoUrl) { 
+        sessionStorage.setItem("UsuarioFoto", payload.fotoUrl); 
+      } 
 
-      const ahora = new Date(); // Obtiene la fecha y hora actual del sistema
-      const hora = ahora.toTimeString().slice(0, 5); // Extrae la hora en formato HH:mm
-      const ultimaNotificacion = `Cambio realizado: Perfil de ${actualizado.nombre || "Usuario"} actualizado a las ${hora}`; // Construye el texto de notificación local
+      const ahora = new Date(); 
+      const hora = ahora.toTimeString().slice(0, 5); 
+      const ultimaNotificacion = `Cambio realizado: Perfil de ${actualizado.nombre || "Usuario"} actualizado a las ${hora}`; 
 
-      sessionStorage.setItem("UltimaNotificacion", ultimaNotificacion); // Guarda el mensaje de última notificación en sesión
-      sessionStorage.setItem("TieneNotificacion", "true"); // Activa la bandera indicando que hay una notificación pendiente
+      sessionStorage.setItem("UltimaNotificacion", ultimaNotificacion); 
+      sessionStorage.setItem("TieneNotificacion", "true"); 
 
-      return { // Retorna respuesta exitosa con el perfil actualizado y notificación
-        ok: true, // Estado exitoso
-        usuario: actualizado, // Datos actualizados del usuario
-        ultimaNotificacion, // Texto de la notificación generada
-        message: "Perfil, rol y foto actualizados correctamente.", // Mensaje de confirmación
-      }; // Cierra el objeto de retorno
-    } catch (error) { // Captura errores de conexión o parseo
-      return { // Retorna respuesta de error de red
-        ok: false, // Estado fallido
-        message: "Error de conexión al guardar el perfil.", // Mensaje de fallo de conexión
-      }; // Cierra objeto de error
-    } // Cierra bloque try/catch
-  } // Cierra el método actualizarPerfil
+      return { 
+        ok: true, 
+        usuario: actualizado, 
+        ultimaNotificacion, 
+        message: "Perfil, rol y foto actualizados correctamente.", 
+      }; 
+    } catch (error) { 
+      return { 
+        ok: false, 
+        message: "Error de conexión al guardar el perfil.", 
+      }; 
+    } 
+  } 
 
-  // GESTIÓN DE SOLICITUDES Y NOTIFICACIONES
-  async obtenerSolicitudes(filtros = {}) { // Delega la consulta de solicitudes al controlador de solicitudes
-    return solicitudesController.listarSolicitudes(filtros); // Retorna la lista de solicitudes filtradas
-  } // Cierra el método obtenerSolicitudes
+  
+  async obtenerSolicitudes(filtros = {}) { 
+    return solicitudesController.listarSolicitudes(filtros); 
+  } 
 
-  async obtenerNotificaciones() { // Delega la obtención de notificaciones del administrador
-    return solicitudesController.obtenerNotificaciones(); // Retorna las notificaciones vigentes
-  } // Cierra el método obtenerNotificaciones
+  async obtenerNotificaciones() { 
+    return solicitudesController.obtenerNotificaciones(); 
+  } 
 
-  async marcarNotificacionLeida(opciones = {}) { // Delega el marcado de notificaciones como leídas
-    return solicitudesController.marcarNotificacionLeida(opciones); // Envía la solicitud de lectura
-  } // Cierra el método marcarNotificacionLeida
+  async marcarNotificacionLeida(opciones = {}) { 
+    return solicitudesController.marcarNotificacionLeida(opciones); 
+  } 
 
-  async gestionarSolicitud(datos = {}) { // Delega la aprobación, rechazo o asignación de una solicitud
-    return solicitudesController.gestionarSolicitud(datos); // Ejecuta la gestión de solicitud
-  } // Cierra el método gestionarSolicitud
+  async gestionarSolicitud(datos = {}) { 
+    return solicitudesController.gestionarSolicitud(datos); 
+  } 
 
-  async listarEntrenadores() { // Delega el listado de entrenadores disponibles para asignación
-    return solicitudesController.listarEntrenadores(); // Retorna la lista de entrenadores
-  } // Cierra el método listarEntrenadores
+  async listarEntrenadores() { 
+    return solicitudesController.listarEntrenadores(); 
+  } 
 
-  async obtenerResumen() { // Delega la obtención de métricas de resumen administrativo
-    return solicitudesController.obtenerResumenAdmin(); // Retorna los indicadores de resumen
-  } // Cierra el método obtenerResumen
+  async obtenerResumen() { 
+    return solicitudesController.obtenerResumenAdmin(); 
+  } 
 
-  async listarUsuariosAdmin() { // Delega la consulta detallada de usuarios para administración
-    return solicitudesController.listarUsuariosAdmin(); // Retorna el listado administrativo de usuarios
-  } // Cierra el método listarUsuariosAdmin
+  async listarUsuariosAdmin() { 
+    return solicitudesController.listarUsuariosAdmin(); 
+  } 
 
-  async gestionarUsuarioAdmin(action, datos, keepalive = false) { // Método genérico POST hacia Models/Usuario.php para acciones administrativas
-    try { // Inicia bloque de petición
-      const response = await fetch(`${USUARIO_API}?action=${encodeURIComponent(action)}`, { // Ejecuta POST a la acción solicitada
-        method: "POST", // Método HTTP POST
-        headers: { "Content-Type": "application/json" }, // Encabezado JSON
-        credentials: "include", // Incluye sesión del administrador
-        keepalive, // Permite mantener la petición viva al cambiar estado
-        body: JSON.stringify(datos), // Serializa los datos enviados
-      }); // Cierra fetch
-      const data = await response.json(); // Decodifica JSON de respuesta
-      if (!response.ok || !data.ok) { // Si el backend devolvió error
-        return { ok: false, message: data.message || "No se pudo completar la gestión del usuario." }; // Retorna error controlado
-      } // Cierra validación de error
-      return data; // Retorna la respuesta completa exitosa
-    } catch (error) { // Captura fallos de red
-      return { // Retorna error de conexión
-        ok: false, // Operación fallida
-        message: error.message || "No se pudo conectar con el servicio de usuarios.", // Mensaje descriptivo
-      }; // Cierra objeto de error
-    } // Cierra try/catch
-  } // Cierra gestionarUsuarioAdmin
+  async gestionarUsuarioAdmin(action, datos, keepalive = false) { 
+    try { 
+      const response = await fetch(`${USUARIO_API}?action=${encodeURIComponent(action)}`, { 
+        method: "POST", 
+        headers: { "Content-Type": "application/json" }, 
+        credentials: "include", 
+        keepalive, 
+        body: JSON.stringify(datos), 
+      }); 
+      const data = await response.json(); 
+      if (!response.ok || !data.ok) { 
+        return { ok: false, message: data.message || "No se pudo completar la gestión del usuario." }; 
+      } 
+      return data; 
+    } catch (error) { 
+      return { 
+        ok: false, 
+        message: error.message || "No se pudo conectar con el servicio de usuarios.", 
+      }; 
+    } 
+  } 
 
-  async crearUsuarioAdmin(payload = {}) { // Crea un nuevo usuario desde el panel de Administración en Models/Usuario.php
-    return this.gestionarUsuarioAdmin("crearUsuarioAdmin", payload); // Envía creación al endpoint de Usuario.php
-  } // Cierra crearUsuarioAdmin
+  async crearUsuarioAdmin(payload = {}) { 
+    return this.gestionarUsuarioAdmin("crearUsuarioAdmin", payload); 
+  } 
 
-  async editarUsuarioAdmin(idUsuarioOrPayload, payload = null) { // Actualiza un usuario existente aceptando (id, payload) o ({ idUsuario, ... })
-    const datos = (typeof idUsuarioOrPayload === "object" && idUsuarioOrPayload !== null) // Soporta ambas firmas de llamada
-      ? idUsuarioOrPayload // Usa el objeto completo recibido
-      : { ...(payload || {}), idUsuario: idUsuarioOrPayload }; // Combina el ID y los campos editados
-    return this.gestionarUsuarioAdmin("editarUsuarioAdmin", datos); // Envía actualización al endpoint de Usuario.php
-  } // Cierra editarUsuarioAdmin
+  async editarUsuarioAdmin(idUsuarioOrPayload, payload = null) { 
+    const datos = (typeof idUsuarioOrPayload === "object" && idUsuarioOrPayload !== null) 
+      ? idUsuarioOrPayload 
+      : { ...(payload || {}), idUsuario: idUsuarioOrPayload }; 
+    return this.gestionarUsuarioAdmin("editarUsuarioAdmin", datos); 
+  } 
 
-  async eliminarUsuarioAdmin(idUsuario) { // Elimina un usuario y sus registros dependientes desde Administración
-    return this.gestionarUsuarioAdmin("eliminarUsuarioAdmin", { idUsuario }); // Envía eliminación al endpoint de Usuario.php
-  } // Cierra eliminarUsuarioAdmin
+  async eliminarUsuarioAdmin(idUsuario) { 
+    return this.gestionarUsuarioAdmin("eliminarUsuarioAdmin", { idUsuario }); 
+  } 
 
-  cambiarEstadoUsuarioAdmin(idUsuario, activo) { // Activa o desactiva la cuenta de un usuario desde el directorio
-    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo }, true); // Envía cambio de estado con keepalive
-  } // Cierra cambiarEstadoUsuarioAdmin
+  cambiarEstadoUsuarioAdmin(idUsuario, activo) { 
+    return this.gestionarUsuarioAdmin("adminCambiarEstadoUsuario", { idUsuario, activo }, true); 
+  } 
 
-  async obtenerControlProfesionales() { // Delega la consulta de control y rendimiento de profesionales
-    return solicitudesController.obtenerControlProfesionales(); // Retorna la información de control profesional
-  } // Cierra el método obtenerControlProfesionales
-} // Cierra la clase AdminController
+  async obtenerControlProfesionales() { 
+    return solicitudesController.obtenerControlProfesionales(); 
+  } 
+} 
 
-export const adminController = new AdminController(); // Exporta una instancia compartida del controlador de administrador
+export const adminController = new AdminController(); 

@@ -1,20 +1,20 @@
-<?php // Inicia el script PHP del modelo Encuesta y su endpoint HTTP JSON para clientes
+<?php 
 
-require_once __DIR__ . '/../Config/Conexion.php'; // Incluye la clase de conexión PDO a MySQL
+require_once __DIR__ . '/../Config/Conexion.php'; 
 
-class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil y alertas médicas de encuestas de entrenamiento
-{ // Abre la clase Encuesta
-    private PDO $db; // Almacena la conexión PDO activa con MySQL
+class Encuesta 
+{ 
+    private PDO $db; 
 
-    public function __construct() // Constructor que inicializa la conexión y garantiza la tabla de encuestas
-    { // Abre el constructor
-        $this->db = (new conexion())->conectar(); // Conecta a la base de datos fitboom
-        $this->asegurarEsquema(); // Crea las tablas requeridas si aún no existen
-    } // Cierra el constructor
+    public function __construct() 
+    { 
+        $this->db = (new conexion())->conectar(); 
+        $this->asegurarEsquema(); 
+    } 
 
-    private function asegurarEsquema(): void // Crea la tabla encuestas_entrenamiento y notificaciones si no existen
-    { // Abre asegurarEsquema
-        // Crea la tabla principal donde cada cliente guarda su borrador o encuesta definitiva vinculada a su perfil
+    private function asegurarEsquema(): void 
+    { 
+        
         $this->db->exec("
             CREATE TABLE IF NOT EXISTS encuestas_entrenamiento (
                 idEncuesta INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -40,9 +40,9 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
                 UNIQUE KEY uq_encuesta_usuario (idUsuario),
                 INDEX idx_encuesta_estado (estado)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-        "); // Cierra creación de encuestas_entrenamiento
+        "); 
 
-        // Asegura que exista la tabla notificaciones para emitir alertas ante condiciones médicas o de riesgo
+        
         $this->db->exec("
             CREATE TABLE IF NOT EXISTS notificaciones (
                 idNotificacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -58,204 +58,204 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
                 INDEX idx_usuario_dest (idUsuarioDestino),
                 INDEX idx_correo_dest (correoDestino)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-        "); // Cierra creación de notificaciones
-    } // Cierra asegurarEsquema
+        "); 
+    } 
 
-    public function obtenerDatosPerfil(int $idUsuario): ?array // Obtiene los datos del usuario y su idCliente asociado
-    { // Abre obtenerDatosPerfil
-        // Consulta la fila del usuario
+    public function obtenerDatosPerfil(int $idUsuario): ?array 
+    { 
+        
         $stmt = $this->db->prepare("
             SELECT u.idUsuario, u.Nombre, u.Apellido, u.Correo, u.Rol
             FROM usuarios u
             WHERE u.idUsuario = :id
             LIMIT 1
-        "); // Cierra consulta de perfil
-        $stmt->execute([':id' => $idUsuario]); // Ejecuta con el ID del usuario autenticado
-        $fila = $stmt->fetch(); // Obtiene el registro encontrado
-        if (!$fila) { // Si no se halló el usuario
-            return null; // Retorna null
-        } // Cierra verificación de existencia
-        $nombreCompleto = trim((string)($fila['Nombre'] ?? '') . ' ' . (string)($fila['Apellido'] ?? '')); // Compone el nombre completo
-        return [ // Devuelve el resumen del perfil del cliente
-            'idUsuario' => (int)$fila['idUsuario'], // ID en tabla usuarios
-            'nombre' => $nombreCompleto !== '' ? $nombreCompleto : 'Cliente', // Nombre visible del cliente
-            'correo' => (string)($fila['Correo'] ?? ''), // Correo electrónico del cliente
-            'rol' => (string)($fila['Rol'] ?? 'Cliente'), // Rol del usuario
-        ]; // Cierra retorno del perfil
-    } // Cierra obtenerDatosPerfil
+        "); 
+        $stmt->execute([':id' => $idUsuario]); 
+        $fila = $stmt->fetch(); 
+        if (!$fila) { 
+            return null; 
+        } 
+        $nombreCompleto = trim((string)($fila['Nombre'] ?? '') . ' ' . (string)($fila['Apellido'] ?? '')); 
+        return [ 
+            'idUsuario' => (int)$fila['idUsuario'], 
+            'nombre' => $nombreCompleto !== '' ? $nombreCompleto : 'Cliente', 
+            'correo' => (string)($fila['Correo'] ?? ''), 
+            'rol' => (string)($fila['Rol'] ?? 'Cliente'), 
+        ]; 
+    } 
 
-    public function evaluarRiesgoMedico(array $condiciones, string $detalleMedico = ''): array // Analiza condiciones marcadas y texto libre para detectar riesgo médico
-    { // Abre evaluarRiesgoMedico
-        $listaLimpia = []; // Almacena las condiciones médicas reales (excluyendo "Ninguna")
-        foreach ($condiciones as $cond) { // Recorre cada condición enviada desde el formulario
-            $txt = trim((string)$cond); // Limpia espacios externos
-            if ($txt === '' || mb_strtolower($txt, 'UTF-8') === 'ninguna') { // Omite entradas vacías o "Ninguna"
-                continue; // Pasa al siguiente elemento
-            } // Cierra filtro de entradas sin riesgo
-            if (!in_array($txt, $listaLimpia, true)) { // Evita duplicados en la lista
-                $listaLimpia[] = $txt; // Agrega la condición detectada
-            } // Cierra control de duplicados
-        } // Cierra recorrido de condiciones
+    public function evaluarRiesgoMedico(array $condiciones, string $detalleMedico = ''): array 
+    { 
+        $listaLimpia = []; 
+        foreach ($condiciones as $cond) { 
+            $txt = trim((string)$cond); 
+            if ($txt === '' || mb_strtolower($txt, 'UTF-8') === 'ninguna') { 
+                continue; 
+            } 
+            if (!in_array($txt, $listaLimpia, true)) { 
+                $listaLimpia[] = $txt; 
+            } 
+        } 
 
-        $textoAnalisis = mb_strtolower(implode(' ', $listaLimpia) . ' ' . $detalleMedico, 'UTF-8'); // Combina condiciones y notas en minúsculas para análisis de palabras clave
+        $textoAnalisis = mb_strtolower(implode(' ', $listaLimpia) . ' ' . $detalleMedico, 'UTF-8'); 
 
-        $palabrasAltoRiesgo = [ // Palabras clave que indican riesgo médico alto (requieren precaución prioritaria)
+        $palabrasAltoRiesgo = [ 
             'cardiac', 'cardíac', 'corazon', 'corazón', 'hipertensi', 'presion alta', 'presión alta',
             'dolor en el pecho', 'mareo', 'desmayo', 'embaraz', 'postparto', 'hernia', 'columna',
             'cirugia', 'cirugía', 'infarto', 'arritmia',
-        ]; // Cierra lista de alto riesgo
+        ]; 
 
-        $palabrasModeradoRiesgo = [ // Palabras clave que indican riesgo moderado (requieren adaptación técnica/nutricional)
+        $palabrasModeradoRiesgo = [ 
             'asma', 'respirator', 'diabet', 'lesion', 'lesión', 'rodilla', 'hombro', 'espalda',
             'tobillo', 'fractura', 'esguince', 'articular', 'tendinitis', 'lumbalgia', 'escoliosis',
-        ]; // Cierra lista de riesgo moderado
+        ]; 
 
-        $alto = false; // Bandera de riesgo alto
-        $moderado = false; // Bandera de riesgo moderado
+        $alto = false; 
+        $moderado = false; 
 
-        foreach ($palabrasAltoRiesgo as $kw) { // Evalúa coincidencias de riesgo alto
-            if (mb_strpos($textoAnalisis, $kw, 0, 'UTF-8') !== false) { // Si encontró una palabra clave de riesgo alto
-                $alto = true; // Marca nivel alto
-                break; // No necesita seguir buscando en alto riesgo
-            } // Cierra verificación de palabra clave alta
-        } // Cierra ciclo de alto riesgo
+        foreach ($palabrasAltoRiesgo as $kw) { 
+            if (mb_strpos($textoAnalisis, $kw, 0, 'UTF-8') !== false) { 
+                $alto = true; 
+                break; 
+            } 
+        } 
 
-        if (!$alto) { // Si no fue alto, evalúa si corresponde a riesgo moderado
-            foreach ($palabrasModeradoRiesgo as $kw) { // Recorre palabras de riesgo moderado
-                if (mb_strpos($textoAnalisis, $kw, 0, 'UTF-8') !== false) { // Si encontró coincidencia
-                    $moderado = true; // Marca nivel moderado
-                    break; // Finaliza búsqueda
-                } // Cierra verificación moderada
-            } // Cierra ciclo moderado
-        } // Cierra evaluación moderada
+        if (!$alto) { 
+            foreach ($palabrasModeradoRiesgo as $kw) { 
+                if (mb_strpos($textoAnalisis, $kw, 0, 'UTF-8') !== false) { 
+                    $moderado = true; 
+                    break; 
+                } 
+            } 
+        } 
 
-        if (!$alto && !$moderado && count($listaLimpia) > 0) { // Si el cliente marcó alguna condición médica no listada arriba
-            $moderado = true; // Se clasifica al menos como riesgo moderado
-        } // Cierra respaldo por condición marcada
+        if (!$alto && !$moderado && count($listaLimpia) > 0) { 
+            $moderado = true; 
+        } 
 
-        $detectada = $alto || $moderado; // Indica si existe cualquier condición médica o de riesgo
-        $nivel = $alto ? 'Alto' : ($moderado ? 'Moderado' : 'Bajo'); // Determina la clasificación final
+        $detectada = $alto || $moderado; 
+        $nivel = $alto ? 'Alto' : ($moderado ? 'Moderado' : 'Bajo'); 
 
-        $requiereNutri = ( // Determina si la condición también debe alertar al Nutricionista
+        $requiereNutri = ( 
             mb_strpos($textoAnalisis, 'diabet', 0, 'UTF-8') !== false ||
             mb_strpos($textoAnalisis, 'hipertensi', 0, 'UTF-8') !== false ||
             mb_strpos($textoAnalisis, 'embaraz', 0, 'UTF-8') !== false
-        ); // Cierra validación para nutricionista
+        ); 
 
-        $mensaje = ''; // Construye un mensaje preventivo claro para el cliente
-        if ($nivel === 'Alto') { // Mensaje para riesgo alto
+        $mensaje = ''; 
+        if ($nivel === 'Alto') { 
             $mensaje = 'Se detectaron condiciones médicas de riesgo ALTO. Se generó una alerta prioritaria para el Administrador y los Entrenadores; se recomienda contar con autorización médica antes de iniciar cargas intensas.';
-        } elseif ($nivel === 'Moderado') { // Mensaje para riesgo moderado
+        } elseif ($nivel === 'Moderado') { 
             $mensaje = 'Se detectaron condiciones médicas o lesiones de riesgo MODERADO. Se notificó al equipo para adaptar los ejercicios de forma segura y sin impacto perjudicial.';
-        } // Cierra construcción del mensaje preventivo
+        } 
 
-        return [ // Devuelve el diagnóstico completo de riesgo
-            'detectada' => $detectada, // true si hay condición médica o riesgo
-            'nivel' => $nivel, // Bajo, Moderado o Alto
-            'condiciones' => $listaLimpia, // Lista limpia de condiciones marcadas
-            'requiereNutricionista' => $requiereNutri, // Si también requiere aviso al Nutricionista
-            'mensaje' => $mensaje, // Mensaje preventivo legible
-        ]; // Cierra retorno de evaluación médica
-    } // Cierra evaluarRiesgoMedico
+        return [ 
+            'detectada' => $detectada, 
+            'nivel' => $nivel, 
+            'condiciones' => $listaLimpia, 
+            'requiereNutricionista' => $requiereNutri, 
+            'mensaje' => $mensaje, 
+        ]; 
+    } 
 
-    private function formatearEncuesta(?array $fila, array $perfil): ?array // Normaliza la fila SQL de encuesta para devolverla en JSON
-    { // Abre formatearEncuesta
-        if (!$fila) { // Si el cliente aún no tiene borrador ni encuesta enviada
-            return null; // Retorna null
-        } // Cierra verificación de fila vacía
-        $condiciones = json_decode((string)($fila['condicionesMedicas'] ?? '[]'), true); // Decodifica las condiciones médicas guardadas en JSON
-        if (!is_array($condiciones)) { // Respaldo si no era JSON válido
-            $condiciones = []; // Usa arreglo vacío
-        } // Cierra validación de condiciones
-        $riesgo = $this->evaluarRiesgoMedico($condiciones, (string)($fila['detalleMedico'] ?? '')); // Recalcula la evaluación médica
+    private function formatearEncuesta(?array $fila, array $perfil): ?array 
+    { 
+        if (!$fila) { 
+            return null; 
+        } 
+        $condiciones = json_decode((string)($fila['condicionesMedicas'] ?? '[]'), true); 
+        if (!is_array($condiciones)) { 
+            $condiciones = []; 
+        } 
+        $riesgo = $this->evaluarRiesgoMedico($condiciones, (string)($fila['detalleMedico'] ?? '')); 
 
-        return [ // Construye el objeto limpio de encuesta para el frontend
-            'idEncuesta' => (int)$fila['idEncuesta'], // ID de la encuesta
-            'idUsuario' => (int)$fila['idUsuario'], // ID del usuario vinculado
-            'idCliente' => $perfil['idUsuario'], // Compatibilidad: ID de usuario cliente
-            'estado' => (string)$fila['estado'], // Borrador o Enviada
-            'objetivoPrincipal' => (string)($fila['objetivoPrincipal'] ?? ''), // Objetivo elegido
-            'nivelExperiencia' => (string)($fila['nivelExperiencia'] ?? ''), // Nivel físico
-            'diasDisponibles' => $fila['diasDisponibles'] !== null ? (int)$fila['diasDisponibles'] : '', // Días por semana
-            'duracionSesionMin' => $fila['duracionSesionMin'] !== null ? (int)$fila['duracionSesionMin'] : '', // Duración por sesión
-            'lugarEntrenamiento' => (string)($fila['lugarEntrenamiento'] ?? ''), // Lugar donde entrena
-            'pesoKg' => $fila['pesoKg'] !== null ? (float)$fila['pesoKg'] : '', // Peso corporal
-            'estaturaCm' => $fila['estaturaCm'] !== null ? (int)$fila['estaturaCm'] : '', // Estatura en centímetros
-            'sinCondiciones' => (int)($fila['sinCondiciones'] ?? 0) === 1, // Bandera de "Ninguna condición médica"
-            'condicionesMedicas' => $condiciones, // Lista de condiciones marcadas
-            'detalleMedico' => (string)($fila['detalleMedico'] ?? ''), // Notas médicas o lesiones
-            'restriccionesAlimenticias' => (string)($fila['restriccionesAlimenticias'] ?? ''), // Alergias o intolerancias
-            'alertaRiesgo' => (int)($fila['alertaRiesgo'] ?? 0) === 1, // Bandera de riesgo detectado
-            'nivelRiesgo' => (string)($fila['nivelRiesgo'] ?? 'Bajo'), // Nivel de riesgo
-            'vinculadaPerfil' => (int)($fila['vinculadaPerfil'] ?? 0) === 1, // Confirma si está vinculada al perfil
-            'fechaActualizacion' => $fila['fechaActualizacion'] ?? null, // Última fecha de guardado
-            'fechaEnvio' => $fila['fechaEnvio'] ?? null, // Fecha de envío definitivo
-            'alertaMedica' => $riesgo, // Detalle de alerta médica para mostrar en interfaz
-            'vinculacionPerfil' => [ // Datos visibles que confirman la vinculación con el perfil del cliente
-                'idUsuario' => $perfil['idUsuario'], // ID del perfil
-                'idCliente' => $perfil['idUsuario'], // Compatibilidad: ID de usuario cliente
-                'nombreCliente' => $perfil['nombre'], // Nombre completo del cliente
-                'correoCliente' => $perfil['correo'], // Correo del cliente
-            ], // Cierra resumen de vinculación
-        ]; // Cierra objeto formateado
-    } // Cierra formatearEncuesta
+        return [ 
+            'idEncuesta' => (int)$fila['idEncuesta'], 
+            'idUsuario' => (int)$fila['idUsuario'], 
+            'idCliente' => $perfil['idUsuario'], 
+            'estado' => (string)$fila['estado'], 
+            'objetivoPrincipal' => (string)($fila['objetivoPrincipal'] ?? ''), 
+            'nivelExperiencia' => (string)($fila['nivelExperiencia'] ?? ''), 
+            'diasDisponibles' => $fila['diasDisponibles'] !== null ? (int)$fila['diasDisponibles'] : '', 
+            'duracionSesionMin' => $fila['duracionSesionMin'] !== null ? (int)$fila['duracionSesionMin'] : '', 
+            'lugarEntrenamiento' => (string)($fila['lugarEntrenamiento'] ?? ''), 
+            'pesoKg' => $fila['pesoKg'] !== null ? (float)$fila['pesoKg'] : '', 
+            'estaturaCm' => $fila['estaturaCm'] !== null ? (int)$fila['estaturaCm'] : '', 
+            'sinCondiciones' => (int)($fila['sinCondiciones'] ?? 0) === 1, 
+            'condicionesMedicas' => $condiciones, 
+            'detalleMedico' => (string)($fila['detalleMedico'] ?? ''), 
+            'restriccionesAlimenticias' => (string)($fila['restriccionesAlimenticias'] ?? ''), 
+            'alertaRiesgo' => (int)($fila['alertaRiesgo'] ?? 0) === 1, 
+            'nivelRiesgo' => (string)($fila['nivelRiesgo'] ?? 'Bajo'), 
+            'vinculadaPerfil' => (int)($fila['vinculadaPerfil'] ?? 0) === 1, 
+            'fechaActualizacion' => $fila['fechaActualizacion'] ?? null, 
+            'fechaEnvio' => $fila['fechaEnvio'] ?? null, 
+            'alertaMedica' => $riesgo, 
+            'vinculacionPerfil' => [ 
+                'idUsuario' => $perfil['idUsuario'], 
+                'idCliente' => $perfil['idUsuario'], 
+                'nombreCliente' => $perfil['nombre'], 
+                'correoCliente' => $perfil['correo'], 
+            ], 
+        ]; 
+    } 
 
-    public function obtenerPorUsuario(int $idUsuario): array // Consulta la encuesta o borrador guardado para un usuario autenticado
-    { // Abre obtenerPorUsuario
-        $perfil = $this->obtenerDatosPerfil($idUsuario); // Obtiene el perfil del cliente
-        if (!$perfil) { // Si no existe el usuario en la tabla usuarios
-            throw new RuntimeException('No se encontró el perfil del cliente.'); // Lanza error 404
-        } // Cierra validación de perfil
+    public function obtenerPorUsuario(int $idUsuario): array 
+    { 
+        $perfil = $this->obtenerDatosPerfil($idUsuario); 
+        if (!$perfil) { 
+            throw new RuntimeException('No se encontró el perfil del cliente.'); 
+        } 
 
-        $stmt = $this->db->prepare('SELECT * FROM encuestas_entrenamiento WHERE idUsuario = :id LIMIT 1'); // Consulta la encuesta del usuario
-        $stmt->execute([':id' => $idUsuario]); // Ejecuta pasando el ID
-        $fila = $stmt->fetch() ?: null; // Obtiene la fila o null si aún no existe
+        $stmt = $this->db->prepare('SELECT * FROM encuestas_entrenamiento WHERE idUsuario = :id LIMIT 1'); 
+        $stmt->execute([':id' => $idUsuario]); 
+        $fila = $stmt->fetch() ?: null; 
 
-        return [ // Devuelve perfil y encuesta actual (o null)
-            'perfil' => $perfil, // Datos del perfil del cliente
-            'encuesta' => $this->formatearEncuesta($fila, $perfil), // Encuesta normalizada o null
-        ]; // Cierra retorno
-    } // Cierra obtenerPorUsuario
+        return [ 
+            'perfil' => $perfil, 
+            'encuesta' => $this->formatearEncuesta($fila, $perfil), 
+        ]; 
+    } 
 
-    private function normalizarEntrada(array $data): array // Extrae y limpia todos los campos enviados por el formulario de encuesta
-    { // Abre normalizarEntrada
-        $condicionesRaw = $data['condicionesMedicas'] ?? []; // Lee las condiciones médicas seleccionadas
-        if (!is_array($condicionesRaw)) { // Garantiza que siempre sea un arreglo
-            $condicionesRaw = []; // Usa arreglo vacío si vino en otro formato
-        } // Cierra normalización de arreglo
+    private function normalizarEntrada(array $data): array 
+    { 
+        $condicionesRaw = $data['condicionesMedicas'] ?? []; 
+        if (!is_array($condicionesRaw)) { 
+            $condicionesRaw = []; 
+        } 
 
-        $diasRaw = $data['diasDisponibles'] ?? ''; // Lee días disponibles
-        $durRaw = $data['duracionSesionMin'] ?? ''; // Lee duración por sesión
-        $pesoRaw = $data['pesoKg'] ?? ''; // Lee peso en kg
-        $estRaw = $data['estaturaCm'] ?? ''; // Lee estatura en cm
+        $diasRaw = $data['diasDisponibles'] ?? ''; 
+        $durRaw = $data['duracionSesionMin'] ?? ''; 
+        $pesoRaw = $data['pesoKg'] ?? ''; 
+        $estRaw = $data['estaturaCm'] ?? ''; 
 
-        return [ // Retorna estructura limpia lista para guardar borrador o validar envío
-            'objetivoPrincipal' => trim((string)($data['objetivoPrincipal'] ?? '')), // Objetivo principal
-            'nivelExperiencia' => trim((string)($data['nivelExperiencia'] ?? '')), // Nivel de experiencia
-            'diasDisponibles' => ($diasRaw !== '' && is_numeric($diasRaw)) ? (int)$diasRaw : null, // Días por semana o null
-            'duracionSesionMin' => ($durRaw !== '' && is_numeric($durRaw)) ? (int)$durRaw : null, // Minutos por sesión o null
-            'lugarEntrenamiento' => trim((string)($data['lugarEntrenamiento'] ?? '')), // Lugar de entrenamiento
-            'pesoKg' => ($pesoRaw !== '' && is_numeric($pesoRaw)) ? round((float)$pesoRaw, 2) : null, // Peso en kg o null
-            'estaturaCm' => ($estRaw !== '' && is_numeric($estRaw)) ? (int)$estRaw : null, // Estatura en cm o null
-            'sinCondiciones' => !empty($data['sinCondiciones']) ? 1 : 0, // Marcador de "Sin condiciones médicas"
-            'condicionesMedicas' => array_values(array_unique(array_filter(array_map(static fn($v) => trim((string)$v), $condicionesRaw)))), // Lista deduplicada de condiciones
-            'detalleMedico' => trim((string)($data['detalleMedico'] ?? '')), // Detalle médico opcional
-            'restriccionesAlimenticias' => trim((string)($data['restriccionesAlimenticias'] ?? '')), // Restricciones alimenticias opcionales
-        ]; // Cierra arreglo normalizado
-    } // Cierra normalizarEntrada
+        return [ 
+            'objetivoPrincipal' => trim((string)($data['objetivoPrincipal'] ?? '')), 
+            'nivelExperiencia' => trim((string)($data['nivelExperiencia'] ?? '')), 
+            'diasDisponibles' => ($diasRaw !== '' && is_numeric($diasRaw)) ? (int)$diasRaw : null, 
+            'duracionSesionMin' => ($durRaw !== '' && is_numeric($durRaw)) ? (int)$durRaw : null, 
+            'lugarEntrenamiento' => trim((string)($data['lugarEntrenamiento'] ?? '')), 
+            'pesoKg' => ($pesoRaw !== '' && is_numeric($pesoRaw)) ? round((float)$pesoRaw, 2) : null, 
+            'estaturaCm' => ($estRaw !== '' && is_numeric($estRaw)) ? (int)$estRaw : null, 
+            'sinCondiciones' => !empty($data['sinCondiciones']) ? 1 : 0, 
+            'condicionesMedicas' => array_values(array_unique(array_filter(array_map(static fn($v) => trim((string)$v), $condicionesRaw)))), 
+            'detalleMedico' => trim((string)($data['detalleMedico'] ?? '')), 
+            'restriccionesAlimenticias' => trim((string)($data['restriccionesAlimenticias'] ?? '')), 
+        ]; 
+    } 
 
-    public function guardarBorrador(int $idUsuario, array $data): array // Guarda el avance parcial de la encuesta como borrador en MySQL
-    { // Abre guardarBorrador
-        $perfil = $this->obtenerDatosPerfil($idUsuario); // Obtiene los datos del perfil del cliente
-        if (!$perfil) { // Verifica existencia del cliente
-            throw new RuntimeException('No se encontró el perfil del cliente.'); // Error 404 si no existe
-        } // Cierra validación de perfil
+    public function guardarBorrador(int $idUsuario, array $data): array 
+    { 
+        $perfil = $this->obtenerDatosPerfil($idUsuario); 
+        if (!$perfil) { 
+            throw new RuntimeException('No se encontró el perfil del cliente.'); 
+        } 
 
-        $campos = $this->normalizarEntrada($data); // Limpia los datos enviados
-        $riesgo = $this->evaluarRiesgoMedico($campos['condicionesMedicas'], $campos['detalleMedico']); // Evalúa riesgo preliminar
-        $condJson = json_encode($campos['condicionesMedicas'], JSON_UNESCAPED_UNICODE); // Serializa condiciones en JSON
+        $campos = $this->normalizarEntrada($data); 
+        $riesgo = $this->evaluarRiesgoMedico($campos['condicionesMedicas'], $campos['detalleMedico']); 
+        $condJson = json_encode($campos['condicionesMedicas'], JSON_UNESCAPED_UNICODE); 
 
-        // Inserta un nuevo borrador o actualiza el existente manteniendo estado 'Borrador'
+        
         $sql = "
             INSERT INTO encuestas_entrenamiento (
                 idUsuario, estado, objetivoPrincipal, nivelExperiencia,
@@ -284,94 +284,94 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
                 alertaRiesgo = VALUES(alertaRiesgo),
                 nivelRiesgo = VALUES(nivelRiesgo),
                 fechaActualizacion = CURRENT_TIMESTAMP
-        "; // Cierra UPSERT de borrador
-        $stmt = $this->db->prepare($sql); // Prepara la consulta UPSERT
-        $stmt->execute([ // Ejecuta el guardado del borrador
-            ':idUsuario' => $perfil['idUsuario'], // ID usuario
-            ':objetivo' => $campos['objetivoPrincipal'] !== '' ? $campos['objetivoPrincipal'] : null, // Objetivo parcial o null
-            ':nivel' => $campos['nivelExperiencia'] !== '' ? $campos['nivelExperiencia'] : null, // Nivel parcial o null
-            ':dias' => $campos['diasDisponibles'], // Días o null
-            ':duracion' => $campos['duracionSesionMin'], // Duración o null
-            ':lugar' => $campos['lugarEntrenamiento'] !== '' ? $campos['lugarEntrenamiento'] : null, // Lugar o null
-            ':peso' => $campos['pesoKg'], // Peso o null
-            ':estatura' => $campos['estaturaCm'], // Estatura o null
-            ':sinCond' => $campos['sinCondiciones'], // Sin condiciones
-            ':condiciones' => $condJson, // Condiciones JSON
-            ':detalle' => $campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : null, // Detalle médico
-            ':restAlim' => $campos['restriccionesAlimenticias'] !== '' ? $campos['restriccionesAlimenticias'] : null, // Restricciones alimenticias
-            ':alerta' => $riesgo['detectada'] ? 1 : 0, // Bandera de riesgo preliminar
-            ':nivelRiesgo' => $riesgo['nivel'], // Nivel de riesgo
-        ]); // Cierra ejecución del borrador
+        "; 
+        $stmt = $this->db->prepare($sql); 
+        $stmt->execute([ 
+            ':idUsuario' => $perfil['idUsuario'], 
+            ':objetivo' => $campos['objetivoPrincipal'] !== '' ? $campos['objetivoPrincipal'] : null, 
+            ':nivel' => $campos['nivelExperiencia'] !== '' ? $campos['nivelExperiencia'] : null, 
+            ':dias' => $campos['diasDisponibles'], 
+            ':duracion' => $campos['duracionSesionMin'], 
+            ':lugar' => $campos['lugarEntrenamiento'] !== '' ? $campos['lugarEntrenamiento'] : null, 
+            ':peso' => $campos['pesoKg'], 
+            ':estatura' => $campos['estaturaCm'], 
+            ':sinCond' => $campos['sinCondiciones'], 
+            ':condiciones' => $condJson, 
+            ':detalle' => $campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : null, 
+            ':restAlim' => $campos['restriccionesAlimenticias'] !== '' ? $campos['restriccionesAlimenticias'] : null, 
+            ':alerta' => $riesgo['detectada'] ? 1 : 0, 
+            ':nivelRiesgo' => $riesgo['nivel'], 
+        ]); 
 
-        $actual = $this->obtenerPorUsuario($idUsuario); // Recupera la fila actualizada
-        return [ // Devuelve el borrador guardado y su evaluación preliminar
-            'encuesta' => $actual['encuesta'], // Objeto encuesta en estado Borrador
-            'alertaMedica' => $riesgo, // Advertencia preliminar si marcó condiciones médicas
-            'message' => 'Borrador guardado correctamente. Puedes continuar y enviarlo de forma definitiva cuando estés listo.', // Confirmación al cliente
-        ]; // Cierra retorno de guardarBorrador
-    } // Cierra guardarBorrador
+        $actual = $this->obtenerPorUsuario($idUsuario); 
+        return [ 
+            'encuesta' => $actual['encuesta'], 
+            'alertaMedica' => $riesgo, 
+            'message' => 'Borrador guardado correctamente. Puedes continuar y enviarlo de forma definitiva cuando estés listo.', 
+        ]; 
+    } 
 
-    private function insertarNotificacion(string $rolDestino, ?int $idUsuarioDestino, ?string $correoDestino, string $titulo, string $mensaje): void // Registra una notificación en la tabla notificaciones
-    { // Abre insertarNotificacion
-        // Inserta la notificación dirigida al rol o usuario específico
+    private function insertarNotificacion(string $rolDestino, ?int $idUsuarioDestino, ?string $correoDestino, string $titulo, string $mensaje): void 
+    { 
+        
         $stmt = $this->db->prepare("
             INSERT INTO notificaciones (idSolicitud, rolDestino, idUsuarioDestino, correoDestino, titulo, mensaje, leida)
             VALUES (NULL, :rol, :idUsuario, :correo, :titulo, :mensaje, 0)
-        "); // Cierra preparación del INSERT
-        $stmt->execute([ // Ejecuta el guardado de la notificación
-            ':rol' => $rolDestino, // Rol destinatario
-            ':idUsuario' => $idUsuarioDestino, // Usuario específico o null para todo el rol
-            ':correo' => $correoDestino, // Correo destino si aplica
-            ':titulo' => mb_substr($titulo, 0, 160, 'UTF-8'), // Título limitado a 160 caracteres
-            ':mensaje' => $mensaje, // Cuerpo completo del mensaje
-        ]); // Cierra ejecución del INSERT
-    } // Cierra insertarNotificacion
+        "); 
+        $stmt->execute([ 
+            ':rol' => $rolDestino, 
+            ':idUsuario' => $idUsuarioDestino, 
+            ':correo' => $correoDestino, 
+            ':titulo' => mb_substr($titulo, 0, 160, 'UTF-8'), 
+            ':mensaje' => $mensaje, 
+        ]); 
+    } 
 
-    public function enviarEncuestaDefinitiva(int $idUsuario, array $data): array // Valida campos obligatorios, vincula al perfil y genera alertas médicas si hay riesgo
-    { // Abre enviarEncuestaDefinitiva
-        $perfil = $this->obtenerDatosPerfil($idUsuario); // Obtiene el perfil del cliente
-        if (!$perfil) { // Valida existencia del perfil
-            throw new RuntimeException('No se encontró el perfil del cliente.'); // Error 404
-        } // Cierra validación de perfil
+    public function enviarEncuestaDefinitiva(int $idUsuario, array $data): array 
+    { 
+        $perfil = $this->obtenerDatosPerfil($idUsuario); 
+        if (!$perfil) { 
+            throw new RuntimeException('No se encontró el perfil del cliente.'); 
+        } 
 
-        $campos = $this->normalizarEntrada($data); // Limpia los datos recibidos
-        $faltantes = []; // Almacena nombres legibles de campos obligatorios faltantes o inválidos
+        $campos = $this->normalizarEntrada($data); 
+        $faltantes = []; 
 
-        if ($campos['objetivoPrincipal'] === '') { // Valida objetivo obligatorio
-            $faltantes[] = 'Objetivo principal'; // Agrega a faltantes
-        } // Cierra validación objetivo
-        if ($campos['nivelExperiencia'] === '') { // Valida nivel obligatorio
-            $faltantes[] = 'Nivel de experiencia'; // Agrega a faltantes
-        } // Cierra validación nivel
-        if ($campos['diasDisponibles'] === null || $campos['diasDisponibles'] < 1 || $campos['diasDisponibles'] > 7) { // Valida días entre 1 y 7
-            $faltantes[] = 'Días disponibles por semana (1 a 7)'; // Agrega a faltantes
-        } // Cierra validación días
-        if ($campos['duracionSesionMin'] === null || $campos['duracionSesionMin'] < 15 || $campos['duracionSesionMin'] > 180) { // Valida duración válida
-            $faltantes[] = 'Duración de cada sesión'; // Agrega a faltantes
-        } // Cierra validación duración
-        if ($campos['lugarEntrenamiento'] === '') { // Valida lugar obligatorio
-            $faltantes[] = 'Lugar de entrenamiento'; // Agrega a faltantes
-        } // Cierra validación lugar
-        if ($campos['pesoKg'] === null || $campos['pesoKg'] < 25 || $campos['pesoKg'] > 300) { // Valida peso realista
-            $faltantes[] = 'Peso actual en kg (25 a 300)'; // Agrega a faltantes
-        } // Cierra validación peso
-        if ($campos['estaturaCm'] === null || $campos['estaturaCm'] < 100 || $campos['estaturaCm'] > 250) { // Valida estatura realista
-            $faltantes[] = 'Estatura en cm (100 a 250)'; // Agrega a faltantes
-        } // Cierra validación estatura
-        if ($campos['sinCondiciones'] === 0 && count($campos['condicionesMedicas']) === 0) { // Exige declarar condiciones médicas o confirmar "Ninguna"
-            $faltantes[] = 'Declaración de salud (marca tus condiciones médicas o selecciona "Ninguna")'; // Agrega a faltantes
-        } // Cierra validación de declaración médica
+        if ($campos['objetivoPrincipal'] === '') { 
+            $faltantes[] = 'Objetivo principal'; 
+        } 
+        if ($campos['nivelExperiencia'] === '') { 
+            $faltantes[] = 'Nivel de experiencia'; 
+        } 
+        if ($campos['diasDisponibles'] === null || $campos['diasDisponibles'] < 1 || $campos['diasDisponibles'] > 7) { 
+            $faltantes[] = 'Días disponibles por semana (1 a 7)'; 
+        } 
+        if ($campos['duracionSesionMin'] === null || $campos['duracionSesionMin'] < 15 || $campos['duracionSesionMin'] > 180) { 
+            $faltantes[] = 'Duración de cada sesión'; 
+        } 
+        if ($campos['lugarEntrenamiento'] === '') { 
+            $faltantes[] = 'Lugar de entrenamiento'; 
+        } 
+        if ($campos['pesoKg'] === null || $campos['pesoKg'] < 25 || $campos['pesoKg'] > 300) { 
+            $faltantes[] = 'Peso actual en kg (25 a 300)'; 
+        } 
+        if ($campos['estaturaCm'] === null || $campos['estaturaCm'] < 100 || $campos['estaturaCm'] > 250) { 
+            $faltantes[] = 'Estatura en cm (100 a 250)'; 
+        } 
+        if ($campos['sinCondiciones'] === 0 && count($campos['condicionesMedicas']) === 0) { 
+            $faltantes[] = 'Declaración de salud (marca tus condiciones médicas o selecciona "Ninguna")'; 
+        } 
 
-        if (count($faltantes) > 0) { // Si falta algún campo obligatorio, detiene el envío
-            throw new InvalidArgumentException('Completa todos los campos obligatorios antes de enviar: ' . implode(', ', $faltantes) . '.'); // Lanza error 400 detallado
-        } // Cierra validación de campos obligatorios
+        if (count($faltantes) > 0) { 
+            throw new InvalidArgumentException('Completa todos los campos obligatorios antes de enviar: ' . implode(', ', $faltantes) . '.'); 
+        } 
 
-        $riesgo = $this->evaluarRiesgoMedico($campos['condicionesMedicas'], $campos['detalleMedico']); // Evalúa condiciones médicas y riesgo
-        $condJson = json_encode($campos['condicionesMedicas'], JSON_UNESCAPED_UNICODE); // Serializa condiciones en JSON
+        $riesgo = $this->evaluarRiesgoMedico($campos['condicionesMedicas'], $campos['detalleMedico']); 
+        $condJson = json_encode($campos['condicionesMedicas'], JSON_UNESCAPED_UNICODE); 
 
-        $this->db->beginTransaction(); // Inicia transacción para garantizar persistencia atómica de encuesta, perfil y notificaciones
-        try { // Abre bloque transaccional
-            // Inserta o actualiza la encuesta como Enviada y vinculada al perfil del cliente
+        $this->db->beginTransaction(); 
+        try { 
+            
             $sql = "
                 INSERT INTO encuestas_entrenamiento (
                     idUsuario, estado, objetivoPrincipal, nivelExperiencia,
@@ -402,150 +402,150 @@ class Encuesta // Gestiona borradores, envío definitivo, vinculación al perfil
                     vinculadaPerfil = 1,
                     fechaEnvio = CURRENT_TIMESTAMP,
                     fechaActualizacion = CURRENT_TIMESTAMP
-            "; // Cierra UPSERT definitivo
-            $this->db->prepare($sql)->execute([ // Ejecuta el guardado definitivo
-                ':idUsuario' => $perfil['idUsuario'], // ID del usuario
-                ':objetivo' => $campos['objetivoPrincipal'], // Objetivo validado
-                ':nivel' => $campos['nivelExperiencia'], // Nivel validado
-                ':dias' => $campos['diasDisponibles'], // Días validados
-                ':duracion' => $campos['duracionSesionMin'], // Duración validada
-                ':lugar' => $campos['lugarEntrenamiento'], // Lugar validado
-                ':peso' => $campos['pesoKg'], // Peso validado
-                ':estatura' => $campos['estaturaCm'], // Estatura validada
-                ':sinCond' => $campos['sinCondiciones'], // Sin condiciones
-                ':condiciones' => $condJson, // Condiciones JSON
-                ':detalle' => $campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : null, // Detalle médico
-                ':restAlim' => $campos['restriccionesAlimenticias'] !== '' ? $campos['restriccionesAlimenticias'] : null, // Restricciones alimenticias
-                ':alerta' => $riesgo['detectada'] ? 1 : 0, // Alerta de riesgo
-                ':nivelRiesgo' => $riesgo['nivel'], // Nivel de riesgo
-            ]); // Cierra ejecución del UPSERT
+            "; 
+            $this->db->prepare($sql)->execute([ 
+                ':idUsuario' => $perfil['idUsuario'], 
+                ':objetivo' => $campos['objetivoPrincipal'], 
+                ':nivel' => $campos['nivelExperiencia'], 
+                ':dias' => $campos['diasDisponibles'], 
+                ':duracion' => $campos['duracionSesionMin'], 
+                ':lugar' => $campos['lugarEntrenamiento'], 
+                ':peso' => $campos['pesoKg'], 
+                ':estatura' => $campos['estaturaCm'], 
+                ':sinCond' => $campos['sinCondiciones'], 
+                ':condiciones' => $condJson, 
+                ':detalle' => $campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : null, 
+                ':restAlim' => $campos['restriccionesAlimenticias'] !== '' ? $campos['restriccionesAlimenticias'] : null, 
+                ':alerta' => $riesgo['detectada'] ? 1 : 0, 
+                ':nivelRiesgo' => $riesgo['nivel'], 
+            ]); 
 
-            // Vincula automáticamente las condiciones físicas y alimenticias al perfil del cliente en la tabla usuarios
-            $resumenFisico = $riesgo['detectada'] // Compone el texto clínico para usuarios.restriccionesFisicas
+            
+            $resumenFisico = $riesgo['detectada'] 
                 ? trim('[' . strtoupper($riesgo['nivel']) . '] ' . implode(', ', $riesgo['condiciones']) . ($campos['detalleMedico'] !== '' ? ' — ' . $campos['detalleMedico'] : ''))
-                : ($campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : 'Sin restricciones físicas reportadas en encuesta'); // Texto si no reportó riesgo
+                : ($campos['detalleMedico'] !== '' ? $campos['detalleMedico'] : 'Sin restricciones físicas reportadas en encuesta'); 
 
-            $setsUsuario = ['restriccionesFisicas = :restFisicas']; // Prepara actualización del perfil
-            $paramsUsuario = [':restFisicas' => $resumenFisico, ':idUsuario' => $perfil['idUsuario']]; // Enlaza restricciones físicas
-            if ($campos['restriccionesAlimenticias'] !== '') { // Si informó restricciones alimenticias, también las vincula al perfil
-                $setsUsuario[] = 'restriccionesAlimenticias = :restAlim'; // Añade columna alimenticia al UPDATE
-                $paramsUsuario[':restAlim'] = $campos['restriccionesAlimenticias']; // Enlaza valor alimenticio
-            } // Cierra sincronización alimenticia
-            $this->db->prepare('UPDATE usuarios SET ' . implode(', ', $setsUsuario) . ' WHERE idUsuario = :idUsuario') // Actualiza la tabla usuarios
-                ->execute($paramsUsuario); // Ejecuta la vinculación en el perfil
+            $setsUsuario = ['restriccionesFisicas = :restFisicas']; 
+            $paramsUsuario = [':restFisicas' => $resumenFisico, ':idUsuario' => $perfil['idUsuario']]; 
+            if ($campos['restriccionesAlimenticias'] !== '') { 
+                $setsUsuario[] = 'restriccionesAlimenticias = :restAlim'; 
+                $paramsUsuario[':restAlim'] = $campos['restriccionesAlimenticias']; 
+            } 
+            $this->db->prepare('UPDATE usuarios SET ' . implode(', ', $setsUsuario) . ' WHERE idUsuario = :idUsuario') 
+                ->execute($paramsUsuario); 
 
-            $notificacionesGeneradas = []; // Registra a qué roles se emitieron notificaciones
-            $resumenEncuesta = "Objetivo: {$campos['objetivoPrincipal']} | Nivel: {$campos['nivelExperiencia']} | {$campos['diasDisponibles']} días/sem ({$campos['duracionSesionMin']} min) | Lugar: {$campos['lugarEntrenamiento']}."; // Resumen legible del perfil de entrenamiento
+            $notificacionesGeneradas = []; 
+            $resumenEncuesta = "Objetivo: {$campos['objetivoPrincipal']} | Nivel: {$campos['nivelExperiencia']} | {$campos['diasDisponibles']} días/sem ({$campos['duracionSesionMin']} min) | Lugar: {$campos['lugarEntrenamiento']}."; 
 
-            if ($riesgo['detectada']) { // Si se detectaron condiciones médicas o de riesgo, genera alertas prioritarias
-                $listaCond = count($riesgo['condiciones']) > 0 ? implode(', ', $riesgo['condiciones']) : 'Reportada en detalle médico'; // Detalle de condiciones
-                $detalleExtra = $campos['detalleMedico'] !== '' ? " Detalle: {$campos['detalleMedico']}." : ''; // Notas adicionales
-                $tituloAlerta = "Alerta médica ({$riesgo['nivel']}): {$perfil['nombre']}"; // Título claro de alerta
-                $mensajeAlerta = "El cliente {$perfil['nombre']} ({$perfil['correo']}) reportó condiciones médicas/riesgo en su encuesta: {$listaCond}.{$detalleExtra} {$resumenEncuesta} Se requiere adaptación segura del plan."; // Mensaje completo de alerta
+            if ($riesgo['detectada']) { 
+                $listaCond = count($riesgo['condiciones']) > 0 ? implode(', ', $riesgo['condiciones']) : 'Reportada en detalle médico'; 
+                $detalleExtra = $campos['detalleMedico'] !== '' ? " Detalle: {$campos['detalleMedico']}." : ''; 
+                $tituloAlerta = "Alerta médica ({$riesgo['nivel']}): {$perfil['nombre']}"; 
+                $mensajeAlerta = "El cliente {$perfil['nombre']} ({$perfil['correo']}) reportó condiciones médicas/riesgo en su encuesta: {$listaCond}.{$detalleExtra} {$resumenEncuesta} Se requiere adaptación segura del plan."; 
 
-                $this->insertarNotificacion('Administrador', null, null, $tituloAlerta, $mensajeAlerta); // Notifica al Administrador
-                $notificacionesGeneradas[] = 'Administrador'; // Registra destinatario
-                $this->insertarNotificacion('Entrenador', null, null, $tituloAlerta, $mensajeAlerta); // Notifica a los Entrenadores
-                $notificacionesGeneradas[] = 'Entrenador'; // Registra destinatario
+                $this->insertarNotificacion('Administrador', null, null, $tituloAlerta, $mensajeAlerta); 
+                $notificacionesGeneradas[] = 'Administrador'; 
+                $this->insertarNotificacion('Entrenador', null, null, $tituloAlerta, $mensajeAlerta); 
+                $notificacionesGeneradas[] = 'Entrenador'; 
 
-                if ($riesgo['requiereNutricionista'] || $campos['restriccionesAlimenticias'] !== '') { // Notifica al Nutricionista si hay implicación metabólica o alimenticia
-                    $this->insertarNotificacion('Nutricionista', null, null, $tituloAlerta, $mensajeAlerta); // Envía alerta al Nutricionista
-                    $notificacionesGeneradas[] = 'Nutricionista'; // Registra destinatario
-                } // Cierra alerta a nutricionista
+                if ($riesgo['requiereNutricionista'] || $campos['restriccionesAlimenticias'] !== '') { 
+                    $this->insertarNotificacion('Nutricionista', null, null, $tituloAlerta, $mensajeAlerta); 
+                    $notificacionesGeneradas[] = 'Nutricionista'; 
+                } 
 
-                // Emite también una notificación preventiva visible en la bandeja del propio cliente
+                
                 $this->insertarNotificacion(
                     'Cliente',
                     $perfil['idUsuario'],
                     $perfil['correo'],
                     "Aviso preventivo: condición médica detectada ({$riesgo['nivel']})",
                     "Tus respuestas fueron vinculadas a tu perfil y se alertó a " . implode(', ', $notificacionesGeneradas) . " sobre: {$listaCond}. Tu entrenador adaptará el plan a tu condición."
-                ); // Cierra notificación al cliente
-            } else { // Si no hubo riesgo médico, notifica al equipo que la encuesta está lista para diseñar el plan
-                $tituloNormal = "Encuesta completada: {$perfil['nombre']}"; // Título estándar
-                $mensajeNormal = "{$perfil['nombre']} ({$perfil['correo']}) completó su encuesta sin condiciones médicas de riesgo. {$resumenEncuesta}"; // Detalle estándar
-                $this->insertarNotificacion('Entrenador', null, null, $tituloNormal, $mensajeNormal); // Notifica a los Entrenadores
-                $this->insertarNotificacion('Administrador', null, null, $tituloNormal, $mensajeNormal); // Notifica al Administrador
-                $notificacionesGeneradas = ['Administrador', 'Entrenador']; // Registra destinatarios
-            } // Cierra generación de alertas/notificaciones
+                ); 
+            } else { 
+                $tituloNormal = "Encuesta completada: {$perfil['nombre']}"; 
+                $mensajeNormal = "{$perfil['nombre']} ({$perfil['correo']}) completó su encuesta sin condiciones médicas de riesgo. {$resumenEncuesta}"; 
+                $this->insertarNotificacion('Entrenador', null, null, $tituloNormal, $mensajeNormal); 
+                $this->insertarNotificacion('Administrador', null, null, $tituloNormal, $mensajeNormal); 
+                $notificacionesGeneradas = ['Administrador', 'Entrenador']; 
+            } 
 
-            $this->db->commit(); // Confirma todas las operaciones en MySQL
-        } catch (Throwable $e) { // Si ocurre algún error durante la transacción
-            if ($this->db->inTransaction()) { // Revierte si sigue activa
-                $this->db->rollBack(); // Deshace cambios parciales
-            } // Cierra rollback
-            throw $e; // Relanza la excepción
-        } // Cierra try/catch transaccional
+            $this->db->commit(); 
+        } catch (Throwable $e) { 
+            if ($this->db->inTransaction()) { 
+                $this->db->rollBack(); 
+            } 
+            throw $e; 
+        } 
 
-        $actual = $this->obtenerPorUsuario($idUsuario); // Recupera la encuesta definitiva vinculada
-        return [ // Retorna la respuesta completa confirmando vinculación y alertas
-            'encuesta' => $actual['encuesta'], // Encuesta definitiva guardada
-            'vinculadaPerfil' => true, // Confirmación explícita de vinculación al perfil
-            'alertaMedica' => array_merge($riesgo, ['notificacionesEnviadas' => $notificacionesGeneradas]), // Detalle de alerta médica y roles notificados
-            'message' => $riesgo['detectada'] // Mensaje principal según haya riesgo o no
+        $actual = $this->obtenerPorUsuario($idUsuario); 
+        return [ 
+            'encuesta' => $actual['encuesta'], 
+            'vinculadaPerfil' => true, 
+            'alertaMedica' => array_merge($riesgo, ['notificacionesEnviadas' => $notificacionesGeneradas]), 
+            'message' => $riesgo['detectada'] 
                 ? "Encuesta enviada y vinculada a tu perfil ({$perfil['nombre']}). Se generó una alerta médica ({$riesgo['nivel']}) y se notificó a " . implode(', ', $notificacionesGeneradas) . '.'
                 : "Encuesta enviada y vinculada correctamente a tu perfil ({$perfil['nombre']}). Tu equipo ya puede diseñar tu plan personalizado.",
-        ]; // Cierra retorno de enviarEncuestaDefinitiva
-    } // Cierra enviarEncuestaDefinitiva
-} // Cierra la clase Encuesta
+        ]; 
+    } 
+} 
 
-// Endpoint HTTP JSON cuando se invoca directamente desde EncuestaController.js
-if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Encuesta.php' && isset($_GET['action'])) { // Verifica invocación directa con acción
-    ini_set('display_errors', '0'); // Evita salidas HTML que rompan JSON
-    error_reporting(E_ALL); // Activa reporte interno
-    session_start(); // Inicia o reanuda sesión PHP
-    header('Content-Type: application/json; charset=utf-8'); // Define respuesta JSON UTF-8
 
-    $responder = static function (int $status, array $data): void { // Emite respuesta JSON y termina ejecución
-        http_response_code($status); // Asigna código HTTP
-        echo json_encode($data, JSON_UNESCAPED_UNICODE); // Serializa a JSON
-        exit; // Finaliza ejecución
-    }; // Cierra $responder
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'Encuesta.php' && isset($_GET['action'])) { 
+    ini_set('display_errors', '0'); 
+    error_reporting(E_ALL); 
+    session_start(); 
+    header('Content-Type: application/json; charset=utf-8'); 
 
-    try { // Bloque principal del endpoint
-        $idUsuario = isset($_SESSION['usuario_id']) ? (int)$_SESSION['usuario_id'] : 0; // Lee ID de sesión
-        $rol = (string)($_SESSION['usuario_rol'] ?? ''); // Lee rol de sesión
-        if ($idUsuario <= 0) { // Valida que exista sesión iniciada
-            $responder(401, ['ok' => false, 'message' => 'Inicia sesión como cliente para acceder a tu encuesta.']); // Error 401
-        } // Cierra verificación de sesión
-        if (mb_strtolower(trim($rol), 'UTF-8') !== 'cliente') { // Restringe este endpoint al rol Cliente
-            $responder(403, ['ok' => false, 'message' => 'Esta encuesta es exclusiva para cuentas de Cliente.']); // Error 403
-        } // Cierra verificación de rol
+    $responder = static function (int $status, array $data): void { 
+        http_response_code($status); 
+        echo json_encode($data, JSON_UNESCAPED_UNICODE); 
+        exit; 
+    }; 
 
-        $modelo = new Encuesta(); // Instancia el modelo Encuesta
-        $action = (string)($_GET['action'] ?? ''); // Lee acción por GET
-        $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')); // Lee método HTTP
+    try { 
+        $idUsuario = isset($_SESSION['usuario_id']) ? (int)$_SESSION['usuario_id'] : 0; 
+        $rol = (string)($_SESSION['usuario_rol'] ?? ''); 
+        if ($idUsuario <= 0) { 
+            $responder(401, ['ok' => false, 'message' => 'Inicia sesión como cliente para acceder a tu encuesta.']); 
+        } 
+        if (mb_strtolower(trim($rol), 'UTF-8') !== 'cliente') { 
+            $responder(403, ['ok' => false, 'message' => 'Esta encuesta es exclusiva para cuentas de Cliente.']); 
+        } 
 
-        $raw = file_get_contents('php://input'); // Lee cuerpo crudo
-        $body = ($raw !== false && trim($raw) !== '' && is_array(json_decode($raw, true))) // Verifica JSON válido
-            ? json_decode($raw, true) // Decodifica JSON
-            : $_POST; // Respaldo $_POST
+        $modelo = new Encuesta(); 
+        $action = (string)($_GET['action'] ?? ''); 
+        $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')); 
 
-        if ($action === 'obtener' && $method === 'GET') { // Consulta el borrador o encuesta enviada del cliente actual
-            $res = $modelo->obtenerPorUsuario($idUsuario); // Consulta en MySQL
-            $responder(200, [ // Responde 200 OK
-                'ok' => true, // Éxito
-                'perfil' => $res['perfil'], // Datos del perfil del cliente
-                'encuesta' => $res['encuesta'], // Encuesta/borrador o null
-            ]); // Cierra respuesta obtener
-        } // Cierra ruta obtener
+        $raw = file_get_contents('php://input'); 
+        $body = ($raw !== false && trim($raw) !== '' && is_array(json_decode($raw, true))) 
+            ? json_decode($raw, true) 
+            : $_POST; 
 
-        if ($action === 'guardarBorrador' && $method === 'POST') { // Guarda borrador parcial sin exigir todos los campos obligatorios
-            $res = $modelo->guardarBorrador($idUsuario, $body); // Guarda en encuestas_entrenamiento
-            $responder(200, array_merge(['ok' => true], $res)); // Responde 200 OK con el borrador
-        } // Cierra ruta guardarBorrador
+        if ($action === 'obtener' && $method === 'GET') { 
+            $res = $modelo->obtenerPorUsuario($idUsuario); 
+            $responder(200, [ 
+                'ok' => true, 
+                'perfil' => $res['perfil'], 
+                'encuesta' => $res['encuesta'], 
+            ]); 
+        } 
 
-        if ($action === 'enviar' && $method === 'POST') { // Valida obligatorios, vincula al perfil y emite alertas médicas
-            $res = $modelo->enviarEncuestaDefinitiva($idUsuario, $body); // Procesa el envío definitivo
-            $responder(200, array_merge(['ok' => true], $res)); // Responde 200 OK
-        } // Cierra ruta enviar
+        if ($action === 'guardarBorrador' && $method === 'POST') { 
+            $res = $modelo->guardarBorrador($idUsuario, $body); 
+            $responder(200, array_merge(['ok' => true], $res)); 
+        } 
 
-        $responder(400, ['ok' => false, 'message' => 'Acción de encuesta no reconocida.']); // Error 400
-    } catch (InvalidArgumentException $e) { // Captura errores de campos obligatorios faltantes
-        $responder(400, ['ok' => false, 'message' => $e->getMessage()]); // Responde 400 Bad Request
-    } catch (RuntimeException $e) { // Captura perfil no encontrado
-        $responder(404, ['ok' => false, 'message' => $e->getMessage()]); // Responde 404 Not Found
-    } catch (Throwable $e) { // Captura cualquier error inesperado
-        $responder(500, ['ok' => false, 'message' => 'Error al procesar la encuesta: ' . $e->getMessage()]); // Responde 500
-    } // Cierra try/catch principal
-} // Cierra bloque endpoint HTTP
+        if ($action === 'enviar' && $method === 'POST') { 
+            $res = $modelo->enviarEncuestaDefinitiva($idUsuario, $body); 
+            $responder(200, array_merge(['ok' => true], $res)); 
+        } 
+
+        $responder(400, ['ok' => false, 'message' => 'Acción de encuesta no reconocida.']); 
+    } catch (InvalidArgumentException $e) { 
+        $responder(400, ['ok' => false, 'message' => $e->getMessage()]); 
+    } catch (RuntimeException $e) { 
+        $responder(404, ['ok' => false, 'message' => $e->getMessage()]); 
+    } catch (Throwable $e) { 
+        $responder(500, ['ok' => false, 'message' => 'Error al procesar la encuesta: ' . $e->getMessage()]); 
+    } 
+} 

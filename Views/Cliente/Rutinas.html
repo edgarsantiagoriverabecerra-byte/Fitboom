@@ -1,404 +1,404 @@
-<!DOCTYPE html> <!-- Declara el documento como HTML5 -->
-<html lang="es"> <!-- Elemento raíz configurado en idioma español -->
-<head> <!-- Inicio de la cabecera del documento -->
-    <meta charset="utf-8" /> <!-- Define codificación de caracteres UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Activa diseño responsivo para dispositivos móviles -->
-    <title>Rutinas de Entrenamiento - FITBOOM</title> <!-- Título visible en la pestaña del navegador -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> <!-- Carga estilos CSS de Bootstrap 5 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Carga iconos de FontAwesome -->
-    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> <!-- Carga estilos unificados de la barra lateral sin barra superior -->
-    <style> /* Inicio de estilos CSS internos para la vista de rutinas */
-        :root { /* Variables globales de paleta oscura FITBOOM */
-            --bg-color: #121212; /* Color de fondo principal */
-            --card-bg: #181818; /* Color de fondo para tarjetas */
-            --accent-green: #ADFF2F; /* Verde neón de acento */
-            --text-main: #ffffff; /* Color de texto principal blanco */
-            --text-muted: #a0a0a0; /* Color de texto secundario gris */
-        } /* Cierre de variables :root */
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="utf-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+    <title>Rutinas de Entrenamiento - FITBOOM</title> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" /> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> 
+    <link rel="stylesheet" href="cliente-sidebar.css?v=2" /> 
+    <style> 
+        :root { 
+            --bg-color: #121212; 
+            --card-bg: #181818; 
+            --accent-green: #ADFF2F; 
+            --text-main: #ffffff; 
+            --text-muted: #a0a0a0; 
+        } 
 
-        body { /* Estilos generales del cuerpo */
-            background-color: var(--bg-color); /* Aplica el color de fondo oscuro */
-            color: var(--text-main); /* Aplica el texto blanco principal */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define la tipografía sans-serif */
-            margin: 0; /* Quita márgenes externos por defecto */
-            padding: 0; /* Quita relleno externo por defecto */
-        } /* Cierre de body */
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        } 
 
-        .user-profile-info { /* Contenedor horizontal de avatar y datos del usuario */
-            display: flex; /* Dispone los elementos en fila */
-            align-items: center; /* Centra verticalmente el contenido */
-            gap: 15px; /* Separación entre imagen y texto */
-        } /* Cierre de user-profile-info */
+        .user-profile-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        } 
 
-        .user-avatar { /* Fotografía circular del usuario */
-            width: 55px; /* Ancho del avatar */
-            height: 55px; /* Alto del avatar */
-            border-radius: 50%; /* Recorte circular perfecto */
-            border: 2px solid var(--accent-green); /* Borde destacado verde neón */
-            object-fit: cover; /* Recorta la imagen proporcionalmente */
-        } /* Cierre de user-avatar */
+        .user-avatar { 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            border: 2px solid var(--accent-green); 
+            object-fit: cover; 
+        } 
 
-        .user-text h4 { /* Título de saludo del cliente */
-            margin: 0; /* Sin margen exterior */
-            font-size: 1.2rem; /* Tamaño de texto destacado */
-            font-weight: 700; /* Negrita */
-        } /* Cierre de user-text h4 */
+        .user-text h4 { 
+            margin: 0; 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+        } 
 
-        .user-text p { /* Texto secundario del perfil */
-            margin: 0; /* Sin margen exterior */
-            font-size: 0.85rem; /* Tamaño de letra pequeño */
-            color: var(--text-muted); /* Color gris atenuado */
-        } /* Cierre de user-text p */
+        .user-text p { 
+            margin: 0; 
+            font-size: 0.85rem; 
+            color: var(--text-muted); 
+        } 
 
-            .user-text p span { /* Resaltado dentro del texto secundario */
-                color: var(--accent-green); /* Color verde neón */
-                font-weight: 700; /* Negrita */
-            } /* Cierre de user-text p span */
+            .user-text p span { 
+                color: var(--accent-green); 
+                font-weight: 700; 
+            } 
 
-        /* Contenido Principal alineado a la izquierda junto a la barra lateral */
-        .container-content { /* Contenedor principal del catálogo de rutinas */
-            max-width: 1240px; /* Limita el ancho máximo de lectura */
-            margin: 0; /* Alineado a la izquierda junto a la barra lateral */
-        } /* Cierre de container-content */
+        
+        .container-content { 
+            max-width: 1240px; 
+            margin: 0; 
+        } 
 
-        .section-title { /* Título principal de la sección de rutinas */
-            font-size: 2.2rem; /* Tamaño grande de encabezado */
-            font-weight: 800; /* Negrita intensa */
-            margin-bottom: 5px; /* Margen inferior breve */
-        } /* Cierre de section-title */
+        .section-title { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin-bottom: 5px; 
+        } 
 
-            .section-title span { /* Palabra enfatizada dentro del título */
-                color: var(--accent-green); /* Color verde neón */
-                font-style: italic; /* Estilo cursiva para dinamismo */
-            } /* Cierre de section-title span */
+            .section-title span { 
+                color: var(--accent-green); 
+                font-style: italic; 
+            } 
 
-        .section-subtitle { /* Subtítulo explicativo de las rutinas */
-            color: var(--text-muted); /* Color gris atenuado */
-            margin-bottom: 35px; /* Separación antes del contenido */
-            font-size: 1rem; /* Tamaño base de lectura */
-        } /* Cierre de section-subtitle */
+        .section-subtitle { 
+            color: var(--text-muted); 
+            margin-bottom: 35px; 
+            font-size: 1rem; 
+        } 
 
-        /* Filtros por Niveles */
-        .filter-tabs { /* Contenedor de pestañas de filtro por nivel */
-            display: flex; /* Dispone los botones de nivel en línea */
-            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
-            padding: 5px; /* Espaciado interno */
-            border-radius: 30px; /* Forma de píldora */
-            width: fit-content; /* Ajusta el ancho únicamente al contenido */
-            border: 1px solid #2e2e2e; /* Borde sutil oscuro */
-            margin-bottom: 30px; /* Espacio inferior antes de las tarjetas */
-        } /* Cierre de filter-tabs */
+        
+        .filter-tabs { 
+            display: flex; 
+            background-color: var(--card-bg); 
+            padding: 5px; 
+            border-radius: 30px; 
+            width: fit-content; 
+            border: 1px solid #2e2e2e; 
+            margin-bottom: 30px; 
+        } 
 
-        .filter-btn { /* Botón individual de filtro de nivel */
-            background: transparent; /* Sin fondo por defecto */
-            border: none; /* Sin borde nativo */
-            color: var(--text-muted); /* Color gris cuando no está activo */
-            padding: 8px 25px; /* Relleno interno */
-            border-radius: 20px; /* Bordes redondeados */
-            font-weight: 600; /* Seminegrita */
-            cursor: pointer; /* Indicador de elemento clicable */
-            transition: all 0.3s ease; /* Animación suave de estado */
-        } /* Cierre de filter-btn */
+        .filter-btn { 
+            background: transparent; 
+            border: none; 
+            color: var(--text-muted); 
+            padding: 8px 25px; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+        } 
 
-            .filter-btn.active, .filter-btn:hover { /* Estado activo y hover del filtro */
-                background-color: var(--accent-green); /* Resalta fondo en verde neón */
-                color: #121212; /* Texto oscuro para contraste */
-            } /* Cierre de estado activo y hover */
+            .filter-btn.active, .filter-btn:hover { 
+                background-color: var(--accent-green); 
+                color: #121212; 
+            } 
 
-        /* Tarjetas de Rutinas */
-        .routine-card { /* Tarjeta que muestra cada rutina de entrenamiento */
-            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
-            border-radius: 16px; /* Esquinas redondeadas */
-            overflow: hidden; /* Recorta la imagen superior al radio de la tarjeta */
-            border: 1px solid #2a2a2a; /* Borde oscuro sutil */
-            transition: transform 0.3s ease, border-color 0.3s ease; /* Animación al pasar el cursor */
-            margin-bottom: 30px; /* Separación inferior */
-            display: flex; /* Flexbox vertical */
-            flex-direction: column; /* Apila imagen y cuerpo verticalmente */
-            height: 100%; /* Iguala altura con tarjetas vecinas */
-        } /* Cierre de routine-card */
+        
+        .routine-card { 
+            background-color: var(--card-bg); 
+            border-radius: 16px; 
+            overflow: hidden; 
+            border: 1px solid #2a2a2a; 
+            transition: transform 0.3s ease, border-color 0.3s ease; 
+            margin-bottom: 30px; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100%; 
+        } 
 
-            .routine-card:hover { /* Efecto visual al pasar el puntero sobre una rutina */
-                transform: translateY(-5px); /* Eleva ligeramente la tarjeta */
-                border-color: var(--accent-green); /* Ilumina el borde en verde neón */
-            } /* Cierre de hover en routine-card */
+            .routine-card:hover { 
+                transform: translateY(-5px); 
+                border-color: var(--accent-green); 
+            } 
 
-        .routine-img-container { /* Contenedor de la fotografía de cabecera de rutina */
-            position: relative; /* Permite posicionar la insignia encima */
-            height: 200px; /* Altura uniforme para todas las portadas */
-            overflow: hidden; /* Oculta partes sobrantes de la imagen */
-        } /* Cierre de routine-img-container */
+        .routine-img-container { 
+            position: relative; 
+            height: 200px; 
+            overflow: hidden; 
+        } 
 
-            .routine-img-container img { /* Imagen ilustrativa de la rutina */
-                width: 100%; /* Ocupa todo el ancho de la tarjeta */
-                height: 100%; /* Ocupa toda la altura del contenedor */
-                object-fit: cover; /* Recorta manteniendo proporciones */
-                filter: brightness(0.85); /* Oscurece levemente para destacar la insignia */
-            } /* Cierre de routine-img-container img */
+            .routine-img-container img { 
+                width: 100%; 
+                height: 100%; 
+                object-fit: cover; 
+                filter: brightness(0.85); 
+            } 
 
-        .badge-tag { /* Etiqueta del nivel de rutina sobre la imagen */
-            position: absolute; /* Posicionamiento superpuesto */
-            top: 15px; /* Separación desde arriba */
-            left: 15px; /* Separación desde la izquierda */
-            background-color: var(--accent-green); /* Fondo verde neón */
-            color: #121212; /* Texto oscuro legible */
-            font-weight: 800; /* Negrita extra */
-            font-size: 0.75rem; /* Tamaño compacto */
-            padding: 4px 12px; /* Relleno interno */
-            border-radius: 6px; /* Esquinas ligeramente redondeadas */
-            text-transform: uppercase; /* Texto en mayúsculas */
-        } /* Cierre de badge-tag */
+        .badge-tag { 
+            position: absolute; 
+            top: 15px; 
+            left: 15px; 
+            background-color: var(--accent-green); 
+            color: #121212; 
+            font-weight: 800; 
+            font-size: 0.75rem; 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            text-transform: uppercase; 
+        } 
 
-        .routine-body { /* Contenido textual interno de la tarjeta */
-            padding: 25px; /* Espaciado interior */
-            display: flex; /* Flexbox vertical */
-            flex-direction: column; /* Organiza título, descripción y pie en columna */
-            flex-grow: 1; /* Crece para ocupar el espacio disponible */
-        } /* Cierre de routine-body */
+        .routine-body { 
+            padding: 25px; 
+            display: flex; 
+            flex-direction: column; 
+            flex-grow: 1; 
+        } 
 
-        .routine-title { /* Título de la rutina */
-            font-size: 1.25rem; /* Tamaño de encabezado de tarjeta */
-            font-weight: 700; /* Negrita */
-            margin-bottom: 10px; /* Margen inferior */
-            color: var(--text-main); /* Color blanco principal */
-        } /* Cierre de routine-title */
+        .routine-title { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            margin-bottom: 10px; 
+            color: var(--text-main); 
+        } 
 
-        .routine-desc { /* Descripción de la rutina */
-            color: var(--text-muted); /* Color gris secundario */
-            font-size: 0.9rem; /* Tamaño de texto descriptivo */
-            margin-bottom: 20px; /* Espacio inferior antes del pie */
-            line-height: 1.5; /* Interlineado cómodo */
-            flex-grow: 1; /* Empuja el pie de estadísticas al fondo */
-        } /* Cierre de routine-desc */
+        .routine-desc { 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+            margin-bottom: 20px; 
+            line-height: 1.5; 
+            flex-grow: 1; 
+        } 
 
-        .routine-footer { /* Sección inferior con duración y frecuencia */
-            display: flex; /* Alinea las estadísticas a los extremos */
-            justify-content: space-between; /* Separa izquierda y derecha */
-            border-top: 1px solid #2a2a2a; /* Línea divisoria superior */
-            padding-top: 15px; /* Espaciado sobre las métricas */
-            margin-top: auto; /* Mantiene el bloque anclado al fondo */
-        } /* Cierre de routine-footer */
+        .routine-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            border-top: 1px solid #2a2a2a; 
+            padding-top: 15px; 
+            margin-top: auto; 
+        } 
 
-        .stat-box { /* Contenedor de cada métrica de rutina */
-            display: flex; /* Flexbox vertical */
-            flex-direction: column; /* Etiqueta arriba y valor abajo */
-        } /* Cierre de stat-box */
+        .stat-box { 
+            display: flex; 
+            flex-direction: column; 
+        } 
 
-        .stat-label { /* Etiqueta pequeña del dato */
-            font-size: 0.65rem; /* Tamaño muy compacto */
-            color: var(--text-muted); /* Color gris atenuado */
-            text-transform: uppercase; /* Mayúsculas */
-            font-weight: 700; /* Negrita */
-            letter-spacing: 0.5px; /* Espaciado entre caracteres */
-        } /* Cierre de stat-label */
+        .stat-label { 
+            font-size: 0.65rem; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            font-weight: 700; 
+            letter-spacing: 0.5px; 
+        } 
 
-        .stat-value { /* Valor principal de la métrica */
-            font-size: 0.95rem; /* Tamaño destacado */
-            font-weight: 700; /* Negrita */
-            color: var(--text-main); /* Color blanco */
-            margin-top: 2px; /* Separación mínima de la etiqueta */
-        } /* Cierre de stat-value */
+        .stat-value { 
+            font-size: 0.95rem; 
+            font-weight: 700; 
+            color: var(--text-main); 
+            margin-top: 2px; 
+        } 
 
-        footer { /* Pie de página institucional */
-            background-color: var(--card-bg); /* Fondo oscuro de tarjeta */
-            border-top: 1px solid #2a2a2a; /* Borde separador superior */
-            padding: 25px 0; /* Relleno vertical */
-            margin-top: 60px; /* Margen superior respecto al catálogo */
-            text-align: center; /* Centra el texto */
-            color: var(--text-muted); /* Color de texto secundario */
-            font-size: 0.85rem; /* Tamaño de letra pequeño */
-        } /* Cierre de footer */
+        footer { 
+            background-color: var(--card-bg); 
+            border-top: 1px solid #2a2a2a; 
+            padding: 25px 0; 
+            margin-top: 60px; 
+            text-align: center; 
+            color: var(--text-muted); 
+            font-size: 0.85rem; 
+        } 
 
-            footer span { /* Nombre de marca destacado en el pie */
-                color: var(--accent-green); /* Color verde neón */
-                font-weight: bold; /* Negrita */
-            } /* Cierre de footer span */
-    </style> <!-- Cierre de estilos internos -->
-</head> <!-- Cierre de la cabecera HTML -->
-<body> <!-- Inicio del cuerpo visible de la vista Rutinas -->
+            footer span { 
+                color: var(--accent-green); 
+                font-weight: bold; 
+            } 
+    </style> 
+</head> 
+<body> 
 
-    <div class="client-app"> <!-- Contenedor principal con barra lateral fija a la izquierda -->
-        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> <!-- Fondo oscuro para cerrar el menú en móvil -->
-        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> <!-- Barra lateral unificada de tareas del cliente -->
-            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM -->
+    <div class="client-app"> 
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button> 
+        <aside class="client-sidebar" id="clientSidebar" aria-label="Menú principal"> 
+            <a href="Index.html" class="client-brand"><span>FIT</span>BOOM</a> 
 
-            <!-- Tarjeta de perfil integrada en la barra lateral (sin barra superior) -->
-            <div class="client-sidebar-profile"> <!-- Bloque de perfil del usuario en la barra lateral -->
+            
+            <div class="client-sidebar-profile"> 
                 <img id="clienteAvatar" src="../../Models/Usuario.php?action=fotoDefault"
                     onerror="this.onerror=null;this.src='../../Models/Usuario.php?action=fotoDefault';"
-                    alt="Avatar" class="user-avatar" /> <!-- Foto de perfil con respaldo por defecto -->
-                <div class="user-text"> <!-- Contenedor de saludo y progreso semanal -->
-                    <h4 id="clienteSaludo">Hola, Cliente</h4> <!-- Saludo personalizado con el nombre del cliente -->
-                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p> <!-- Indicador dinámico de avance semanal -->
-                </div> <!-- Cierre de user-text -->
-            </div> <!-- Cierre de client-sidebar-profile -->
+                    alt="Avatar" class="user-avatar" /> 
+                <div class="user-text"> 
+                    <h4 id="clienteSaludo">Hola, Cliente</h4> 
+                    <p>Progreso semanal: <span id="progresoEntrenamiento">Cargando...</span></p> 
+                </div> 
+            </div> 
 
-            <nav class="client-nav" aria-label="Navegación del cliente"> <!-- Lista de secciones del panel cliente -->
-                <a href="Index.html#nutricion" class="client-nav-link"> <!-- Enlace a la sección Nutrición -->
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> <!-- Icono y etiqueta Nutrición -->
-                </a> <!-- Cierre de enlace Nutrición -->
-                <a href="Index.html#rutinas" class="client-nav-link active" aria-current="page"> <!-- Enlace activo correspondiente a Rutinas -->
-                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> <!-- Icono y etiqueta Rutinas -->
-                </a> <!-- Cierre de enlace Rutinas -->
-                <a href="Index.html#comunidad" class="client-nav-link"> <!-- Enlace a la sección Comunidad -->
-                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> <!-- Icono y etiqueta Comunidad -->
-                </a> <!-- Cierre de enlace Comunidad -->
-                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> <!-- Enlace a la encuesta de entrenamiento -->
-                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> <!-- Icono y etiqueta Encuesta -->
-                </a> <!-- Cierre de enlace Encuesta -->
-                <a href="Membresias.html" class="client-nav-link"> <!-- Enlace a la vista de Membresías -->
-                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> <!-- Icono y etiqueta Membresía -->
-                </a> <!-- Cierre de enlace Membresía -->
-            </nav> <!-- Cierre de navegación lateral -->
-            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> <!-- Enlace a configuraciones del cliente -->
-                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> <!-- Icono y etiqueta Configuraciones -->
-            </a> <!-- Cierre de enlace Configuraciones -->
-            <div class="client-sidebar-footer"> <!-- Zona inferior de la barra lateral -->
-                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> <!-- Enlace para cerrar sesión -->
-                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> <!-- Icono y etiqueta Salir -->
-                </a> <!-- Cierre de enlace Salir -->
-            </div> <!-- Cierre de client-sidebar-footer -->
-        </aside> <!-- Cierre de la barra lateral -->
+            <nav class="client-nav" aria-label="Navegación del cliente"> 
+                <a href="Index.html#nutricion" class="client-nav-link"> 
+                    <i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Nutrición</span> 
+                </a> 
+                <a href="Index.html#rutinas" class="client-nav-link active" aria-current="page"> 
+                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>Rutinas</span> 
+                </a> 
+                <a href="Index.html#comunidad" class="client-nav-link"> 
+                    <i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span> 
+                </a> 
+                <a href="Index.html#encuestaEntrenamientoCliente" class="client-nav-link"> 
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Encuesta</span> 
+                </a> 
+                <a href="Membresias.html" class="client-nav-link"> 
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Membresía</span> 
+                </a> 
+            </nav> 
+            <a href="Index.html#configuraciones" class="client-nav-link settings-link"> 
+                <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Configuraciones</span> 
+            </a> 
+            <div class="client-sidebar-footer"> 
+                <a href="../Home/Index.html" id="btnSalirCliente" class="client-nav-link"> 
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Salir</span> 
+                </a> 
+            </div> 
+        </aside> 
 
-        <div class="client-main"> <!-- Área principal a la derecha de la barra lateral -->
-            <!-- Cabecera compacta visible únicamente en pantallas móviles para abrir la barra lateral -->
-            <header class="client-topbar"> <!-- Barra superior compacta solo para móvil -->
-                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> <!-- Botón hamburguesa que abre la barra lateral -->
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i> <!-- Icono de menú -->
-                </button> <!-- Cierre del botón toggle -->
-                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> <!-- Marca FITBOOM en vista móvil -->
-            </header> <!-- Cierre de client-topbar -->
+        <div class="client-main"> 
+            
+            <header class="client-topbar"> 
+                <button type="button" id="btnToggleSidebar" class="btn client-menu-toggle" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"> 
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i> 
+                </button> 
+                <a href="Index.html" class="client-brand client-mobile-brand"><span>FIT</span>BOOM</a> 
+            </header> 
 
-    <!-- Contenido Principal -->
-    <main class="container-content"> <!-- Contenedor principal del módulo de rutinas -->
-        <h1 class="section-title">Rutinas de <span>Entrenamiento</span></h1> <!-- Encabezado principal de la vista -->
-        <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p> <!-- Subtítulo descriptivo -->
-        <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite"> <!-- Alerta dinámica del estado de membresía y acceso -->
-            Verificando tu membresía... <!-- Mensaje inicial mientras se consulta el backend -->
-        </div> <!-- Cierre de estadoAccesoRutinas -->
+    
+    <main class="container-content"> 
+        <h1 class="section-title">Rutinas de <span>Entrenamiento</span></h1> 
+        <p class="section-subtitle">Descubre la profundidad de entrenamiento que obtienes en cada nivel de nuestra membresía.</p> 
+        <div id="estadoAccesoRutinas" class="alert alert-info" role="status" aria-live="polite"> 
+            Verificando tu membresía... 
+        </div> 
 
-        <section class="p-3 mb-4 rounded border border-secondary bg-dark" aria-labelledby="tituloProgresoEntrenamiento"> <!-- Tarjeta de registro de progreso semanal -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3"> <!-- Distribución entre texto de estado y botón de registro -->
-                <div> <!-- Bloque informativo de progreso -->
-                    <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento</h2> <!-- Título del bloque de progreso -->
-                    <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p> <!-- Detalle dinámico del avance -->
-                </div> <!-- Cierre del bloque de texto -->
-                <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success"> <!-- Botón para marcar el entrenamiento diario -->
-                    Registrar entrenamiento de hoy <!-- Etiqueta del botón -->
-                </button> <!-- Cierre del botón de registro -->
-            </div> <!-- Cierre de la fila flexible -->
-        </section> <!-- Cierre de la sección de progreso -->
+        <section class="p-3 mb-4 rounded border border-secondary bg-dark" aria-labelledby="tituloProgresoEntrenamiento"> 
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3"> 
+                <div> 
+                    <h2 id="tituloProgresoEntrenamiento" class="h5 fw-bold mb-1">Progreso semanal de entrenamiento</h2> 
+                    <p id="estadoProgresoEntrenamiento" class="small text-secondary mb-0" role="status" aria-live="polite">Cargando progreso...</p> 
+                </div> 
+                <button type="button" id="btnEntrenamientoCompletado" class="btn btn-outline-success"> 
+                    Registrar entrenamiento de hoy 
+                </button> 
+            </div> 
+        </section> 
 
-        <!-- Pestañas de Filtro -->
-        <div class="filter-tabs" hidden> <!-- Contenedor de filtros por nivel, oculto hasta validar acceso -->
-            <button class="filter-btn" data-nivel="basico" onclick="filtrarRutinas('basico', event)">BÁSICO</button> <!-- Filtro para rutinas de nivel básico -->
-            <button class="filter-btn" data-nivel="pro" onclick="filtrarRutinas('pro', event)">PRO</button> <!-- Filtro para rutinas de nivel pro -->
-            <button class="filter-btn" data-nivel="elite" onclick="filtrarRutinas('elite', event)">ÉLITE</button> <!-- Filtro para rutinas de nivel élite -->
-        </div> <!-- Cierre de filter-tabs -->
+        
+        <div class="filter-tabs" hidden> 
+            <button class="filter-btn" data-nivel="basico" onclick="filtrarRutinas('basico', event)">BÁSICO</button> 
+            <button class="filter-btn" data-nivel="pro" onclick="filtrarRutinas('pro', event)">PRO</button> 
+            <button class="filter-btn" data-nivel="elite" onclick="filtrarRutinas('elite', event)">ÉLITE</button> 
+        </div> 
 
-        <div id="catalogoRutinas" class="row g-3"></div> <!-- Cuadrícula donde se insertan dinámicamente las tarjetas de rutinas -->
-    </main> <!-- Cierre del contenido principal -->
+        <div id="catalogoRutinas" class="row g-3"></div> 
+    </main> 
 
-    <!-- Pie de página -->
-    <footer> <!-- Pie de página institucional -->
-        <div class="container"> <!-- Contenedor centrado del pie -->
-            <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p> <!-- Aviso de derechos de autor -->
-        </div> <!-- Cierre de container -->
-    </footer> <!-- Cierre de footer -->
-        </div> <!-- Cierre de client-main -->
-    </div> <!-- Cierre de client-app -->
+    
+    <footer> 
+        <div class="container"> 
+            <p>&copy; 2026 <span>FITBOOM</span>. Comprometidos con tu excelencia física.</p> 
+        </div> 
+    </footer> 
+        </div> 
+    </div> 
 
-    <!-- Script para alternar los contenidos de cada plan -->
-    <script> // Script global para el filtrado de rutinas por nivel
-        window.nivelesRutinasPermitidos = []; // Almacena globalmente los niveles habilitados por la membresía del usuario
+    
+    <script> 
+        window.nivelesRutinasPermitidos = []; 
 
-        function filtrarRutinas(nivel, event) { // Filtra las tarjetas visibles según el nivel seleccionado
-            if (!window.nivelesRutinasPermitidos.includes(nivel)) { // Bloquea el filtro si el nivel no está autorizado
-                return; // Sale sin modificar la vista
-            } // Cierre de validación de permisos
+        function filtrarRutinas(nivel, event) { 
+            if (!window.nivelesRutinasPermitidos.includes(nivel)) { 
+                return; 
+            } 
 
-            const botones = document.querySelectorAll('.filter-btn'); // Selecciona todos los botones de filtro
-            botones.forEach(btn => btn.classList.remove('active')); // Quita la clase activa de todos los botones
-            event.currentTarget.classList.add('active'); // Marca como activo el botón seleccionado
+            const botones = document.querySelectorAll('.filter-btn'); 
+            botones.forEach(btn => btn.classList.remove('active')); 
+            event.currentTarget.classList.add('active'); 
 
-            document.querySelectorAll('.routine-level-card').forEach((card) => { // Recorre cada tarjeta del catálogo
-                card.hidden = card.dataset.nivel !== nivel; // Muestra únicamente las tarjetas del nivel elegido
-            }); // Cierre del recorrido de tarjetas
-        } // Cierre de filtrarRutinas
-    </script> <!-- Cierre del script global de filtrado -->
-    <script type="module"> // Módulo para perfil, progreso, barra lateral y carga de rutinas
-        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; // Inicializa la navegación lateral unificada
-        import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js"; // Gestiona el progreso semanal de entrenamiento
-        import { accountController } from "../../Controllers/AccountController.js?v=8"; // Controlador de sesión y perfil del cliente
-        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; // Controlador para consultar rutinas según membresía
+            document.querySelectorAll('.routine-level-card').forEach((card) => { 
+                card.hidden = card.dataset.nivel !== nivel; 
+            }); 
+        } 
+    </script> 
+    <script type="module"> 
+        import { inicializarNavegacionCliente } from "./cliente-sidebar.js?v=2"; 
+        import { inicializarProgresoEntrenamiento } from "./progreso-entrenamiento.js"; 
+        import { accountController } from "../../Controllers/AccountController.js?v=8"; 
+        import { checkoutController } from "../../Controllers/CheckoutController.js?v=1"; 
 
-        const saludoEl = document.getElementById("clienteSaludo"); // Elemento de saludo en la barra lateral
-        const avatarEl = document.getElementById("clienteAvatar"); // Elemento de foto de perfil en la barra lateral
-        const nombre = sessionStorage.getItem("UsuarioNombre"); // Nombre en caché para evitar parpadeo inicial
-        if (saludoEl && nombre) { // Si existe nombre guardado en sesión
-            saludoEl.textContent = `Hola, ${nombre}`; // Muestra saludo inmediato
-        } // Cierre de actualización inicial de saludo
+        const saludoEl = document.getElementById("clienteSaludo"); 
+        const avatarEl = document.getElementById("clienteAvatar"); 
+        const nombre = sessionStorage.getItem("UsuarioNombre"); 
+        if (saludoEl && nombre) { 
+            saludoEl.textContent = `Hola, ${nombre}`; 
+        } 
 
-        async function sincronizarPerfilCliente() { // Sincroniza nombre real y foto de perfil desde el backend
-            const res = await accountController.obtenerPerfil(); // Consulta los datos del usuario autenticado
-            if (res.ok && res.perfil) { // Si la sesión es válida
-                const nombrePerfil = (res.perfil.nombre || "Cliente").trim(); // Normaliza el nombre
-                if (saludoEl) saludoEl.textContent = `Hola, ${nombrePerfil}`; // Actualiza saludo en la barra lateral
-                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; // Actualiza la foto de perfil real
-                sessionStorage.setItem("UsuarioId", String(res.perfil.id ?? "")); // Guarda ID en sesión
-                sessionStorage.setItem("UsuarioNombre", nombrePerfil); // Guarda nombre en sesión
-                sessionStorage.setItem("UsuarioRol", res.perfil.rol || "Cliente"); // Guarda rol en sesión
-            } else if (!sessionStorage.getItem("UsuarioId")) { // Si no hay sesión activa
-                window.location.href = "../Home/Index.html"; // Redirige a la portada
-            } // Cierre de validación de sesión
-        } // Cierre de sincronizarPerfilCliente
+        async function sincronizarPerfilCliente() { 
+            const res = await accountController.obtenerPerfil(); 
+            if (res.ok && res.perfil) { 
+                const nombrePerfil = (res.perfil.nombre || "Cliente").trim(); 
+                if (saludoEl) saludoEl.textContent = `Hola, ${nombrePerfil}`; 
+                if (avatarEl && res.perfil.fotoRuta) avatarEl.src = res.perfil.fotoRuta; 
+                sessionStorage.setItem("UsuarioId", String(res.perfil.id ?? "")); 
+                sessionStorage.setItem("UsuarioNombre", nombrePerfil); 
+                sessionStorage.setItem("UsuarioRol", res.perfil.rol || "Cliente"); 
+            } else if (!sessionStorage.getItem("UsuarioId")) { 
+                window.location.href = "../Home/Index.html"; 
+            } 
+        } 
 
-        sincronizarPerfilCliente(); // Ejecuta la sincronización del perfil en la barra lateral
-        inicializarProgresoEntrenamiento({ // Inicializa el seguimiento semanal de entrenamientos
-            valorId: "progresoEntrenamiento", // ID del elemento que muestra el porcentaje o conteo
-            estadoId: "estadoProgresoEntrenamiento", // ID del texto descriptivo del estado semanal
-            botonId: "btnEntrenamientoCompletado", // ID del botón para registrar el entrenamiento de hoy
-        }); // Cierre de inicializarProgresoEntrenamiento
+        sincronizarPerfilCliente(); 
+        inicializarProgresoEntrenamiento({ 
+            valorId: "progresoEntrenamiento", 
+            estadoId: "estadoProgresoEntrenamiento", 
+            botonId: "btnEntrenamientoCompletado", 
+        }); 
 
-        function escaparRutina(valor = "") { // Escapa caracteres HTML especiales para prevenir XSS
-            return String(valor) // Convierte el valor de entrada a cadena de texto
-                .replace(/&/g, "&amp;") // Escapa el símbolo ampersand
-                .replace(/</g, "&lt;") // Escapa el signo menor que
-                .replace(/>/g, "&gt;") // Escapa el signo mayor que
-                .replace(/"/g, "&quot;") // Escapa comillas dobles
-                .replace(/'/g, "&#039;"); // Escapa comillas simples
-        } // Cierre de escaparRutina
+        function escaparRutina(valor = "") { 
+            return String(valor) 
+                .replace(/&/g, "&amp;") 
+                .replace(/</g, "&lt;") 
+                .replace(/>/g, "&gt;") 
+                .replace(/"/g, "&quot;") 
+                .replace(/'/g, "&#039;"); 
+        } 
 
-        async function cargarAccesoRutinas() { // Consulta permisos según membresía y renderiza las rutinas habilitadas
-            const estado = document.getElementById("estadoAccesoRutinas"); // Elemento de alerta de estado de acceso
-            const tabs = document.querySelector(".filter-tabs"); // Contenedor de pestañas de filtro
-            const catalogo = document.getElementById("catalogoRutinas"); // Contenedor donde se renderizan las tarjetas
-            const respuesta = await checkoutController.listarRutinas(); // Solicita las rutinas autorizadas al backend
-            if (!respuesta.ok) { // Si el cliente no tiene acceso o hubo un error
-                estado.className = "alert alert-danger"; // Aplica estilo de alerta de error
-                estado.textContent = respuesta.message; // Muestra el mensaje devuelto por el servidor
-                if (respuesta.message.includes("membresía activa")) { // Detecta cuando el motivo es falta de membresía activa
-                    estado.className = "alert alert-warning"; // Cambia a estilo de advertencia
-                    const enlace = document.createElement("a"); // Crea enlace directo a la página de membresías
-                    enlace.href = "Membresias.html"; // Ruta de la vista de membresías
-                    enlace.className = "alert-link"; // Aplica clase de enlace dentro de alerta Bootstrap
-                    enlace.textContent = " Ver membresías"; // Texto visible del enlace
-                    estado.appendChild(enlace); // Inserta el enlace dentro de la alerta
-                } // Cierre de detección de membresía inactiva
-                return; // Detiene la carga del catálogo
-            } // Cierre de validación de respuesta fallida
+        async function cargarAccesoRutinas() { 
+            const estado = document.getElementById("estadoAccesoRutinas"); 
+            const tabs = document.querySelector(".filter-tabs"); 
+            const catalogo = document.getElementById("catalogoRutinas"); 
+            const respuesta = await checkoutController.listarRutinas(); 
+            if (!respuesta.ok) { 
+                estado.className = "alert alert-danger"; 
+                estado.textContent = respuesta.message; 
+                if (respuesta.message.includes("membresía activa")) { 
+                    estado.className = "alert alert-warning"; 
+                    const enlace = document.createElement("a"); 
+                    enlace.href = "Membresias.html"; 
+                    enlace.className = "alert-link"; 
+                    enlace.textContent = " Ver membresías"; 
+                    estado.appendChild(enlace); 
+                } 
+                return; 
+            } 
 
-            const nivelActual = { 1: "basico", 2: "pro", 3: "elite" }[Number(respuesta.nivelActual)]; // Traduce el código numérico de nivel al nombre de pestaña
-            const niveles = Array.isArray(respuesta.nivelesPermitidos) ? respuesta.nivelesPermitidos : []; // Asegura un arreglo válido de niveles permitidos
-            const rutinas = Array.isArray(respuesta.rutinas) ? respuesta.rutinas : []; // Asegura un arreglo válido de rutinas recibidas
-            window.nivelesRutinasPermitidos = niveles; // Publica los niveles permitidos para el filtro global
-            tabs.hidden = false; // Muestra la barra de pestañas de filtro
-            document.querySelectorAll(".filter-btn").forEach((boton) => { // Recorre cada botón de nivel
-                boton.hidden = !niveles.includes(boton.dataset.nivel); // Oculta los niveles no incluidos en la membresía
-            }); // Cierre del recorrido de botones de filtro
-            estado.className = "alert alert-success"; // Cambia la alerta a estado exitoso
-            estado.textContent = `Membresía activa: ${respuesta.membresia}. Tienes acceso a rutinas ${niveles.map((nivel) => nivel.toUpperCase()).join(", ")}.`; // Informa la membresía vigente y niveles accesibles
-            // Construye el HTML de las tarjetas de rutinas escapando todos los campos dinámicos antes de insertarlos en el DOM
+            const nivelActual = { 1: "basico", 2: "pro", 3: "elite" }[Number(respuesta.nivelActual)]; 
+            const niveles = Array.isArray(respuesta.nivelesPermitidos) ? respuesta.nivelesPermitidos : []; 
+            const rutinas = Array.isArray(respuesta.rutinas) ? respuesta.rutinas : []; 
+            window.nivelesRutinasPermitidos = niveles; 
+            tabs.hidden = false; 
+            document.querySelectorAll(".filter-btn").forEach((boton) => { 
+                boton.hidden = !niveles.includes(boton.dataset.nivel); 
+            }); 
+            estado.className = "alert alert-success"; 
+            estado.textContent = `Membresía activa: ${respuesta.membresia}. Tienes acceso a rutinas ${niveles.map((nivel) => nivel.toUpperCase()).join(", ")}.`; 
+            
             catalogo.innerHTML = rutinas.map((rutina) => `
                 <div class="col-md-4 routine-level-card" data-nivel="${escaparRutina(rutina.nivel)}">
                     <article class="routine-card">
@@ -416,15 +416,15 @@
                         </div>
                     </article>
                 </div>
-            `).join(""); // Une las tarjetas generadas y las inyecta en el catálogo
+            `).join(""); 
 
-            const botonNivel = document.querySelector(`.filter-btn[data-nivel="${nivelActual}"]`); // Localiza el botón correspondiente al nivel actual del cliente
-            window.filtrarRutinas(nivelActual, { currentTarget: botonNivel }); // Activa el filtro inicial con el nivel principal del cliente
-        } // Cierre de cargarAccesoRutinas
+            const botonNivel = document.querySelector(`.filter-btn[data-nivel="${nivelActual}"]`); 
+            window.filtrarRutinas(nivelActual, { currentTarget: botonNivel }); 
+        } 
 
-        cargarAccesoRutinas(); // Ejecuta la carga inicial del catálogo al abrir la página
+        cargarAccesoRutinas(); 
 
-        inicializarNavegacionCliente(() => accountController.logout()); // Activa eventos de la barra lateral y botón Salir
-    </script> <!-- Cierre del script modular -->
-</body> <!-- Cierre del cuerpo del documento -->
-</html> <!-- Cierre del documento HTML -->
+        inicializarNavegacionCliente(() => accountController.logout()); 
+    </script> 
+</body> 
+</html> 
