@@ -243,4 +243,176 @@ export function montarDatosPersonales(containerTarget, perfilInicial = {}) {
             </div>
 
             <div class="ficha-photo-actions">
-              <input type="file" id="dpInputFoto" accept="image
+              <input type="file" id="dpInputFoto" accept="image/*" class="d-none" />
+              <button type="button" id="dpBtnCambiarFoto" class="btn-ficha-upload">
+                <i class="bi bi-camera-fill"></i>
+                Cambiar foto
+              </button>
+              <button type="button" id="dpBtnEliminarFoto" class="btn-ficha-remove">
+                <i class="bi bi-trash3-fill"></i>
+                Eliminar foto personalizada
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="dpFormPerfil" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpNombres">Nombres</label>
+              <input type="text" id="dpNombres" class="form-control ficha-input"
+                     value="${esc(perfilInicial.nombres || nombresIni)}" maxlength="80" required />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpApellidos">Apellidos</label>
+              <input type="text" id="dpApellidos" class="form-control ficha-input"
+                     value="${esc(perfilInicial.apellidos || apellidosIni)}" maxlength="80" />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpDocumento">Documento de identidad</label>
+              <input type="text" id="dpDocumento" class="form-control ficha-input"
+                     value="${esc(perfilInicial.documento || "")}" maxlength="30" />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpCorreo">Correo electronico</label>
+              <input type="email" id="dpCorreo" class="form-control ficha-input"
+                     value="${esc(perfilInicial.correo || "")}" maxlength="150" required />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpFechaNacimiento">Fecha de nacimiento</label>
+              <input type="date" id="dpFechaNacimiento" class="form-control ficha-input"
+                     value="${esc(perfilInicial.fechaNacimiento || "")}" />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpTelefono">Telefono</label>
+              <input type="tel" id="dpTelefono" class="form-control ficha-input"
+                     value="${esc(perfilInicial.telefono || "")}" maxlength="30" />
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpGenero">Genero</label>
+              <select id="dpGenero" class="form-select ficha-select">
+                <option value="">Selecciona...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="ficha-label" for="dpCiudad">Ciudad</label>
+              <select id="dpCiudad" class="form-select ficha-select">
+                <option value="">Selecciona...</option>
+                ${opcionesCiudades}
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="ficha-label" for="dpDireccion">Direccion</label>
+              <input type="text" id="dpDireccion" class="form-control ficha-input"
+                     value="${esc(perfilInicial.direccion || "")}" maxlength="150" />
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button type="submit" id="dpBtnGuardar" class="btn-ficha-upload">
+              <i class="bi bi-floppy-fill"></i>
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const inputFoto = container.querySelector("#dpInputFoto");
+  const btnCambiarFoto = container.querySelector("#dpBtnCambiarFoto");
+  const btnEliminarFoto = container.querySelector("#dpBtnEliminarFoto");
+  const avatarImg = container.querySelector("#dpAvatarImg");
+  const form = container.querySelector("#dpFormPerfil");
+  const btnGuardar = container.querySelector("#dpBtnGuardar");
+  const feedback = container.querySelector("#dpFeedback");
+  const genero = container.querySelector("#dpGenero");
+  const ciudad = container.querySelector("#dpCiudad");
+
+  if (genero) genero.value = perfilInicial.genero || "";
+  if (ciudad) ciudad.value = perfilInicial.ciudad || "";
+
+  function mostrarFeedback(ok, mensaje) {
+    if (!feedback) return;
+    feedback.textContent = mensaje;
+    feedback.className = `alert ${ok ? "alert-success" : "alert-danger"} py-2 small mb-3`;
+  }
+
+  btnCambiarFoto?.addEventListener("click", () => inputFoto?.click());
+
+  inputFoto?.addEventListener("change", () => {
+    const archivo = inputFoto.files?.[0];
+    if (!archivo) return;
+    if (!archivo.type.startsWith("image/")) {
+      mostrarFeedback(false, "Selecciona un archivo de imagen valido.");
+      inputFoto.value = "";
+      return;
+    }
+    const lector = new FileReader();
+    lector.onload = (evento) => {
+      if (avatarImg) avatarImg.src = String(evento.target?.result || FOTO_DEFAULT);
+    };
+    lector.readAsDataURL(archivo);
+  });
+
+  btnEliminarFoto?.addEventListener("click", async () => {
+    btnEliminarFoto.disabled = true;
+    const resultado = await accountController.actualizarPerfil({ quitarFoto: true });
+    btnEliminarFoto.disabled = false;
+
+    if (!resultado.ok) {
+      mostrarFeedback(false, resultado.message || "No se pudo eliminar la foto.");
+      return;
+    }
+    if (avatarImg) avatarImg.src = FOTO_DEFAULT;
+    if (inputFoto) inputFoto.value = "";
+    mostrarFeedback(true, "Foto eliminada correctamente.");
+  });
+
+  form?.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const nombres = container.querySelector("#dpNombres")?.value.trim() || "";
+    const apellidos = container.querySelector("#dpApellidos")?.value.trim() || "";
+    const nombreCompleto = `${nombres} ${apellidos}`.trim();
+    if (btnGuardar) btnGuardar.disabled = true;
+
+    const resultado = await accountController.actualizarPerfil({
+      nombres,
+      apellidos,
+      nombre: nombreCompleto,
+      documento: container.querySelector("#dpDocumento")?.value || "",
+      fechaNacimiento: container.querySelector("#dpFechaNacimiento")?.value || "",
+      genero: container.querySelector("#dpGenero")?.value || "",
+      ciudad: container.querySelector("#dpCiudad")?.value || "",
+      direccion: container.querySelector("#dpDireccion")?.value || "",
+      telefono: container.querySelector("#dpTelefono")?.value || "",
+      correo: container.querySelector("#dpCorreo")?.value || "",
+      fotoArchivo: inputFoto?.files?.[0] || null,
+    });
+
+    if (btnGuardar) btnGuardar.disabled = false;
+    if (!resultado.ok) {
+      mostrarFeedback(false, resultado.message || "No se pudo actualizar el perfil.");
+      return;
+    }
+
+    const nombreDisplay = container.querySelector("#dpNombreDisplay");
+    const documentoDisplay = container.querySelector("#dpDocumentoDisplay");
+    if (nombreDisplay) nombreDisplay.textContent = nombreCompleto || "Usuario";
+    if (documentoDisplay) {
+      documentoDisplay.textContent =
+        container.querySelector("#dpDocumento")?.value.trim() || "Sin registrar";
+    }
+    if (resultado.fotoRuta && avatarImg) avatarImg.src = resultado.fotoRuta;
+    if (inputFoto) inputFoto.value = "";
+    mostrarFeedback(true, resultado.message || "Datos personales actualizados correctamente.");
+  });
+}
